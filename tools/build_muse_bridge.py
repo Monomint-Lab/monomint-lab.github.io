@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Builds muse-bridge.html — the public brief Meta Muse reads.
+
+    python3 tools/build_muse_bridge.py            # writes ../muse-bridge.html
+    python3 tools/build_muse_bridge.py --check     # fails if the file is stale
+
+One source of truth for the seven services: the cards and the machine-readable
+fact sheet are generated from SERVICES below, so a copy edit cannot leave the
+human page and the JSON disagreeing. Verify with tools/qa_muse_bridge.py.
+"""
+
+import argparse
+import html
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "muse-bridge.html")
+BASE = "https://monomint-lab.github.io"
+UPDATED = "2026-12-11"
+
+# Facts below are the studio's own published copy (hub cards + each page).
+# Nothing here should be a number we cannot point at on the live page.
+SERVICES = [
+    {
+        "no": "01",
+        "key": "01-orbit-merge",
+        "name": "Orbit Merge",
+        "kind": "합성 퍼즐 게임",
+        "url": BASE + "/Monomint.Web-Arcade/apps/01-orbit-merge/",
+        "hook": "같은 코어를 붙여 한 단계 위로. 5×8 판에서 3분이면 손이 먼저 배우는 합성 퍼즐.",
+        "target": "출퇴근·점심시간에 1~3분씩 짧게 손맛을 원하는 20~40대 직장인, 2048류 퍼즐을 좋아하는 사람, 설치 없이 게임을 하고 싶은 사람.",
+        "hashtags": ["#합성퍼즐", "#웹게임", "#무료게임", "#출퇴근게임", "#점심시간게임", "#캐주얼게임", "#MonoMint"],
+        "ban": ["앱스토어·플레이스토어 다운로드 안내 (웹 게임이라 설치가 없음)", "상금·현금 보상·환전 암시", "\"중독\", \"도박\" 같은 사행성 단어"],
+        "tip": "릴스는 첫 3초에 실제 합체 장면을 먼저 보여 주고, 마지막에 일일 챌린지 화면을 1초 붙인다.",
+    },
+    {
+        "no": "02",
+        "key": "02-salary-2027",
+        "name": "2026 vs 2027 월급 실수령 비교기",
+        "kind": "계산기",
+        "url": BASE + "/Monomint.Web-Arcade/apps/02-salary-2027/",
+        "hook": "2027년 내 월급, 지금보다 얼마나 줄까? 연봉과 부양가족만 넣으면 2026년과 2027년 실수령액이 항목별로 나란히.",
+        "target": "연봉 협상과 내년 급여를 앞둔 직장인, 사회초년생, 인사·급여 담당자, 4대보험 인상 뉴스를 본 사람.",
+        "hashtags": ["#2027월급", "#실수령액", "#연봉계산기", "#4대보험", "#국민연금", "#직장인", "#연봉협상", "#MonoMint"],
+        "ban": ["요율을 확정된 법으로 단정 (정부안 기준이고 국회 확정 시 달라질 수 있음)", "세금 환급·연봉 인상 보장", "\"국세청 공식\"처럼 보이게 쓰는 표현"],
+        "tip": "본인 연봉을 넣은 결과 화면을 캡처하고, 항목별 차액 한 줄만 크게 강조한다.",
+    },
+    {
+        "no": "03",
+        "key": "03-five-sec",
+        "name": "5초 감각 챌린지",
+        "kind": "타이밍 게임",
+        "url": BASE + "/Monomint.Web-Arcade/apps/03-five-sec/",
+        "hook": "2초 뒤 숫자가 사라진다. 눈 감고 5.000초에 멈출 수 있나?",
+        "target": "잠깐 머리를 식히려는 직장인·학생, 반응속도·타이밍 게임을 좋아하는 사람, 짧은 챌린지에 참여하는 SNS 이용자.",
+        "hashtags": ["#5초챌린지", "#타이밍게임", "#순발력", "#집중력", "#웹게임", "#무료게임", "#MonoMint"],
+        "ban": ["집중력·기억력 향상 보장, 두뇌 훈련 효과 입증", "치매 예방 같은 건강 효능", "1등·랭킹 보상 약속 (기록은 본인 기기에만 저장)"],
+        "tip": "결과 화면의 오차(예: +0.04초)를 그대로 보여 주고, 5.000에 가장 가까운 사람이 나왔다는 식으로 끝낸다.",
+    },
+    {
+        "no": "04",
+        "key": "04-quick-decision",
+        "name": "1초 결정기",
+        "kind": "결정 도구",
+        "url": BASE + "/Monomint.Web-Arcade/apps/04-quick-decision/",
+        "hook": "고르지 못할 때 1초. 메뉴도, 순서도, 당번도 룰렛 한 번에.",
+        "target": "점심 메뉴와 주말 계획을 못 정하는 사람, 회의 안건·발표 순서를 정하는 팀, 모임 총무.",
+        "hashtags": ["#점심메뉴", "#결정장애", "#룰렛", "#제비뽑기", "#회의진행", "#모임", "#무료도구", "#MonoMint"],
+        "ban": ["운세·로또 번호 예측처럼 쓰이게 하는 표현", "현금을 걸거나 내기를 권하는 표현", "결과를 저장·전송한다는 설명 (복사만 됨, 서버 없음)"],
+        "tip": "룰렛이 도는 3초를 그대로 올린다. 결과가 정해진 뒤 단체 채팅방에 붙인 화면까지 한 장면으로.",
+    },
+    {
+        "no": "05",
+        "key": "Monomint.Tools",
+        "name": "고정비·구독 누수 진단기 (LeakFinder v2.0)",
+        "kind": "진단 도구",
+        "url": BASE + "/Monomint.Tools/",
+        "hook": "넷플릭스·통신비·배달, 새는 돈부터 찾자. 구독을 체크하면 누수 등급과 10년 기회비용이 한 화면에.",
+        "target": "구독 서비스를 5개 이상 쓰는 20~40대, 가계 지출을 점검하려는 1인가구·신혼, 카드값이 새는 직장인.",
+        "hashtags": ["#구독경제", "#고정비", "#가계부", "#절약", "#짠테크", "#구독해지", "#통신비절약", "#MonoMint"],
+        "ban": ["절약 금액·수익 보장", "해지 대행·대신 결제", "카드사·통신사 제휴나 공식 승인 오인", "또래 비교 수치를 인용할 때 출처 없이 단정"],
+        "tip": "체크 몇 개만 하고 나온 등급(S~D)과 10년 기회비용 숫자를 한 화면에. 해지 링크 목록은 따로 한 장면.",
+    },
+    {
+        "no": "06",
+        "key": "Monomint.ReviewReply",
+        "name": "계약서 독소조항 체크기 (v2.0)",
+        "kind": "검토 도구",
+        "url": BASE + "/Monomint.ReviewReply/",
+        "hook": "계약서를 붙여넣으면 1분 만에 위험 조항과 바꿔 쓸 문구까지.",
+        "target": "첫 전월세 계약을 앞둔 사회초년생, 프리랜서·외주 개발자·디자이너, 첫 알바 근로계약서를 받은 사람.",
+        "hashtags": ["#전월세계약", "#계약서검토", "#프리랜서", "#외주계약", "#근로계약서", "#독소조항", "#사회초년생", "#MonoMint"],
+        "ban": ["법률 자문·변호사 대체, 소송 승소 보장", "\"계약서 100% 안전\" 같은 단정", "법적 효력 보장 (결과는 참고용, 중요한 계약은 전문가 확인)"],
+        "tip": "위험 조항 하나를 형광펜처럼 표시하고, 옆에 바꿔 쓸 문구를 나란히 보여 준다. 마지막에 \"법률 자문 아님\" 한 줄.",
+    },
+    {
+        "no": "07",
+        "key": "Monomint.ClipBrief",
+        "name": "회의 비용 타이머 · 내 진짜 시급 (ClipBrief)",
+        "kind": "계산 도구",
+        "url": BASE + "/Monomint.ClipBrief/",
+        "hook": "회의 1분에 얼마가 나가는지 초 단위로. 그리고 내 진짜 시급은 얼마인지.",
+        "target": "회의가 많은 팀·매니저, 야근과 출퇴근 시간까지 따져 보고 싶은 직장인, 시급을 산정하는 프리랜서.",
+        "hashtags": ["#회의비용", "#회의줄이기", "#진짜시급", "#야근", "#직장인공감", "#생산성", "#프리랜서시급", "#MonoMint"],
+        "ban": ["회의 폐지·비용 절감 보장", "연봉 협상 성공 보장", "노동법 판단·법적 효력", "회사 예산을 실제로 청구한다는 오해"],
+        "tip": "타이머가 1초마다 오르는 화면을 3초만. 이어서 커피·치킨 환산 화면으로 넘어가면 반응이 좋다.",
+    },
+]
+
+PRINCIPLES = [
+    ("만든 사람", "MonoMint는 <b>by Carpe.diem</b> 한 사람이 만들고 운영하는 1인 스튜디오입니다. 실명·개인 계정 핸들·전화번호·주소는 어떤 글에도 쓰지 않습니다."),
+    ("값", "지금 열려 있는 일곱 가지 도구는 <b>전부 무료</b>입니다. 결제·구독·인앱 구매가 없습니다."),
+    ("진입", "<b>회원가입도 앱 설치도 없습니다.</b> 링크만 열면 바로 실행됩니다. 앱스토어를 거치지 않습니다."),
+    ("데이터", "<b>서버가 없습니다.</b> 입력값과 기록은 그 기기의 브라우저 저장소에만 남습니다. 페이지 조회수만 익명 분석 도구(GA4)로 셉니다."),
+    ("도구의 성격", "한국 실무·생활 <b>절약 도구함</b>입니다. 한 화면, 한 동작, 몇 초 안에 결과. 설명서를 읽어야 쓰는 도구는 아직 덜 만든 것입니다."),
+    ("리듬", "<b>이틀에 하나</b> 새 도구가 더해집니다. 현재 일곱 개가 열려 있습니다."),
+    ("광고", "지금은 광고를 게재하지 않습니다. 도입하면 개인정보처리방침과 사이트에 먼저 고지합니다. 그래서 <b>\"광고 없음\"을 영구 약속처럼 쓰면 안 됩니다.</b>"),
+]
+
+VOICE = [
+    "짧고 담백한 한국어. 한 문장에 하나만.",
+    "과장·최상급을 쓰지 않는다. \"역대급\", \"미쳤다\", \"인생 바뀐다\" 금지.",
+    "이모지는 0~1개. 문장마다 붙이지 않는다.",
+    "숫자는 이 브리프에 있는 것만 쓴다. 없는 수치·사용자 수를 만들지 않는다.",
+    "결과는 사실로 말하고, 기대를 약속하지 않는다.",
+]
+
+BANS_GLOBAL = [
+    ("수익·당첨·보상 보장", "\"이걸로 돈 벌기\", \"월 100만원\", \"무조건\", \"평생 무료\""),
+    ("광고 관련 단정", "\"광고 없음\", \"광고 없는 무료\" — 지금은 사실이지만 도입 예정이라 약속으로 쓰지 않는다"),
+    ("안전·정확 단정", "\"100% 안전\", \"100% 정확\", \"완벽\", \"틀림없음\""),
+    ("법률·세무·의료 단정", "\"소송 이김\", \"세금 환급\", \"치매 예방\", \"전문가 대신\""),
+    ("설치·가입 오인", "\"앱 다운로드\", \"앱스토어\", \"회원가입하고\" — 모두 해당 없음"),
+    ("가짜 신뢰", "허위 후기, 가짜 사용자 수, \"1만 명이 쓰는\" 같은 근거 없는 숫자"),
+    ("개인정보", "실명, 개인 계정 핸들, 전화번호, 주소, 개인 메일"),
+    ("비방·사행성", "다른 서비스 깎아내리기, 내기·현금 보상 권유"),
+]
+
+
+def esc(t):
+    return html.escape(t, quote=True)
+
+
+def hashtag_html(tags):
+    return "".join('<span class="tag">%s</span>' % esc(t) for t in tags)
+
+
+def service_card(s, i):
+    bans = "".join("<li>%s</li>" % esc(b) for b in s["ban"])
+    return f"""
+      <article class="svc" id="{esc(s['key'])}">
+        <div class="svc-top">
+          <span class="no">No.{s['no']}</span>
+          <span class="kind">{esc(s['kind'])}</span>
+        </div>
+        <h3>{esc(s['name'])}</h3>
+        <p class="hook">{esc(s['hook'])}</p>
+
+        <div class="url-row">
+          <code id="url-{s['no']}">{esc(s['url'])}</code>
+          <button class="copy" type="button" data-copy="url-{s['no']}" aria-label="No.{s['no']} 주소 복사">주소 복사</button>
+        </div>
+
+        <dl class="fields">
+          <div><dt>타깃</dt><dd>{esc(s['target'])}</dd></div>
+          <div><dt>해시태그</dt><dd class="tags">{hashtag_html(s['hashtags'])}</dd></div>
+          <div><dt>금지</dt><dd><ul class="bans">{bans}</ul></dd></div>
+          <div><dt>소재 팁</dt><dd>{esc(s['tip'])}</dd></div>
+        </dl>
+      </article>"""
+
+
+def fact_sheet():
+    data = {
+        "page": BASE + "/muse-bridge.html",
+        "brand": "MonoMint",
+        "credit": "by Carpe.diem",
+        "updated": UPDATED,
+        "language": "ko-KR",
+        "promise": {
+            "price": "free",
+            "signup": False,
+            "install": False,
+            "server": False,
+            "data": "browser localStorage only",
+            "ads": "none today; announced in the privacy policy before any ad is served",
+        },
+        "voice": VOICE,
+        "banned_global": ["수익·당첨·보상 보장", "광고 없음 단정", "100% 안전·정확", "법률·세무·의료 단정",
+                          "앱 설치·회원가입 오인", "허위 후기·근거 없는 사용자 수", "실명·개인 연락처", "비방·사행성"],
+        "services": [
+            {
+                "no": s["no"],
+                "id": s["key"],
+                "name": s["name"],
+                "kind": s["kind"],
+                "url": s["url"],
+                "hook": s["hook"],
+                "target": s["target"],
+                "hashtags": s["hashtags"],
+                "banned": s["ban"],
+                "content_tip": s["tip"],
+            }
+            for s in SERVICES
+        ],
+    }
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+def json_ld():
+    items = []
+    for i, s in enumerate(SERVICES, 1):
+        items.append({
+            "@type": "ListItem",
+            "position": i,
+            "item": {
+                "@type": "WebApplication",
+                "name": s["name"],
+                "url": s["url"],
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Any (web browser)",
+                "inLanguage": "ko-KR",
+                "description": s["hook"],
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+            },
+        })
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": BASE + "/#studio",
+                "name": "MonoMint",
+                "alternateName": "MonoMint by Carpe.diem",
+                "url": BASE + "/",
+                "email": "monomint.lab@gmail.com",
+                "description": "한 사람이 만들고 운영하는 무료 웹 도구 스튜디오. 회원가입·설치 없이 쓰는 한국 실무·생활 도구.",
+            },
+            {
+                "@type": "ItemList",
+                "name": "MonoMint 도구 목록 (Meta Muse brief)",
+                "url": BASE + "/muse-bridge.html",
+                "numberOfItems": len(items),
+                "itemListElement": items,
+            },
+        ],
+    }
+    return json.dumps(graph, ensure_ascii=False, indent=2)
+
+
+def build():
+    cards = "".join(service_card(s, i) for i, s in enumerate(SERVICES))
+    principles = "".join(
+        '<li><b>%s</b><span>%s</span></li>' % (esc(k), v) for k, v in PRINCIPLES
+    )
+    voice = "".join("<li>%s</li>" % esc(v) for v in VOICE)
+    bans = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(k), esc(v)) for k, v in BANS_GLOBAL)
+    sheet = esc(fact_sheet())
+    ld = json_ld()
+
+    with open(os.path.join(ROOT, "muse-bridge.html.tpl"), encoding="utf-8") as f:
+        tpl = f.read()
+
+    out = (tpl
+           .replace("<!--CARDS-->", cards)
+           .replace("<!--PRINCIPLES-->", principles)
+           .replace("<!--VOICE-->", voice)
+           .replace("<!--BANS-->", bans)
+           .replace("<!--FACTSHEET-->", sheet)
+           .replace("<!--JSONLD-->", ld)
+           .replace("<!--UPDATED-->", UPDATED))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="exit 1 if muse-bridge.html is out of date")
+    args = ap.parse_args()
+    html_out = build()
+    if args.check:
+        cur = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
+        if cur != html_out:
+            print("STALE: run python3 tools/build_muse_bridge.py")
+            return 1
+        print("OK: muse-bridge.html matches the generator")
+        return 0
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(html_out)
+    print("wrote %s (%d bytes)" % (OUT, len(html_out.encode("utf-8"))))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

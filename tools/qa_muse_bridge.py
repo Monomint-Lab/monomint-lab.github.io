@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""Muse bridge — one verification run for muse-bridge.html.
+
+    python3 tools/qa_muse_bridge.py           # local: serve this folder
+    python3 tools/qa_muse_bridge.py --live    # https://monomint-lab.github.io/muse-bridge.html
+    python3 tools/qa_muse_bridge.py --json
+
+What has to stay true for Meta Muse to use the page:
+  * HTTP 200 on the page, and every one of the seven tool URLs still answers 200
+  * robots.txt allows the path (a Disallow would blind Muse's crawler)
+  * <meta name="robots" content="noindex, follow"> present, no noindex on the hub
+  * zero console errors and no horizontal scroll at 390/320/1280
+  * all seven cards, all three prompts, the JSON fact sheet and its JSON-LD parse
+  * the copy buttons actually put the card URL on the clipboard
+
+Exit codes: 0 = pass, 1 = a P0 violation, 2 = the observation itself failed.
+Needs Python 3 and Playwright (sync API, Chromium).
+"""
+
+import argparse
+import functools
+import json
+import os
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIVE_PAGE = "https://monomint-lab.github.io/muse-bridge.html"
+LIVE_BASE = "https://monomint-lab.github.io"
+PAGE_NAME = "muse-bridge.html"
+
+LIB_DIRS = (
+    "/workspace/.libs/usr/lib/x86_64-linux-gnu",
+    "/workspace/tmp/libfix/root/usr/lib/x86_64-linux-gnu",
+)
+
+VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
+MOBILE = (390, 320)
+
+EXPECT_URLS = (
+    "/Monomint.Web-Arcade/apps/01-orbit-merge/",
+    "/Monomint.Web-Arcade/apps/02-salary-2027/",
+    "/Monomint.Web-Arcade/apps/03-five-sec/",
+    "/Monomint.Web-Arcade/apps/04-quick-decision/",
+    "/Monomint.Tools/",
+    "/Monomint.ReviewReply/",
+    "/Monomint.ClipBrief/",
+)
+
+EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research")
+
+MARKERS = (
+    ('<meta name="robots" content="noindex, follow">', "noindex, follow meta"),
+    ('rel="canonical" href="https://monomint-lab.github.io/muse-bridge.html"', "self canonical"),
+    ('"@type": "ItemList"', "ItemList JSON-LD"),
+    ("by Carpe.diem", "by Carpe.diem credit"),
+    ("회원가입도 앱 설치도 없습니다", "no-signup promise"),
+    ("금지 표현", "banned-expression section"),
+)
+
+JS_SCROLL = "() => [document.documentElement.scrollWidth, window.innerWidth]"
+
+# The shell's 18px gutter is easy to lose when a section sets `padding: x 0 y`
+# after `.shell` — that silently puts body copy against the screen edge.
+JS_GUTTER = r"""
+() => {
+  const pick = [document.querySelector('.hero > .lede'), document.querySelector('#services h2'),
+                document.querySelector('footer .foot-line')];
+  return pick.filter(Boolean).map(el => ({
+    sel: el.className || el.tagName,
+    x: Math.round(el.getBoundingClientRect().x),
+    right: Math.round(el.getBoundingClientRect().right)
+  }));
+}
+"""
+
+JS_TAPS = r"""
+() => {
+  const out = [];
+  for (const el of document.querySelectorAll('a, button, summary, [role=button]')) {
+    if (el.checkVisibility && !el.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    if (r.height >= 44) continue;
+    const ptag = el.parentElement ? el.parentElement.tagName.toLowerCase() : '';
+    const cs = getComputedStyle(el);
+    if (el.tagName === 'A' && ['p', 'li', 'td'].indexOf(ptag) >= 0 && cs.display === 'inline') continue;
+    let covered = false;
+    for (const pe of ['::after', '::before']) {
+      const p = getComputedStyle(el, pe);
+      if (p.content === 'none' || p.display === 'none') continue;
+      if ((parseFloat(p.width) || 0) >= 44 && (parseFloat(p.height) || 0) >= 44) covered = true;
+    }
+    if (covered) continue;
+    out.push({el: el.tagName.toLowerCase() + '.' + (el.className || ''), h: Math.round(r.height * 10) / 10,
+      text: ((el.innerText || el.getAttribute('aria-label') || '') + '').trim().replace(/\s+/g, ' ').slice(0, 24)});
+  }
+  return out;
+}
+"""
+
+JS_STRUCT = r"""
+() => ({
+  cards: Array.from(document.querySelectorAll('article.svc')).map(c => ({
+    id: c.id,
+    url: (c.querySelector('.url-row code') || {}).textContent || '',
+    tags: c.querySelectorAll('.tag').length
+  })),
+  prompts: Array.from(document.querySelectorAll('pre[id]')).map(p => p.id),
+  sheetLen: (document.getElementById('facts') || {}).textContent.length || 0,
+  robots: (document.querySelector('meta[name=robots]') || {}).content || ''
+})
+"""
+
+
+class ObservationError(Exception):
+    pass
+
+
+def prepare_env():
+    dirs = [d for d in LIB_DIRS if os.path.isdir(d)]
+    if not dirs:
+        return
+    parts = dirs + [p for p in os.environ.get("LD_LIBRARY_PATH", "").split(":") if p]
+    seen, ordered = set(), []
+    for p in parts:
+        if p not in seen:
+            seen.add(p)
+            ordered.append(p)
+    os.environ["LD_LIBRARY_PATH"] = ":".join(ordered)
+
+
+def http_status(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": "MonoMint-QA/1.0 (+tools/qa_muse_bridge.py)"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, ""
+    except urllib.error.HTTPError as e:
+        return e.code, str(e)
+    except Exception as e:
+        return None, str(e)
+
+
+def short_err(msg):
+    return (msg or "").strip().replace("\n", " ")[:160]
+
+
+def start_local_server():
+    class Quiet(SimpleHTTPRequestHandler):
+        def log_message(self, fmt, *args):
+            pass
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, "http://127.0.0.1:%d/" % srv.server_address[1]
+
+
+def run(live=False):
+    started = time.time()
+    failures, warnings, detail = [], [], {"http": [], "views": {}}
+    base = LIVE_PAGE if live else None
+    srv = None
+
+    src = open(os.path.join(ROOT, PAGE_NAME), encoding="utf-8").read()
+
+    for needle, label in MARKERS:
+        if needle not in src:
+            failures.append("missing: %s" % label)
+    for u in EXPECT_URLS:
+        if (LIVE_BASE + u) not in src:
+            failures.append("tool URL not on the page: %s" % u)
+    for pid in EXPECT_PROMPTS:
+        if 'id="%s"' % pid not in src:
+            failures.append("prompt missing: %s" % pid)
+
+    # JSON-LD and fact sheet must parse.
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
+    if not m:
+        failures.append("no JSON-LD block")
+    else:
+        try:
+            ld = json.loads(m.group(1))
+            n = len(ld["@graph"][1]["itemListElement"])
+            detail["jsonld_items"] = n
+            if n != 7:
+                failures.append("JSON-LD lists %d services, expected 7" % n)
+        except Exception as e:
+            failures.append("JSON-LD does not parse: %s" % short_err(str(e)))
+    fm = re.search(r'<pre id="facts">(.*?)</pre>', src, re.S)
+    if not fm:
+        failures.append("no fact sheet")
+    else:
+        try:
+            sheet = json.loads(fm.group(1).replace("&quot;", '"').replace("&amp;", "&")
+                               .replace("&lt;", "<").replace("&gt;", ">"))
+            detail["sheet_services"] = len(sheet["services"])
+            if len(sheet["services"]) != 7:
+                failures.append("fact sheet lists %d services, expected 7" % len(sheet["services"]))
+        except Exception as e:
+            failures.append("fact sheet does not parse: %s" % short_err(str(e)))
+
+    try:
+        if not live:
+            srv, root = start_local_server()
+            base = root + PAGE_NAME
+
+        # HTTP: the page itself.
+        code, err = http_status(base)
+        detail["http"].append({"url": base, "status": code})
+        if code != 200:
+            failures.append("HTTP page -> %s %s" % (code or "no response", short_err(err)))
+
+        # Every tool URL, against production (they live in sibling repos).
+        for u in EXPECT_URLS:
+            code, err = http_status(LIVE_BASE + u)
+            detail["http"].append({"url": LIVE_BASE + u, "status": code})
+            if code != 200:
+                failures.append("tool %s -> %s %s" % (u, code or "no response", short_err(err)))
+
+        # robots.txt must not close the path to a crawler.
+        code, err = http_status(LIVE_BASE + "/robots.txt")
+        if code == 200:
+            req = urllib.request.Request(LIVE_BASE + "/robots.txt", headers={"User-Agent": "MonoMint-QA/1.0"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                robots = r.read().decode("utf-8", "replace")
+            disallow = [l for l in robots.splitlines()
+                        if l.strip().lower().startswith("disallow") and l.strip().split(":", 1)[1].strip() not in ("", "/")]
+            detail["robots_disallow"] = disallow
+            if any("muse-bridge" in l for l in disallow) or any(l.strip().split(":", 1)[1].strip() == "/" for l in disallow):
+                failures.append("robots.txt blocks the bridge: %s" % disallow)
+        else:
+            failures.append("robots.txt -> %s" % code)
+
+        try:
+            from playwright.sync_api import sync_playwright
+        except Exception as e:
+            raise ObservationError("playwright not importable: %s" % short_err(str(e)))
+        try:
+            pw = sync_playwright().start()
+        except Exception as e:
+            raise ObservationError("playwright start failed: %s" % short_err(str(e)))
+
+        try:
+            browser = pw.chromium.launch(args=["--no-sandbox"])
+            for w, h in VIEWPORTS:
+                ctx = browser.new_context(viewport={"width": w, "height": h},
+                                          permissions=["clipboard-read", "clipboard-write"] if w == 1280 else [],
+                                          user_agent=None if w > 400 else
+                                          "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+                                          "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+                page = ctx.new_page()
+                errors, failed = [], []
+                page.on("console", lambda m: errors.append(short_err(m.text)) if m.type == "error" else None)
+                page.on("pageerror", lambda e: errors.append(short_err(str(e))))
+                page.on("requestfailed", lambda r: failed.append("%s %s" % (r.url, r.failure or "")))
+                page.goto(base, wait_until="load", timeout=45000)
+                page.wait_for_timeout(700)
+
+                struct = page.evaluate(JS_STRUCT)
+                sw, iw = page.evaluate(JS_SCROLL)
+                gutters = page.evaluate(JS_GUTTER)
+                detail["views"][w] = {"console_errors": errors, "request_failed": failed,
+                                      "scroll": [sw, iw], "cards": len(struct["cards"]),
+                                      "gutters": gutters}
+                for g in gutters:
+                    if g["x"] < 12 or g["right"] > iw - 12:
+                        failures.append("%dpx: %s sits at x=%d..%d, gutter missing"
+                                        % (w, g["sel"], g["x"], g["right"]))
+                if w == 1280:
+                    detail["struct"] = struct
+                    if len(struct["cards"]) != 7:
+                        failures.append("page shows %d service cards, expected 7" % len(struct["cards"]))
+                    for c in struct["cards"]:
+                        if not c["url"].startswith(LIVE_BASE + "/"):
+                            failures.append("card %s url not absolute: %r" % (c["id"], c["url"]))
+                        if c["tags"] < 5:
+                            failures.append("card %s has %d hashtags, expected 5+" % (c["id"], c["tags"]))
+                    if struct["sheetLen"] < 2000:
+                        failures.append("fact sheet looks empty (%d chars)" % struct["sheetLen"])
+                    if "noindex" not in struct["robots"]:
+                        failures.append("robots meta is %r" % struct["robots"])
+                    # The copy button must actually reach the clipboard.
+                    page.click('button.copy[data-copy="url-01"]')
+                    page.wait_for_timeout(250)
+                    try:
+                        clip = page.evaluate("() => navigator.clipboard.readText()")
+                    except Exception as e:
+                        clip = ""
+                        warnings.append("clipboard read unavailable: %s" % short_err(str(e)))
+                    detail["clipboard"] = clip
+                    if clip and EXPECT_URLS[0] not in clip:
+                        failures.append("copy button put %r on the clipboard" % clip[:80])
+
+                if sw > iw + 1:
+                    failures.append("%dpx: horizontal scroll %d > %d" % (w, sw, iw))
+                if w in MOBILE:
+                    taps = page.evaluate(JS_TAPS)
+                    for t in taps:
+                        warnings.append("%dpx: %.0fpx tap target %s %r" % (w, t["h"], t["el"], t["text"]))
+                if errors:
+                    failures.append("%dpx console errors: %s" % (w, " | ".join(errors[:3])))
+                if failed:
+                    warnings.append("%dpx failed requests: %s" % (w, " | ".join(failed[:3])))
+                ctx.close()
+            browser.close()
+        finally:
+            pw.stop()
+    finally:
+        if srv:
+            srv.shutdown()
+
+    detail["seconds"] = round(time.time() - started, 1)
+    return failures, warnings, detail
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--live", action="store_true")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+    prepare_env()
+    try:
+        failures, warnings, detail = run(live=args.live)
+    except ObservationError as e:
+        print("FAIL (observation): %s" % e)
+        return 2
+
+    if args.json:
+        print(json.dumps({"pass": not failures, "failures": failures,
+                          "warnings": warnings, "detail": detail}, ensure_ascii=False, indent=2))
+    else:
+        print("Muse bridge QA (%s) — %.1fs" % ("live" if args.live else "local", detail["seconds"]))
+        for w, v in detail["views"].items():
+            print("  %4dpx  cards=%d  console_errors=%d  scroll=%s"
+                  % (int(w), v["cards"], len(v["console_errors"]), v["scroll"]))
+        print("  http checked: %d" % len(detail["http"]))
+        for f in failures:
+            print("  P0  %s" % f)
+        for w in warnings:
+            print("  P1  %s" % w)
+        print("RESULT: %s" % ("PASS" if not failures else "FAIL"))
+    return 0 if not failures else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
