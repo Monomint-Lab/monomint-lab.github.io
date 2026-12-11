@@ -5,14 +5,16 @@
     python3 tools/qa_pickle_invite.py --live    # https://monomint-lab.github.io/pickle-invite.html
     python3 tools/qa_pickle_invite.py --json
 
-What has to stay true:
-  * HTTP 200 on pickle-invite.html and on the invite link host page reachable
+What has to stay true (two invites, one page):
+  * HTTP 200 on pickle-invite.html, on the Pickle invite link and on muse.ai/join
   * every pickle.com anchor points at the one personal invite link, opened in a new tab
-  * the copy buttons actually put that exact string on the clipboard (both of them)
+  * every muse.ai anchor points at https://muse.ai/join, opened in a new tab
+  * the invite code Z26ILC and the 48-hour rule are on the page and in the JSON-LD
+  * the copy buttons put the exact string on the clipboard (both Pickle buttons, the code)
+  * KO/EN: ?lang=ko renders Korean, ?lang=en renders English, the KR/EN toggle switches
   * zero console errors and no horizontal scroll at 390/320/1280, 44px taps, gutters
-  * FAQ JSON-LD parses and lists 5 questions; GA4 id present; no new images (svg/css only)
-  * sitemap.xml lists the page, the hub links it once, the Muse bridge carries the campaign
-  * the Muse bridge still shows 7 service cards + 4 prompts and its fact sheet lists 1 campaign
+  * FAQ JSON-LD parses and lists 5+ questions; GA4 id present; no new images (svg/css only)
+  * sitemap.xml lists the page, the hub links it once, the Muse bridge carries both campaigns
 
 Exit codes: 0 = pass, 1 = a P0 violation, 2 = the observation itself failed.
 """
@@ -33,6 +35,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://monomint-lab.github.io"
 PAGE = "pickle-invite.html"
 INVITE = "https://pickle.com/i/2WLG46HJQCGC"
+MUSE_JOIN = "https://muse.ai/join"
+MUSE_CODE = "Z26ILC"
 BRIDGE_PAGE = "muse-bridge.html"
 
 LIB_DIRS = (
@@ -49,6 +53,13 @@ MARKERS = (
     ("by Carpe.diem", "by Carpe.diem credit"),
     ('"@type": "FAQPage"', "FAQPage JSON-LD"),
     ("말만 하는 챗봇 말고", "hero headline"),
+    (MUSE_CODE, "Muse invite code"),
+    (MUSE_JOIN, "Muse sign-up link"),
+    ("48시간", "48-hour rule"),
+    ("2026-12-13 09:30", "takedown time of the Muse push"),
+    ("Redeem invite code", "where the code is entered"),
+    ('data-setlang="en"', "KR/EN toggle"),
+    ("data-en=", "English strings"),
     ("#060809", "charcoal token"),
     ("#38f2c7", "mint token"),
     ('target="_blank"', "new-tab CTA"),
@@ -61,7 +72,7 @@ MARKERS = (
 JS_SCROLL = "() => [document.documentElement.scrollWidth, window.innerWidth]"
 
 JS_LINKS = r"""
-() => Array.from(document.querySelectorAll('a[href*="pickle.com"]')).map(a => ({
+() => Array.from(document.querySelectorAll('a[href*="pickle.com"], a[href*="muse.ai"]')).map(a => ({
   href: a.getAttribute('href'),
   target: a.getAttribute('target'),
   rel: a.getAttribute('rel') || ''
@@ -71,10 +82,13 @@ JS_LINKS = r"""
 JS_STRUCT = r"""
 () => ({
   copyBtns: document.querySelectorAll('[data-copy-invite]').length,
+  museBtns: document.querySelectorAll('[data-copy-muse]').length,
   images: document.querySelectorAll('img, picture, video').length,
   externals: Array.from(document.querySelectorAll('script[src], link[rel=stylesheet]')).map(e => e.src || e.href),
   faqDetails: document.querySelectorAll('#faq details').length,
-  h1: (document.querySelector('h1') || {}).innerText || ''
+  h1: (document.querySelector('h1') || {}).innerText || '',
+  code: (document.getElementById('muse-code') || {}).textContent || '',
+  lang: document.documentElement.lang
 })
 """
 
@@ -157,10 +171,26 @@ def start_local_server():
     return srv, "http://127.0.0.1:%d/" % srv.server_address[1]
 
 
+def with_lang(url, lang):
+    return url + ("&" if "?" in url else "?") + "lang=" + lang
+
+
+def new_page(browser, w, h, errors, failed):
+    ctx = browser.new_context(viewport={"width": w, "height": h},
+                              permissions=["clipboard-read", "clipboard-write"] if w == 1280 else [],
+                              user_agent=None if w > 400 else
+                              "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+                              "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+    page = ctx.new_page()
+    page.on("console", lambda m: errors.append(short_err(m.text)) if m.type == "error" else None)
+    page.on("pageerror", lambda e: errors.append(short_err(str(e))))
+    page.on("requestfailed", lambda r: failed.append("%s %s" % (r.url, r.failure or "")))
+    return ctx, page
+
+
 def run(live=False):
     started = time.time()
     failures, warnings, detail = [], [], {"http": [], "views": {}}
-    base = BASE + "/" + PAGE if live else None
     srv = None
 
     src = open(os.path.join(ROOT, PAGE), encoding="utf-8").read()
@@ -181,15 +211,26 @@ def run(live=False):
         if h != INVITE:
             failures.append("pickle link is not the personal invite: %r" % h)
 
-    # The copy path must ship the same string as a constant.
+    # The Muse link carries no parameters (a referral code is typed in, not attached).
+    muse_hrefs = re.findall(r'href="(https://muse\.ai[^"]*)"', src)
+    detail["muse_hrefs"] = muse_hrefs
+    if not muse_hrefs:
+        failures.append("no muse.ai link on the page")
+    for h in muse_hrefs:
+        if h != MUSE_JOIN:
+            failures.append("muse link is not the plain sign-up page: %r" % h)
+
+    # The copy path must ship the same strings as constants.
     if ('var INVITE = "%s"' % INVITE) not in src:
         failures.append("copy constant is not the personal invite link")
+    if ('var MUSE = "%s"' % MUSE_CODE) not in src:
+        failures.append("copy constant is not the Muse invite code")
 
     # No new images: svg/css only.
     if re.search(r"<img[\s>]", src):
         failures.append("page carries an <img> — brand rule is svg/css only")
 
-    # FAQ JSON-LD: 5 questions.
+    # FAQ JSON-LD: 5+ questions, and the Muse answers must be in it.
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
     if not m:
         failures.append("no JSON-LD block")
@@ -202,12 +243,17 @@ def run(live=False):
             else:
                 n = len(faq[0]["mainEntity"])
                 detail["faq_questions"] = n
-                if n < 4:
-                    failures.append("FAQPage lists %d questions, expected 4+" % n)
+                if n < 5:
+                    failures.append("FAQPage lists %d questions, expected 5+" % n)
+                blob = json.dumps(faq[0], ensure_ascii=False)
+                if MUSE_CODE not in blob:
+                    failures.append("FAQPage does not mention the Muse code")
+                if "48시간" not in blob:
+                    failures.append("FAQPage does not state the 48-hour rule")
         except Exception as e:
             failures.append("JSON-LD does not parse: %s" % short_err(str(e)))
 
-    # Navigation wiring: sitemap, hub link, bridge campaign.
+    # Navigation wiring: sitemap, hub link, bridge campaigns.
     if (BASE + "/" + PAGE) not in sitemap:
         failures.append("sitemap.xml does not list the page")
     if sitemap.count("<url>") != sitemap.count("</url>"):
@@ -219,8 +265,14 @@ def run(live=False):
         failures.append("hub links the page more than twice")
     if 'id="pickle-invite"' not in bridge or INVITE not in bridge:
         failures.append("Muse bridge has no pickle-invite campaign card")
+    if 'id="muse-invite"' not in bridge or MUSE_CODE not in bridge or MUSE_JOIN not in bridge:
+        failures.append("Muse bridge has no muse-invite campaign card")
     if 'data-copy="p-pickle-invite"' not in bridge:
         failures.append("Muse bridge has no pickle-invite prompt")
+    if 'data-copy="p-muse-invite"' not in bridge:
+        failures.append("Muse bridge has no muse-invite prompt")
+    if 'id="push48"' not in bridge:
+        failures.append("Muse bridge has no 48-hour push section")
     if bridge.count('article class="svc"') != 7:
         failures.append("Muse bridge no longer shows 7 service cards")
 
@@ -228,17 +280,15 @@ def run(live=False):
         if not live:
             srv, root = start_local_server()
             base = root + PAGE
+        else:
+            base = BASE + "/" + PAGE
+        page_url_ko = with_lang(base, "ko")
 
-        code, err = http_status(base)
-        detail["http"].append({"url": base, "status": code})
-        if code != 200:
-            failures.append("HTTP page -> %s %s" % (code or "no response", short_err(err)))
-
-        # The invite link itself must resolve (pickle.com does the redirect).
-        code, err = http_status(INVITE)
-        detail["http"].append({"url": INVITE, "status": code})
-        if code != 200:
-            failures.append("invite link -> %s %s" % (code or "no response", short_err(err)))
+        for u in (base, INVITE, MUSE_JOIN):
+            code, err = http_status(u)
+            detail["http"].append({"url": u, "status": code})
+            if code != 200:
+                failures.append("HTTP %s -> %s %s" % (u, code or "no response", short_err(err)))
 
         try:
             from playwright.sync_api import sync_playwright
@@ -252,17 +302,9 @@ def run(live=False):
         try:
             browser = pw.chromium.launch(args=["--no-sandbox"])
             for w, h in VIEWPORTS:
-                ctx = browser.new_context(viewport={"width": w, "height": h},
-                                          permissions=["clipboard-read", "clipboard-write"] if w == 1280 else [],
-                                          user_agent=None if w > 400 else
-                                          "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
-                                          "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
-                page = ctx.new_page()
                 errors, failed = [], []
-                page.on("console", lambda m: errors.append(short_err(m.text)) if m.type == "error" else None)
-                page.on("pageerror", lambda e: errors.append(short_err(str(e))))
-                page.on("requestfailed", lambda r: failed.append("%s %s" % (r.url, r.failure or "")))
-                page.goto(base, wait_until="load", timeout=45000)
+                ctx, page = new_page(browser, w, h, errors, failed)
+                page.goto(page_url_ko, wait_until="load", timeout=45000)
                 page.wait_for_timeout(700)
 
                 struct = page.evaluate(JS_STRUCT)
@@ -271,14 +313,19 @@ def run(live=False):
                 gutters = page.evaluate(JS_GUTTER)
                 detail["views"][w] = {"console_errors": errors, "request_failed": failed,
                                       "scroll": [sw, iw], "links": links,
-                                      "copy_buttons": struct["copyBtns"], "gutters": gutters}
+                                      "copy_buttons": struct["copyBtns"], "muse_buttons": struct["museBtns"],
+                                      "gutters": gutters}
 
                 for g in gutters:
                     if g["x"] < 12 or g["right"] > iw - 12:
                         failures.append("%dpx: %s sits at x=%d..%d, gutter missing"
                                         % (w, g["sel"], g["x"], g["right"]))
                 if struct["copyBtns"] < 2:
-                    failures.append("%dpx: only %d copy buttons" % (w, struct["copyBtns"]))
+                    failures.append("%dpx: only %d Pickle copy buttons" % (w, struct["copyBtns"]))
+                if struct["museBtns"] < 1:
+                    failures.append("%dpx: no Muse code copy button" % w)
+                if struct["code"].strip() != MUSE_CODE:
+                    failures.append("%dpx: Muse code element reads %r" % (w, struct["code"].strip()))
                 if struct["images"]:
                     failures.append("%dpx: page renders %d img/video elements" % (w, struct["images"]))
                 for ext in struct["externals"]:
@@ -286,16 +333,18 @@ def run(live=False):
                     if ext and "googletagmanager.com" not in ext and "pagead2.googlesyndication.com" not in ext:
                         warnings.append("%dpx: external asset %s" % (w, ext))
                 for l in links:
-                    if l["href"] != INVITE:
+                    if l["href"] not in (INVITE, MUSE_JOIN):
                         failures.append("%dpx: anchor href %r" % (w, l["href"]))
                     if l["target"] != "_blank" or "noopener" not in l["rel"] or "noreferrer" not in l["rel"]:
                         failures.append("%dpx: CTA %r target=%r rel=%r" % (w, l["href"], l["target"], l["rel"]))
                 if w == 1280:
-                    if struct["faqDetails"] < 4:
+                    if struct["faqDetails"] < 5:
                         failures.append("only %d FAQ entries" % struct["faqDetails"])
                     if "말만 하는 챗봇 말고" not in struct["h1"]:
-                        failures.append("h1 is %r" % struct["h1"][:60])
-                    # Both copy buttons must reach the clipboard with the exact link.
+                        failures.append("ko h1 is %r" % struct["h1"][:60])
+                    if struct["lang"] != "ko":
+                        failures.append("ko page renders html lang=%r" % struct["lang"])
+                    # Both Pickle copy buttons must reach the clipboard with the exact link.
                     for i, sel in enumerate(['button.btn[data-copy-invite]', 'button.copy[data-copy-invite]']):
                         page.click(sel)
                         page.wait_for_timeout(250)
@@ -311,6 +360,17 @@ def run(live=False):
                         if clip and "복사됨" not in label:
                             warnings.append("copy button %s label did not change (%r)" % (sel, label))
                         page.wait_for_timeout(1700)
+                    # The Muse code copy button must put exactly Z26ILC on the clipboard.
+                    page.click('button.copy[data-copy-muse]')
+                    page.wait_for_timeout(250)
+                    try:
+                        clip = page.evaluate("() => navigator.clipboard.readText()")
+                    except Exception as e:
+                        clip = ""
+                        warnings.append("clipboard read unavailable (muse): %s" % short_err(str(e)))
+                    detail["clipboard_muse"] = clip
+                    if clip and clip.strip() != MUSE_CODE:
+                        failures.append("Muse copy button put %r on the clipboard" % clip[:80])
 
                 if sw > iw + 1:
                     failures.append("%dpx: horizontal scroll %d > %d" % (w, sw, iw))
@@ -322,6 +382,35 @@ def run(live=False):
                 if failed:
                     warnings.append("%dpx failed requests: %s" % (w, " | ".join(failed[:3])))
                 ctx.close()
+
+            # --- English pass: ?lang=en must render English, and the toggle must come back.
+            errors, failed = [], []
+            ctx, page = new_page(browser, 390, 844, errors, failed)
+            page.goto(with_lang(base, "en"), wait_until="load", timeout=45000)
+            page.wait_for_timeout(700)
+            struct = page.evaluate(JS_STRUCT)
+            sw, iw = page.evaluate(JS_SCROLL)
+            detail["en"] = {"h1": struct["h1"][:80], "lang": struct["lang"], "scroll": [sw, iw]}
+            if struct["lang"] != "en":
+                failures.append("en page renders html lang=%r" % struct["lang"])
+            if "two AI that actually do the work" not in struct["h1"]:
+                failures.append("en h1 is %r" % struct["h1"][:80])
+            if re.search(r"[가-힣]", struct["h1"]):
+                failures.append("en h1 still holds Korean: %r" % struct["h1"][:80])
+            if sw > iw + 1:
+                failures.append("en 390px: horizontal scroll %d > %d" % (sw, iw))
+            page.click('button[data-setlang="ko"]')
+            page.wait_for_timeout(300)
+            back = page.evaluate("() => [(document.querySelector('h1')||{}).innerText || '', document.documentElement.lang, localStorage.getItem('monomint.lang') || '']")
+            detail["en"]["toggle_back"] = [back[0][:60], back[1], back[2]]
+            if back[1] != "ko" or "말만 하는 챗봇 말고" not in back[0]:
+                failures.append("KR/EN toggle did not return to Korean: %r" % (back,))
+            if back[2] != "ko":
+                failures.append("language choice was not saved to localStorage: %r" % (back[2],))
+            if errors:
+                failures.append("en console errors: %s" % (" | ".join(errors[:3])))
+            ctx.close()
+
             browser.close()
         finally:
             pw.stop()
@@ -351,8 +440,13 @@ def main():
     else:
         print("pickle-invite QA (%s) — %.1fs" % ("live" if args.live else "local", detail["seconds"]))
         for w, v in detail["views"].items():
-            print("  %4dpx  copy_buttons=%d links=%d console_errors=%d scroll=%s"
-                  % (int(w), v["copy_buttons"], len(v["links"]), len(v["console_errors"]), v["scroll"]))
+            print("  %4dpx  pickle_copy=%d muse_copy=%d links=%d console_errors=%d scroll=%s"
+                  % (int(w), v["copy_buttons"], v["muse_buttons"], len(v["links"]),
+                     len(v["console_errors"]), v["scroll"]))
+        if "en" in detail:
+            print("  EN 390px  lang=%s h1=%r scroll=%s toggle=%s"
+                  % (detail["en"]["lang"], detail["en"]["h1"][:40], detail["en"]["scroll"],
+                     detail["en"].get("toggle_back", [None, None, None])[1]))
         print("  sitemap urls: %s | faq questions: %s | http checked: %d"
               % (detail.get("sitemap_urls"), detail.get("faq_questions"), len(detail["http"])))
         for f in failures:

@@ -112,7 +112,34 @@ SERVICES = [
 # A campaign is a thing the studio is pushing this week, not a tool. It has one
 # landing page and, for the invite campaign, one personal link that must never
 # be swapped or re-generated.
+PUSH_WINDOW = "2026-12-11 15:30 → 2026-12-13 09:30 (KST, 42시간)"
+PUSH_ENDS_NOTE = "2026-12-13 09:30에 뮤즈 집중 캠페인(#push48)과 뮤즈 캠페인 카드는 내립니다. 피클 초대 링크와 랜딩 페이지는 그대로 남습니다. (캠페인 운영 기간과 별개로, 뮤즈 앱의 코드 입력 유에는 가입 후 48시간입니다.)"
+MUSE_JOIN = "https://muse.ai/join"
+MUSE_CODE = "Z26ILC"
+
 CAMPAIGNS = [
+    {
+        "id": "muse-invite",
+        "name": "메타 뮤즈(쪼꼬) 추천 코드 캠페인",
+        "kind": "추천 코드",
+        "status": "48시간 집중 (최우선)",
+        "landing": BASE + "/pickle-invite.html",
+        "invite": MUSE_JOIN,
+        "invite_label": "가입 링크",
+        "code": MUSE_CODE,
+        "code_label": "추천 코드 (가입 후 48시간 내 입력)",
+        "hook": "메타의 개인 AI 에이전트 뮤즈가 2026-12-10 한국에 정식 출시됐습니다. 가입 후 48시간 안에 코드 Z26ILC를 넣으면 나와 코드 주인 모두에게 보너스 토큰이 들어옵니다.",
+        "target": "이미 AI 챗봇을 쓰지만 \"일이 끝나는\" 경험이 없는 20~40대, 메타 뮤즈 한국 출시 뉴스를 본 사람, 인스타·무신사·올리브영·요기요를 쓰면서 AI에게 대신 시켜 보고 싶은 사람.",
+        "hashtags": ["#메타뮤즈", "#Muse", "#AI에이전트", "#추천코드", "#AI비서", "#MonoMint"],
+        "ban": [
+            "보너스 수량·지급 보장 (\"무조건 10억\", \"평생\" 금지 — 'Muse 앱 안내 기준'으로만)",
+            "\"메타 공식\", \"제휴\", \"초대 이벤트\" 처럼 메타와의 관계를 오인시키는 표현",
+            "코드로 지역·대기열 제한이 풀린다는 설명 (코드는 토큰만 더합니다)",
+            "가입 링크에 utm·단축 주소 붙이기, 코드를 다른 문자로 바꿔 쓰기",
+            "실명·개인 핸들·전화번호 (제작자 표기는 by Carpe.diem만)",
+        ],
+        "tip": "48시간은 '가입한 뒤'부터 흐릅니다 — 콘텐츠에서는 \"가입하고 바로 설정에서 코드 넣기\"를 한 화면으로 보여 주세요. 화면 녹화는 가입 → 설정 → 일반 → 초대 코드 사용 → Z26ILC 입력 → 잔량 확인까지 15초면 됩니다.",
+    },
     {
         "id": "pickle-invite",
         "name": "피클(꼬망) 초대 캠페인",
@@ -120,7 +147,7 @@ CAMPAIGNS = [
         "status": "live",
         "landing": BASE + "/pickle-invite.html",
         "invite": "https://pickle.com/i/2WLG46HJQCGC",
-        "hook": "말만 하는 챗봇 말고, 진짜 일하는 내 AI 비서. 1인 스튜디오가 AI 셋과 닷새 만에 웹 도구 일곱 개를 만든 실사용기.",
+        "hook": "말만 하는 챗봇 말고, 진짜 일하는 내 AI 비서. 1인 스튜디오가 AI 셋과 엿새 만에 무료 웹 도구 여덟 개를 만든 실사용기.",
         "target": "AI를 써도 매번 처음부터 시켜야 하는 20~40대 1인 사업자·직장인, 챗봇은 써 봤지만 '일이 끝나는' 경험이 없는 사람, 친구에게 보낼 초대 링크를 찾는 피클 사용자.",
         "hashtags": ["#피클", "#AI비서", "#AI에이전트", "#1인사업자", "#업무자동화", "#MonoMint"],
         "ban": [
@@ -399,6 +426,14 @@ def oneline_block(m):
 
 def campaign_card(c):
     bans = "".join("<li>%s</li>" % esc(b) for b in c["ban"])
+    invite_label = c.get("invite_label", "초대 링크")
+    extra = ""
+    if c.get("code"):
+        extra = f"""
+        <div class="url-row">
+          <code id="code-{esc(c['id'])}">{esc(c['code'])}</code>
+          <button class="copy" type="button" data-copy="code-{esc(c['id'])}" aria-label="추천 코드 복사">코드 복사</button>
+        </div>"""
     return f"""
       <article class="camp" id="{esc(c['id'])}">
         <div class="camp-top">
@@ -414,8 +449,8 @@ def campaign_card(c):
         </div>
         <div class="url-row">
           <code id="invite-{esc(c['id'])}">{esc(c['invite'])}</code>
-          <button class="copy" type="button" data-copy="invite-{esc(c['id'])}" aria-label="피클 초대 링크 복사">초대 링크 복사</button>
-        </div>
+          <button class="copy" type="button" data-copy="invite-{esc(c['id'])}" aria-label="{esc(invite_label)} 복사">{esc(invite_label)} 복사</button>
+        </div>{extra}
 
         <dl class="fields">
           <div><dt>타깃</dt><dd>{esc(c['target'])}</dd></div>
@@ -514,6 +549,27 @@ def fact_sheet():
             }
             for s in SERVICES
         ],
+        "push_48h": {
+            "window": PUSH_WINDOW,
+            "ends": "2026-12-13T09:30:00+09:00",
+            "takedown": PUSH_ENDS_NOTE,
+            "priority": "both invites, Muse first (its code window is the time-limited one)",
+            "items": {
+                "pickle_invite": "https://pickle.com/i/2WLG46HJQCGC",
+                "muse_join": MUSE_JOIN,
+                "muse_code": MUSE_CODE,
+                "muse_code_where": "Muse app: Settings > General > Redeem invite code (web: Settings > General > Usage). Within 48 hours of creating the account, one code per account.",
+                "landing": BASE + "/pickle-invite.html",
+            },
+            "cadence": "repeat and vary on Threads, Instagram, Facebook and the blog from 12-11 afternoon to 12-13 afternoon; at least two posts a day per channel, different hooks, one link per post",
+            "rules": [
+                "the Pickle link is personal: no shortener, no utm, never swapped",
+                "the Muse code is typed into Settings, so never write it as part of a link",
+                "state the 48-hour window in every Muse post — after it, no code works and the screen disappears",
+                "bonus size only as 'Muse app notice', never as a promise",
+                "no real name, personal handle or phone number; creator credit is by Carpe.diem only",
+            ],
+        },
         "campaigns": [
             {
                 "id": c["id"],
@@ -522,6 +578,8 @@ def fact_sheet():
                 "status": c["status"],
                 "landing": c["landing"],
                 "invite": c["invite"],
+                "invite_label": c.get("invite_label", "초대 링크"),
+                "code": c.get("code", ""),
                 "hook": c["hook"],
                 "target": c["target"],
                 "hashtags": c["hashtags"],
@@ -596,6 +654,11 @@ def build():
         tpl = f.read()
 
     out = (tpl
+           .replace("<!--PUSH_WINDOW-->", esc(PUSH_WINDOW))
+           .replace("<!--PUSH_ENDS-->", esc(PUSH_ENDS_NOTE))
+           .replace("<!--PUSH_PICKLE-->", esc("https://pickle.com/i/2WLG46HJQCGC"))
+           .replace("<!--PUSH_MUSE_JOIN-->", esc(MUSE_JOIN))
+           .replace("<!--PUSH_MUSE_CODE-->", esc(MUSE_CODE))
            .replace("<!--CARDS-->", cards)
            .replace("<!--CAMPAIGNS-->", campaigns)
            .replace("<!--DEV_RULES-->", dev_rules)

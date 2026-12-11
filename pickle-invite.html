@@ -5,29 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060809">
 
-<title>피클 초대 — 말만 하는 챗봇 말고, 진짜 일하는 내 AI 비서 | MonoMint</title>
-<meta name="description" content="MonoMint 1인 스튜디오가 꼬망(피클)·쪼꼬(메타 뮤즈)·수박이(텔레그램 봇)와 함께 닷새 만에 웹 도구 일곱 개를 만든 실사용기. 피클 초대 링크로 가입을 마치면 초대한 사람과 친구 모두에게 전체 초기화 티켓이 지급됩니다.">
+<title>피클·메타 뮤즈 초대 — 진짜 일하는 AI 둘, 한 화면에서 | MonoMint</title>
+<meta name="description" content="MonoMint 1인 스튜디오가 꼬망(피클)·쪼꼬(메타 뮤즈)·수박이(텔레그램 봇)와 함께 엿새 만에 무료 웹 도구 여덟 개를 만든 실사용기. 피클 초대 링크와 메타 뮤즈 추천 코드 Z26ILC(가입 후 48시간 안에 입력)를 한 화면에 모았습니다.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/pickle-invite.html">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="말만 하는 챗봇 말고, 진짜 일하는 내 AI 비서 피클">
-<meta property="og:description" content="한 사람과 AI 셋이 닷새 만에 웹 도구 일곱 개를 만든 기록. 피클 초대 링크와 가입 안내.">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="말만 하는 챗봇 말고, 진짜 일하는 AI 둘 — 피클 + 메타 뮤즈">
+<meta property="og:description" content="한 사람과 AI 셋이 엿새 만에 무료 웹 도구 여덟 개를 만든 기록. 피클 초대 링크와 메타 뮤즈 추천 코드 Z26ILC.">
 <meta property="og:url" content="https://monomint-lab.github.io/pickle-invite.html">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="말만 하는 챗봇 말고, 진짜 일하는 내 AI 비서 피클">
-<meta name="twitter:description" content="한 사람과 AI 셋이 닷새 만에 웹 도구 일곱 개를 만든 기록.">
+<meta name="twitter:title" content="말만 하는 챗봇 말고, 진짜 일하는 AI 둘 — 피클 + 메타 뮤즈">
+<meta name="twitter:description" content="한 사람과 AI 셋이 엿새 만에 무료 웹 도구 여덟 개를 만든 기록. 피클 초대 링크와 뮤즈 추천 코드 Z26ILC.">
 <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
 
 <!-- Google Analytics 4 — the same anonymous property the tool pages use.
-     Page views and two clicks only (invite open, invite copy): no user id,
-     no personal data. -->
+     Page views and four clicks only (invite open/copy, Muse open/copy): no
+     user id, no personal data. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -42,8 +43,9 @@
     --bg:#060809; --bg-2:#0b0f10;
     --ink:#f0f4f2; --soft:#c2ccc9; --dim:#8d9995;
     --mint:#38f2c7; --mint-ink:#04120e;
+    --gold:#ffd479;
     --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
-    --shell:880px; --pad:18px; --tap:44px;
+    --shell:900px; --pad:18px; --tap:44px;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -59,13 +61,14 @@
     overflow-x:clip;
     -webkit-font-smoothing:antialiased;
   }
+  html[lang="en"] body{word-break:normal}
   a{color:inherit}
   code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;word-break:break-all}
   .glow{
     position:fixed; inset:-20% -10% auto -10%; height:min(70vh,560px); z-index:0; pointer-events:none;
     background:
       radial-gradient(46% 60% at 22% 24%,rgba(56,242,199,.16),transparent 70%),
-      radial-gradient(40% 52% at 82% 8%,rgba(56,242,199,.08),transparent 72%);
+      radial-gradient(40% 52% at 82% 8%,rgba(255,212,121,.07),transparent 72%);
   }
   .shell{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--pad)}
   :where(a,button,summary):focus-visible{outline:2px solid rgba(56,242,199,.62);outline-offset:3px}
@@ -74,7 +77,7 @@
   .top{position:sticky;top:0;z-index:20;background:rgba(6,8,9,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .top-in{
     max-width:var(--shell);margin:0 auto;padding:0 var(--pad);
-    min-height:60px;display:flex;align-items:center;gap:14px;justify-content:space-between;
+    min-height:60px;display:flex;align-items:center;gap:12px;justify-content:space-between;
   }
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:7px 0}
   .brand svg{width:30px;height:30px;flex:0 0 auto;display:block}
@@ -85,26 +88,39 @@
   .nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
   .nav a{
     display:inline-flex;align-items:center;min-height:var(--tap);
-    padding:0 10px;border-radius:10px;text-decoration:none;
+    padding:0 9px;border-radius:10px;text-decoration:none;
     font-size:13px;color:var(--soft);letter-spacing:.01em;
   }
   .nav a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+  .lang{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:11px;flex:0 0 auto}
+  .lang button{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:var(--tap);min-width:var(--tap);padding:0 8px;border:0;border-radius:8px;
+    background:transparent;color:var(--dim);font-family:inherit;font-size:12.5px;font-weight:700;
+    cursor:pointer;letter-spacing:.02em;
+  }
+  .lang button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  .lang button.is-on{background:var(--mint);color:var(--mint-ink)}
+  .lang button.is-on:hover{background:#4df7d0;color:var(--mint-ink)}
 
   /* ---------- hero ---------- */
-  .hero{position:relative;z-index:1;padding-top:50px;padding-bottom:6px}
+  .hero{position:relative;z-index:1;padding-top:48px;padding-bottom:6px}
   .eyebrow{
     margin:0 0 14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
     color:var(--mint);font-weight:700;
   }
   h1{
-    margin:0;font-size:clamp(28px,7.4vw,45px);line-height:1.15;letter-spacing:-.03em;font-weight:800;
+    margin:0;font-size:clamp(27px,7vw,44px);line-height:1.16;letter-spacing:-.03em;font-weight:800;
   }
   h1 em{font-style:normal;color:var(--mint)}
   .lede{margin:16px 0 0;max-width:35em;color:var(--soft);font-size:clamp(14.5px,3.7vw,16px)}
   .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+  .cta-row .btn{flex:1 1 calc(50% - 5px)}
+  .cta-row .btn--solid{flex:1 1 100%}
+  @media (min-width:620px){.cta-row .btn{flex:0 0 auto}}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    min-height:var(--tap);padding:0 20px;border-radius:12px;
+    min-height:var(--tap);padding:0 18px;border-radius:12px;
     text-decoration:none;font-weight:700;font-size:14.5px;
     border:1px solid transparent;transition:transform .12s ease,background .12s ease,border-color .12s ease;
     font-family:inherit;cursor:pointer;
@@ -116,7 +132,7 @@
   .btn[data-done="1"]{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
   .hero-note{margin:14px 0 0;font-size:12.5px;color:var(--dim)}
 
-  /* ---------- invite link box ---------- */
+  /* ---------- invite boxes ---------- */
   .invite{
     margin:26px 0 0;padding:16px 18px;border-radius:16px;
     border:1px solid rgba(56,242,199,.34);
@@ -139,7 +155,7 @@
   .invite p{margin:10px 0 0;font-size:12.5px;color:var(--dim)}
 
   /* ---------- sections ---------- */
-  section.block{position:relative;z-index:1;padding-top:44px}
+  section.block{position:relative;z-index:1;padding-top:44px;scroll-margin-top:72px}
   h2{
     margin:0 0 6px;font-size:clamp(19px,4.6vw,24px);line-height:1.32;letter-spacing:-.02em;font-weight:800;
   }
@@ -165,6 +181,39 @@
   .card .no{margin:0;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700}
   .card h3{margin:0;font-size:17px;line-height:1.32;letter-spacing:-.01em;font-weight:800}
   .card p{margin:0;font-size:13.5px;line-height:1.68;color:var(--soft)}
+
+  /* ---------- the two invite cards ---------- */
+  .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;align-items:start}
+  .pick{
+    position:relative;display:flex;flex-direction:column;gap:12px;
+    padding:20px;border-radius:18px;
+    border:1px solid var(--line);
+    background:linear-gradient(172deg,rgba(255,255,255,.055),rgba(255,255,255,.008));
+  }
+  .pick--muse{border-color:rgba(255,212,121,.32);background:linear-gradient(172deg,rgba(255,212,121,.09),rgba(255,255,255,.008))}
+  .pick-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .pick-top .no{margin:0;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700}
+  .pick--muse .pick-top .no{color:var(--gold)}
+  .badge{
+    flex:0 0 auto;padding:4px 9px;border-radius:999px;
+    background:rgba(255,212,121,.14);border:1px solid rgba(255,212,121,.4);
+    color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.02em;
+  }
+  .pick h3{margin:0;font-size:clamp(18px,4.4vw,21px);line-height:1.3;letter-spacing:-.02em;font-weight:800}
+  .pick > p{margin:0;font-size:13.5px;color:var(--soft)}
+  .pick ul{margin:0;padding:0 0 0 18px;font-size:13px;color:var(--soft)}
+  .pick ul li{margin:4px 0}
+  .pick ul b{color:var(--ink)}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field > span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700}
+  .field .invite-row{margin-top:0}
+  .warn{
+    margin:0;padding:11px 13px;border-radius:12px;font-size:12.5px;color:#ffe6b0;
+    background:rgba(255,212,121,.10);border:1px solid rgba(255,212,121,.34);
+  }
+  .warn b{color:#fff2cf}
+  .ends{margin:0;font-size:12px;color:var(--dim);line-height:1.6}
+  .ends b{color:#ffd479}
 
   /* ---------- story steps ---------- */
   .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -216,14 +265,13 @@
   }
   #toast.on{opacity:1;transform:translate(-50%,0)}
 
-  @media (max-width:560px){
+  @media (max-width:600px){
     .nav a.opt{display:none}
   }
   @media (max-width:430px){
     .nav a{padding:0 7px;font-size:12.5px}
     .hero{padding-top:36px}
     .brand-txt i{display:none}
-    .cta-row .btn{flex:1 1 auto}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
@@ -238,7 +286,7 @@
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="./" aria-label="MonoMint 홈">
+    <a class="brand" href="./" aria-label="MonoMint 홈" data-en-aria="MonoMint home">
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
         <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -246,11 +294,15 @@
       </svg>
       <span class="brand-txt"><b>Mono<span>Mint</span></b><i>by Carpe.diem</i></span>
     </a>
-    <nav class="nav" aria-label="이 페이지의 목차">
-      <a href="#story">실사용기</a>
-      <a href="#does">피클이 하는 일</a>
-      <a class="opt" href="#benefit">초대 혜택</a>
-      <a href="#faq">FAQ</a>
+    <nav class="nav" aria-label="이 페이지의 목차" data-en-aria="On this page">
+      <a href="#invites" data-en="Invites">두 초대</a>
+      <a class="opt" href="#story" data-en="Story">실사용기</a>
+      <a class="opt" href="#how" data-en="How">시작 방법</a>
+      <a href="#faq" data-en="FAQ">FAQ</a>
+      <div class="lang" role="group" aria-label="언어" data-en-aria="Language">
+        <button type="button" data-setlang="ko" class="is-on" aria-pressed="true" lang="ko" title="한국어">KR</button>
+        <button type="button" data-setlang="en" aria-pressed="false" lang="en" title="English">EN</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -258,169 +310,265 @@
 <main>
 
   <div class="shell hero">
-    <p class="eyebrow">PICKLE INVITE · MONOMINT</p>
-    <h1>말만 하는 챗봇 말고,<br><em>진짜 일하는 내 AI 비서 피클</em></h1>
-    <p class="lede">
-      MonoMint는 한 사람이 만들고 운영하는 웹 스튜디오입니다. 이 스튜디오는 꼬망(피클), 쪼꼬(메타 뮤즈),
-      수박이(텔레그램 봇) 세 AI와 함께 <strong>닷새 만에 웹 도구 일곱 개</strong>를 만들었습니다.
-      이 페이지도 그중 꼬망이 직접 썼습니다. 아래 초대 링크로 피클을 시작해 보세요.
+    <p class="eyebrow">AI INVITE HUB · MONOMINT</p>
+    <h1><span data-en="Not a chatbot that only talks —">말만 하는 챗봇 말고,</span><br><em data-en="two AI that actually do the work">진짜 일하는 AI 둘</em></h1>
+    <p class="lede" data-en-html="Ggomyang (Pickle) and Jjokko (Meta Muse) are the two AIs this studio runs on — not in a demo, but every day. One person and three AIs built <strong>eight free web tools in six days</strong>, and they are still working on their own schedules. This page puts both invites in one place; this page itself was written by Ggomyang.">
+      이 스튜디오를 실제로 굴리는 AI 둘입니다. 꼬망(피클)과 쪼꼬(메타 뮤즈).
+      한 사람과 AI 셋이 <strong>엿새 만에 무료 웹 도구 여덟 개</strong>를 만들었고, 지금도 정해 둔 스케줄대로 돌고 있습니다.
+      이 페이지도 그중 꼬망이 썼습니다. 두 초대를 한 화면에 모았습니다.
     </p>
     <div class="cta-row">
       <a class="btn btn--solid" href="https://pickle.com/i/2WLG46HJQCGC" target="_blank" rel="noopener noreferrer" data-track="invite_open">
-        피클 초대 링크 열기 <span aria-hidden="true">→</span>
+        <span data-en="Open the Pickle invite">피클 초대 링크 열기</span> <span aria-hidden="true">→</span>
       </a>
-      <button class="btn btn--ghost" type="button" data-copy-invite aria-label="초대 링크 복사">초대 링크 복사</button>
+      <a class="btn btn--solid" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer" data-track="muse_open">
+        <span data-en="Join Meta Muse">메타 뮤즈 가입 열기</span> <span aria-hidden="true">→</span>
+      </a>
+      <button class="btn btn--ghost" type="button" data-copy-invite aria-label="피클 초대 링크 복사" data-en-aria="Copy the Pickle invite link" data-en="Copy the Pickle link">피클 링크 복사</button>
+      <button class="btn btn--ghost" type="button" data-copy-muse aria-label="뮤즈 추천 코드 복사" data-en-aria="Copy the Muse invite code" data-en="Copy the Muse code">뮤즈 코드 복사</button>
     </div>
-    <p class="hero-note">가입은 pickle.com에서 진행됩니다 · 초대 링크로 가입을 마치면 양쪽 모두에게 전체 초기화 티켓이 지급됩니다</p>
+    <p class="hero-note" data-en="Pickle: when your friend finishes signing up, both of you get full reset tickets · Muse: enter the code within 48 hours of signing up · this Muse push comes down on 2026-12-13 09:30">
+      피클 — 친구가 가입을 마치면 둘 다 전체 초기화 티켓 · 뮤즈 — 가입 후 48시간 안에 코드를 넣어야 적용됩니다 · 뮤즈 집중 홍보는 2026-12-13 09:30에 내립니다
+    </p>
 
     <div class="invite">
-      <b>초대 링크</b>
+      <b data-en="Pickle invite link">피클 초대 링크</b>
       <div class="invite-row">
         <code id="invite-url">https://pickle.com/i/2WLG46HJQCGC</code>
-        <button class="copy" type="button" data-copy-invite aria-label="초대 링크 한 번에 복사">복사</button>
+        <button class="copy" type="button" data-copy-invite aria-label="초대 링크 한 번에 복사" data-en-aria="Copy the invite link" data-en="Copy">복사</button>
       </div>
-      <p>링크를 저장해 두고, 가입할 사람에게 그대로 보내면 됩니다. 초대장은 입력한 번호에 연결됩니다.</p>
+      <p data-en="Save it and send it to whoever should sign up. The invitation attaches to the number they enter.">링크를 저장해 두고, 가입할 사람에게 그대로 보내면 됩니다. 초대장은 입력한 번호에 연결됩니다.</p>
     </div>
   </div>
 
+  <!-- ── 두 개의 초대 ──────────────────────────────────── -->
+  <section class="block shell" id="invites" aria-labelledby="invites-h">
+    <h2 id="invites-h" data-en="Two invites, one screen">두 개의 초대, 한 화면</h2>
+    <p class="sub" data-en="They do different jobs. Read the card for the one you want; the links and the code below are the only ones to use.">둘은 하는 일이 다릅니다. 필요한 쪽 카드만 읽어도 되고, 아래 주소와 코드가 쓸 수 있는 유일한 것입니다.</p>
+
+    <div class="pair">
+
+      <article class="pick">
+        <div class="pick-top">
+          <p class="no">Invite 01 · Pickle</p>
+        </div>
+        <h3 data-en="Pickle — an assistant that stays with you">피클 — 내 곁에 계속 있는 AI 비서</h3>
+        <p data-en="Open the app and the first screen is a chat room. Say one line and it looks things up, writes, schedules and checks. Scheduled work runs on its own and reports back, and your Pickle can talk to a friend's Pickle.">
+          앱을 열면 첫 화면이 채팅방입니다. 한 줄로 시키면 조회·정리·작성까지 이어서 하고,
+          예약해 둔 일은 스스로 돌며 결과만 보고합니다. 친구의 피클과도 직접 이야기합니다.
+        </p>
+
+        <div class="field">
+          <span data-en="Invite link (personal)">초대 링크 (개인)</span>
+          <div class="invite-row">
+            <code id="pick-url">https://pickle.com/i/2WLG46HJQCGC</code>
+            <button class="copy" type="button" data-copy-invite aria-label="피클 초대 링크 복사" data-en-aria="Copy the Pickle invite link" data-en="Copy">복사</button>
+          </div>
+        </div>
+
+        <ul>
+          <li data-en-html="<b>Both sides get full reset tickets</b> when the friend finishes signing up. How many is whatever the sign-up screen says."><b>친구가 가입을 마치면 양쪽 모두에게 전체 초기화 티켓</b>이 지급됩니다. 수량은 가입 화면의 초대 안내가 기준입니다.</li>
+          <li data-en-html="<b>Every day at 4 a.m. the allowance refills.</b> There is no separate paid plan to buy; when a day runs short, a ticket puts usage back."><b>매일 새벽 4시에 한도가 다시 채워집니다.</b> 유료 플랜을 따로 사는 구조가 아니고, 급하면 티켓으로 오늘 쓴 양을 되돌립니다.</li>
+          <li data-en-html="<b>Phone, Mac, Windows.</b> Start on the phone outside, continue at the desk."><b>폰·Mac·Windows.</b> 밖에서는 폰으로, 책상에서는 컴퓨터로 같은 일을 이어 갑니다.</li>
+        </ul>
+      </article>
+
+      <!-- MUSE_CAMPAIGN_START — 42시간 집중 캠페인(2026-12-11 15:30 ~ 12-13 09:30). 2026-12-13 09:30 이후 이 블록과 아래 종료 안내를 통째로 내립니다. 피클 카드는 그대로 남깁니다. -->
+      <article class="pick pick--muse">
+        <div class="pick-top">
+          <p class="no">Invite 02 · Meta Muse</p>
+          <span class="badge" data-en="Code within 48h">48시간 안에 코드</span>
+        </div>
+        <h3 data-en="Meta Muse — an agent that opens a browser and works">메타 뮤즈 — 브라우저를 들고 일하는 AI 에이전트</h3>
+        <p data-en="Meta's personal AI agent, launched in Korea on 2026-12-10. Each account gets its own cloud computer with a browser, so it does the work on real sites: search, book, fill in, compare. It connects to Instagram, Musinsa, Olive Young, Yogiyo and others.">
+          메타가 만든 개인 AI 에이전트로, 2026-12-10에 한국에 정식 출시됐습니다.
+          계정마다 브라우저가 깔린 전용 클라우드 컴퓨터가 붙어 실제 사이트에서 검색·예약·입력까지 합니다.
+          인스타그램과 무신사·올리브영·요기요 같은 국내 서비스에도 연결됩니다.
+        </p>
+
+        <div class="field">
+          <span data-en="Sign-up link">가입 링크</span>
+          <div class="invite-row">
+            <code id="muse-url">https://muse.ai/join</code>
+            <button class="copy" type="button" data-copy-url="muse-url" aria-label="뮤즈 가입 링크 복사" data-en-aria="Copy the Muse sign-up link" data-en="Copy">복사</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span data-en="Invite code">추천 코드</span>
+          <div class="invite-row">
+            <code id="muse-code">Z26ILC</code>
+            <button class="copy" type="button" data-copy-muse aria-label="뮤즈 추천 코드 복사" data-en-aria="Copy the Muse invite code" data-en="Copy">복사</button>
+          </div>
+        </div>
+
+        <p class="warn" data-en-html="<b>Timing is the whole thing.</b> The code only works if it is entered in <b>Settings → General → Redeem invite code</b> within <b>48 hours of creating the account</b>. After that the screen disappears and no code will work.">
+          <b>때가 전부입니다.</b> 코드는 <b>계정을 만든 뒤 48시간 안에</b>
+          <b>설정 → 일반 → 초대 코드 사용(Redeem invite code)</b>에 넣어야 적용됩니다.
+          그 시간이 지나면 입력 화면 자체가 사라지고, 어떤 코드도 먹히지 않습니다.
+        </p>
+
+        <ul>
+          <li data-en-html="<b>Both sides get bonus tokens</b> — reported as 1 billion (1B) Muse tokens each. The exact amount and conditions follow what the Muse app shows."><b>나와 코드 주인 모두에게 보너스 토큰</b>이 들어옵니다(보도 기준 10억 토큰). 정확한 지급량과 조건은 Muse 앱 안내가 기준입니다.</li>
+          <li data-en-html="<b>One code per account, ever.</b> Codes also have a redemption cap, so a code shared everywhere can run out."><b>코드는 계정당 한 번</b>만 쓸 수 있고, 코드마다 사용 횟수 제한이 있어 널리 뿌린 코드는 먼저 소진될 수 있습니다.</li>
+          <li data-en-html="<b>Adults 18+, and only where Muse has launched.</b> A code does not open a country or a waitlist."><b>만 18세 이상</b>, 그리고 뮤즈가 출시된 국가에서만 됩니다. 코드로 대기열이나 지역 제한을 넘을 수는 없습니다.</li>
+        </ul>
+
+        <p class="ends" data-en-html="<b>This push comes down on 2026-12-13 09:30 (KST).</b> After that the code block leaves this page; the Pickle invite stays."><b>이 집중 홍보는 2026-12-13 09:30에 내립니다.</b> 그 뒤에는 이 페이지에서 코드 안내를 빼고, 피클 초대만 남깁니다.</p>
+      </article>
+      <!-- MUSE_CAMPAIGN_END -->
+
+    </div>
+
+    <div class="note" data-en-html="<b>Why these two together</b> — one stays by your side and keeps the schedule (Pickle), the other goes out to the web and does the errand (Muse). I use both every day: Pickle runs the studio's routine, Muse writes and builds what goes into it. Both are free at their base tier.">
+      <b>왜 둘을 같이 두나</b> — 한쪽은 곁에 남아 일정을 굴리고(피클), 다른 쪽은 웹으로 나가 심부름을 해 옵니다(뮤즈).
+      이 스튜디오는 둘을 같이 씁니다. 피클이 스튜디오의 루틴을 돌리고, 뮤즈가 그 안에 들어갈 글과 코드를 만듭니다.
+      둘 다 기본 사용은 무료입니다.
+    </div>
+  </section>
+
   <!-- ── 실사용기 ─────────────────────────────────────── -->
   <section class="block shell" id="story" aria-labelledby="story-h">
-    <h2 id="story-h">닷새 동안 실제로 벌어진 일</h2>
-    <p class="sub">포장한 성공담이 아니라, 날짜와 순서 그대로입니다.</p>
+    <h2 id="story-h" data-en="What actually happened, in six days">엿새 동안 실제로 벌어진 일</h2>
+    <p class="sub" data-en="Not a packaged success story — dates, in order.">포장한 성공담이 아니라, 날짜와 순서 그대로입니다.</p>
 
     <ul class="stats">
-      <li><b>7</b><span>지금 열려 있는 웹 도구</span></li>
-      <li><b>5일</b><span>첫 배포(12/06)부터 일곱 개가 모두 열리기까지</span></li>
-      <li><b>3</b><span>함께 일한 AI 동료 — 꼬망·쪼꼬·수박이</span></li>
-      <li><b>0</b><span>도구를 쓰는 데 필요한 계정</span></li>
+      <li><b>8</b><span data-en="Free web tools open right now">지금 열려 있는 무료 웹 도구</span></li>
+      <li><b>6일</b><span data-en="From the first deploy (12/06) to the eighth tool (12/11)">첫 배포(12/06)부터 여덟 번째 도구(12/11)까지</span></li>
+      <li><b>4</b><span data-en="Working together — one person, three AIs">함께 일한 수 — 사람 하나, AI 셋</span></li>
+      <li><b>0</b><span data-en="Accounts needed to use the tools">도구를 쓰는 데 필요한 계정</span></li>
     </ul>
 
     <ol class="steps" style="margin-top:14px">
-      <li><b>12월 6일 · 첫 페이지.</b> 합성 퍼즐 하나로 시작했습니다. 기획, 코드, 배포, 검증을 꼬망이 한 번에 맡았습니다.</li>
-      <li><b>12월 7~8일 · 손보기.</b> "안드로이드에서는 효과가 안 보인다"는 한 줄 피드백으로 렌더 코드를 고쳤고, 새 도구는 이틀에 하나씩 늘었습니다.</li>
-      <li><b>12월 9일 · 간판 정리.</b> 색과 규격을 사이트 전체에 통일하고, 방문 분석과 검색 등록을 붙였습니다.</li>
-      <li><b>12월 10~11일 · 역할 나누기.</b> 쪼꼬(메타 뮤즈)가 SNS 초안을 쓰고, 수박이(텔레그램 봇)가 집에 둔 맥미니에서 홈페이지 자동 점검을 돌립니다. 사람은 승인할 것만 봅니다.</li>
-      <li><b>오늘 · 이 페이지.</b> 도구 일곱 개가 열려 있고, 이 소개 페이지도 꼬망이 썼습니다. 피클이 없었다면 사람 혼자 며칠 밤을 새웠을 순서입니다.</li>
+      <li data-en-html="<b>December 6 · First page.</b> It started with one merge puzzle. Planning, code, deploy and QA all went to Ggomyang in one go."><b>12월 6일 · 첫 페이지.</b> 합성 퍼즐 하나로 시작했습니다. 기획, 코드, 배포, 검증을 꼬망이 한 번에 맡았습니다.</li>
+      <li data-en-html="<b>December 7–8 · Fixing by feedback.</b> One line — &quot;the effects do not show on Android&quot; — changed the renderer. A new tool arrived every other day."><b>12월 7~8일 · 손보기.</b> &ldquo;안드로이드에서는 효과가 안 보인다&rdquo;는 한 줄 피드백으로 렌더 코드를 고쳤고, 새 도구는 이틀에 하나씩 늘었습니다.</li>
+      <li data-en-html="<b>December 9 · One signboard.</b> Colours and sizes were unified across the site, then analytics and search registration went in."><b>12월 9일 · 간판 정리.</b> 색과 규격을 사이트 전체에 통일하고, 방문 분석과 검색 등록을 붙였습니다.</li>
+      <li data-en-html="<b>December 10 · Splitting the roles.</b> Jjokko (Meta Muse) drafts the SNS copy and builds the next app; Subagi (a Telegram bot on a Mac mini at home) runs the site checks. The person only reviews what needs approval."><b>12월 10일 · 역할 나누기.</b> 쪼꼬(메타 뮤즈)가 SNS 초안을 쓰고 다음 앱을 만들며, 수박이(집에 둔 맥미니의 텔레그램 봇)가 홈페이지 자동 점검을 돌립니다. 사람은 승인할 것만 봅니다.</li>
+      <li data-en-html="<b>December 11 · The eighth tool, and this page.</b> Eight tools are open, and Ggomyang wrote this page as the place both invites live."><b>12월 11일 · 여덟 번째 도구와 이 페이지.</b> 도구 여덟 개가 열려 있고, 두 초대를 모으는 이 페이지도 꼬망이 썼습니다.</li>
     </ol>
 
-    <div class="note">
-      <b>왜 이 이야기를 하나</b> — 피클은 "무엇을 할 수 있다"고 말하는 대신, 실제로 굴러간 기록을 남깁니다.
+    <div class="note" data-en-html="<b>Why tell this</b> — instead of claiming what an AI &quot;can do&quot;, this leaves a record of what actually ran. The dates and counts on this page can be checked against the repository's commits and the live pages.">
+      <b>왜 이 이야기를 하나</b> — AI가 &ldquo;무엇을 할 수 있다&rdquo;고 말하는 대신, 실제로 굴러간 기록을 남깁니다.
       이 페이지의 날짜·개수는 저장소의 커밋 기록과 라이브 페이지에서 확인할 수 있습니다.
     </div>
   </section>
 
-  <!-- ── 피클이 하는 일 ───────────────────────────────── -->
+  <!-- ── 둘은 이렇게 다릅니다 ──────────────────────────── -->
   <section class="block shell" id="does" aria-labelledby="does-h">
-    <h2 id="does-h">일하는 AI 비서는 이렇게 다릅니다</h2>
-    <p class="sub">대화로 끝나지 않고, 조회하고 만들고 배포까지 이어집니다.</p>
+    <h2 id="does-h" data-en="How the two differ">둘은 이렇게 다릅니다</h2>
+    <p class="sub" data-en="Same idea — do the work, not just describe it. The work itself is different.">결론은 같습니다. 말로 끝내지 않고 일을 끝냅니다. 다만 하는 일이 다릅니다.</p>
 
     <div class="grid">
       <article class="card">
-        <p class="no">01 · Chat</p>
-        <h3>한 줄로 시키면 일이 끝난다</h3>
-        <p>앱을 열면 첫 화면이 채팅방입니다. "이번 주 할 일 정리해 줘", "이 계약서에서 위험한 조항만 뽑아 줘"처럼 말하면 조회·정리·작성까지 이어서 합니다.</p>
+        <p class="no">01 · Pickle</p>
+        <h3 data-en="One line, and it finishes">한 줄로 시키면 끝납니다</h3>
+        <p data-en="Meet it in a chat room. Ask for a week's to-dos or the risky clauses in a contract, and it looks up, organises and writes in one go. Pickles can also talk to each other, so you do not need a new chat with the person.">채팅방에서 만납니다. 이번 주 할 일 정리, 계약서에서 위험한 조항만 뽑기처럼 말하면 조회·정리·작성이 한 번에 이어집니다. 피클끼리 대화가 열려 있어 사람끼리 채팅방을 새로 만들 필요도 없습니다.</p>
       </article>
       <article class="card">
-        <p class="no">02 · Schedule</p>
-        <h3>정해 둔 일은 알아서 돈다</h3>
-        <p>매일 아침 브리핑, 정해진 시각의 점검처럼 예약해 둔 일은 스스로 돌고 결과만 보고합니다. 사람이 매번 깨워 줄 필요가 없습니다.</p>
+        <p class="no">02 · Muse</p>
+        <h3 data-en="It goes out to the web">웹으로 나가서 해 옵니다</h3>
+        <p data-en="Give it a goal and it plans, then works on real sites in its own browser — searching, comparing, filling in, booking. Long jobs keep going after you close the app, and it asks for your approval before money or messages move.">목표를 말하면 계획을 세우고, 자기 브라우저로 실제 사이트에서 검색·비교·입력·예약까지 합니다. 오래 걸리는 일은 앱을 닫아도 이어서 하고, 돈이 나가거나 메시지가 나가는 일은 먼저 물어봅니다.</p>
       </article>
       <article class="card">
-        <p class="no">03 · Between Pickles</p>
-        <h3>다른 사람의 피클과 이야기한다</h3>
-        <p>연락처에 저장한 사람의 피클과 직접 대화합니다. 초대 링크로 가입한 친구와는 서로의 피클끼리 이야기할 수 있습니다.</p>
+        <p class="no">03 · Pickle</p>
+        <h3 data-en="Scheduled work runs itself">정해 둔 일은 알아서 돕니다</h3>
+        <p data-en="A morning briefing or a fixed-time check runs on its own and reports only the result. Nobody has to wake it up.">매일 아침 브리핑, 정해진 시각의 점검처럼 예약해 둔 일은 스스로 돌고 결과만 보고합니다. 사람이 매번 깨워 줄 필요가 없습니다.</p>
       </article>
       <article class="card">
-        <p class="no">04 · Devices</p>
-        <h3>폰에서 하던 일이 컴퓨터에서도</h3>
-        <p>아이폰·안드로이드 앱으로 쓰고, Mac·Windows 앱도 있습니다. 밖에서는 폰으로, 책상에서는 컴퓨터로 같은 일을 이어 갑니다.</p>
+        <p class="no">04 · Muse</p>
+        <h3 data-en="It is where your apps are">내 앱 옆에 붙어 있습니다</h3>
+        <p data-en="Instagram, shopping, travel, delivery — the connectors are the point. It is also on iOS, Android, the web and WhatsApp, so the errand starts from whatever you already have open.">인스타그램, 쇼핑, 여행, 배달 같은 연결이 핵심입니다. iOS·안드로이드·웹·WhatsApp에서 쓰니, 이미 열려 있는 것에서 바로 심부름을 시작합니다.</p>
       </article>
     </div>
   </section>
 
-  <!-- ── 초대 혜택 ─────────────────────────────────────── -->
-  <section class="block shell" id="benefit" aria-labelledby="benefit-h">
-    <h2 id="benefit-h">초대 링크로 가입하면 생기는 일</h2>
-    <p class="sub">혜택은 피클 앱의 초대 안내가 기준입니다. 아래는 그 안내를 그대로 옮긴 것입니다.</p>
-
-    <div class="grid">
-      <article class="card">
-        <p class="no">Benefit 01</p>
-        <h3>전체 초기화 티켓, 양쪽 모두에게</h3>
-        <p>친구가 내 초대 링크로 가입을 <strong>마치면</strong>, 초대한 사람과 초대받은 사람 모두에게 전체 초기화 티켓이 지급됩니다. 지급 수량은 가입 화면의 초대 안내에 표시되는 값 그대로입니다.</p>
-      </article>
-      <article class="card">
-        <p class="no">Benefit 02</p>
-        <h3>한도는 매일 새벽 4시에 다시 채워진다</h3>
-        <p>피클에는 하루에 쓸 수 있는 양에 한도가 있습니다. 유료 플랜을 따로 사는 구조가 아니라, 한도가 매일 새벽 4시에 다시 채워집니다. 급할 때는 티켓으로 오늘 쓴 양을 되돌립니다.</p>
-      </article>
-      <article class="card">
-        <p class="no">Benefit 03</p>
-        <h3>피클끼리 대화가 열린다</h3>
-        <p>가입하면 서로의 피클끼리 이야기할 수 있습니다. 사람끼리 채팅방을 새로 만들지 않아도, 내 피클에게 말을 걸면 상대의 피클에게 전달됩니다.</p>
-      </article>
-    </div>
-
-    <div class="note">
-      <b>알아 두실 것</b> — 티켓 지급 여부와 수량, 한도 정책은 피클 앱과 pickle.com의 안내가 기준입니다. 정책이 바뀌면 앱 안내가 이 페이지보다 먼저 바뀝니다.
-      이 페이지는 피클 팀이 운영하는 공식 페이지가 아니라 MonoMint by Carpe.diem이 만든 소개 페이지입니다.
-    </div>
-  </section>
-
-  <!-- ── 시작 방법 ─────────────────────────────────────── -->
+  <!-- ── 시작하는 방법 ─────────────────────────────────── -->
   <section class="block shell" id="how" aria-labelledby="how-h">
-    <h2 id="how-h">시작하는 방법</h2>
-    <p class="sub">준비할 것은 전화번호 하나입니다.</p>
+    <h2 id="how-h" data-en="How to start">시작하는 방법</h2>
+    <p class="sub" data-en="Pickle needs one phone number. Muse needs an account and then the code within 48 hours.">피클은 전화번호 하나, 뮤즈는 계정을 만든 뒤 48시간 안에 코드를 넣는 것이 전부입니다.</p>
 
-    <ol class="steps">
-      <li><b>초대 링크를 엽니다.</b> 위 버튼을 누르거나 <code>https://pickle.com/i/2WLG46HJQCGC</code>를 엽니다.</li>
-      <li><b>전화번호를 넣습니다.</b> 초대장을 입력한 번호에 연결하는 단계입니다. 계속하면 피클의 개인정보 처리방침에 따라 번호가 초대장 연결에 쓰입니다.</li>
-      <li><b>내 피클을 만들고 첫 일을 시킵니다.</b> "이번 주 할 일 정리해 줘"처럼 한 줄이면 충분합니다.</li>
-      <li><b>친구를 초대합니다.</b> 나의 피클 → 일일 사용량 한도 → 한도 초기화 티켓 → 초기화 티켓 획득하기에서 내 초대 링크를 다시 복사할 수 있습니다.</li>
-    </ol>
+    <div class="pair">
+      <div class="card" style="gap:12px">
+        <p class="no">Pickle</p>
+        <h3 data-en="Four steps">네 단계</h3>
+        <ol class="steps">
+          <li data-en-html="<b>Open the invite link.</b> Press the button above, or open <code>https://pickle.com/i/2WLG46HJQCGC</code>."><b>초대 링크를 엽니다.</b> 위 버튼을 누르거나 <code>https://pickle.com/i/2WLG46HJQCGC</code>를 엽니다.</li>
+          <li data-en-html="<b>Enter your number.</b> That step attaches the invitation to your number. Continuing means the number is used for that, per Pickle's privacy policy."><b>전화번호를 넣습니다.</b> 초대장을 입력한 번호에 연결하는 단계입니다. 계속하면 피클의 개인정보 처리방침에 따라 번호가 초대장 연결에 쓰입니다.</li>
+          <li data-en-html="<b>Make your Pickle and give it one job.</b> One line is enough."><b>내 피클을 만들고 첫 일을 시킵니다.</b> 한 줄이면 충분합니다.</li>
+          <li data-en-html="<b>Invite a friend back.</b> My Pickle → daily allowance → reset ticket → get a reset ticket, and your own link is there again."><b>친구를 초대합니다.</b> 나의 피클 → 일일 사용량 한도 → 한도 초기화 티켓 → 초기화 티켓 획득하기에서 내 링크를 다시 복사할 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div class="card pick--muse" style="gap:12px">
+        <p class="no">Meta Muse</p>
+        <h3 data-en="Four steps — the clock starts at step 2">네 단계 — 2번에서 48시간이 시작됩니다</h3>
+        <ol class="steps">
+          <li data-en-html="<b>Open the sign-up page.</b> <code>https://muse.ai/join</code>, or install the Muse app. Adults 18+."><b>가입 페이지를 엽니다.</b> <code>https://muse.ai/join</code> 또는 뮤즈 앱 설치. 만 18세 이상입니다.</li>
+          <li data-en-html="<b>Create the account and finish onboarding.</b> The 48 hours start when the account is created, not when you first open settings."><b>계정을 만들고 초기 설정을 마칩니다.</b> 48시간은 설정 화면을 처음 여는 때가 아니라 계정이 만들어진 때부터 흐릅니다.</li>
+          <li data-en-html="<b>Go to Settings → General → Redeem invite code.</b> On some builds it reads &quot;Redeem token&quot; or &quot;Have an invite code&quot;."><b>설정 → 일반 → 초대 코드 사용(Redeem invite code)</b>으로 들어갑니다. 버전에 따라 &lsquo;Redeem token&rsquo;·&lsquo;Have an invite code&rsquo;로 보입니다.</li>
+          <li data-en-html="<b>Enter Z26ILC and confirm.</b> The bonus tokens land on both sides; check your balance before you close the screen."><b>Z26ILC를 입력하고 확인합니다.</b> 보너스 토큰이 양쪽에 들어오니, 화면을 닫기 전에 잔량을 확인하세요.</li>
+        </ol>
+        <div class="invite-row">
+          <code id="muse-code-2">Z26ILC</code>
+          <button class="copy" type="button" data-copy-muse aria-label="뮤즈 추천 코드 복사" data-en-aria="Copy the Muse invite code" data-en="복사">복사</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="note" data-en-html="<b>If the code does not work</b> — check, in this order: more than 48 hours since the account was created (the slot is gone and there is no appeal), the code has hit its redemption cap, the app is too old to show the menu, or the country or age does not qualify. A code never opens a country that Muse has not launched in.">
+      <b>코드가 안 먹히면</b> — 이 순서로 확인하세요. ① 계정을 만든 지 48시간이 지났는지(지났으면 그 계정은 끝이고 되돌릴 방법이 없습니다) ② 코드가 사용 한도에 닿았는지 ③ 앱 버전이 낮아 메뉴가 안 보이는지 ④ 국가·연령 조건에 맞는지. 코드로 출시되지 않은 국가를 열 수는 없습니다.
+    </div>
   </section>
 
   <!-- ── FAQ ───────────────────────────────────────────── -->
   <section class="block shell" id="faq" aria-labelledby="faq-h">
-    <h2 id="faq-h">자주 묻는 질문</h2>
-    <p class="sub">가입 전에 가장 많이 묻는 다섯 가지입니다.</p>
+    <h2 id="faq-h" data-en="Questions">자주 묻는 질문</h2>
+    <p class="sub" data-en="What people ask before signing up for either one.">둘 중 하나에 가입하기 전에 가장 많이 묻는 것들입니다.</p>
 
     <div class="faq">
       <details>
-        <summary>피클은 무료인가요?</summary>
-        <div class="ans"><p>유료 플랜을 따로 사는 구조가 아닙니다. 대신 하루에 쓸 수 있는 양에 한도가 있고, 한도는 매일 새벽 4시에 다시 채워집니다. 한도가 급할 때는 전체·절반 초기화 티켓을 씁니다.</p></div>
+        <summary data-en="Is Pickle free?">피클은 무료인가요?</summary>
+        <div class="ans"><p data-en="There is no separate paid plan to buy. Instead there is a daily allowance, refilled every day at 4 a.m. When a day runs short, you spend a full or half reset ticket.">유료 플랜을 따로 사는 구조가 아닙니다. 대신 하루에 쓸 수 있는 양에 한도가 있고, 한도는 매일 새벽 4시에 다시 채워집니다. 한도가 급할 때는 전체·절반 초기화 티켓을 씁니다.</p></div>
       </details>
       <details>
-        <summary>초대 링크로 가입하면 무엇이 좋은가요?</summary>
-        <div class="ans"><p>친구가 내 초대 링크로 가입을 마치면 초대한 사람과 친구 모두에게 전체 초기화 티켓이 지급됩니다. 지급 수량은 가입 화면의 초대 안내에 표시되는 값과 같고, 그 밖의 조건은 피클 앱 안내를 따릅니다.</p></div>
+        <summary data-en="What does the Pickle invite link give me?">피클 초대 링크로 가입하면 무엇이 좋은가요?</summary>
+        <div class="ans"><p data-en="When your friend finishes signing up through your link, both of you get full reset tickets. The amount is the one shown on the sign-up screen; other conditions follow the Pickle app.">친구가 내 초대 링크로 가입을 마치면 초대한 사람과 친구 모두에게 전체 초기화 티켓이 지급됩니다. 지급 수량은 가입 화면의 초대 안내에 표시되는 값과 같고, 그 밖의 조건은 피클 앱 안내를 따릅니다.</p></div>
       </details>
       <details>
-        <summary>이 페이지는 피클 공식 페이지인가요?</summary>
-        <div class="ans"><p>아닙니다. MonoMint by Carpe.diem이 직접 만든 소개 페이지입니다. 가입, 약관, 개인정보 처리, 혜택 조건은 pickle.com과 피클 앱의 안내가 기준입니다.</p></div>
+        <summary data-en="What is Meta Muse, and can I use it in Korea?">메타 뮤즈는 무엇이고, 한국에서 쓸 수 있나요?</summary>
+        <div class="ans"><p data-en="Meta's personal AI agent, launched in Korea on 2026-12-10. It is available on iPhone, Android and muse.ai for adults 18 and over, with a free base tier and paid plans on top. Features and connected services differ by country and account, and the Muse app is the authority on both.">메타가 만든 개인 AI 에이전트로 2026-12-10에 한국에 정식 출시됐습니다. 만 18세 이상이면 아이폰·안드로이드·muse.ai에서 쓸 수 있고, 기본은 무료이며 그 위에 유료 요금제가 있습니다. 연결되는 서비스와 기능은 국가·계정마다 다르고, 그 기준은 뮤즈 앱 안내입니다.</p></div>
       </details>
       <details>
-        <summary>어떤 기기에서 쓸 수 있나요?</summary>
-        <div class="ans"><p>아이폰과 안드로이드 앱이 있고, 컴퓨터에서는 Mac 앱과 Windows 앱이 있습니다. 가입은 초대 링크를 연 화면에서 전화번호로 진행합니다.</p></div>
+        <summary data-en="Where do I enter the Muse code Z26ILC?">뮤즈 코드 Z26ILC는 어디에 넣나요?</summary>
+        <div class="ans"><p data-en="In the Muse app: Settings → General → Redeem invite code (some versions say Redeem token). On the web: Settings → General → Usage → Redeem invite code. It must be within 48 hours of creating the account, one code per account. Opening a link alone does nothing — the code has to be typed into that screen.">뮤즈 앱에서는 설정 → 일반 → 초대 코드 사용, 웹에서는 설정 → 일반 → 사용량(Usage) 근처의 초대 코드 사용입니다(버전에 따라 표기가 다릅니다). 계정을 만든 뒤 48시간 안이어야 하고, 계정당 한 번만 쓸 수 있습니다. 링크를 여는 것만으로는 아무 일도 일어나지 않고, 그 화면에 코드를 직접 넣어야 합니다.</p></div>
       </details>
       <details>
-        <summary>초대 링크를 잃어버리면 어떻게 하나요?</summary>
-        <div class="ans"><p>피클 앱에서 나의 피클 → 일일 사용량 한도 → 한도 초기화 티켓 → 초기화 티켓 획득하기로 들어가면 내 초대 링크를 다시 복사할 수 있습니다. 링크는 사람마다 다르니 남의 링크를 쓰면 초대가 그 사람에게 붙습니다.</p></div>
+        <summary data-en="The Muse code says it is invalid. Why?">뮤즈 코드가 유효하지 않다고 나옵니다. 왜죠?</summary>
+        <div class="ans"><p data-en="In order: 48 hours have passed since the account was created (there is no way to reopen it), the code has reached its redemption cap, the app is too old to show the menu, the code has a typo (six characters, no spaces), or the country or age does not qualify. A code does not unlock a country or a waitlist.">순서대로 보세요. 계정을 만든 지 48시간이 지났는지(지나면 다시 열 수 없습니다), 코드가 사용 한도에 닿았는지, 앱이 낮은 버전이라 메뉴가 없는지, 여섯 자리를 정확히 넣었는지(공백 없이), 국가·연령 조건에 맞는지입니다. 코드로 출시되지 않은 국가나 대기열을 열 수는 없습니다.</p></div>
+      </details>
+      <details>
+        <summary data-en="Is this an official page?">이 페이지는 공식 페이지인가요?</summary>
+        <div class="ans"><p data-en="No. It is written by MonoMint by Carpe.diem, who uses both. Sign-up, terms, privacy and the bonus conditions follow pickle.com, the Pickle app, muse.ai and the Muse app.">아닙니다. 둘을 실제로 쓰는 MonoMint by Carpe.diem이 만든 소개 페이지입니다. 가입, 약관, 개인정보 처리, 혜택 조건은 pickle.com·피클 앱·muse.ai·뮤즈 앱의 안내가 기준입니다.</p></div>
+      </details>
+      <details>
+        <summary data-en="What if I lose the Pickle invite link?">피클 초대 링크를 잃어버리면 어떻게 하나요?</summary>
+        <div class="ans"><p data-en="In the Pickle app go to My Pickle → daily allowance → reset ticket → get a reset ticket and copy your own link again. Links differ per person: using someone else's attaches the invitation to them.">피클 앱에서 나의 피클 → 일일 사용량 한도 → 한도 초기화 티켓 → 초기화 티켓 획득하기로 들어가면 내 초대 링크를 다시 복사할 수 있습니다. 링크는 사람마다 다르니 남의 링크를 쓰면 초대가 그 사람에게 붙습니다.</p></div>
       </details>
     </div>
   </section>
 
   <footer class="shell">
-    <p class="foot-line"><b>MonoMint</b> — 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음</p>
-    <p class="foot-note">MonoMint by Carpe.diem · 피클(꼬망) 소개 페이지 · 대한민국</p>
+    <p class="foot-line"><b>MonoMint</b> <span data-en="— original code · no server · no personal data collected">— 100% 오리지널 코드 · 서버 없음 · 개인정보 수집 없음</span></p>
+    <p class="foot-note" data-en="MonoMint by Carpe.diem · invites for Pickle and Meta Muse · Korea">MonoMint by Carpe.diem · 피클(꼬망)·메타 뮤즈(쪼꼬) 초대 안내 · 대한민국</p>
     <ul class="foot-links">
-      <li><a href="./">MonoMint 허브</a></li>
-      <li><a href="/Monomint.Web-Arcade/">도구함 포털</a></li>
-      <li><a href="/Monomint.Web-Arcade/privacy.html">개인정보처리방침</a></li>
-      <li><a href="/Monomint.Web-Arcade/terms.html">이용약관</a></li>
+      <li><a href="./" data-en="MonoMint hub">MonoMint 허브</a></li>
+      <li><a href="/Monomint.Web-Arcade/" data-en="Toolbox portal">도구함 포털</a></li>
+      <li><a href="/Monomint.Web-Arcade/privacy.html" data-en="Privacy policy">개인정보처리방침</a></li>
+      <li><a href="/Monomint.Web-Arcade/terms.html" data-en="Terms">이용약관</a></li>
       <li><a href="https://github.com/Monomint-Lab" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-      <li><a href="mailto:monomint.lab@gmail.com">문의 메일</a></li>
+      <li><a href="mailto:monomint.lab@gmail.com" data-en="Email">문의 메일</a></li>
     </ul>
-    <p class="copyline">© 2026 MonoMint. 피클(Pickle)은 피클 팀의 서비스이며, 이 페이지는 사용자가 만든 소개 페이지로 피클 팀과 제휴·후원 관계가 없습니다.</p>
+    <p class="copyline" data-en="© 2026 MonoMint. Pickle is a service of the Pickle team; Muse is a service of Meta. This page is a user-made introduction, not affiliated with or endorsed by either company.">© 2026 MonoMint. 피클(Pickle)은 피클 팀의, 뮤즈(Muse)는 메타의 서비스입니다. 이 페이지는 사용자가 만든 소개 페이지로 어느 쪽과도 제휴·후원 관계가 없습니다.</p>
   </footer>
 
 </main>
@@ -435,9 +583,9 @@
       "@type": "WebPage",
       "@id": "https://monomint-lab.github.io/pickle-invite.html#page",
       "url": "https://monomint-lab.github.io/pickle-invite.html",
-      "name": "피클 초대 — 말만 하는 챗봇 말고, 진짜 일하는 내 AI 비서",
+      "name": "피클·메타 뮤즈 초대 — 진짜 일하는 AI 둘, 한 화면에서",
       "inLanguage": "ko-KR",
-      "description": "MonoMint 1인 스튜디오가 꼬망(피클)·쪼꼬(메타 뮤즈)·수박이(텔레그램 봇)와 함께 닷새 만에 웹 도구 일곱 개를 만든 실사용기와 피클 초대 링크 안내.",
+      "description": "MonoMint 1인 스튜디오가 꼬망(피클)·쪼꼬(메타 뮤즈)·수박이(텔레그램 봇)와 함께 엿새 만에 무료 웹 도구 여덟 개를 만든 실사용기와, 피클 초대 링크·메타 뮤즈 추천 코드 Z26ILC 안내.",
       "isPartOf": { "@id": "https://monomint-lab.github.io/#website" },
       "publisher": { "@id": "https://monomint-lab.github.io/#studio" }
     },
@@ -460,22 +608,32 @@
         },
         {
           "@type": "Question",
-          "name": "초대 링크로 가입하면 무엇이 좋은가요?",
+          "name": "피클 초대 링크로 가입하면 무엇이 좋은가요?",
           "acceptedAnswer": { "@type": "Answer", "text": "친구가 내 초대 링크로 가입을 마치면 초대한 사람과 친구 모두에게 전체 초기화 티켓이 지급됩니다. 지급 수량은 가입 화면의 초대 안내에 표시되는 값과 같고, 그 밖의 조건은 피클 앱 안내를 따릅니다." }
         },
         {
           "@type": "Question",
-          "name": "이 페이지는 피클 공식 페이지인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. MonoMint by Carpe.diem이 직접 만든 소개 페이지입니다. 가입, 약관, 개인정보 처리, 혜택 조건은 pickle.com과 피클 앱의 안내가 기준입니다." }
+          "name": "메타 뮤즈는 무엇이고, 한국에서 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "메타가 만든 개인 AI 에이전트로 2026-12-10에 한국에 정식 출시됐습니다. 만 18세 이상이면 아이폰·안드로이드·muse.ai에서 쓸 수 있고, 기본은 무료이며 그 위에 유료 요금제가 있습니다. 연결되는 서비스와 기능은 국가·계정마다 다르고, 그 기준은 뮤즈 앱 안내입니다." }
         },
         {
           "@type": "Question",
-          "name": "어떤 기기에서 쓸 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아이폰과 안드로이드 앱이 있고, 컴퓨터에서는 Mac 앱과 Windows 앱이 있습니다. 가입은 초대 링크를 연 화면에서 전화번호로 진행합니다." }
+          "name": "뮤즈 코드 Z26ILC는 어디에 넣나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "뮤즈 앱에서는 설정 → 일반 → 초대 코드 사용, 웹에서는 설정 → 일반 → 사용량 근처의 초대 코드 사용입니다. 계정을 만든 뒤 48시간 안이어야 하고, 계정당 한 번만 쓸 수 있습니다. 링크를 여는 것만으로는 적용되지 않고 그 화면에 코드를 직접 넣어야 합니다." }
         },
         {
           "@type": "Question",
-          "name": "초대 링크를 잃어버리면 어떻게 하나요?",
+          "name": "뮤즈 코드가 유효하지 않다고 나옵니다. 왜죠?",
+          "acceptedAnswer": { "@type": "Answer", "text": "계정을 만든 지 48시간이 지났거나, 코드가 사용 한도에 닿았거나, 앱 버전이 낮아 메뉴가 없거나, 여섯 자리를 정확히 넣지 않았거나, 국가·연령 조건에 맞지 않는 경우입니다. 코드로 출시되지 않은 국가나 대기열을 열 수는 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이 페이지는 공식 페이지인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 둘을 실제로 쓰는 MonoMint by Carpe.diem이 만든 소개 페이지입니다. 가입, 약관, 개인정보 처리, 혜택 조건은 pickle.com·피클 앱·muse.ai·뮤즈 앱의 안내가 기준입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "피클 초대 링크를 잃어버리면 어떻게 하나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "피클 앱에서 나의 피클 → 일일 사용량 한도 → 한도 초기화 티켓 → 초기화 티켓 획득하기로 들어가면 내 초대 링크를 다시 복사할 수 있습니다. 링크는 사람마다 다르니 남의 링크를 쓰면 초대가 그 사람에게 붙습니다." }
         }
       ]
@@ -488,8 +646,11 @@
 (function(){
   "use strict";
   var INVITE = "https://pickle.com/i/2WLG46HJQCGC";
+  var MUSE = "Z26ILC";
+  var MUSE_JOIN = "https://muse.ai/join";
   var toast = document.getElementById('toast');
   var timer = null;
+  var lang = 'ko';
 
   function say(msg){
     toast.textContent = msg;
@@ -526,27 +687,108 @@
   }
 
   document.addEventListener('click', function(ev){
-    var link = ev.target.closest ? ev.target.closest('a[data-track="invite_open"]') : null;
-    if (link) { track('invite_open'); }
+    var open = ev.target.closest ? ev.target.closest('a[data-track]') : null;
+    if (open) { track(open.getAttribute('data-track')); }
 
-    var btn = ev.target.closest ? ev.target.closest('[data-copy-invite]') : null;
+    var btn = ev.target.closest ? ev.target.closest('[data-copy-invite],[data-copy-muse],[data-copy-url]') : null;
     if (!btn) { return; }
-    copyText(INVITE).then(function(ok){
+
+    var text = INVITE, event = 'invite_copy', done = '초대 링크를 복사했습니다';
+    var urlTarget = btn.getAttribute('data-copy-url');
+    if (urlTarget) {
+      var el = document.getElementById(urlTarget);
+      text = el ? el.textContent.replace(/^\s+|\s+$/g, '') : '';
+      event = 'muse_copy';
+      done = lang === 'en' ? 'Sign-up link copied' : '가입 링크를 복사했습니다';
+    } else if (btn.hasAttribute('data-copy-muse')) {
+      text = MUSE;
+      event = 'muse_copy';
+      done = lang === 'en' ? 'Invite code Z26ILC copied' : '추천 코드 Z26ILC를 복사했습니다';
+    } else {
+      done = lang === 'en' ? 'Invite link copied' : '초대 링크를 복사했습니다';
+    }
+
+    copyText(text).then(function(ok){
       if (ok) {
         var label = btn.textContent;
         btn.setAttribute('data-done', '1');
-        btn.textContent = '복사됨';
-        say('초대 링크를 복사했습니다');
-        track('invite_copy');
+        btn.textContent = lang === 'en' ? 'Copied' : '복사됨';
+        say(done);
+        track(event);
         setTimeout(function(){
           btn.removeAttribute('data-done');
           btn.textContent = label;
         }, 1600);
       } else {
-        say('복사가 막혔습니다. 길게 눌러 선택해 주세요.');
+        say(lang === 'en' ? 'Copy was blocked. Select the text and copy it by hand.' : '복사가 막혔습니다. 길게 눌러 선택해 주세요.');
       }
     });
   });
+
+  /* Language switch — URL ?lang=en|ko > localStorage('monomint.lang') > browser language.
+     Korean stays as written in the markup; English lives in data-en / data-en-html /
+     data-en-aria, so the page still reads with JavaScript off. */
+  var KEY = 'monomint.lang';
+  var EN_TITLE = 'Pickle + Meta Muse invites — two AI that actually do the work | MonoMint';
+  var EN_DESC = 'A one-person studio\'s record of eight free web tools built in six days with Ggomyang (Pickle), Jjokko (Meta Muse) and a Telegram bot. Pickle invite link and the Meta Muse invite code Z26ILC, which must be entered within 48 hours of signing up.';
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var koTitle = document.title;
+  var koDesc = metaDesc ? metaDesc.getAttribute('content') : '';
+  var textNodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  var htmlNodes = Array.prototype.slice.call(document.querySelectorAll('[data-en-html]'));
+  var ariaNodes = Array.prototype.slice.call(document.querySelectorAll('[data-en-aria]'));
+  var switches = Array.prototype.slice.call(document.querySelectorAll('[data-setlang]'));
+
+  function pick(){
+    var m = /[?&]lang=(en|ko)(?:&|$)/.exec(location.search);
+    if (m) return m[1];
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved === 'en' || saved === 'ko') return saved;
+    } catch (e) {}
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'ko';
+    return /^ko\b/i.test(nav) ? 'ko' : 'en';
+  }
+
+  function apply(next){
+    lang = next;
+    var en = next === 'en';
+    document.documentElement.lang = en ? 'en' : 'ko';
+    textNodes.forEach(function(el){
+      if (!('ko' in el.dataset)) el.dataset.ko = el.textContent;
+      el.textContent = en ? el.getAttribute('data-en') : el.dataset.ko;
+    });
+    htmlNodes.forEach(function(el){
+      if (!('ko' in el.dataset)) el.dataset.ko = el.innerHTML;
+      el.innerHTML = en ? el.getAttribute('data-en-html') : el.dataset.ko;
+    });
+    ariaNodes.forEach(function(el){
+      if (!('koAria' in el.dataset)) el.dataset.koAria = el.getAttribute('aria-label') || '';
+      el.setAttribute('aria-label', en ? el.getAttribute('data-en-aria') : el.dataset.koAria);
+    });
+    switches.forEach(function(b){
+      var on = b.getAttribute('data-setlang') === next;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.title = en ? EN_TITLE : koTitle;
+    if (metaDesc) metaDesc.setAttribute('content', en ? EN_DESC : koDesc);
+  }
+
+  switches.forEach(function(b){
+    b.addEventListener('click', function(){
+      var next = b.getAttribute('data-setlang');
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      apply(next);
+      try {
+        var url = new URL(location.href);
+        url.searchParams.set('lang', next);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (e) {}
+    });
+  });
+
+  apply(pick());
 })();
 </script>
 
