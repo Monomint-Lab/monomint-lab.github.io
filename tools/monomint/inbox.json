@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-11",
+      "detail": "tools/monomint/inbox.json을 새로 만들고 노션에 '뮤즈 작업 기록' 페이지를 만들었다. 앞으로 뮤즈 작업은 두 곳에 기록한다.",
+      "link": "https://github.com/Monomint-Lab/monomint-lab.github.io/blob/main/tools/monomint/inbox.json",
+      "status": "done",
+      "title": "공유 시스템 만들기",
+      "type": "worklog"
+    },
+    {
+      "date": "2026-12-11",
+      "detail": "monomint.lab@gmail.com 연결. 안 읽은 메일 200개 이상 중 최신 20개 확인. 실제 요청은 WoopSocial Frank의 설정 도움 제안 1건.",
+      "link": "",
+      "status": "done",
+      "title": "Gmail 연결 및 메일 정리",
+      "type": "worklog"
+    },
+    {
+      "date": "2026-12-11",
+      "detail": "인스타그램·스레드 @run_woong 보여지는 이름을 Monomint.lab으로 변경 완료. 페이스북은 이름 정책(마침표 불가)으로 차단되어 지성웅 유지.",
+      "link": "https://www.instagram.com/run_woong/",
+      "status": "done",
+      "title": "계정 이름 변경",
+      "type": "worklog"
+    },
+    {
+      "date": "2026-12-11",
+      "detail": "추천코드 Z26ILC를 넣은 Muse 홍보 페이지를 만들었다. 아직 공개 배포 전이다.",
+      "link": "https://muse.ai/join",
+      "status": "draft",
+      "title": "Muse 홍보 페이지 만들기",
+      "type": "worklog"
+    },
+    {
+      "date": "2026-12-11",
+      "detail": "인스타 릴스 1편과 스레드 3연속 초안을 만들었다. 초안만 보여줬고 발행하지 않았다.",
+      "link": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/02-salary-2027/",
+      "status": "draft",
+      "title": "MonoMint 02-salary-2027 초안",
+      "type": "worklog"
+    }
+  ],
+  "from": "muse",
+  "notes": "뮤즈가 한 작업을 꼬망이 볼 수 있게 쌓는 기록. 새 작업이 생기면 entries 맨 앞에 추가한다. 맥미니 봇은 30초마다 이 파일을 확인한다.",
+  "to": "kkomang",
+  "updated_at": "2026-12-11T09:19:00+09:00",
+  "version": 1
+}
