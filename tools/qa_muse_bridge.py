@@ -52,7 +52,7 @@ EXPECT_URLS = (
     "/Monomint.ClipBrief/",
 )
 
-EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research")
+EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research", "p-head", "p-dev-1line")
 
 MARKERS = (
     ('<meta name="robots" content="noindex, follow">', "noindex, follow meta"),
@@ -61,6 +61,11 @@ MARKERS = (
     ("by Carpe.diem", "by Carpe.diem credit"),
     ("회원가입도 앱 설치도 없습니다", "no-signup promise"),
     ("금지 표현", "banned-expression section"),
+    ('id="dev"', "development intake section"),
+    ("쪼꼬 개발 투입 규칙", "development rules heading"),
+    ("mission-05-prompt-builder", "development mission 1"),
+    ("G-SLP33NQ8TS", "GA4 id on the page"),
+    ("ca-pub-4329093663684341", "AdSense publisher id on the page"),
 )
 
 JS_SCROLL = "() => [document.documentElement.scrollWidth, window.innerWidth]"
@@ -200,6 +205,18 @@ def run(live=False):
             detail["sheet_services"] = len(sheet["services"])
             if len(sheet["services"]) != 7:
                 failures.append("fact sheet lists %d services, expected 7" % len(sheet["services"]))
+            dev = sheet.get("development") or {}
+            missions = dev.get("missions") or []
+            detail["sheet_missions"] = [m.get("app") for m in missions]
+            if not missions or missions[0].get("app") != "05-prompt-builder":
+                failures.append("fact sheet has no 05-prompt-builder mission")
+            head = (dev.get("required_head") or {})
+            for key, needle in (("ga4", "G-SLP33NQ8TS"), ("adsense_meta", "ca-pub-4329093663684341")):
+                if needle not in str(head.get(key, "")):
+                    failures.append("fact sheet required_head.%s does not carry %s" % (key, needle))
+            ads = ((sheet.get("ops") or {}).get("adsense") or {})
+            if not ads.get("publisher"):
+                failures.append("fact sheet has no AdSense status block")
         except Exception as e:
             failures.append("fact sheet does not parse: %s" % short_err(str(e)))
 

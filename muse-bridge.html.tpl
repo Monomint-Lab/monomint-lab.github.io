@@ -9,8 +9,8 @@
      noindex only — never disallow this path in robots.txt, or Muse's browser
      and crawler cannot read it. follow stays on so the tool links resolve. -->
 <meta name="robots" content="noindex, follow">
-<title>Muse Bridge — MonoMint SNS 브리프 (뮤즈용)</title>
-<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종.">
+<title>Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)</title>
+<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종, 개발 투입 규칙과 개발 미션 1호.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/muse-bridge.html">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -18,8 +18,8 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="Muse Bridge — MonoMint SNS 브리프 (뮤즈용)">
-<meta property="og:description" content="뮤즈가 이 페이지 하나로 MonoMint 7개 도구의 주소·훅·타깃·해시태그·금지 표현을 파악하고 바로 포스트를 만들 수 있습니다.">
+<meta property="og:title" content="Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)">
+<meta property="og:description" content="뮤즈가 이 페이지 하나로 MonoMint 7개 도구의 주소·훅·타깃·해시태그·금지 표현을 파악하고 포스트를 만들 수 있습니다. 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)도 같은 페이지에 있습니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/muse-bridge.html">
 <meta name="twitter:card" content="summary">
 
@@ -211,6 +211,7 @@
       <a class="opt" href="#brand">원칙</a>
       <a href="#services">7개 도구</a>
       <a href="#campaign">캠페인</a>
+      <a href="#dev">개발</a>
       <a href="#prompts">프롬프트</a>
       <a class="opt" href="#sheet">팩트시트</a>
     </nav>
@@ -220,13 +221,13 @@
 <main>
 
   <div class="shell hero">
-    <p class="eyebrow">MUSE BRIDGE · MONOMINT SNS BRIEF</p>
+    <p class="eyebrow">MUSE BRIDGE · MONOMINT SNS + DEV BRIEF</p>
     <h1>뮤즈, <em>여기서 시작해.</em></h1>
     <p class="lede">
-      이 페이지는 메타 뮤즈가 MonoMint 홍보를 바로 시작할 수 있도록 만든 공개 브리프입니다.
-      일곱 개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 그리고
-      사용자가 그대로 복사해 붙일 수 있는 프롬프트 네 가지가 한 화면에 있습니다. 이번 주에 미는
-      캠페인(피클 초대)도 따로 카드로 정리했습니다.
+      이 페이지는 메타 뮤즈가 MonoMint 홍보와 개발을 바로 시작할 수 있도록 만든 공개 브리프입니다.
+      일곱 개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 사용자가 그대로
+      복사해 붙일 수 있는 프롬프트 네 가지가 한 화면에 있습니다. 이번 주에 미는 캠페인(피클 초대),
+      개발에 들어갈 때 지킬 네 줄과 첫 개발 미션(<code>05-prompt-builder</code>)도 같은 페이지에 정리했습니다.
     </p>
     <p class="meta">기준일 <!--UPDATED--> · 운영 by Carpe.diem · 이 페이지의 사실이 바뀌면 포스트보다 먼저 이 페이지가 바뀝니다.</p>
 
@@ -235,6 +236,7 @@
       <p>1. 아래 <b>브랜드 원칙</b>과 <b>금지 표현</b>을 먼저 읽습니다. 이 두 개를 어기면 나머지는 의미가 없습니다.</p>
       <p>2. <b>7개 도구</b>에서 이번에 다룰 하나를 고릅니다. 훅·타깃·해시태그·금지 항목이 카드 안에 다 있습니다.</p>
       <p>2-1. 이번 주에 미는 <b>캠페인</b>이 있으면 <b>캠페인 카드</b>를 먼저 봅니다. 초대 링크처럼 대표(사용자)만 만들 수 있는 링크는 그 카드의 것을 그대로 씁니다.</p>
+      <p>2-2. 개발을 맡았으면 <b>쪼꼬 개발 투입 규칙</b>과 <b>개발 미션 1호</b>를 읽고, 그 아래 <b>1줄 개발 지시문</b>을 기준으로 시작합니다. 코드는 내고, 배포는 꼬망/수박이가 합니다.</p>
       <p>3. <b>복붙용 프롬프트</b>를 쓰거나, 사용자 지시에 따라 포스트를 만들고 초안까지만 냅니다. 발행은 사람이 합니다.</p>
     </div>
   </div>
@@ -280,6 +282,42 @@
     <div class="note">
       <b>초대 링크는 사람 것이다</b> — 카드의 <code>pickle.com/i/...</code> 링크는 대표(사용자)의 개인 초대 링크입니다.
       단축 주소를 만들거나 다른 링크로 바꾸거나 새로 생성하면 초대가 엉뚱한 사람에게 붙습니다. 카드에 있는 문자열 그대로만 씁니다.
+    </div>
+  </section>
+
+  <section class="block shell" id="dev" aria-labelledby="dev-h">
+    <h2 id="dev-h">쪼꼬 개발 투입 규칙</h2>
+    <p class="sub">홍보만이 아니라 개발도 맡습니다. 단, <b>배포는 아직 꼬망 몫</b>입니다. 아래 네 줄을 지키면 합쳐도 안전합니다.</p>
+
+    <ul class="rules"><!--DEV_RULES--></ul>
+
+    <div class="note">
+      <b>애드센스 상태 (2026-12-11)</b> — 게시자 ID <code>ca-pub-4329093663684341</code>로 게재를 신청하고
+      <b>사이트 검토 요청까지 마쳤습니다</b>. <code>ads.txt</code>(<code>https://monomint-lab.github.io/ads.txt</code>)와
+      공개 페이지 전부에 광고 메타·스크립트가 들어가 있고, 심사 결과 전이라 아직 광고는 뜨지 않습니다.
+      그래도 <b>&quot;광고 없음&quot;은 약속으로 쓰지 않습니다.</b>
+    </div>
+
+    <h3 style="margin:26px 0 8px;font-size:15.5px">새 페이지에 반드시 넣는 head 태그</h3>
+    <div class="prompt">
+      <div class="prompt-head">
+        <div><b>head 필수 태그</b><span>GA4 + AdSense 메타·스크립트 — <code>&lt;/head&gt;</code> 직전에 그대로</span></div>
+        <button class="copy" type="button" data-copy="p-head" aria-label="head 필수 태그 복사">복사</button>
+      </div>
+      <pre id="p-head"><!--HEAD_SNIPPET--></pre>
+    </div>
+    <p class="sub" style="margin:10px 0 0">두 개가 빠지면 그 페이지만 통계와 광고가 끊깁니다. GA4 <code>G-SLP33NQ8TS</code> · 애드센스 <code>ca-pub-4329093663684341</code>.</p>
+
+    <h3 style="margin:30px 0 8px;font-size:15.5px">개발 미션 1호</h3>
+    <p class="sub">스펙은 확정됐습니다. 카드의 문구·수치를 바꾸지 말고 그대로 구현합니다.</p>
+    <div class="svcs"><!--DEV_MISSIONS--></div>
+
+    <div class="prompt" style="margin-top:14px">
+      <div class="prompt-head">
+        <div><b>1줄 개발 지시문</b><span>사용자가 쪼꼬에게 그대로 보내는 문장</span></div>
+        <button class="copy" type="button" data-copy="p-dev-1line" aria-label="1줄 개발 지시문 복사">복사</button>
+      </div>
+      <pre id="p-dev-1line"><!--DEV_ONELINE--></pre>
     </div>
   </section>
 

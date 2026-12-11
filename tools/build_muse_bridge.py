@@ -134,6 +134,12 @@ CAMPAIGNS = [
     },
 ]
 
+# --- AdSense / GA4 ids: the two lines every MonoMint page carries ----------------
+GA4_ID = "G-SLP33NQ8TS"
+ADSENSE_PID = "ca-pub-4329093663684341"
+SITE_REPO = "Monomint-Lab/Monomint.Web-Arcade"
+SITE_LIVE = BASE + "/Monomint.Web-Arcade/"
+
 PRINCIPLES = [
     ("만든 사람", "MonoMint는 <b>by Carpe.diem</b>이라는 이름으로 한 사람이 만들고 운영하는 1인 스튜디오입니다. 실명·개인 계정 핸들·전화번호·주소는 어떤 글에도 쓰지 않습니다."),
     ("값", "지금 열려 있는 일곱 가지 도구는 <b>전부 무료</b>입니다. 결제·구독·인앱 구매가 없습니다."),
@@ -141,8 +147,69 @@ PRINCIPLES = [
     ("데이터", "<b>서버가 없습니다.</b> 입력값과 기록은 그 기기의 브라우저 저장소에만 남습니다. 페이지 조회수만 익명 분석 도구(GA4)로 셉니다."),
     ("도구의 성격", "한국 실무·생활 <b>절약 도구함</b>입니다. 한 화면, 한 동작, 몇 초 안에 결과. 설명서를 읽어야 쓰는 도구는 아직 덜 만든 것입니다."),
     ("리듬", "<b>이틀에 하나</b> 새 도구가 더해집니다. 현재 일곱 개가 열려 있습니다."),
-    ("광고", "지금은 광고를 게재하지 않습니다. 도입하면 개인정보처리방침과 사이트에 먼저 고지합니다. 그래서 <b>\"광고 없음\"을 영구 약속처럼 쓰면 안 됩니다.</b>"),
+    ("광고", "2026-12-11에 애드센스 게재를 신청하고 <b>사이트 검토를 요청</b>했습니다(게시자 ID <code>ca-pub-4329093663684341</code>). <code>ads.txt</code>와 전 페이지 광고 태그도 넣어 두었습니다. 심사 결과 전이라 아직 광고는 뜨지 않지만, 승인되면 뜹니다. 그래서 <b>\"광고 없음\"을 영구 약속처럼 쓰면 안 됩니다.</b>"),
 ]
+
+# --- Development intake: Meta Muse (쪼꼬) also writes code for the studio -------
+# Facts here are the repo's own conventions, verified 2026-12-11 against
+# Monomint-Lab/Monomint.Web-Arcade (DESIGN.md, assets/brand.css, tools/qa.py).
+HEAD_TAGS = """<!-- GA4 — 페이지뷰만 셉니다. 개인정보 없음. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+
+<!-- AdSense — 메타 + 스크립트. </head> 직전에 둡니다. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>"""
+
+DEV_RULES = [
+    ("저장소·디자인",
+     "<code>Monomint-Lab/Monomint.Web-Arcade</code> (라이브 <code>https://monomint-lab.github.io/Monomint.Web-Arcade/</code>). "
+     "새 앱은 <code>apps/&lt;번호-슬러그&gt;/index.html</code> + <code>guide.html</code> 두 장. "
+     "디자인은 <code>assets/brand.css</code>와 <code>DESIGN.md</code>가 기준이고, 둘이 다르면 코드가 이깁니다. "
+     "토큰은 <code>--mm-*</code>만 쓰고 두 번째 포인트색·외부 폰트·프레임워크는 넣지 않습니다."),
+    ("필수 head 태그",
+     "모든 새 페이지에 GA4(<code>G-SLP33NQ8TS</code>)와 애드센스 메타·스크립트(<code>ca-pub-4329093663684341</code>)를 넣습니다. "
+     "이 두 개가 빠지면 통계와 광고가 그 페이지에서 끊기므로 <b>누락은 반려 사유</b>입니다. 아래 블록을 그대로 붙이면 됩니다."),
+    ("작업 제출 방식",
+     "<code>main</code>을 직접 덮어쓰지 않습니다. <b>새 브랜치로 PR</b>을 열거나, 로컬에서 끝냈으면 "
+     "노션 <code>뮤즈 작업 기록</code>에 완료 보고(바꾼 파일·확인한 화면·남은 것)를 남깁니다. "
+     "그리고 <b>꼬망/수박이가 <code>python3 tools/qa.py --live</code>로 검증한 뒤</b> 머지·배포합니다. "
+     "쪼꼬가 직접 배포하지 않습니다."),
+    ("손대면 안 되는 것",
+     "기존 앱 페이지, <code>ads.txt</code>, <code>privacy.html</code>·<code>terms.html</code>, 구글·네이버 인증 파일"
+     "(<code>googled*.html</code>, <code>naver*.html</code>), <code>robots.txt</code>·<code>sitemap.xml</code>의 삭제·변경 금지. "
+     "새 이미지 파일 생성 금지 — 화면 요소는 CSS·SVG로만 그리고, 있는 <code>assets/</code> 아이콘 재사용은 됩니다. "
+     "서버·로그인·결제·외부 API도 넣지 않습니다."),
+]
+
+# One mission = one app. The fields are the spec's own words, shortened.
+MISSIONS = [
+    {
+        "no": "Mission 1호",
+        "kind": "개발 · 새 앱",
+        "name": "05-prompt-builder — AI 프롬프트 조립기",
+        "hook": "역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다. 로그인도 서버도 없이 30초.",
+        "path": "apps/05-prompt-builder/",
+        "target": "① 주간보고·회의록·업무 메일을 매주 쓰는 직장인(가장 큰 볼륨) ② 1인 창업자·블로거·스레드 운영자 ③ AI를 막 시작해 \"뭐라고 물어야 하지\"에서 멈춘 사람.",
+        "modes": "프리셋 6종 — 업무 3종(주간보고·회의록·업무 메일) + 응용 3종(블로그·SNS, 문서 요약, 면접·자기소개). 업무 메일은 하위 칩 4개(거절·독촉·사과·일정 조율). 프리셋 기본값(역할·할 일·형식·금지)은 스펙 문구를 그대로 씁니다.",
+        "screen": "상단 바 → H1 → 프리셋 칩 6종 → 5칸 입력(칸마다 '예시 채우기') → 품질 신호(5칸 중 3칸 채움, 남은 [ ] 경고) → 미리보기 카드(복사·링크 복사·내 템플릿 저장) → 복사 토스트 → 오늘의 프롬프트 → 내 템플릿(JSON 내보내기/가져오기) → 함께 쓰는 도구 2개 + 가이드 카드 → 푸터.",
+        "rules": "결과 포맷 고정: <code>## 역할</code> / <code>## 맥락</code> / <code>## 할 일</code> / <code>## 출력 형식</code> / <code>## 지킬 것</code>. 빈 칸은 결과에서 통째로 생략. 저장 키 <code>monomint.promptbuilder.v1</code>, 공유 링크는 <code>location.hash</code>에만. GA 이벤트 <code>preset_select</code>·<code>daily_open</code>.",
+        "guide": "<code>guide.html</code> — 사용법, 프리셋 6종 실사용 예시, FAQ. 본문 <b>2,500자 이상</b>, <b>FAQPage JSON-LD</b> 포함(기존 앱 가이드와 같은 형식).",
+        "done": "390·320·1280에서 콘솔 에러 0 · 가로 스크롤 0 · 탭 44px, 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>·버전 pill 동기화, head 필수 태그 2종 확인, 개인정보 경고 문구(\"회사 기밀·개인정보는 붙여넣지 마세요\") 노출.",
+        "ban": "새 이미지 파일, 외부 폰트·프레임워크, 서버·로그인·결제, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·인증 파일 수정, <code>main</code> 직접 덮어쓰기.",
+    },
+]
+
+DEV_ONELINE = (
+    "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 1호'를 읽고, "
+    "Monomint-Lab/Monomint.Web-Arcade에 새 브랜치로 apps/05-prompt-builder/(index.html + guide.html)를 만들어 PR로 올려줘. "
+    "GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마."
+)
 
 VOICE = [
     "짧고 담백한 한국어. 한 문장에 하나만.",
@@ -197,6 +264,39 @@ def service_card(s, i):
       </article>"""
 
 
+def dev_rules_html():
+    return "".join(
+        '<li><b>%s</b><span>%s</span></li>' % (esc(k), v) for k, v in DEV_RULES
+    )
+
+
+def mission_card(m):
+    return f"""
+      <article class="camp" id="mission-05-prompt-builder">
+        <div class="camp-top">
+          <span class="no">{esc(m['no'])}</span>
+          <span class="kind">{esc(m['kind'])}</span>
+        </div>
+        <h3>{esc(m['name'])}</h3>
+        <p class="hook">{esc(m['hook'])}</p>
+
+        <div class="url-row">
+          <code id="url-mission-1">{esc(SITE_LIVE + m['path'])}</code>
+          <button class="copy" type="button" data-copy="url-mission-1" aria-label="미션 1호 주소 복사">주소 복사</button>
+        </div>
+
+        <dl class="fields">
+          <div><dt>타깃</dt><dd>{esc(m['target'])}</dd></div>
+          <div><dt>모드</dt><dd>{esc(m['modes'])}</dd></div>
+          <div><dt>화면</dt><dd>{esc(m['screen'])}</dd></div>
+          <div><dt>규칙</dt><dd>{m['rules']}</dd></div>
+          <div><dt>가이드</dt><dd>{m['guide']}</dd></div>
+          <div><dt>완료</dt><dd>{m['done']}</dd></div>
+          <div><dt>금지</dt><dd>{m['ban']}</dd></div>
+        </dl>
+      </article>"""
+
+
 def campaign_card(c):
     bans = "".join("<li>%s</li>" % esc(b) for b in c["ban"])
     return f"""
@@ -239,7 +339,50 @@ def fact_sheet():
             "install": False,
             "server": False,
             "data": "browser localStorage only",
-            "ads": "none today; announced in the privacy policy before any ad is served",
+            "ads": "AdSense applied 2026-12-11 and site review requested; ads.txt and site-wide tags live; no ad is served until Google approves",
+        },
+        "ops": {
+            "adsense": {
+                "publisher": ADSENSE_PID,
+                "status": "application submitted and site review requested 2026-12-11",
+                "ads_txt": BASE + "/ads.txt",
+                "tags": "GA4 and AdSense meta + script on every public page",
+                "ads_live": False,
+                "review_note": "results take days to two weeks; the account's payment details are still being filled in",
+            },
+            "ga4": GA4_ID,
+        },
+        "development": {
+            "repo": SITE_REPO,
+            "live": SITE_LIVE,
+            "design": ["assets/brand.css", "DESIGN.md (when they disagree, the code wins)"],
+            "required_head": {
+                "ga4": GA4_ID,
+                "adsense_meta": ADSENSE_PID,
+                "adsense_script": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADSENSE_PID,
+                "snippet": HEAD_TAGS,
+            },
+            "submit": "new branch + pull request, or a completion report in Notion '뮤즈 작업 기록'; never overwrite main; 꼬망 or 수박이 runs tools/qa.py --live and merges",
+            "never_touch": ["existing app pages", "ads.txt", "privacy.html / terms.html", "google*.html / naver*.html verification files", "robots.txt / sitemap.xml"],
+            "never_add": ["new image files (CSS/SVG only)", "external fonts, frameworks", "server, login, payment"],
+            "one_line_brief": DEV_ONELINE,
+            "missions": [
+                {
+                    "id": "mission-05-prompt-builder",
+                    "no": m["no"],
+                    "app": "05-prompt-builder",
+                    "name": m["name"],
+                    "path": SITE_LIVE + m["path"],
+                    "guide": SITE_LIVE + m["path"] + "guide.html",
+                    "hook": m["hook"],
+                    "presets": ["주간보고", "회의록", "업무 메일", "블로그·SNS", "문서 요약", "면접·자기소개"],
+                    "output_format": ["역할", "맥락", "할 일", "출력 형식", "지킬 것"],
+                    "storage_key": "monomint.promptbuilder.v1",
+                    "guide_rule": "guide.html 2,500+ characters with FAQPage JSON-LD",
+                    "spec_source": "scheduled-actions/🧭-주간-웹니즈-신규앱-제작/specs/2026-12-12-05-prompt-builder.md",
+                }
+                for m in MISSIONS
+            ],
         },
         "voice": VOICE,
         "banned_global": ["수익·당첨·보상 보장", "광고 없음 단정", "100% 안전·정확", "법률·세무·의료 단정",
@@ -324,6 +467,10 @@ def json_ld():
 def build():
     cards = "".join(service_card(s, i) for i, s in enumerate(SERVICES))
     campaigns = "".join(campaign_card(c) for c in CAMPAIGNS)
+    dev_rules = dev_rules_html()
+    missions = "".join(mission_card(m) for m in MISSIONS)
+    head_tags = esc(HEAD_TAGS)
+    one_line = esc(DEV_ONELINE)
     principles = "".join(
         '<li><b>%s</b><span>%s</span></li>' % (esc(k), v) for k, v in PRINCIPLES
     )
@@ -338,6 +485,10 @@ def build():
     out = (tpl
            .replace("<!--CARDS-->", cards)
            .replace("<!--CAMPAIGNS-->", campaigns)
+           .replace("<!--DEV_RULES-->", dev_rules)
+           .replace("<!--DEV_MISSIONS-->", missions)
+           .replace("<!--HEAD_SNIPPET-->", head_tags)
+           .replace("<!--DEV_ONELINE-->", one_line)
            .replace("<!--PRINCIPLES-->", principles)
            .replace("<!--VOICE-->", voice)
            .replace("<!--BANS-->", bans)
