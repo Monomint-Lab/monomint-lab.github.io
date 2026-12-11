@@ -169,7 +169,7 @@ HEAD_TAGS = """<!-- GA4 — 페이지뷰만 셉니다. 개인정보 없음. -->
 DEV_RULES = [
     ("저장소·디자인",
      "<code>Monomint-Lab/Monomint.Web-Arcade</code> (라이브 <code>https://monomint-lab.github.io/Monomint.Web-Arcade/</code>). "
-     "새 앱은 <code>apps/&lt;번호-슬러그&gt;/index.html</code> + <code>guide.html</code> 두 장. "
+     "새 앱은 <code>apps/&lt;번호-슬러그&gt;/index.html</code> + <code>guide.html</code> 두 장(게임은 <code>style.css</code>·<code>game.js</code>를 더해 네 장까지). 그 밖의 파일은 만들지 않습니다. "
      "디자인은 <code>assets/brand.css</code>와 <code>DESIGN.md</code>가 기준이고, 둘이 다르면 코드가 이깁니다. "
      "토큰은 <code>--mm-*</code>만 쓰고 두 번째 포인트색·외부 폰트·프레임워크는 넣지 않습니다."),
     ("필수 head 태그",
@@ -251,9 +251,44 @@ MISSIONS = [
         "spec_source": "scheduled-actions/🧭-주간-웹니즈-신규앱-제작/specs/2026-12-12-06-exam-maker.md",
         "branch": "feature/06-exam-maker",
     },
+    {
+        "id": "mission-07-mint-dungeon",
+        "prompt": "p-dev-3line",
+        "app": "07-mint-dungeon",
+        "no": "Mission 3호",
+        "kind": "개발 · 새 앱 (중장기 1/4 · Phase 1)",
+        "status": "planned",   # Phase 1 spec fixed 2026-12-11; starts after 06-exam-maker merges
+        "status_line": "아직 404입니다 — 06-exam-maker가 머지된 뒤 착수하는 중장기 프로젝트의 <b>Phase 1만</b>입니다. Phase 2~4는 따로 미션을 엽니다. 검증을 통과해 머지되면 이 주소에 뜹니다.",
+        "name": "07-mint-dungeon — 민트 던전 (한 손 퍼즐 던전 RPG · Phase 1)",
+        "hook": "6×6 판에서 같은 심볼을 한 붓으로 이어 검·방패·물약·마나를 터뜨리고, 예고된 적의 공격을 막아 스테이지 10 보스까지. 로그인도 서버도 없이 폰 한 손으로.",
+        "path": "apps/07-mint-dungeon/",
+        "target": "① 출퇴근·점심시간에 3~10분씩 손으로 하는 퍼즐을 원하는 20~40대 ② 2048·매치3·간단 RPG를 좋아하는 사람 ③ 설치 없이 폰 브라우저로 게임을 하는 사람.",
+        "modes": "심볼 5종(검·방패·물약·마나·동전) · 한 턴 한 붓(같은 심볼 3타일 이상 구간마다 발동, 되돌아가기로 취소) · 스킬 3종(강타·방벽·정화) · 스테이지 1~10(보스 5·10) · 클리어마다 강화 3장 중 1개 구매.",
+        "screen": "시작 화면(제목·모험 시작·이어하기·최고 기록·사운드 토글) → 전투(위: 적 이름·HP·다음 공격 예고 / 가운데: 내 HP·방어도·마나·골드·스테이지 / 아래: 6×6 판 + 스킬 3버튼) → 스테이지 클리어 시트(골드·강화 선택) → 결과(도달 스테이지·점수·기록·결과 복사) → 가이드 링크.",
+        "rules": "한 턴 = 한 붓. 경로는 상하좌우 인접, 같은 타일 재방문 불가, 같은 심볼 3타일 이상 구간마다 발동(검=피해, 방패=방어도, 물약=회복, 마나=마나, 동전=골드). 해결 순서: 효과 → 낙하·리필 → 일직선 3+ 자동 연쇄(50%, 최대 3회) → 적 턴. 저장 키 <code>monomint.dungeon.v1</code>, 입력은 PointerEvents + <code>touch-action:none</code>, 사운드는 Web Audio 신디사이저(음소거 저장). GA 이벤트 <code>app_start</code> · <code>stage_start</code> · <code>stage_clear</code> · <code>run_end</code> · <code>skill_cast</code> · <code>share_result</code>.",
+        "guide": "<code>guide.html</code> — 게임 소개, 한 붓 규칙, 심볼·스킬 표, 스테이지 1~10 공략, 강화 고르는 법, 점수·기록, FAQ 8문항. 본문 <b>2,500자 이상</b>, <b>FAQPage JSON-LD</b>(화면 FAQ와 100% 일치).",
+        "done": "390·320·1280 콘솔 에러 0 · 가로 스크롤 0 · 타일 44px 이상 · 대비 4.5:1. 스테이지 1~10 진행·보스 패턴·패배·이어하기·새로고침 저장·음소거 유지·결과 복사, 같은 시드 → 같은 판. head 필수 태그 2종 확인. PR은 <code>apps/07-mint-dungeon/</code> 4파일(<code>index.html</code>·<code>style.css</code>·<code>game.js</code>·<code>guide.html</code>)만 — 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>는 머지 후 꼬망이 처리.",
+        "ban": "새 이미지·오디오 파일, 외부 폰트·프레임워크·게임엔진(Phaser 등), 서버·로그인·결제·외부 API, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·<code>terms.html</code>·인증 파일·<code>sitemap.xml</code>·<code>robots.txt</code> 수정, <code>main</code> 직접 덮어쓰기, 중독·도박·현금 보상·랭킹 약속 표현(랭킹은 Phase 3).",
+        "oneline": (
+            "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 3호'를 읽고, "
+            "Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/07-mint-dungeon으로 apps/07-mint-dungeon/ 4파일"
+            "(index.html·style.css·game.js·guide.html)만 만들어 PR로 올려줘. Phase 1 범위만 — 스테이지 1~10, 심볼 5종, 스킬 3종. "
+            "GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마. 규칙 수치는 저장소 docs/puzzle-dungeon-roadmap.md를 기준으로 해."
+        ),
+        "presets_list": ["검", "방패", "물약", "마나", "동전"],
+        "output_format": ["시작 화면", "전투", "스테이지 클리어", "결과"],
+        "storage_key": "monomint.dungeon.v1",
+        "ga_events": ["app_start", "stage_start", "stage_clear", "run_end", "skill_cast", "share_result"],
+        "guide_rule": "guide.html 2,500+ characters, 8 FAQ items with FAQPage JSON-LD matching the visible FAQ",
+        "spec_source": "docs/puzzle-dungeon-roadmap.md (repo) — 이 문서가 규칙·수치의 기준",
+        "branch": "feature/07-mint-dungeon",
+    },
 ]
 
-DEV_ONELINE = MISSIONS[-1]["oneline"]
+# The brief the page leads with is still mission 2: 06-exam-maker is the next
+# thing to build (2026-12-12 04:01). Mission 3 is the long game, queued behind it.
+NEXT_MISSION = next(m for m in MISSIONS if m["app"] == "06-exam-maker")
+DEV_ONELINE = NEXT_MISSION["oneline"]
 
 VOICE = [
     "짧고 담백한 한국어. 한 문장에 하나만.",
@@ -425,7 +460,8 @@ def fact_sheet():
             "never_touch": ["existing app pages", "ads.txt", "privacy.html / terms.html", "google*.html / naver*.html verification files", "robots.txt / sitemap.xml"],
             "never_add": ["new image files (CSS/SVG only)", "external fonts, frameworks", "server, login, payment"],
             "one_line_brief": DEV_ONELINE,
-            "one_line_brief_for": MISSIONS[-1]["app"],
+            "one_line_brief_for": NEXT_MISSION["app"],
+            "one_line_brief_note": "06-exam-maker is next (build 2026-12-12 04:01). 07-mint-dungeon Phase 1 is mission 3 and starts after 06 merges; its own 1-line brief is `p-dev-3line`.",
             "missions": [
                 {
                     "id": m["id"],

@@ -10,7 +10,7 @@
      and crawler cannot read it. follow stays on so the tool links resolve. -->
 <meta name="robots" content="noindex, follow">
 <title>Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)</title>
-<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종, 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)·2호(06-exam-maker).">
+<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종, 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)·2호(06-exam-maker)·3호(07-mint-dungeon · 중장기 Phase 1).">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/muse-bridge.html">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)">
-<meta property="og:description" content="뮤즈가 이 페이지 하나로 MonoMint 7개 도구의 주소·훅·타깃·해시태그·금지 표현을 파악하고 포스트를 만들 수 있습니다. 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)·2호(06-exam-maker)도 같은 페이지에 있습니다.">
+<meta property="og:description" content="뮤즈가 이 페이지 하나로 MonoMint 7개 도구의 주소·훅·타깃·해시태그·금지 표현을 파악하고 포스트를 만들 수 있습니다. 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)·2호(06-exam-maker)·3호(07-mint-dungeon · 중장기 Phase 1)도 같은 페이지에 있습니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/muse-bridge.html">
 <meta name="twitter:card" content="summary">
 
@@ -135,7 +135,7 @@
   .fields{display:grid;gap:9px;margin:2px 0 0}
   .fields > div{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start}
   .fields dt{font-size:11px;letter-spacing:.06em;color:var(--mint);font-weight:700;padding-top:3px}
-  .fields dd{margin:0;font-size:13px;line-height:1.66;color:var(--soft)}
+  .fields dd{margin:0;font-size:13px;line-height:1.66;color:var(--soft);overflow-wrap:anywhere}
   .tags{display:flex;flex-wrap:wrap;gap:5px}
   .tag{display:inline-block;font-size:11.5px;color:var(--soft);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;line-height:1.7}
   .bans{margin:0;padding-left:15px}
@@ -227,7 +227,7 @@
       이 페이지는 메타 뮤즈가 MonoMint 홍보와 개발을 바로 시작할 수 있도록 만든 공개 브리프입니다.
       일곱 개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 사용자가 그대로
       복사해 붙일 수 있는 프롬프트 네 가지가 한 화면에 있습니다. 이번 주에 미는 캠페인(피클 초대),
-      개발에 들어갈 때 지킬 네 줄과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)도 같은 페이지에 정리했습니다.
+      개발에 들어갈 때 지킬 네 줄과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)·3호(<code>07-mint-dungeon</code> · 중장기 프로젝트 Phase 1)도 같은 페이지에 정리했습니다.
     </p>
     <p class="meta">기준일 <!--UPDATED--> · 운영 by Carpe.diem · 이 페이지의 사실이 바뀌면 포스트보다 먼저 이 페이지가 바뀝니다.</p>
 
@@ -236,7 +236,7 @@
       <p>1. 아래 <b>브랜드 원칙</b>과 <b>금지 표현</b>을 먼저 읽습니다. 이 두 개를 어기면 나머지는 의미가 없습니다.</p>
       <p>2. <b>7개 도구</b>에서 이번에 다룰 하나를 고릅니다. 훅·타깃·해시태그·금지 항목이 카드 안에 다 있습니다.</p>
       <p>2-1. 이번 주에 미는 <b>캠페인</b>이 있으면 <b>캠페인 카드</b>를 먼저 봅니다. 초대 링크처럼 대표(사용자)만 만들 수 있는 링크는 그 카드의 것을 그대로 씁니다.</p>
-      <p>2-2. 개발을 맡았으면 <b>쪼꼬 개발 투입 규칙</b>과 <b>개발 미션 1호·2호</b>를 읽고, 카드 아래 <b>1줄 개발 지시문</b>을 기준으로 시작합니다. 코드는 내고, 배포는 꼬망/수박이가 합니다.</p>
+      <p>2-2. 개발을 맡았으면 <b>쪼꼬 개발 투입 규칙</b>과 <b>개발 미션 1호·2호·3호</b>를 읽고, 카드 아래 <b>1줄 개발 지시문</b>을 기준으로 시작합니다. 코드는 내고, 배포는 꼬망/수박이가 합니다.</p>
       <p>3. <b>복붙용 프롬프트</b>를 쓰거나, 사용자 지시에 따라 포스트를 만들고 초안까지만 냅니다. 발행은 사람이 합니다.</p>
     </div>
   </div>
@@ -308,8 +308,8 @@
     </div>
     <p class="sub" style="margin:10px 0 0">두 개가 빠지면 그 페이지만 통계와 광고가 끊깁니다. GA4 <code>G-SLP33NQ8TS</code> · 애드센스 <code>ca-pub-4329093663684341</code>.</p>
 
-    <h3 style="margin:30px 0 8px;font-size:15.5px">개발 미션 1호 · 2호</h3>
-    <p class="sub">미션 1호는 배포까지 끝났고, 미션 2호 스펙이 확정됐습니다. 카드의 문구·수치를 바꾸지 말고 그대로 구현합니다.</p>
+    <h3 style="margin:30px 0 8px;font-size:15.5px">개발 미션 1호 · 2호 · 3호</h3>
+    <p class="sub">미션 1호는 배포까지 끝났고, 미션 2호 스펙이 확정됐습니다(2026-12-12 04:01 제작). 미션 3호는 중장기 게임 프로젝트의 <b>Phase 1</b>로, 2호가 머지된 뒤 착수합니다. 카드의 문구·수치를 바꾸지 말고 그대로 구현합니다.</p>
     <div class="svcs"><!--DEV_MISSIONS--></div>
 
     <h3 style="margin:30px 0 8px;font-size:15.5px">1줄 개발 지시문</h3>

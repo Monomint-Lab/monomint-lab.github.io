@@ -10,7 +10,7 @@
      and crawler cannot read it. follow stays on so the tool links resolve. -->
 <meta name="robots" content="noindex, follow">
 <title>Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)</title>
-<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종, 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)·2호(06-exam-maker).">
+<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종, 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)·2호(06-exam-maker)·3호(07-mint-dungeon · 중장기 Phase 1).">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/muse-bridge.html">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)">
-<meta property="og:description" content="뮤즈가 이 페이지 하나로 MonoMint 7개 도구의 주소·훅·타깃·해시태그·금지 표현을 파악하고 포스트를 만들 수 있습니다. 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)·2호(06-exam-maker)도 같은 페이지에 있습니다.">
+<meta property="og:description" content="뮤즈가 이 페이지 하나로 MonoMint 7개 도구의 주소·훅·타깃·해시태그·금지 표현을 파악하고 포스트를 만들 수 있습니다. 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)·2호(06-exam-maker)·3호(07-mint-dungeon · 중장기 Phase 1)도 같은 페이지에 있습니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/muse-bridge.html">
 <meta name="twitter:card" content="summary">
 
@@ -135,7 +135,7 @@
   .fields{display:grid;gap:9px;margin:2px 0 0}
   .fields > div{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start}
   .fields dt{font-size:11px;letter-spacing:.06em;color:var(--mint);font-weight:700;padding-top:3px}
-  .fields dd{margin:0;font-size:13px;line-height:1.66;color:var(--soft)}
+  .fields dd{margin:0;font-size:13px;line-height:1.66;color:var(--soft);overflow-wrap:anywhere}
   .tags{display:flex;flex-wrap:wrap;gap:5px}
   .tag{display:inline-block;font-size:11.5px;color:var(--soft);border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;line-height:1.7}
   .bans{margin:0;padding-left:15px}
@@ -227,7 +227,7 @@
       이 페이지는 메타 뮤즈가 MonoMint 홍보와 개발을 바로 시작할 수 있도록 만든 공개 브리프입니다.
       일곱 개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 사용자가 그대로
       복사해 붙일 수 있는 프롬프트 네 가지가 한 화면에 있습니다. 이번 주에 미는 캠페인(피클 초대),
-      개발에 들어갈 때 지킬 네 줄과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)도 같은 페이지에 정리했습니다.
+      개발에 들어갈 때 지킬 네 줄과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)·3호(<code>07-mint-dungeon</code> · 중장기 프로젝트 Phase 1)도 같은 페이지에 정리했습니다.
     </p>
     <p class="meta">기준일 2026-12-11 · 운영 by Carpe.diem · 이 페이지의 사실이 바뀌면 포스트보다 먼저 이 페이지가 바뀝니다.</p>
 
@@ -236,7 +236,7 @@
       <p>1. 아래 <b>브랜드 원칙</b>과 <b>금지 표현</b>을 먼저 읽습니다. 이 두 개를 어기면 나머지는 의미가 없습니다.</p>
       <p>2. <b>7개 도구</b>에서 이번에 다룰 하나를 고릅니다. 훅·타깃·해시태그·금지 항목이 카드 안에 다 있습니다.</p>
       <p>2-1. 이번 주에 미는 <b>캠페인</b>이 있으면 <b>캠페인 카드</b>를 먼저 봅니다. 초대 링크처럼 대표(사용자)만 만들 수 있는 링크는 그 카드의 것을 그대로 씁니다.</p>
-      <p>2-2. 개발을 맡았으면 <b>쪼꼬 개발 투입 규칙</b>과 <b>개발 미션 1호·2호</b>를 읽고, 카드 아래 <b>1줄 개발 지시문</b>을 기준으로 시작합니다. 코드는 내고, 배포는 꼬망/수박이가 합니다.</p>
+      <p>2-2. 개발을 맡았으면 <b>쪼꼬 개발 투입 규칙</b>과 <b>개발 미션 1호·2호·3호</b>를 읽고, 카드 아래 <b>1줄 개발 지시문</b>을 기준으로 시작합니다. 코드는 내고, 배포는 꼬망/수박이가 합니다.</p>
       <p>3. <b>복붙용 프롬프트</b>를 쓰거나, 사용자 지시에 따라 포스트를 만들고 초안까지만 냅니다. 발행은 사람이 합니다.</p>
     </div>
   </div>
@@ -453,7 +453,7 @@
     <h2 id="dev-h">쪼꼬 개발 투입 규칙</h2>
     <p class="sub">홍보만이 아니라 개발도 맡습니다. 단, <b>배포는 아직 꼬망 몫</b>입니다. 아래 네 줄을 지키면 합쳐도 안전합니다.</p>
 
-    <ul class="rules"><li><b>저장소·디자인</b><span><code>Monomint-Lab/Monomint.Web-Arcade</code> (라이브 <code>https://monomint-lab.github.io/Monomint.Web-Arcade/</code>). 새 앱은 <code>apps/&lt;번호-슬러그&gt;/index.html</code> + <code>guide.html</code> 두 장. 디자인은 <code>assets/brand.css</code>와 <code>DESIGN.md</code>가 기준이고, 둘이 다르면 코드가 이깁니다. 토큰은 <code>--mm-*</code>만 쓰고 두 번째 포인트색·외부 폰트·프레임워크는 넣지 않습니다.</span></li><li><b>필수 head 태그</b><span>모든 새 페이지에 GA4(<code>G-SLP33NQ8TS</code>)와 애드센스 메타·스크립트(<code>ca-pub-4329093663684341</code>)를 넣습니다. 이 두 개가 빠지면 통계와 광고가 그 페이지에서 끊기므로 <b>누락은 반려 사유</b>입니다. 아래 블록을 그대로 붙이면 됩니다.</span></li><li><b>작업 제출 방식</b><span><code>main</code>을 직접 덮어쓰지 않습니다. <b>새 브랜치로 PR</b>을 열거나, 로컬에서 끝냈으면 노션 <code>뮤즈 작업 기록</code>에 완료 보고(바꾼 파일·확인한 화면·남은 것)를 남깁니다. 그리고 <b>꼬망/수박이가 <code>python3 tools/qa.py --live</code>로 검증한 뒤</b> 머지·배포합니다. 쪼꼬가 직접 배포하지 않습니다.</span></li><li><b>손대면 안 되는 것</b><span>기존 앱 페이지, <code>ads.txt</code>, <code>privacy.html</code>·<code>terms.html</code>, 구글·네이버 인증 파일(<code>googled*.html</code>, <code>naver*.html</code>), <code>robots.txt</code>·<code>sitemap.xml</code>의 삭제·변경 금지. 새 이미지 파일 생성 금지 — 화면 요소는 CSS·SVG로만 그리고, 있는 <code>assets/</code> 아이콘 재사용은 됩니다. 서버·로그인·결제·외부 API도 넣지 않습니다.</span></li></ul>
+    <ul class="rules"><li><b>저장소·디자인</b><span><code>Monomint-Lab/Monomint.Web-Arcade</code> (라이브 <code>https://monomint-lab.github.io/Monomint.Web-Arcade/</code>). 새 앱은 <code>apps/&lt;번호-슬러그&gt;/index.html</code> + <code>guide.html</code> 두 장(게임은 <code>style.css</code>·<code>game.js</code>를 더해 네 장까지). 그 밖의 파일은 만들지 않습니다. 디자인은 <code>assets/brand.css</code>와 <code>DESIGN.md</code>가 기준이고, 둘이 다르면 코드가 이깁니다. 토큰은 <code>--mm-*</code>만 쓰고 두 번째 포인트색·외부 폰트·프레임워크는 넣지 않습니다.</span></li><li><b>필수 head 태그</b><span>모든 새 페이지에 GA4(<code>G-SLP33NQ8TS</code>)와 애드센스 메타·스크립트(<code>ca-pub-4329093663684341</code>)를 넣습니다. 이 두 개가 빠지면 통계와 광고가 그 페이지에서 끊기므로 <b>누락은 반려 사유</b>입니다. 아래 블록을 그대로 붙이면 됩니다.</span></li><li><b>작업 제출 방식</b><span><code>main</code>을 직접 덮어쓰지 않습니다. <b>새 브랜치로 PR</b>을 열거나, 로컬에서 끝냈으면 노션 <code>뮤즈 작업 기록</code>에 완료 보고(바꾼 파일·확인한 화면·남은 것)를 남깁니다. 그리고 <b>꼬망/수박이가 <code>python3 tools/qa.py --live</code>로 검증한 뒤</b> 머지·배포합니다. 쪼꼬가 직접 배포하지 않습니다.</span></li><li><b>손대면 안 되는 것</b><span>기존 앱 페이지, <code>ads.txt</code>, <code>privacy.html</code>·<code>terms.html</code>, 구글·네이버 인증 파일(<code>googled*.html</code>, <code>naver*.html</code>), <code>robots.txt</code>·<code>sitemap.xml</code>의 삭제·변경 금지. 새 이미지 파일 생성 금지 — 화면 요소는 CSS·SVG로만 그리고, 있는 <code>assets/</code> 아이콘 재사용은 됩니다. 서버·로그인·결제·외부 API도 넣지 않습니다.</span></li></ul>
 
     <div class="note">
       <b>애드센스 상태 (2026-12-11)</b> — 게시자 ID <code>ca-pub-4329093663684341</code>로 게재를 신청하고
@@ -483,8 +483,8 @@
     </div>
     <p class="sub" style="margin:10px 0 0">두 개가 빠지면 그 페이지만 통계와 광고가 끊깁니다. GA4 <code>G-SLP33NQ8TS</code> · 애드센스 <code>ca-pub-4329093663684341</code>.</p>
 
-    <h3 style="margin:30px 0 8px;font-size:15.5px">개발 미션 1호 · 2호</h3>
-    <p class="sub">미션 1호는 배포까지 끝났고, 미션 2호 스펙이 확정됐습니다. 카드의 문구·수치를 바꾸지 말고 그대로 구현합니다.</p>
+    <h3 style="margin:30px 0 8px;font-size:15.5px">개발 미션 1호 · 2호 · 3호</h3>
+    <p class="sub">미션 1호는 배포까지 끝났고, 미션 2호 스펙이 확정됐습니다(2026-12-12 04:01 제작). 미션 3호는 중장기 게임 프로젝트의 <b>Phase 1</b>로, 2호가 머지된 뒤 착수합니다. 카드의 문구·수치를 바꾸지 말고 그대로 구현합니다.</p>
     <div class="svcs">
       <article class="camp" id="mission-05-prompt-builder">
         <div class="camp-top">
@@ -533,6 +533,30 @@
           <div><dt>완료</dt><dd>390·320·1280에서 콘솔 에러 0 · 가로 스크롤 0 · 탭 44px · 대비 4.5:1. 프리셋 5종 생성, 시드 재현(같은 자료 → 같은 시험지), 채점·오답 필터·틀린 것만 다시, <code>#e=</code> 복원, 새로고침 저장, A4 인쇄·정답지 별도 장, head 필수 태그 2종 확인. PR은 <code>apps/06-exam-maker/index.html</code> + <code>guide.html</code> <b>2파일만</b> — 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>는 머지 후 꼬망이 처리.</dd></div>
           <div><dt>금지</dt><dd>새 이미지 파일, 외부 폰트·프레임워크, 서버·로그인·결제·외부 API, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·인증 파일·<code>sitemap.xml</code> 수정, <code>main</code> 직접 덮어쓰기, 기출문제·교재 원문 데이터.</dd></div>
         </dl>
+      </article>
+      <article class="camp" id="mission-07-mint-dungeon">
+        <div class="camp-top">
+          <span class="no">Mission 3호</span>
+          <span class="kind">개발 · 새 앱 (중장기 1/4 · Phase 1) · 제작 예정</span>
+        </div>
+        <h3>07-mint-dungeon — 민트 던전 (한 손 퍼즐 던전 RPG · Phase 1)</h3>
+        <p class="hook">6×6 판에서 같은 심볼을 한 붓으로 이어 검·방패·물약·마나를 터뜨리고, 예고된 적의 공격을 막아 스테이지 10 보스까지. 로그인도 서버도 없이 폰 한 손으로.</p>
+
+        <div class="url-row">
+          <code id="url-mission-07-mint-dungeon">https://monomint-lab.github.io/Monomint.Web-Arcade/apps/07-mint-dungeon/</code>
+          <button class="copy" type="button" data-copy="url-mission-07-mint-dungeon" aria-label="Mission 3호 주소 복사">주소 복사</button>
+        </div>
+        <p class="sub" style="margin:0">아직 404입니다 — 06-exam-maker가 머지된 뒤 착수하는 중장기 프로젝트의 <b>Phase 1만</b>입니다. Phase 2~4는 따로 미션을 엽니다. 검증을 통과해 머지되면 이 주소에 뜹니다.</p>
+
+        <dl class="fields">
+          <div><dt>타깃</dt><dd>① 출퇴근·점심시간에 3~10분씩 손으로 하는 퍼즐을 원하는 20~40대 ② 2048·매치3·간단 RPG를 좋아하는 사람 ③ 설치 없이 폰 브라우저로 게임을 하는 사람.</dd></div>
+          <div><dt>모드</dt><dd>심볼 5종(검·방패·물약·마나·동전) · 한 턴 한 붓(같은 심볼 3타일 이상 구간마다 발동, 되돌아가기로 취소) · 스킬 3종(강타·방벽·정화) · 스테이지 1~10(보스 5·10) · 클리어마다 강화 3장 중 1개 구매.</dd></div>
+          <div><dt>화면</dt><dd>시작 화면(제목·모험 시작·이어하기·최고 기록·사운드 토글) → 전투(위: 적 이름·HP·다음 공격 예고 / 가운데: 내 HP·방어도·마나·골드·스테이지 / 아래: 6×6 판 + 스킬 3버튼) → 스테이지 클리어 시트(골드·강화 선택) → 결과(도달 스테이지·점수·기록·결과 복사) → 가이드 링크.</dd></div>
+          <div><dt>규칙</dt><dd>한 턴 = 한 붓. 경로는 상하좌우 인접, 같은 타일 재방문 불가, 같은 심볼 3타일 이상 구간마다 발동(검=피해, 방패=방어도, 물약=회복, 마나=마나, 동전=골드). 해결 순서: 효과 → 낙하·리필 → 일직선 3+ 자동 연쇄(50%, 최대 3회) → 적 턴. 저장 키 <code>monomint.dungeon.v1</code>, 입력은 PointerEvents + <code>touch-action:none</code>, 사운드는 Web Audio 신디사이저(음소거 저장). GA 이벤트 <code>app_start</code> · <code>stage_start</code> · <code>stage_clear</code> · <code>run_end</code> · <code>skill_cast</code> · <code>share_result</code>.</dd></div>
+          <div><dt>가이드</dt><dd><code>guide.html</code> — 게임 소개, 한 붓 규칙, 심볼·스킬 표, 스테이지 1~10 공략, 강화 고르는 법, 점수·기록, FAQ 8문항. 본문 <b>2,500자 이상</b>, <b>FAQPage JSON-LD</b>(화면 FAQ와 100% 일치).</dd></div>
+          <div><dt>완료</dt><dd>390·320·1280 콘솔 에러 0 · 가로 스크롤 0 · 타일 44px 이상 · 대비 4.5:1. 스테이지 1~10 진행·보스 패턴·패배·이어하기·새로고침 저장·음소거 유지·결과 복사, 같은 시드 → 같은 판. head 필수 태그 2종 확인. PR은 <code>apps/07-mint-dungeon/</code> 4파일(<code>index.html</code>·<code>style.css</code>·<code>game.js</code>·<code>guide.html</code>)만 — 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>는 머지 후 꼬망이 처리.</dd></div>
+          <div><dt>금지</dt><dd>새 이미지·오디오 파일, 외부 폰트·프레임워크·게임엔진(Phaser 등), 서버·로그인·결제·외부 API, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·<code>terms.html</code>·인증 파일·<code>sitemap.xml</code>·<code>robots.txt</code> 수정, <code>main</code> 직접 덮어쓰기, 중독·도박·현금 보상·랭킹 약속 표현(랭킹은 Phase 3).</dd></div>
+        </dl>
       </article></div>
 
     <h3 style="margin:30px 0 8px;font-size:15.5px">1줄 개발 지시문</h3>
@@ -551,6 +575,13 @@
         <button class="copy" type="button" data-copy="p-dev-2line" aria-label="Mission 2호 1줄 개발 지시문 복사">복사</button>
       </div>
       <pre id="p-dev-2line">https://monomint-lab.github.io/muse-bridge.html 의 &#x27;쪼꼬 개발 투입 규칙&#x27;과 &#x27;개발 미션 2호&#x27;를 읽고, Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/06-exam-maker로 apps/06-exam-maker/(index.html + guide.html) 2파일만 만들어 PR로 올려줘. GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마.</pre>
+    </div>
+    <div class="prompt" style="margin:0 0 18px">
+      <div class="prompt-head">
+        <div><b>Mission 3호 1줄 개발 지시문</b><span>07-mint-dungeon — 사용자가 쪼꼬에게 그대로 보내는 문장</span></div>
+        <button class="copy" type="button" data-copy="p-dev-3line" aria-label="Mission 3호 1줄 개발 지시문 복사">복사</button>
+      </div>
+      <pre id="p-dev-3line">https://monomint-lab.github.io/muse-bridge.html 의 &#x27;쪼꼬 개발 투입 규칙&#x27;과 &#x27;개발 미션 3호&#x27;를 읽고, Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/07-mint-dungeon으로 apps/07-mint-dungeon/ 4파일(index.html·style.css·game.js·guide.html)만 만들어 PR로 올려줘. Phase 1 범위만 — 스테이지 1~10, 심볼 5종, 스킬 3종. GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마. 규칙 수치는 저장소 docs/puzzle-dungeon-roadmap.md를 기준으로 해.</pre>
     </div>
   </section>
 
@@ -740,6 +771,7 @@
     ],
     &quot;one_line_brief&quot;: &quot;https://monomint-lab.github.io/muse-bridge.html 의 &#x27;쪼꼬 개발 투입 규칙&#x27;과 &#x27;개발 미션 2호&#x27;를 읽고, Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/06-exam-maker로 apps/06-exam-maker/(index.html + guide.html) 2파일만 만들어 PR로 올려줘. GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마.&quot;,
     &quot;one_line_brief_for&quot;: &quot;06-exam-maker&quot;,
+    &quot;one_line_brief_note&quot;: &quot;06-exam-maker is next (build 2026-12-12 04:01). 07-mint-dungeon Phase 1 is mission 3 and starts after 06 merges; its own 1-line brief is `p-dev-3line`.&quot;,
     &quot;missions&quot;: [
       {
         &quot;id&quot;: &quot;mission-05-prompt-builder&quot;,
@@ -810,6 +842,42 @@
         &quot;spec_source&quot;: &quot;scheduled-actions/🧭-주간-웹니즈-신규앱-제작/specs/2026-12-12-06-exam-maker.md&quot;,
         &quot;branch&quot;: &quot;feature/06-exam-maker&quot;,
         &quot;one_line_brief&quot;: &quot;https://monomint-lab.github.io/muse-bridge.html 의 &#x27;쪼꼬 개발 투입 규칙&#x27;과 &#x27;개발 미션 2호&#x27;를 읽고, Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/06-exam-maker로 apps/06-exam-maker/(index.html + guide.html) 2파일만 만들어 PR로 올려줘. GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;mission-07-mint-dungeon&quot;,
+        &quot;no&quot;: &quot;Mission 3호&quot;,
+        &quot;app&quot;: &quot;07-mint-dungeon&quot;,
+        &quot;status&quot;: &quot;planned&quot;,
+        &quot;name&quot;: &quot;07-mint-dungeon — 민트 던전 (한 손 퍼즐 던전 RPG · Phase 1)&quot;,
+        &quot;path&quot;: &quot;https://monomint-lab.github.io/Monomint.Web-Arcade/apps/07-mint-dungeon/&quot;,
+        &quot;guide&quot;: &quot;https://monomint-lab.github.io/Monomint.Web-Arcade/apps/07-mint-dungeon/guide.html&quot;,
+        &quot;hook&quot;: &quot;6×6 판에서 같은 심볼을 한 붓으로 이어 검·방패·물약·마나를 터뜨리고, 예고된 적의 공격을 막아 스테이지 10 보스까지. 로그인도 서버도 없이 폰 한 손으로.&quot;,
+        &quot;presets&quot;: [
+          &quot;검&quot;,
+          &quot;방패&quot;,
+          &quot;물약&quot;,
+          &quot;마나&quot;,
+          &quot;동전&quot;
+        ],
+        &quot;output_format&quot;: [
+          &quot;시작 화면&quot;,
+          &quot;전투&quot;,
+          &quot;스테이지 클리어&quot;,
+          &quot;결과&quot;
+        ],
+        &quot;storage_key&quot;: &quot;monomint.dungeon.v1&quot;,
+        &quot;ga_events&quot;: [
+          &quot;app_start&quot;,
+          &quot;stage_start&quot;,
+          &quot;stage_clear&quot;,
+          &quot;run_end&quot;,
+          &quot;skill_cast&quot;,
+          &quot;share_result&quot;
+        ],
+        &quot;guide_rule&quot;: &quot;guide.html 2,500+ characters, 8 FAQ items with FAQPage JSON-LD matching the visible FAQ&quot;,
+        &quot;spec_source&quot;: &quot;docs/puzzle-dungeon-roadmap.md (repo) — 이 문서가 규칙·수치의 기준&quot;,
+        &quot;branch&quot;: &quot;feature/07-mint-dungeon&quot;,
+        &quot;one_line_brief&quot;: &quot;https://monomint-lab.github.io/muse-bridge.html 의 &#x27;쪼꼬 개발 투입 규칙&#x27;과 &#x27;개발 미션 3호&#x27;를 읽고, Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/07-mint-dungeon으로 apps/07-mint-dungeon/ 4파일(index.html·style.css·game.js·guide.html)만 만들어 PR로 올려줘. Phase 1 범위만 — 스테이지 1~10, 심볼 5종, 스킬 3종. GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마. 규칙 수치는 저장소 docs/puzzle-dungeon-roadmap.md를 기준으로 해.&quot;
       }
     ]
   },

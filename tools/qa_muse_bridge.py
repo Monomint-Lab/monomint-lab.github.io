@@ -52,7 +52,7 @@ EXPECT_URLS = (
     "/Monomint.ClipBrief/",
 )
 
-EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research", "p-head", "p-dev-1line", "p-dev-2line")
+EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research", "p-head", "p-dev-1line", "p-dev-2line", "p-dev-3line")
 
 MARKERS = (
     ('<meta name="robots" content="noindex, follow">', "noindex, follow meta"),
@@ -65,6 +65,8 @@ MARKERS = (
     ("쪼꼬 개발 투입 규칙", "development rules heading"),
     ("mission-05-prompt-builder", "development mission 1"),
     ("mission-06-exam-maker", "development mission 2"),
+    ("mission-07-mint-dungeon", "development mission 3"),
+    ("중장기 게임 프로젝트의 <b>Phase 1</b>", "mission 3 phase scoping note"),
     ("G-SLP33NQ8TS", "GA4 id on the page"),
     ("ca-pub-4329093663684341", "AdSense publisher id on the page"),
 )
@@ -217,6 +219,15 @@ def run(live=False):
             elif by_app["06-exam-maker"].get("status") != "planned":
                 failures.append("fact sheet 06-exam-maker status is %r, expected planned until merge"
                                 % by_app["06-exam-maker"].get("status"))
+            if "07-mint-dungeon" not in by_app:
+                failures.append("fact sheet has no 07-mint-dungeon mission")
+            else:
+                m3 = by_app["07-mint-dungeon"]
+                if m3.get("status") != "planned":
+                    failures.append("fact sheet 07-mint-dungeon status is %r, expected planned"
+                                    % m3.get("status"))
+                if m3.get("storage_key") != "monomint.dungeon.v1":
+                    failures.append("fact sheet 07-mint-dungeon storage_key is %r" % m3.get("storage_key"))
             if dev.get("one_line_brief_for") != "06-exam-maker":
                 failures.append("fact sheet one_line_brief_for is %r, expected 06-exam-maker"
                                 % dev.get("one_line_brief_for"))
