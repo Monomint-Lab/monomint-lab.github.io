@@ -268,8 +268,12 @@
   @media (max-width:600px){
     .nav a.opt{display:none}
   }
+  /* 320px: the wordmark + KR/EN switch alone fill the bar, so the in-page
+     links step aside (the page is short and both cards sit right under the hero). */
   @media (max-width:430px){
-    .nav a{padding:0 7px;font-size:12.5px}
+    .top-in{gap:8px}
+    .nav a{display:none}
+    .brand-txt b{font-size:15.5px}
     .hero{padding-top:36px}
     .brand-txt i{display:none}
   }
