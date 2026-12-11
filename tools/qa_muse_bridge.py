@@ -52,7 +52,7 @@ EXPECT_URLS = (
     "/Monomint.ClipBrief/",
 )
 
-EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research", "p-head", "p-dev-1line")
+EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research", "p-head", "p-dev-1line", "p-dev-2line")
 
 MARKERS = (
     ('<meta name="robots" content="noindex, follow">', "noindex, follow meta"),
@@ -64,6 +64,7 @@ MARKERS = (
     ('id="dev"', "development intake section"),
     ("쪼꼬 개발 투입 규칙", "development rules heading"),
     ("mission-05-prompt-builder", "development mission 1"),
+    ("mission-06-exam-maker", "development mission 2"),
     ("G-SLP33NQ8TS", "GA4 id on the page"),
     ("ca-pub-4329093663684341", "AdSense publisher id on the page"),
 )
@@ -210,6 +211,15 @@ def run(live=False):
             detail["sheet_missions"] = [m.get("app") for m in missions]
             if not missions or missions[0].get("app") != "05-prompt-builder":
                 failures.append("fact sheet has no 05-prompt-builder mission")
+            by_app = {m.get("app"): m for m in missions}
+            if "06-exam-maker" not in by_app:
+                failures.append("fact sheet has no 06-exam-maker mission")
+            elif by_app["06-exam-maker"].get("status") != "planned":
+                failures.append("fact sheet 06-exam-maker status is %r, expected planned until merge"
+                                % by_app["06-exam-maker"].get("status"))
+            if dev.get("one_line_brief_for") != "06-exam-maker":
+                failures.append("fact sheet one_line_brief_for is %r, expected 06-exam-maker"
+                                % dev.get("one_line_brief_for"))
             head = (dev.get("required_head") or {})
             for key, needle in (("ga4", "G-SLP33NQ8TS"), ("adsense_meta", "ca-pub-4329093663684341")):
                 if needle not in str(head.get(key, "")):

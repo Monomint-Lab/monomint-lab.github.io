@@ -190,9 +190,13 @@ DEV_RULES = [
 # One mission = one app. The fields are the spec's own words, shortened.
 MISSIONS = [
     {
+        "id": "mission-05-prompt-builder",
+        "prompt": "p-dev-1line",
+        "app": "05-prompt-builder",
         "no": "Mission 1호",
         "kind": "개발 · 새 앱",
         "status": "live",   # merged and deployed 2026-12-11 (PR #4), QA PASS
+        "status_line": "검증을 통과해 2026-12-11에 머지·배포되었습니다. 위 주소에서 바로 열리고, 포털 카드·<code>sitemap.xml</code>에도 등록되었습니다.",
         "name": "05-prompt-builder — AI 프롬프트 조립기",
         "hook": "역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다. 로그인도 서버도 없이 30초.",
         "path": "apps/05-prompt-builder/",
@@ -203,14 +207,53 @@ MISSIONS = [
         "guide": "<code>guide.html</code> — 사용법, 프리셋 6종 실사용 예시, FAQ. 본문 <b>2,500자 이상</b>, <b>FAQPage JSON-LD</b> 포함(기존 앱 가이드와 같은 형식).",
         "done": "390·320·1280에서 콘솔 에러 0 · 가로 스크롤 0 · 탭 44px, 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>·버전 pill 동기화, head 필수 태그 2종 확인, 개인정보 경고 문구(\"회사 기밀·개인정보는 붙여넣지 마세요\") 노출.",
         "ban": "새 이미지 파일, 외부 폰트·프레임워크, 서버·로그인·결제, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·인증 파일 수정, <code>main</code> 직접 덮어쓰기.",
+        "oneline": (
+            "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 1호'를 읽고, "
+            "Monomint-Lab/Monomint.Web-Arcade에 새 브랜치로 apps/05-prompt-builder/(index.html + guide.html)를 만들어 PR로 올려줘. "
+            "GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마."
+        ),
+        "presets_list": ["주간보고", "회의록", "업무 메일", "블로그·SNS", "문서 요약", "면접·자기소개"],
+        "output_format": ["역할", "맥락", "할 일", "출력 형식", "지킬 것"],
+        "storage_key": "monomint.promptbuilder.v1",
+        "ga_events": ["app_start", "preset_select", "copy_prompt", "daily_open"],
+        "guide_rule": "guide.html 2,500+ characters with FAQPage JSON-LD",
+        "spec_source": "scheduled-actions/🧭-주간-웹니즈-신규앱-제작/specs/2026-12-12-05-prompt-builder.md",
+        "branch": "feature/05-prompt-builder",
+    },
+    {
+        "id": "mission-06-exam-maker",
+        "prompt": "p-dev-2line",
+        "app": "06-exam-maker",
+        "no": "Mission 2호",
+        "kind": "개발 · 새 앱",
+        "status": "planned",   # spec fixed 2026-12-11, build run 2026-12-12 04:01
+        "status_line": "아직 404입니다 — 2026-12-12 04:01 제작 예정입니다. 검증을 통과해 머지되면 이 주소에 뜨고, 포털·<code>sitemap.xml</code>에도 함께 등록됩니다.",
+        "name": "06-exam-maker — 빈칸·객관식 시험지 생성기",
+        "hook": "개념 정리나 단어장을 붙여넣으면 10초 만에 빈칸 뚫기·4지선다·OX 시험지가 됩니다. 풀고 바로 채점, 오답만 다시, A4 인쇄·PDF까지. 로그인도 서버도 없습니다.",
+        "path": "apps/06-exam-maker/",
+        "target": "① 중·고등 내신·단원 정리를 하는 학생과 학부모 ② 자격증·공무원·한국사능력검정 준비생 ③ 사내 교육·매뉴얼 숙지 확인을 시켜야 하는 팀 리더·교육 담당자 ④ 영어·한자·전문용어를 매일 조금씩 외우는 성인 학습자.",
+        "modes": "프리셋 5종 — 한국사·수능 개념(빈칸) · 영어 단어·숙어(4지선다) · IT·자격증 OX · 회의·매뉴얼 점검(OX) · 중·고등 단원 정리(빈칸). 생성 모드 3종 — 빈칸 채우기 / 4지선다 / OX. 문제 수 10·20·전체, 순서 섞기, 빈칸 초성 힌트, 정답지 포함.",
+        "screen": "상단 바 → H1 → ① 자료 textarea(+예시 자료 넣기) → ② 프리셋 칩 5종 → ③ 모드·문항 수·섞기·힌트·정답지 설정 → 시험지 만들기 → A4 미리보기 → 풀기·즉시 채점(오답만 보기·틀린 것만 다시) → 인쇄/PDF → 링크 복사 → 최근 시험지 3개 → 함께 쓰는 도구 2개 + 가이드 → 푸터.",
+        "rules": "입력은 줄 단위, 구분자 <code>-</code>·<code>:</code>·<code>|</code>(앞=용어, 뒤=설명), <code>**단어**</code>로 정답 고정. 같은 자료·설정이면 같은 시험지가 나오도록 FNV-1a 해시 → mulberry32 시드. 항목 4개 미만이면 4지선다 대신 OX 안내, OX는 항목 2개부터. 저장 키 <code>monomint.exammaker.v1</code>, 공유는 <code>#e=</code>에만(3,000자 초과 시 자료 복사 안내). GA 이벤트 <code>app_start</code> · <code>exam_generate</code> · <code>exam_grade</code> · <code>exam_print</code> · <code>link_copy</code>.",
+        "guide": "<code>guide.html</code> — 시험지 생성기 소개, 빈칸·4지선다·OX 만드는 법, A4 인쇄·PDF, 오답 노트, FAQ 8문항. 본문 <b>2,500자 이상</b>, <b>FAQPage JSON-LD</b> 포함(화면 FAQ와 100% 일치).",
+        "done": "390·320·1280에서 콘솔 에러 0 · 가로 스크롤 0 · 탭 44px · 대비 4.5:1. 프리셋 5종 생성, 시드 재현(같은 자료 → 같은 시험지), 채점·오답 필터·틀린 것만 다시, <code>#e=</code> 복원, 새로고침 저장, A4 인쇄·정답지 별도 장, head 필수 태그 2종 확인. PR은 <code>apps/06-exam-maker/index.html</code> + <code>guide.html</code> <b>2파일만</b> — 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>는 머지 후 꼬망이 처리.",
+        "ban": "새 이미지 파일, 외부 폰트·프레임워크, 서버·로그인·결제·외부 API, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·인증 파일·<code>sitemap.xml</code> 수정, <code>main</code> 직접 덮어쓰기, 기출문제·교재 원문 데이터.",
+        "oneline": (
+            "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 2호'를 읽고, "
+            "Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/06-exam-maker로 apps/06-exam-maker/(index.html + guide.html) 2파일만 만들어 PR로 올려줘. "
+            "GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마."
+        ),
+        "presets_list": ["한국사·수능 개념", "영어 단어·숙어", "IT·자격증 OX", "회의·매뉴얼 점검", "중·고등 단원 정리"],
+        "output_format": ["빈칸 채우기", "4지선다", "OX"],
+        "storage_key": "monomint.exammaker.v1",
+        "ga_events": ["app_start", "exam_generate", "exam_grade", "exam_print", "link_copy"],
+        "guide_rule": "guide.html 2,500+ characters, FAQ 8 items with FAQPage JSON-LD matching the visible FAQ",
+        "spec_source": "scheduled-actions/🧭-주간-웹니즈-신규앱-제작/specs/2026-12-12-06-exam-maker.md",
+        "branch": "feature/06-exam-maker",
     },
 ]
 
-DEV_ONELINE = (
-    "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 1호'를 읽고, "
-    "Monomint-Lab/Monomint.Web-Arcade에 새 브랜치로 apps/05-prompt-builder/(index.html + guide.html)를 만들어 PR로 올려줘. "
-    "GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마."
-)
+DEV_ONELINE = MISSIONS[-1]["oneline"]
 
 VOICE = [
     "짧고 담백한 한국어. 한 문장에 하나만.",
@@ -273,15 +316,10 @@ def dev_rules_html():
 
 def mission_card(m):
     live = m.get("status") == "live"
-    kind = esc(m["kind"]) + (" · LIVE" if live else "")
-    status_line = (
-        "검증을 통과해 2026-12-11에 머지·배포되었습니다. 위 주소에서 바로 열리고, "
-        "포털 카드·<code>sitemap.xml</code>에도 등록되었습니다."
-        if live else
-        "아직 404입니다 — 미션 1호가 검증을 통과해 머지되면 이 주소에 뜨고, 포털·<code>sitemap.xml</code>에도 함께 등록됩니다."
-    )
+    kind = esc(m["kind"]) + (" · LIVE" if live else " · 제작 예정")
+    url_id = "url-" + m["id"]
     return f"""
-      <article class="camp" id="mission-05-prompt-builder">
+      <article class="camp" id="{esc(m['id'])}">
         <div class="camp-top">
           <span class="no">{esc(m['no'])}</span>
           <span class="kind">{kind}</span>
@@ -290,10 +328,10 @@ def mission_card(m):
         <p class="hook">{esc(m['hook'])}</p>
 
         <div class="url-row">
-          <code id="url-mission-1">{esc(SITE_LIVE + m['path'])}</code>
-          <button class="copy" type="button" data-copy="url-mission-1" aria-label="미션 1호 주소 복사">주소 복사</button>
+          <code id="{url_id}">{esc(SITE_LIVE + m['path'])}</code>
+          <button class="copy" type="button" data-copy="{url_id}" aria-label="{esc(m['no'])} 주소 복사">주소 복사</button>
         </div>
-        <p class="sub" style="margin:0">{status_line}</p>
+        <p class="sub" style="margin:0">{m['status_line']}</p>
 
         <dl class="fields">
           <div><dt>타깃</dt><dd>{esc(m['target'])}</dd></div>
@@ -305,6 +343,17 @@ def mission_card(m):
           <div><dt>금지</dt><dd>{m['ban']}</dd></div>
         </dl>
       </article>"""
+
+
+def oneline_block(m):
+    return f"""
+    <div class="prompt" style="margin:0 0 18px">
+      <div class="prompt-head">
+        <div><b>{esc(m['no'])} 1줄 개발 지시문</b><span>{esc(m['app'])} — 사용자가 쪼꼬에게 그대로 보내는 문장</span></div>
+        <button class="copy" type="button" data-copy="{esc(m['prompt'])}" aria-label="{esc(m['no'])} 1줄 개발 지시문 복사">복사</button>
+      </div>
+      <pre id="{esc(m['prompt'])}">{esc(m['oneline'])}</pre>
+    </div>"""
 
 
 def campaign_card(c):
@@ -376,21 +425,25 @@ def fact_sheet():
             "never_touch": ["existing app pages", "ads.txt", "privacy.html / terms.html", "google*.html / naver*.html verification files", "robots.txt / sitemap.xml"],
             "never_add": ["new image files (CSS/SVG only)", "external fonts, frameworks", "server, login, payment"],
             "one_line_brief": DEV_ONELINE,
+            "one_line_brief_for": MISSIONS[-1]["app"],
             "missions": [
                 {
-                    "id": "mission-05-prompt-builder",
+                    "id": m["id"],
                     "no": m["no"],
-                    "app": "05-prompt-builder",
+                    "app": m["app"],
                     "status": m.get("status", "planned"),
                     "name": m["name"],
                     "path": SITE_LIVE + m["path"],
                     "guide": SITE_LIVE + m["path"] + "guide.html",
                     "hook": m["hook"],
-                    "presets": ["주간보고", "회의록", "업무 메일", "블로그·SNS", "문서 요약", "면접·자기소개"],
-                    "output_format": ["역할", "맥락", "할 일", "출력 형식", "지킬 것"],
-                    "storage_key": "monomint.promptbuilder.v1",
-                    "guide_rule": "guide.html 2,500+ characters with FAQPage JSON-LD",
-                    "spec_source": "scheduled-actions/🧭-주간-웹니즈-신규앱-제작/specs/2026-12-12-05-prompt-builder.md",
+                    "presets": m.get("presets_list", []),
+                    "output_format": m.get("output_format", []),
+                    "storage_key": m.get("storage_key"),
+                    "ga_events": m.get("ga_events", []),
+                    "guide_rule": m.get("guide_rule"),
+                    "spec_source": m.get("spec_source"),
+                    "branch": m.get("branch"),
+                    "one_line_brief": m["oneline"],
                 }
                 for m in MISSIONS
             ],
@@ -480,6 +533,7 @@ def build():
     campaigns = "".join(campaign_card(c) for c in CAMPAIGNS)
     dev_rules = dev_rules_html()
     missions = "".join(mission_card(m) for m in MISSIONS)
+    onelines = "".join(oneline_block(m) for m in MISSIONS)
     head_tags = esc(HEAD_TAGS)
     one_line = esc(DEV_ONELINE)
     principles = "".join(
@@ -498,6 +552,7 @@ def build():
            .replace("<!--CAMPAIGNS-->", campaigns)
            .replace("<!--DEV_RULES-->", dev_rules)
            .replace("<!--DEV_MISSIONS-->", missions)
+           .replace("<!--DEV_ONELINES-->", onelines)
            .replace("<!--HEAD_SNIPPET-->", head_tags)
            .replace("<!--DEV_ONELINE-->", one_line)
            .replace("<!--PRINCIPLES-->", principles)
