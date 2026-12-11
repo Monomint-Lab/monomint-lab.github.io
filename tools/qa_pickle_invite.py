@@ -282,7 +282,8 @@ def run(live=False):
                 if struct["images"]:
                     failures.append("%dpx: page renders %d img/video elements" % (w, struct["images"]))
                 for ext in struct["externals"]:
-                    if ext and "googletagmanager.com" not in ext:
+                    # GTM(GA4)와 AdSense 태그는 사이트가 의도적으로 넣은 것이라 경고하지 않는다.
+                    if ext and "googletagmanager.com" not in ext and "pagead2.googlesyndication.com" not in ext:
                         warnings.append("%dpx: external asset %s" % (w, ext))
                 for l in links:
                     if l["href"] != INVITE:
