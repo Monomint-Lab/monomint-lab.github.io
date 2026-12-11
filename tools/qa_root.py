@@ -11,6 +11,11 @@ link answering 200, no console errors, no horizontal scroll at 390/320/1280,
 ownership metas, the Google verification file, GA4, canonical, sitemap,
 robots).
 
+It also holds both languages down: ?lang=en at the same three widths must render
+English with the KR/EN switch at 44px and no horizontal scroll, ?lang=ko and a
+ko-KR browser must stay Korean word for word, and the switch must survive a
+reload through localStorage('monomint.lang').
+
 Exit codes: 0 = pass, 1 = a P0 violation (blocking), 2 = the observation itself
 failed. Needs only Python 3 and Playwright (sync API, Chromium).
 """
@@ -39,6 +44,8 @@ LIB_DIRS = (
 
 VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)
+MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+             "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 
 # Cards the hub must publish, in order. 5 arcade tools + 3 standalone services.
 EXPECT_CARDS = (
@@ -61,6 +68,8 @@ MARKERS = (
     ('rel="canonical" href="https://monomint-lab.github.io/"', "canonical"),
     ('"@type": "ItemList"', "ItemList JSON-LD"),
     ("by Carpe.diem", "by Carpe.diem credit"),
+    ('data-setlang="en"', "EN half of the language switch"),
+    ("monomint.lang", "language storage key"),
 )
 
 STATIC_FILES = ("index.html", "favicon.svg", "sitemap.xml", "robots.txt",
@@ -76,6 +85,23 @@ JS_CARDS = r"""
 
 JS_SCROLL = r"""
 () => [document.documentElement.scrollWidth, window.innerWidth]
+"""
+
+# What both language modes are checked against.
+JS_LANGSTATE = r"""
+() => ({
+  lang: document.documentElement.lang,
+  h1: (document.querySelector('h1') || {}).innerText || '',
+  faq: ((document.querySelector('.faq summary') || {}).textContent || '').trim(),
+  nav: Array.from(document.querySelectorAll('.nav a')).map(a => a.textContent.trim()),
+  badges: Array.from(document.querySelectorAll('.only')).map(e => e.textContent.trim()),
+  toggle: Array.from(document.querySelectorAll('[data-setlang]')).map(b => ({
+    k: b.getAttribute('data-setlang'), pressed: b.getAttribute('aria-pressed'),
+    h: Math.round(b.getBoundingClientRect().height), w: Math.round(b.getBoundingClientRect().width)
+  })),
+  stored: (function(){ try { return localStorage.getItem('monomint.lang'); } catch (e) { return null; } })(),
+  urllang: (/[?&]lang=(en|ko)/.exec(location.search) || [])[1] || ''
+})
 """
 
 JS_TAPS = r"""
@@ -152,6 +178,7 @@ def run(live=False):
     failures, warnings, detail = [], [], {"http": [], "cards": [], "views": {}, "markers": []}
     srv = None
     base = LIVE_BASE if live else None
+    hangul = re.compile(r"[\uac00-\ud7a3]")
 
     # 0. Markers + card markup, read from the file itself (also true live via HTTP below).
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
@@ -202,10 +229,10 @@ def run(live=False):
         try:
             browser = pw.chromium.launch(args=["--no-sandbox"])
             for w, h in VIEWPORTS:
-                ctx = browser.new_context(viewport={"width": w, "height": h},
-                                          user_agent=None if w > 400 else
-                                          "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
-                                          "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+                # ko-KR: the Korean page is the one this pass has always checked.
+                # (A headless browser defaults to en-US, which now means English.)
+                ctx = browser.new_context(viewport={"width": w, "height": h}, locale="ko-KR",
+                                          user_agent=None if w > 400 else MOBILE_UA)
                 page = ctx.new_page()
                 errors, failed = [], []
                 page.on("console", lambda m: errors.append(short_err(m.text)) if m.type == "error" else None)
@@ -244,6 +271,90 @@ def run(live=False):
                 if failed:
                     warnings.append("%dpx failed requests: %s" % (w, " | ".join(failed[:3])))
                 ctx.close()
+
+            # 3. English mode — ?lang=en has to hold at every width: English copy,
+            #    the KR/EN switch at 44px, no console errors, no horizontal scroll.
+            for w, h in VIEWPORTS:
+                ctx = browser.new_context(viewport={"width": w, "height": h}, locale="ko-KR",
+                                          user_agent=None if w > 400 else MOBILE_UA)
+                page = ctx.new_page()
+                errors = []
+                page.on("console", lambda m: errors.append(short_err(m.text)) if m.type == "error" else None)
+                page.on("pageerror", lambda e: errors.append(short_err(str(e))))
+                page.goto(base + "?lang=en", wait_until="load", timeout=45000)
+                page.wait_for_timeout(700)
+
+                st = page.evaluate(JS_LANGSTATE)
+                n_cards = len(page.evaluate(JS_CARDS))
+                sw, iw = page.evaluate(JS_SCROLL)
+                detail["views"]["%den" % w] = {"lang": st["lang"], "console_errors": errors,
+                                               "scroll": [sw, iw], "h1": st["h1"][:70],
+                                               "cards": n_cards}
+                if n_cards != len(EXPECT_CARDS):
+                    failures.append("%dpx EN shows %d cards, expected %d" % (w, n_cards, len(EXPECT_CARDS)))
+                if st["lang"] != "en":
+                    failures.append("?lang=en at %dpx rendered lang=%r" % (w, st["lang"]))
+                if "toolbox" not in st["h1"].lower() or hangul.search(st["h1"]):
+                    failures.append("?lang=en at %dpx h1 is not English: %r" % (w, st["h1"][:70]))
+                for b in st["toggle"]:
+                    if b["h"] < 44 or b["w"] < 44:
+                        failures.append("%dpx: %s switch is %dx%d, expected 44x44"
+                                        % (w, b["k"].upper(), b["w"], b["h"]))
+                pressed = dict((b["k"], b["pressed"]) for b in st["toggle"])
+                if pressed.get("en") != "true" or pressed.get("ko") != "false":
+                    failures.append("%dpx: switch state in English mode is %r" % (w, pressed))
+                if sw > iw + 1:
+                    failures.append("%dpx EN: horizontal scroll %d > %d" % (w, sw, iw))
+                if errors:
+                    failures.append("%dpx EN console errors: %s" % (w, " | ".join(errors[:3])))
+                if w == 1280:
+                    detail["lang"] = {"faq": st["faq"], "nav": st["nav"], "badges": st["badges"]}
+                    if st["faq"] != "Is it really free?":
+                        failures.append("English FAQ heading is %r" % st["faq"])
+                    if st["nav"][:1] != ["Tools"]:
+                        failures.append("English nav is %r" % st["nav"])
+                    if "KR only" not in st["badges"] or len(st["badges"]) != 2:
+                        failures.append("Korean-only badges in English mode: %r" % st["badges"])
+                ctx.close()
+
+            # 3b. The switch itself — EN then KR, then a reload must keep Korean
+            #     through localStorage.
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR",
+                                      user_agent=MOBILE_UA)
+            page = ctx.new_page()
+            errors = []
+            page.on("console", lambda m: errors.append(short_err(m.text)) if m.type == "error" else None)
+            page.on("pageerror", lambda e: errors.append(short_err(str(e))))
+            page.goto(base, wait_until="load", timeout=45000)
+            page.wait_for_timeout(500)
+            start = page.evaluate(JS_LANGSTATE)
+            page.click('[data-setlang="en"]')
+            page.wait_for_timeout(350)
+            en = page.evaluate(JS_LANGSTATE)
+            page.click('[data-setlang="ko"]')
+            page.wait_for_timeout(350)
+            ko = page.evaluate(JS_LANGSTATE)
+            page.goto(base, wait_until="load", timeout=45000)
+            page.wait_for_timeout(400)
+            after = page.evaluate(JS_LANGSTATE)
+            detail["switch"] = {"browser": start["lang"], "after_en": en["lang"], "after_ko": ko["lang"],
+                                "stored": ko["stored"], "after_reload": after["lang"],
+                                "url_after_ko": ko["urllang"]}
+            if start["lang"] != "ko":
+                warnings.append("a ko-KR browser opened in %r, expected Korean" % start["lang"])
+            if en["lang"] != "en" or "toolbox" not in en["h1"].lower():
+                failures.append("EN button did not switch the page: %r" % en["h1"][:40])
+            if ko["lang"] != "ko" or not hangul.search(ko["h1"]):
+                failures.append("KR button did not restore Korean: %r" % ko["h1"][:40])
+            if ko["stored"] != "ko":
+                failures.append("localStorage monomint.lang is %r after KR" % ko["stored"])
+            if after["lang"] != "ko":
+                failures.append("reload after KR came back as %r (stored choice ignored)" % after["lang"])
+            if ko["urllang"] != "ko":
+                failures.append("URL after the KR switch carries lang=%r" % ko["urllang"])
+            if errors:
+                failures.append("switch console errors: %s" % " | ".join(errors[:3]))
+            ctx.close()
             browser.close()
         finally:
             pw.stop()
@@ -276,8 +387,8 @@ def main():
         print("MonoMint root hub QA (%s) — %.1fs" % (mode, detail["seconds"]))
         print("  cards: %d / %d expected" % (len(detail["cards"]), len(EXPECT_CARDS)))
         for w, v in detail["views"].items():
-            print("  %4dpx  cards=%d  console_errors=%d  scroll=%s"
-                  % (int(w), v["cards"], len(v["console_errors"]), v.get("scroll")))
+            print("  %4s  cards=%s  console_errors=%d  scroll=%s"
+                  % (w, v.get("cards", "-"), len(v["console_errors"]), v.get("scroll")))
         print("  http checked: %d" % len(detail["http"]))
         for f in failures:
             print("  P0  %s" % f)

@@ -63,6 +63,7 @@ MARKERS = (
     ("금지 표현", "banned-expression section"),
     ('id="dev"', "development intake section"),
     ("쪼꼬 개발 투입 규칙", "development rules heading"),
+    ("KO/EN 자동 전환", "new-app language rule"),
     ("mission-05-prompt-builder", "development mission 1"),
     ("mission-06-exam-maker", "development mission 2"),
     ("mission-07-mint-dungeon", "development mission 3"),

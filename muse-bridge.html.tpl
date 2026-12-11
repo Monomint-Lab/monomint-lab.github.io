@@ -227,7 +227,7 @@
       이 페이지는 메타 뮤즈가 MonoMint 홍보와 개발을 바로 시작할 수 있도록 만든 공개 브리프입니다.
       일곱 개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 사용자가 그대로
       복사해 붙일 수 있는 프롬프트 네 가지가 한 화면에 있습니다. 이번 주에 미는 캠페인(피클 초대),
-      개발에 들어갈 때 지킬 네 줄과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)·3호(<code>07-mint-dungeon</code> · 중장기 프로젝트 Phase 1)도 같은 페이지에 정리했습니다.
+      개발에 들어갈 때 지킬 다섯 줄과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)·3호(<code>07-mint-dungeon</code> · 중장기 프로젝트 Phase 1)도 같은 페이지에 정리했습니다.
     </p>
     <p class="meta">기준일 <!--UPDATED--> · 운영 by Carpe.diem · 이 페이지의 사실이 바뀌면 포스트보다 먼저 이 페이지가 바뀝니다.</p>
 
@@ -287,7 +287,7 @@
 
   <section class="block shell" id="dev" aria-labelledby="dev-h">
     <h2 id="dev-h">쪼꼬 개발 투입 규칙</h2>
-    <p class="sub">홍보만이 아니라 개발도 맡습니다. 단, <b>배포는 아직 꼬망 몫</b>입니다. 아래 네 줄을 지키면 합쳐도 안전합니다.</p>
+    <p class="sub">홍보만이 아니라 개발도 맡습니다. 단, <b>배포는 아직 꼬망 몫</b>입니다. 아래 다섯 줄을 지키면 합쳐도 안전합니다.</p>
 
     <ul class="rules"><!--DEV_RULES--></ul>
 

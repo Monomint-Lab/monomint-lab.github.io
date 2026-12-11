@@ -175,6 +175,12 @@ DEV_RULES = [
     ("필수 head 태그",
      "모든 새 페이지에 GA4(<code>G-SLP33NQ8TS</code>)와 애드센스 메타·스크립트(<code>ca-pub-4329093663684341</code>)를 넣습니다. "
      "이 두 개가 빠지면 통계와 광고가 그 페이지에서 끊기므로 <b>누락은 반려 사유</b>입니다. 아래 블록을 그대로 붙이면 됩니다."),
+    ("글로벌 언어",
+     "새 앱(<code>07-mint-dungeon</code> 등)은 <b>처음부터 KO/EN 자동 전환과 <code>KR/EN</code> 토글</b>을 넣습니다. "
+     "규칙은 루트 허브(<code>https://monomint-lab.github.io/</code>)와 같습니다 — URL <code>?lang=en|ko</code> &gt; "
+     "<code>localStorage('monomint.lang')</code> &gt; <code>navigator.language</code>(ko가 아니면 en), 한국어 원문은 마크업에 그대로 두고 "
+     "영어는 <code>data-en</code>·<code>data-en-html</code>·<code>data-en-aria</code> 속성으로 붙이며, 토글 버튼은 44px입니다. "
+     "영어 문구는 직역이 아니라 같은 뜻의 자연스러운 영어로 쓰고, 한국 전용 도구는 <code>KR only</code>로 표시합니다."),
     ("작업 제출 방식",
      "<code>main</code>을 직접 덮어쓰지 않습니다. <b>새 브랜치로 PR</b>을 열거나, 로컬에서 끝냈으면 "
      "노션 <code>뮤즈 작업 기록</code>에 완료 보고(바꾼 파일·확인한 화면·남은 것)를 남깁니다. "
@@ -462,6 +468,12 @@ def fact_sheet():
             "one_line_brief": DEV_ONELINE,
             "one_line_brief_for": NEXT_MISSION["app"],
             "one_line_brief_note": "06-exam-maker is next (build 2026-12-12 04:01). 07-mint-dungeon Phase 1 is mission 3 and starts after 06 merges; its own 1-line brief is `p-dev-3line`.",
+            "language": {
+                "rule": "every new app ships KO/EN from the start: ?lang=en|ko > localStorage('monomint.lang') > navigator.language (anything but ko renders English), Korean stays as written in the markup, English in data-en / data-en-html / data-en-aria, 44px KR/EN toggle in the header",
+                "reference": "https://monomint-lab.github.io/?lang=en",
+                "qa": "qa_root.py on the hub checks both languages at 390/320/1280 and the switch's localStorage persistence",
+                "korean_only_tools": ["02-salary-2027", "Monomint.ReviewReply"],
+            },
             "missions": [
                 {
                     "id": m["id"],

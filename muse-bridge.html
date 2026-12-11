@@ -227,7 +227,7 @@
       이 페이지는 메타 뮤즈가 MonoMint 홍보와 개발을 바로 시작할 수 있도록 만든 공개 브리프입니다.
       일곱 개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 사용자가 그대로
       복사해 붙일 수 있는 프롬프트 네 가지가 한 화면에 있습니다. 이번 주에 미는 캠페인(피클 초대),
-      개발에 들어갈 때 지킬 네 줄과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)·3호(<code>07-mint-dungeon</code> · 중장기 프로젝트 Phase 1)도 같은 페이지에 정리했습니다.
+      개발에 들어갈 때 지킬 다섯 줄과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)·3호(<code>07-mint-dungeon</code> · 중장기 프로젝트 Phase 1)도 같은 페이지에 정리했습니다.
     </p>
     <p class="meta">기준일 2026-12-11 · 운영 by Carpe.diem · 이 페이지의 사실이 바뀌면 포스트보다 먼저 이 페이지가 바뀝니다.</p>
 
@@ -451,9 +451,9 @@
 
   <section class="block shell" id="dev" aria-labelledby="dev-h">
     <h2 id="dev-h">쪼꼬 개발 투입 규칙</h2>
-    <p class="sub">홍보만이 아니라 개발도 맡습니다. 단, <b>배포는 아직 꼬망 몫</b>입니다. 아래 네 줄을 지키면 합쳐도 안전합니다.</p>
+    <p class="sub">홍보만이 아니라 개발도 맡습니다. 단, <b>배포는 아직 꼬망 몫</b>입니다. 아래 다섯 줄을 지키면 합쳐도 안전합니다.</p>
 
-    <ul class="rules"><li><b>저장소·디자인</b><span><code>Monomint-Lab/Monomint.Web-Arcade</code> (라이브 <code>https://monomint-lab.github.io/Monomint.Web-Arcade/</code>). 새 앱은 <code>apps/&lt;번호-슬러그&gt;/index.html</code> + <code>guide.html</code> 두 장(게임은 <code>style.css</code>·<code>game.js</code>를 더해 네 장까지). 그 밖의 파일은 만들지 않습니다. 디자인은 <code>assets/brand.css</code>와 <code>DESIGN.md</code>가 기준이고, 둘이 다르면 코드가 이깁니다. 토큰은 <code>--mm-*</code>만 쓰고 두 번째 포인트색·외부 폰트·프레임워크는 넣지 않습니다.</span></li><li><b>필수 head 태그</b><span>모든 새 페이지에 GA4(<code>G-SLP33NQ8TS</code>)와 애드센스 메타·스크립트(<code>ca-pub-4329093663684341</code>)를 넣습니다. 이 두 개가 빠지면 통계와 광고가 그 페이지에서 끊기므로 <b>누락은 반려 사유</b>입니다. 아래 블록을 그대로 붙이면 됩니다.</span></li><li><b>작업 제출 방식</b><span><code>main</code>을 직접 덮어쓰지 않습니다. <b>새 브랜치로 PR</b>을 열거나, 로컬에서 끝냈으면 노션 <code>뮤즈 작업 기록</code>에 완료 보고(바꾼 파일·확인한 화면·남은 것)를 남깁니다. 그리고 <b>꼬망/수박이가 <code>python3 tools/qa.py --live</code>로 검증한 뒤</b> 머지·배포합니다. 쪼꼬가 직접 배포하지 않습니다.</span></li><li><b>손대면 안 되는 것</b><span>기존 앱 페이지, <code>ads.txt</code>, <code>privacy.html</code>·<code>terms.html</code>, 구글·네이버 인증 파일(<code>googled*.html</code>, <code>naver*.html</code>), <code>robots.txt</code>·<code>sitemap.xml</code>의 삭제·변경 금지. 새 이미지 파일 생성 금지 — 화면 요소는 CSS·SVG로만 그리고, 있는 <code>assets/</code> 아이콘 재사용은 됩니다. 서버·로그인·결제·외부 API도 넣지 않습니다.</span></li></ul>
+    <ul class="rules"><li><b>저장소·디자인</b><span><code>Monomint-Lab/Monomint.Web-Arcade</code> (라이브 <code>https://monomint-lab.github.io/Monomint.Web-Arcade/</code>). 새 앱은 <code>apps/&lt;번호-슬러그&gt;/index.html</code> + <code>guide.html</code> 두 장(게임은 <code>style.css</code>·<code>game.js</code>를 더해 네 장까지). 그 밖의 파일은 만들지 않습니다. 디자인은 <code>assets/brand.css</code>와 <code>DESIGN.md</code>가 기준이고, 둘이 다르면 코드가 이깁니다. 토큰은 <code>--mm-*</code>만 쓰고 두 번째 포인트색·외부 폰트·프레임워크는 넣지 않습니다.</span></li><li><b>필수 head 태그</b><span>모든 새 페이지에 GA4(<code>G-SLP33NQ8TS</code>)와 애드센스 메타·스크립트(<code>ca-pub-4329093663684341</code>)를 넣습니다. 이 두 개가 빠지면 통계와 광고가 그 페이지에서 끊기므로 <b>누락은 반려 사유</b>입니다. 아래 블록을 그대로 붙이면 됩니다.</span></li><li><b>글로벌 언어</b><span>새 앱(<code>07-mint-dungeon</code> 등)은 <b>처음부터 KO/EN 자동 전환과 <code>KR/EN</code> 토글</b>을 넣습니다. 규칙은 루트 허브(<code>https://monomint-lab.github.io/</code>)와 같습니다 — URL <code>?lang=en|ko</code> &gt; <code>localStorage('monomint.lang')</code> &gt; <code>navigator.language</code>(ko가 아니면 en), 한국어 원문은 마크업에 그대로 두고 영어는 <code>data-en</code>·<code>data-en-html</code>·<code>data-en-aria</code> 속성으로 붙이며, 토글 버튼은 44px입니다. 영어 문구는 직역이 아니라 같은 뜻의 자연스러운 영어로 쓰고, 한국 전용 도구는 <code>KR only</code>로 표시합니다.</span></li><li><b>작업 제출 방식</b><span><code>main</code>을 직접 덮어쓰지 않습니다. <b>새 브랜치로 PR</b>을 열거나, 로컬에서 끝냈으면 노션 <code>뮤즈 작업 기록</code>에 완료 보고(바꾼 파일·확인한 화면·남은 것)를 남깁니다. 그리고 <b>꼬망/수박이가 <code>python3 tools/qa.py --live</code>로 검증한 뒤</b> 머지·배포합니다. 쪼꼬가 직접 배포하지 않습니다.</span></li><li><b>손대면 안 되는 것</b><span>기존 앱 페이지, <code>ads.txt</code>, <code>privacy.html</code>·<code>terms.html</code>, 구글·네이버 인증 파일(<code>googled*.html</code>, <code>naver*.html</code>), <code>robots.txt</code>·<code>sitemap.xml</code>의 삭제·변경 금지. 새 이미지 파일 생성 금지 — 화면 요소는 CSS·SVG로만 그리고, 있는 <code>assets/</code> 아이콘 재사용은 됩니다. 서버·로그인·결제·외부 API도 넣지 않습니다.</span></li></ul>
 
     <div class="note">
       <b>애드센스 상태 (2026-12-11)</b> — 게시자 ID <code>ca-pub-4329093663684341</code>로 게재를 신청하고
@@ -772,6 +772,15 @@
     &quot;one_line_brief&quot;: &quot;https://monomint-lab.github.io/muse-bridge.html 의 &#x27;쪼꼬 개발 투입 규칙&#x27;과 &#x27;개발 미션 2호&#x27;를 읽고, Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/06-exam-maker로 apps/06-exam-maker/(index.html + guide.html) 2파일만 만들어 PR로 올려줘. GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마.&quot;,
     &quot;one_line_brief_for&quot;: &quot;06-exam-maker&quot;,
     &quot;one_line_brief_note&quot;: &quot;06-exam-maker is next (build 2026-12-12 04:01). 07-mint-dungeon Phase 1 is mission 3 and starts after 06 merges; its own 1-line brief is `p-dev-3line`.&quot;,
+    &quot;language&quot;: {
+      &quot;rule&quot;: &quot;every new app ships KO/EN from the start: ?lang=en|ko &gt; localStorage(&#x27;monomint.lang&#x27;) &gt; navigator.language (anything but ko renders English), Korean stays as written in the markup, English in data-en / data-en-html / data-en-aria, 44px KR/EN toggle in the header&quot;,
+      &quot;reference&quot;: &quot;https://monomint-lab.github.io/?lang=en&quot;,
+      &quot;qa&quot;: &quot;qa_root.py on the hub checks both languages at 390/320/1280 and the switch&#x27;s localStorage persistence&quot;,
+      &quot;korean_only_tools&quot;: [
+        &quot;02-salary-2027&quot;,
+        &quot;Monomint.ReviewReply&quot;
+      ]
+    },
     &quot;missions&quot;: [
       {
         &quot;id&quot;: &quot;mission-05-prompt-builder&quot;,
