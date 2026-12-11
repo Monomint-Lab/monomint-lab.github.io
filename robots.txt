@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+# The bridge's build source is not a page; the built muse-bridge.html is noindex on its own.
+Disallow: /muse-bridge.html.tpl
 
 # One origin serves five sites; each keeps its own sitemap. A crawler only reads
 # robots.txt at the origin root, so all five are listed here (monomint-root's own
