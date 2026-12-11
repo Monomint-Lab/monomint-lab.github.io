@@ -5,7 +5,7 @@
     python3 tools/qa_root.py --live   # https://monomint-lab.github.io/
     python3 tools/qa_root.py --json
 
-Checks the things this hub has to keep true: the seven tool cards, every card
+Checks the things this hub has to keep true: the eight tool cards, every card
 link answering 200, no console errors, no horizontal scroll at 390/320/1280,
 44px tap targets, and the markers that must never disappear (two Naver
 ownership metas, the Google verification file, GA4, canonical, sitemap,
@@ -40,7 +40,7 @@ LIB_DIRS = (
 VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)
 
-# Cards the hub must publish, in order. 4 arcade tools + 3 standalone services.
+# Cards the hub must publish, in order. 5 arcade tools + 3 standalone services.
 EXPECT_CARDS = (
     ("No.01", "/Monomint.Web-Arcade/apps/01-orbit-merge/"),
     ("No.02", "/Monomint.Web-Arcade/apps/02-salary-2027/"),
@@ -49,6 +49,7 @@ EXPECT_CARDS = (
     ("No.05", "/Monomint.Tools/"),
     ("No.06", "/Monomint.ReviewReply/"),
     ("No.07", "/Monomint.ClipBrief/"),
+    ("No.08", "/Monomint.Web-Arcade/apps/05-prompt-builder/"),
 )
 
 # Markers that must survive any hub edit.

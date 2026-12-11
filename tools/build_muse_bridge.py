@@ -192,6 +192,7 @@ MISSIONS = [
     {
         "no": "Mission 1호",
         "kind": "개발 · 새 앱",
+        "status": "live",   # merged and deployed 2026-12-11 (PR #4), QA PASS
         "name": "05-prompt-builder — AI 프롬프트 조립기",
         "hook": "역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다. 로그인도 서버도 없이 30초.",
         "path": "apps/05-prompt-builder/",
@@ -271,11 +272,19 @@ def dev_rules_html():
 
 
 def mission_card(m):
+    live = m.get("status") == "live"
+    kind = esc(m["kind"]) + (" · LIVE" if live else "")
+    status_line = (
+        "검증을 통과해 2026-12-11에 머지·배포되었습니다. 위 주소에서 바로 열리고, "
+        "포털 카드·<code>sitemap.xml</code>에도 등록되었습니다."
+        if live else
+        "아직 404입니다 — 미션 1호가 검증을 통과해 머지되면 이 주소에 뜨고, 포털·<code>sitemap.xml</code>에도 함께 등록됩니다."
+    )
     return f"""
       <article class="camp" id="mission-05-prompt-builder">
         <div class="camp-top">
           <span class="no">{esc(m['no'])}</span>
-          <span class="kind">{esc(m['kind'])}</span>
+          <span class="kind">{kind}</span>
         </div>
         <h3>{esc(m['name'])}</h3>
         <p class="hook">{esc(m['hook'])}</p>
@@ -284,7 +293,7 @@ def mission_card(m):
           <code id="url-mission-1">{esc(SITE_LIVE + m['path'])}</code>
           <button class="copy" type="button" data-copy="url-mission-1" aria-label="미션 1호 주소 복사">주소 복사</button>
         </div>
-        <p class="sub" style="margin:0">아직 404입니다 — 미션 1호가 검증을 통과해 머지되면 이 주소에 뜨고, 포털·<code>sitemap.xml</code>에도 함께 등록됩니다.</p>
+        <p class="sub" style="margin:0">{status_line}</p>
 
         <dl class="fields">
           <div><dt>타깃</dt><dd>{esc(m['target'])}</dd></div>
@@ -372,6 +381,7 @@ def fact_sheet():
                     "id": "mission-05-prompt-builder",
                     "no": m["no"],
                     "app": "05-prompt-builder",
+                    "status": m.get("status", "planned"),
                     "name": m["name"],
                     "path": SITE_LIVE + m["path"],
                     "guide": SITE_LIVE + m["path"] + "guide.html",
