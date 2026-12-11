@@ -109,6 +109,31 @@ SERVICES = [
     },
 ]
 
+# A campaign is a thing the studio is pushing this week, not a tool. It has one
+# landing page and, for the invite campaign, one personal link that must never
+# be swapped or re-generated.
+CAMPAIGNS = [
+    {
+        "id": "pickle-invite",
+        "name": "피클(꼬망) 초대 캠페인",
+        "kind": "초대 링크",
+        "status": "live",
+        "landing": BASE + "/pickle-invite.html",
+        "invite": "https://pickle.com/i/2WLG46HJQCGC",
+        "hook": "말만 하는 챗봇 말고, 진짜 일하는 내 AI 비서. 1인 스튜디오가 AI 셋과 닷새 만에 웹 도구 일곱 개를 만든 실사용기.",
+        "target": "AI를 써도 매번 처음부터 시켜야 하는 20~40대 1인 사업자·직장인, 챗봇은 써 봤지만 '일이 끝나는' 경험이 없는 사람, 친구에게 보낼 초대 링크를 찾는 피클 사용자.",
+        "hashtags": ["#피클", "#AI비서", "#AI에이전트", "#1인사업자", "#업무자동화", "#MonoMint"],
+        "ban": [
+            "혜택 수량·지급 보장 (\"무조건 5장\", \"평생\" 금지 — '가입 화면 안내 기준'으로만)",
+            "\"광고 없음·평생 무료\" 단정, 수익화·부업 수익 약속",
+            "피클 팀 공식·제휴처럼 보이는 표현 (\"피클 공식 초대 이벤트\" 등)",
+            "초대 링크를 다른 링크로 바꾸거나 링크 없이 올리기 (링크는 이 카드의 것 하나뿐)",
+            "본인 실명·개인 핸들·전화번호 (제작자 표기는 by Carpe.diem만)",
+        ],
+        "tip": "릴스는 '시킨 일이 끝나는 화면'을 먼저 보여 준다: 채팅 한 줄 → 결과물 → 배포된 페이지. 마지막 2초에 초대 링크와 '친구가 가입 마치면 둘 다 티켓' 한 줄. 스레드는 랜딩의 타임라인을 3~5연속으로 풀어 쓴다.",
+    },
+]
+
 PRINCIPLES = [
     ("만든 사람", "MonoMint는 <b>by Carpe.diem</b>이라는 이름으로 한 사람이 만들고 운영하는 1인 스튜디오입니다. 실명·개인 계정 핸들·전화번호·주소는 어떤 글에도 쓰지 않습니다."),
     ("값", "지금 열려 있는 일곱 가지 도구는 <b>전부 무료</b>입니다. 결제·구독·인앱 구매가 없습니다."),
@@ -172,6 +197,35 @@ def service_card(s, i):
       </article>"""
 
 
+def campaign_card(c):
+    bans = "".join("<li>%s</li>" % esc(b) for b in c["ban"])
+    return f"""
+      <article class="camp" id="{esc(c['id'])}">
+        <div class="camp-top">
+          <span class="no">Campaign · {esc(c['kind'])}</span>
+          <span class="kind">{esc(c['status'])}</span>
+        </div>
+        <h3>{esc(c['name'])}</h3>
+        <p class="hook">{esc(c['hook'])}</p>
+
+        <div class="url-row">
+          <code id="url-{esc(c['id'])}">{esc(c['landing'])}</code>
+          <button class="copy" type="button" data-copy="url-{esc(c['id'])}" aria-label="캠페인 랜딩 주소 복사">랜딩 복사</button>
+        </div>
+        <div class="url-row">
+          <code id="invite-{esc(c['id'])}">{esc(c['invite'])}</code>
+          <button class="copy" type="button" data-copy="invite-{esc(c['id'])}" aria-label="피클 초대 링크 복사">초대 링크 복사</button>
+        </div>
+
+        <dl class="fields">
+          <div><dt>타깃</dt><dd>{esc(c['target'])}</dd></div>
+          <div><dt>해시태그</dt><dd class="tags">{hashtag_html(c['hashtags'])}</dd></div>
+          <div><dt>금지</dt><dd><ul class="bans">{bans}</ul></dd></div>
+          <div><dt>소재 팁</dt><dd>{esc(c['tip'])}</dd></div>
+        </dl>
+      </article>"""
+
+
 def fact_sheet():
     data = {
         "page": BASE + "/muse-bridge.html",
@@ -204,6 +258,23 @@ def fact_sheet():
                 "content_tip": s["tip"],
             }
             for s in SERVICES
+        ],
+        "campaigns": [
+            {
+                "id": c["id"],
+                "name": c["name"],
+                "kind": c["kind"],
+                "status": c["status"],
+                "landing": c["landing"],
+                "invite": c["invite"],
+                "hook": c["hook"],
+                "target": c["target"],
+                "hashtags": c["hashtags"],
+                "banned": c["ban"],
+                "content_tip": c["tip"],
+                "rule": "the invite link is personal: never shorten, replace, or regenerate it",
+            }
+            for c in CAMPAIGNS
         ],
     }
     return json.dumps(data, ensure_ascii=False, indent=2)
@@ -252,6 +323,7 @@ def json_ld():
 
 def build():
     cards = "".join(service_card(s, i) for i, s in enumerate(SERVICES))
+    campaigns = "".join(campaign_card(c) for c in CAMPAIGNS)
     principles = "".join(
         '<li><b>%s</b><span>%s</span></li>' % (esc(k), v) for k, v in PRINCIPLES
     )
@@ -265,6 +337,7 @@ def build():
 
     out = (tpl
            .replace("<!--CARDS-->", cards)
+           .replace("<!--CAMPAIGNS-->", campaigns)
            .replace("<!--PRINCIPLES-->", principles)
            .replace("<!--VOICE-->", voice)
            .replace("<!--BANS-->", bans)

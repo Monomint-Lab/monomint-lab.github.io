@@ -10,7 +10,7 @@
      and crawler cannot read it. follow stays on so the tool links resolve. -->
 <meta name="robots" content="noindex, follow">
 <title>Muse Bridge — MonoMint SNS 브리프 (뮤즈용)</title>
-<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 3종.">
+<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/muse-bridge.html">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -96,6 +96,19 @@
   ol.plain li::marker{color:var(--mint);font-weight:700}
 
   .svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:12px}
+  .camp{
+    display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;border-radius:16px;
+    border:1px solid rgba(56,242,199,.34);
+    background:linear-gradient(120deg,rgba(56,242,199,.10),rgba(56,242,199,.02) 62%,transparent);
+    scroll-margin-top:76px;
+  }
+  .camp-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .camp .no{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700}
+  .camp .kind{font-size:11px;color:var(--mint);border:1px solid rgba(56,242,199,.4);border-radius:999px;padding:1px 8px;line-height:1.6}
+  .camp h3{margin:0;font-size:19px;line-height:1.32;letter-spacing:-.01em;font-weight:800}
+  .camp .hook{margin:0;font-size:14.5px;line-height:1.66;color:var(--ink)}
+  .camp .hook::before{content:"“";color:var(--mint)}
+  .camp .hook::after{content:"”";color:var(--mint)}
   .svc{
     display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;border-radius:16px;
     border:1px solid var(--line);background:linear-gradient(172deg,rgba(255,255,255,.05),rgba(255,255,255,.008));
@@ -197,6 +210,7 @@
       <a href="#howto">읽기</a>
       <a class="opt" href="#brand">원칙</a>
       <a href="#services">7개 도구</a>
+      <a href="#campaign">캠페인</a>
       <a href="#prompts">프롬프트</a>
       <a class="opt" href="#sheet">팩트시트</a>
     </nav>
@@ -211,7 +225,8 @@
     <p class="lede">
       이 페이지는 메타 뮤즈가 MonoMint 홍보를 바로 시작할 수 있도록 만든 공개 브리프입니다.
       일곱 개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 그리고
-      사용자가 그대로 복사해 붙일 수 있는 프롬프트 세 가지가 한 화면에 있습니다.
+      사용자가 그대로 복사해 붙일 수 있는 프롬프트 네 가지가 한 화면에 있습니다. 이번 주에 미는
+      캠페인(피클 초대)도 따로 카드로 정리했습니다.
     </p>
     <p class="meta">기준일 <!--UPDATED--> · 운영 by Carpe.diem · 이 페이지의 사실이 바뀌면 포스트보다 먼저 이 페이지가 바뀝니다.</p>
 
@@ -219,6 +234,7 @@
       <p><b>뮤즈가 읽는 순서</b></p>
       <p>1. 아래 <b>브랜드 원칙</b>과 <b>금지 표현</b>을 먼저 읽습니다. 이 두 개를 어기면 나머지는 의미가 없습니다.</p>
       <p>2. <b>7개 도구</b>에서 이번에 다룰 하나를 고릅니다. 훅·타깃·해시태그·금지 항목이 카드 안에 다 있습니다.</p>
+      <p>2-1. 이번 주에 미는 <b>캠페인</b>이 있으면 <b>캠페인 카드</b>를 먼저 봅니다. 초대 링크처럼 대표(사용자)만 만들 수 있는 링크는 그 카드의 것을 그대로 씁니다.</p>
       <p>3. <b>복붙용 프롬프트</b>를 쓰거나, 사용자 지시에 따라 포스트를 만들고 초안까지만 냅니다. 발행은 사람이 합니다.</p>
     </div>
   </div>
@@ -257,8 +273,18 @@
     <div class="svcs"><!--CARDS--></div>
   </section>
 
+  <section class="block shell" id="campaign" aria-labelledby="campaign-h">
+    <h2 id="campaign-h">지금 미는 캠페인</h2>
+    <p class="sub">도구 홍보와 별개로, 이번 주에 밀어 주는 것이 있습니다. 링크와 금지 항목이 도구 카드와 다르니 이 카드를 따로 읽으세요.</p>
+    <div class="svcs"><!--CAMPAIGNS--></div>
+    <div class="note">
+      <b>초대 링크는 사람 것이다</b> — 카드의 <code>pickle.com/i/...</code> 링크는 대표(사용자)의 개인 초대 링크입니다.
+      단축 주소를 만들거나 다른 링크로 바꾸거나 새로 생성하면 초대가 엉뚱한 사람에게 붙습니다. 카드에 있는 문자열 그대로만 씁니다.
+    </div>
+  </section>
+
   <section class="block shell" id="prompts" aria-labelledby="prompts-h">
-    <h2 id="prompts-h">복붙용 프롬프트 3종</h2>
+    <h2 id="prompts-h">복붙용 프롬프트 4종</h2>
     <p class="sub">사용자가 뮤즈에게 그대로 붙여넣는 문장입니다. 브리프 주소가 들어 있어 뮤즈가 웹으로 이 페이지를 다시 읽을 수 있습니다.</p>
 
     <div class="prompt">
@@ -344,10 +370,44 @@
 - 결과는 노션의 "뮤즈 ↔ 꼬망 협업 브릿지" 보드에 그대로 옮겨 적을 수 있게 정리해.</pre>
     </div>
 
+    <div class="prompt">
+      <div class="prompt-head">
+        <div><b>D. 피클(꼬망) 초대 캠페인</b><span>일하는 AI 피클 실사용기 + 초대 링크 — 릴스·스레드·캡션</span></div>
+        <button class="copy" type="button" data-copy="p-pickle-invite" aria-label="D 프롬프트 복사">복사</button>
+      </div>
+      <pre id="p-pickle-invite">너는 MonoMint(모노민트)의 SNS 에디터야. 먼저 이 두 페이지를 읽어:
+- 브리프: https://monomint-lab.github.io/muse-bridge.html
+- 캠페인 랜딩: https://monomint-lab.github.io/pickle-invite.html
+
+이번 캠페인은 피클(꼬망) 초대 링크 홍보야. 초대 링크는 https://pickle.com/i/2WLG46HJQCGC 하나뿐이고, 다른 링크를 만들거나 단축하지 마.
+
+만들 것
+1) 인스타 릴스 대본 1편 (20~30초)
+- 0~3초 훅: "말만 하는 챗봇 말고, 진짜 일하는 AI"
+- 3~24초: 장면 4개. 각 장면에 (a) 화면에 보이는 것 (b) 자막 (c) 나레이션
+- 실사용 근거는 랜딩의 스토리(닷새·도구 일곱 개·AI 셋)에서만 가져와. 없는 일화를 만들지 마.
+- 마지막 3초: 초대 링크 화면 + "친구가 가입 마치면 둘 다 전체 초기화 티켓"
+2) 스레드 연속 글 1세트 (4~5개)
+- 1번: 질문형 훅. 링크 없음.
+- 2~4번: 실제로 한 일 하나씩. 숫자는 랜딩에 있는 것만.
+- 마지막: 초대 링크 + "혜택 수량은 가입 화면 안내 기준" 한 줄.
+3) 캡션·해시태그: 캡션 3줄 이내, 해시태그 6개 이내(캠페인 카드의 추천 태그 중에서).
+
+지킬 것
+- 혜택 수량을 숫자로 단정하지 마. "가입 화면 안내 기준"으로만 써.
+- "무조건", "평생 무료", "광고 없음", 수익 보장 표현 금지.
+- 피클 팀 공식·제휴처럼 보이게 쓰지 마. "사용자가 만든 소개 페이지"라는 사실을 유지해.
+- 초대 링크 뒤에 utm을 붙이지 마 (초대 연결이 깨질 수 있음). 랜딩 주소에만 붙여.
+- 실명·개인 핸들·전화번호 금지. 제작자 표기는 by Carpe.diem만.
+
+출력: 표 3개(릴스 / 스레드 / 캡션·해시태그)로만. 서론 없이.</pre>
+    </div>
+
     <div class="note">
       <b>링크 규칙</b> — 주소는 카드에 있는 그대로 씁니다. 추적이 필요하면 뒤에
       <code>?utm_source=instagram</code> / <code>?utm_source=threads</code> / <code>?utm_source=facebook</code>과
       <code>&amp;utm_medium=social&amp;utm_campaign=muse</code>만 붙입니다. 없는 페이지·단축 주소·앱스토어 링크는 만들지 않습니다.
+      <b>예외 하나</b> — 피클 초대 링크(<code>https://pickle.com/i/2WLG46HJQCGC</code>)에는 어떤 파라미터도 붙이지 않습니다. 초대 연결이 깨질 수 있습니다.
     </div>
   </section>
 
@@ -367,6 +427,7 @@
     <ul class="foot-links">
       <li><a href="./">MonoMint 허브</a></li>
       <li><a href="/Monomint.Web-Arcade/">도구함 포털</a></li>
+      <li><a href="./pickle-invite.html">피클 초대 페이지</a></li>
       <li><a href="/Monomint.Web-Arcade/privacy.html">개인정보처리방침</a></li>
       <li><a href="mailto:monomint.lab@gmail.com">monomint.lab@gmail.com</a></li>
     </ul>
