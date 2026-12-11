@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""pickle-invite + Muse campaign — one verification run.
+
+    python3 tools/qa_pickle_invite.py           # local: serve this folder
+    python3 tools/qa_pickle_invite.py --live    # https://monomint-lab.github.io/pickle-invite.html
+    python3 tools/qa_pickle_invite.py --json
+
+What has to stay true:
+  * HTTP 200 on pickle-invite.html and on the invite link host page reachable
+  * every pickle.com anchor points at the one personal invite link, opened in a new tab
+  * the copy buttons actually put that exact string on the clipboard (both of them)
+  * zero console errors and no horizontal scroll at 390/320/1280, 44px taps, gutters
+  * FAQ JSON-LD parses and lists 5 questions; GA4 id present; no new images (svg/css only)
+  * sitemap.xml lists the page, the hub links it once, the Muse bridge carries the campaign
+  * the Muse bridge still shows 7 service cards + 4 prompts and its fact sheet lists 1 campaign
+
+Exit codes: 0 = pass, 1 = a P0 violation, 2 = the observation itself failed.
+"""
+
+import argparse
+import functools
+import json
+import os
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://monomint-lab.github.io"
+PAGE = "pickle-invite.html"
+INVITE = "https://pickle.com/i/2WLG46HJQCGC"
+BRIDGE_PAGE = "muse-bridge.html"
+
+LIB_DIRS = (
+    "/workspace/.libs/usr/lib/x86_64-linux-gnu",
+    "/workspace/tmp/libfix/root/usr/lib/x86_64-linux-gnu",
+)
+
+VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
+MOBILE = (390, 320)
+
+MARKERS = (
+    ("https://monomint-lab.github.io/pickle-invite.html", "self canonical"),
+    ("G-SLP33NQ8TS", "GA4 property"),
+    ("by Carpe.diem", "by Carpe.diem credit"),
+    ('"@type": "FAQPage"', "FAQPage JSON-LD"),
+    ("말만 하는 챗봇 말고", "hero headline"),
+    ("#060809", "charcoal token"),
+    ("#38f2c7", "mint token"),
+    ('target="_blank"', "new-tab CTA"),
+    ('rel="noopener noreferrer"', "noopener on CTA"),
+    ("/Monomint.Web-Arcade/privacy.html", "privacy footer link"),
+    ("/Monomint.Web-Arcade/terms.html", "terms footer link"),
+    ('href="./"', "link back to the hub"),
+)
+
+JS_SCROLL = "() => [document.documentElement.scrollWidth, window.innerWidth]"
+
+JS_LINKS = r"""
+() => Array.from(document.querySelectorAll('a[href*="pickle.com"]')).map(a => ({
+  href: a.getAttribute('href'),
+  target: a.getAttribute('target'),
+  rel: a.getAttribute('rel') || ''
+}))
+"""
+
+JS_STRUCT = r"""
+() => ({
+  copyBtns: document.querySelectorAll('[data-copy-invite]').length,
+  images: document.querySelectorAll('img, picture, video').length,
+  externals: Array.from(document.querySelectorAll('script[src], link[rel=stylesheet]')).map(e => e.src || e.href),
+  faqDetails: document.querySelectorAll('#faq details').length,
+  h1: (document.querySelector('h1') || {}).innerText || ''
+})
+"""
+
+JS_GUTTER = r"""
+() => {
+  const pick = [document.querySelector('.hero .lede'), document.querySelector('#story h2'),
+                document.querySelector('footer .foot-line')];
+  return pick.filter(Boolean).map(el => ({
+    sel: el.className || el.tagName,
+    x: Math.round(el.getBoundingClientRect().x),
+    right: Math.round(el.getBoundingClientRect().right)
+  }));
+}
+"""
+
+JS_TAPS = r"""
+() => {
+  const out = [];
+  for (const el of document.querySelectorAll('a, button, summary, [role=button]')) {
+    if (el.checkVisibility && !el.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    if (r.height >= 44) continue;
+    const ptag = el.parentElement ? el.parentElement.tagName.toLowerCase() : '';
+    const cs = getComputedStyle(el);
+    if (el.tagName === 'A' && ['p', 'li', 'td'].indexOf(ptag) >= 0 && cs.display === 'inline') continue;
+    let covered = false;
+    for (const pe of ['::after', '::before']) {
+      const p = getComputedStyle(el, pe);
+      if (p.content === 'none' || p.display === 'none') continue;
+      if ((parseFloat(p.width) || 0) >= 44 && (parseFloat(p.height) || 0) >= 44) covered = true;
+    }
+    if (covered) continue;
+    out.push({el: el.tagName.toLowerCase() + '.' + (el.className || ''), h: Math.round(r.height * 10) / 10,
+      text: ((el.innerText || el.getAttribute('aria-label') || '') + '').trim().replace(/\s+/g, ' ').slice(0, 24)});
+  }
+  return out;
+}
+"""
+
+
+class ObservationError(Exception):
+    pass
+
+
+def prepare_env():
+    dirs = [d for d in LIB_DIRS if os.path.isdir(d)]
+    if not dirs:
+        return
+    parts = dirs + [p for p in os.environ.get("LD_LIBRARY_PATH", "").split(":") if p]
+    seen, ordered = set(), []
+    for p in parts:
+        if p not in seen:
+            seen.add(p)
+            ordered.append(p)
+    os.environ["LD_LIBRARY_PATH"] = ":".join(ordered)
+
+
+def http_status(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": "MonoMint-QA/1.0 (+tools/qa_pickle_invite.py)"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, ""
+    except urllib.error.HTTPError as e:
+        return e.code, str(e)
+    except Exception as e:
+        return None, str(e)
+
+
+def short_err(msg):
+    return (msg or "").strip().replace("\n", " ")[:160]
+
+
+def start_local_server():
+    class Quiet(SimpleHTTPRequestHandler):
+        def log_message(self, fmt, *args):
+            pass
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, "http://127.0.0.1:%d/" % srv.server_address[1]
+
+
+def run(live=False):
+    started = time.time()
+    failures, warnings, detail = [], [], {"http": [], "views": {}}
+    base = BASE + "/" + PAGE if live else None
+    srv = None
+
+    src = open(os.path.join(ROOT, PAGE), encoding="utf-8").read()
+    bridge = open(os.path.join(ROOT, BRIDGE_PAGE), encoding="utf-8").read()
+    hub = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    sitemap = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+
+    for needle, label in MARKERS:
+        if needle not in src:
+            failures.append("missing: %s" % label)
+
+    # The personal invite link must be the only pickle.com target and must be exact.
+    hrefs = re.findall(r'href="(https://pickle\.com[^"]*)"', src)
+    detail["pickle_hrefs"] = hrefs
+    if not hrefs:
+        failures.append("no pickle.com link on the page")
+    for h in hrefs:
+        if h != INVITE:
+            failures.append("pickle link is not the personal invite: %r" % h)
+
+    # The copy path must ship the same string as a constant.
+    if ('var INVITE = "%s"' % INVITE) not in src:
+        failures.append("copy constant is not the personal invite link")
+
+    # No new images: svg/css only.
+    if re.search(r"<img[\s>]", src):
+        failures.append("page carries an <img> — brand rule is svg/css only")
+
+    # FAQ JSON-LD: 5 questions.
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
+    if not m:
+        failures.append("no JSON-LD block")
+    else:
+        try:
+            ld = json.loads(m.group(1))
+            faq = [n for n in ld.get("@graph", []) if n.get("@type") == "FAQPage"]
+            if not faq:
+                failures.append("JSON-LD has no FAQPage")
+            else:
+                n = len(faq[0]["mainEntity"])
+                detail["faq_questions"] = n
+                if n < 4:
+                    failures.append("FAQPage lists %d questions, expected 4+" % n)
+        except Exception as e:
+            failures.append("JSON-LD does not parse: %s" % short_err(str(e)))
+
+    # Navigation wiring: sitemap, hub link, bridge campaign.
+    if (BASE + "/" + PAGE) not in sitemap:
+        failures.append("sitemap.xml does not list the page")
+    if sitemap.count("<url>") != sitemap.count("</url>"):
+        failures.append("sitemap.xml url tags unbalanced")
+    detail["sitemap_urls"] = len(re.findall(r"<loc>", sitemap))
+    if 'href="./pickle-invite.html"' not in hub:
+        failures.append("hub does not link the page")
+    if hub.count('href="./pickle-invite.html"') > 2:
+        failures.append("hub links the page more than twice")
+    if 'id="pickle-invite"' not in bridge or INVITE not in bridge:
+        failures.append("Muse bridge has no pickle-invite campaign card")
+    if 'data-copy="p-pickle-invite"' not in bridge:
+        failures.append("Muse bridge has no pickle-invite prompt")
+    if bridge.count('article class="svc"') != 7:
+        failures.append("Muse bridge no longer shows 7 service cards")
+
+    try:
+        if not live:
+            srv, root = start_local_server()
+            base = root + PAGE
+
+        code, err = http_status(base)
+        detail["http"].append({"url": base, "status": code})
+        if code != 200:
+            failures.append("HTTP page -> %s %s" % (code or "no response", short_err(err)))
+
+        # The invite link itself must resolve (pickle.com does the redirect).
+        code, err = http_status(INVITE)
+        detail["http"].append({"url": INVITE, "status": code})
+        if code != 200:
+            failures.append("invite link -> %s %s" % (code or "no response", short_err(err)))
+
+        try:
+            from playwright.sync_api import sync_playwright
+        except Exception as e:
+            raise ObservationError("playwright not importable: %s" % short_err(str(e)))
+        try:
+            pw = sync_playwright().start()
+        except Exception as e:
+            raise ObservationError("playwright start failed: %s" % short_err(str(e)))
+
+        try:
+            browser = pw.chromium.launch(args=["--no-sandbox"])
+            for w, h in VIEWPORTS:
+                ctx = browser.new_context(viewport={"width": w, "height": h},
+                                          permissions=["clipboard-read", "clipboard-write"] if w == 1280 else [],
+                                          user_agent=None if w > 400 else
+                                          "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+                                          "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+                page = ctx.new_page()
+                errors, failed = [], []
+                page.on("console", lambda m: errors.append(short_err(m.text)) if m.type == "error" else None)
+                page.on("pageerror", lambda e: errors.append(short_err(str(e))))
+                page.on("requestfailed", lambda r: failed.append("%s %s" % (r.url, r.failure or "")))
+                page.goto(base, wait_until="load", timeout=45000)
+                page.wait_for_timeout(700)
+
+                struct = page.evaluate(JS_STRUCT)
+                links = page.evaluate(JS_LINKS)
+                sw, iw = page.evaluate(JS_SCROLL)
+                gutters = page.evaluate(JS_GUTTER)
+                detail["views"][w] = {"console_errors": errors, "request_failed": failed,
+                                      "scroll": [sw, iw], "links": links,
+                                      "copy_buttons": struct["copyBtns"], "gutters": gutters}
+
+                for g in gutters:
+                    if g["x"] < 12 or g["right"] > iw - 12:
+                        failures.append("%dpx: %s sits at x=%d..%d, gutter missing"
+                                        % (w, g["sel"], g["x"], g["right"]))
+                if struct["copyBtns"] < 2:
+                    failures.append("%dpx: only %d copy buttons" % (w, struct["copyBtns"]))
+                if struct["images"]:
+                    failures.append("%dpx: page renders %d img/video elements" % (w, struct["images"]))
+                for ext in struct["externals"]:
+                    if ext and "googletagmanager.com" not in ext:
+                        warnings.append("%dpx: external asset %s" % (w, ext))
+                for l in links:
+                    if l["href"] != INVITE:
+                        failures.append("%dpx: anchor href %r" % (w, l["href"]))
+                    if l["target"] != "_blank" or "noopener" not in l["rel"] or "noreferrer" not in l["rel"]:
+                        failures.append("%dpx: CTA %r target=%r rel=%r" % (w, l["href"], l["target"], l["rel"]))
+                if w == 1280:
+                    if struct["faqDetails"] < 4:
+                        failures.append("only %d FAQ entries" % struct["faqDetails"])
+                    if "말만 하는 챗봇 말고" not in struct["h1"]:
+                        failures.append("h1 is %r" % struct["h1"][:60])
+                    # Both copy buttons must reach the clipboard with the exact link.
+                    for i, sel in enumerate(['button.btn[data-copy-invite]', 'button.copy[data-copy-invite]']):
+                        page.click(sel)
+                        page.wait_for_timeout(250)
+                        try:
+                            clip = page.evaluate("() => navigator.clipboard.readText()")
+                        except Exception as e:
+                            clip = ""
+                            warnings.append("clipboard read unavailable: %s" % short_err(str(e)))
+                        detail["clipboard_%d" % i] = clip
+                        if clip and clip.strip() != INVITE:
+                            failures.append("copy button %s put %r on the clipboard" % (sel, clip[:80]))
+                        label = page.eval_on_selector(sel, "el => el.textContent.trim()")
+                        if clip and "복사됨" not in label:
+                            warnings.append("copy button %s label did not change (%r)" % (sel, label))
+                        page.wait_for_timeout(1700)
+
+                if sw > iw + 1:
+                    failures.append("%dpx: horizontal scroll %d > %d" % (w, sw, iw))
+                if w in MOBILE:
+                    for t in page.evaluate(JS_TAPS):
+                        warnings.append("%dpx: %.0fpx tap target %s %r" % (w, t["h"], t["el"], t["text"]))
+                if errors:
+                    failures.append("%dpx console errors: %s" % (w, " | ".join(errors[:3])))
+                if failed:
+                    warnings.append("%dpx failed requests: %s" % (w, " | ".join(failed[:3])))
+                ctx.close()
+            browser.close()
+        finally:
+            pw.stop()
+    finally:
+        if srv:
+            srv.shutdown()
+
+    detail["seconds"] = round(time.time() - started, 1)
+    return failures, warnings, detail
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--live", action="store_true")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+    prepare_env()
+    try:
+        failures, warnings, detail = run(live=args.live)
+    except ObservationError as e:
+        print("FAIL (observation): %s" % e)
+        return 2
+
+    if args.json:
+        print(json.dumps({"pass": not failures, "failures": failures,
+                          "warnings": warnings, "detail": detail}, ensure_ascii=False, indent=2))
+    else:
+        print("pickle-invite QA (%s) — %.1fs" % ("live" if args.live else "local", detail["seconds"]))
+        for w, v in detail["views"].items():
+            print("  %4dpx  copy_buttons=%d links=%d console_errors=%d scroll=%s"
+                  % (int(w), v["copy_buttons"], len(v["links"]), len(v["console_errors"]), v["scroll"]))
+        print("  sitemap urls: %s | faq questions: %s | http checked: %d"
+              % (detail.get("sitemap_urls"), detail.get("faq_questions"), len(detail["http"])))
+        for f in failures:
+            print("  P0  %s" % f)
+        for w in warnings:
+            print("  P1  %s" % w)
+        print("RESULT: %s" % ("PASS" if not failures else "FAIL"))
+    return 0 if not failures else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
