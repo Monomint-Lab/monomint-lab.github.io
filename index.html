@@ -252,6 +252,12 @@
   .foot-links a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--soft);text-decoration:none;border-bottom:1px solid transparent}
   .foot-links a:hover{color:var(--mint);border-bottom-color:rgba(56,242,199,.5)}
   .copy{margin:12px 0 0;font-size:11.5px;color:#77827e}
+  /* Partner badge (검은망고): one 200x52 image inside a 44px-high link. It keeps
+     its own light frame, so it sits on the dark footer as a single chip — no
+     invert, no shadow — and shrinks instead of ever causing a sideways scroll. */
+  .foot-badge{display:inline-block;margin:18px 0 0;line-height:0;border-radius:13px;vertical-align:top}
+  .foot-badge a{display:block;line-height:0}
+  .foot-badge img{display:block;width:200px;max-width:100%;height:auto;border:0}
 
   @media (max-width:560px){
     /* the language toggle takes the right side of the bar; the four section
@@ -542,6 +548,7 @@
       <li><a href="mailto:monomint.lab@gmail.com" data-en="Email">문의 메일</a></li>
     </ul>
     <p class="copy" data-en="© 2026 MonoMint. The code and graphics are made here.">© 2026 MonoMint. 도구의 코드와 그래픽은 직접 만든 것입니다.</p>
+    <div class="foot-badge"><a href="https://www.mangomarket.ai.kr/service/monomint?ref=monomint&src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/badge.svg?v=46" alt="검은망고에서 만나보세요" width="200" height="52" style="display:inline-block;border:0"></a></div>
   </footer>
 
 </main>
