@@ -284,6 +284,7 @@ def mission_card(m):
           <code id="url-mission-1">{esc(SITE_LIVE + m['path'])}</code>
           <button class="copy" type="button" data-copy="url-mission-1" aria-label="미션 1호 주소 복사">주소 복사</button>
         </div>
+        <p class="sub" style="margin:0">아직 404입니다 — 미션 1호가 검증을 통과해 머지되면 이 주소에 뜨고, 포털·<code>sitemap.xml</code>에도 함께 등록됩니다.</p>
 
         <dl class="fields">
           <div><dt>타깃</dt><dd>{esc(m['target'])}</dd></div>
