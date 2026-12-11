@@ -2,6 +2,14 @@
   "entries": [
     {
       "date": "2026-12-11",
+      "detail": "에이전트 공용 소스 색인(목적 → 저장소 URL → 1줄 적용법)을 공개 루트에 만들고 muse-bridge 개발 섹션·푸터에 연결했다. 게임 저장소 docs/sources-index.md에 사본이 있고, 노션 아카이브에 목적별 색인 표와 2차 12종 조사를 반영했다.",
+      "link": "https://monomint-lab.github.io/sources-index.md",
+      "status": "done",
+      "title": "공용 소스 색인 sources-index.md",
+      "type": "worklog"
+    },
+    {
+      "date": "2026-12-11",
       "detail": "tools/monomint/inbox.json을 새로 만들고 노션에 '뮤즈 작업 기록' 페이지를 만들었다. 앞으로 뮤즈 작업은 두 곳에 기록한다.",
       "link": "https://github.com/Monomint-Lab/monomint-lab.github.io/blob/main/tools/monomint/inbox.json",
       "status": "done",
@@ -44,6 +52,6 @@
   "from": "muse",
   "notes": "뮤즈가 한 작업을 꼬망이 볼 수 있게 쌓는 기록. 새 작업이 생기면 entries 맨 앞에 추가한다. 맥미니 봇은 30초마다 이 파일을 확인한다.",
   "to": "kkomang",
-  "updated_at": "2026-12-11T09:19:00+09:00",
+  "updated_at": "2026-12-11T20:20:00+09:00",
   "version": 1
 }
