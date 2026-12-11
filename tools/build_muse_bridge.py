@@ -193,7 +193,7 @@ TEAM_STAGES = [
     ("2 · 제작",
      "<b>쪼꼬</b> (메타 뮤즈)",
      "신작을 새 브랜치 PR로 만듭니다. 첫 커밋부터 KO/EN 전환과 <code>KR/EN</code> 토글을 넣고, 스펙의 문구·수치를 바꾸지 않습니다. <code>main</code>은 직접 건드리지 않습니다.",
-     "미션 단위 — 지금은 06-exam-maker"),
+     "미션 단위 — 06-exam-maker 완료, 다음은 07-mint-dungeon Phase 1"),
     ("3 · 개선",
      "<b>수박이</b> (일상) · <b>꼬망</b>·<b>쪼꼬</b> (큰 개선)",
      "문구·SEO·작은 UI처럼 되돌리기 쉬운 개선은 수박이가 맥미니에서 24시간 돌립니다(피클 토큰 0). 디자인·구조를 크게 바꾸는 개선은 꼬망 또는 쪼꼬 PR로 갑니다.",
@@ -319,9 +319,9 @@ MISSIONS = [
         "app": "06-exam-maker",
         "repo": "services",
         "no": "Mission 2호",
-        "kind": "개발 · 새 앱 (도구함)",
-        "status": "planned",   # spec fixed 2026-12-11, build run 2026-12-12 04:01
-        "status_line": "아직 404입니다 — 2026-12-12 04:01 제작 예정입니다. 검증을 통과해 머지되면 이 주소에 뜨고, 포털·<code>sitemap.xml</code>에도 함께 등록됩니다.",
+        "kind": "개발 · 새 앱 (도구함) · LIVE",
+        "status": "live",   # merged, deployed and QA PASS on 2026-12-11
+        "status_line": "2026-12-11에 도구함(<code>Monomint.Services</code>) <code>main</code>에 이관·머지되고 라이브로 열렸습니다(<code>93d626f</code>). 쪼꼬의 PR #5 초안을 스펙대로 다시 세워 넣었고, 포털 NO.06 카드·<code>sitemap.xml</code>·<code>tools/qa.py</code> 검사도 같은 커밋에 들어갔습니다. <b>다시 만들지 않습니다.</b>",
         "name": "06-exam-maker — 빈칸·객관식 시험지 생성기",
         "hook": "개념 정리나 단어장을 붙여넣으면 10초 만에 빈칸 뚫기·4지선다·OX 시험지가 됩니다. 풀고 바로 채점, 오답만 다시, A4 인쇄·PDF까지. 로그인도 서버도 없습니다.",
         "path": "apps/06-exam-maker/",
@@ -330,7 +330,7 @@ MISSIONS = [
         "screen": "상단 바 → H1 → ① 자료 textarea(+예시 자료 넣기) → ② 프리셋 칩 5종 → ③ 모드·문항 수·섞기·힌트·정답지 설정 → 시험지 만들기 → A4 미리보기 → 풀기·즉시 채점(오답만 보기·틀린 것만 다시) → 인쇄/PDF → 링크 복사 → 최근 시험지 3개 → 함께 쓰는 도구 2개 + 가이드 → 푸터.",
         "rules": "입력은 줄 단위, 구분자 <code>-</code>·<code>:</code>·<code>|</code>(앞=용어, 뒤=설명), <code>**단어**</code>로 정답 고정. 같은 자료·설정이면 같은 시험지가 나오도록 FNV-1a 해시 → mulberry32 시드. 항목 4개 미만이면 4지선다 대신 OX 안내, OX는 항목 2개부터. 저장 키 <code>monomint.exammaker.v1</code>, 공유는 <code>#e=</code>에만(3,000자 초과 시 자료 복사 안내). GA 이벤트 <code>app_start</code> · <code>exam_generate</code> · <code>exam_grade</code> · <code>exam_print</code> · <code>link_copy</code>.",
         "guide": "<code>guide.html</code> — 시험지 생성기 소개, 빈칸·4지선다·OX 만드는 법, A4 인쇄·PDF, 오답 노트, FAQ 8문항. 본문 <b>2,500자 이상</b>, <b>FAQPage JSON-LD</b> 포함(화면 FAQ와 100% 일치).",
-        "done": "390·320·1280에서 콘솔 에러 0 · 가로 스크롤 0 · 탭 44px · 대비 4.5:1. 프리셋 5종 생성, 시드 재현(같은 자료 → 같은 시험지), 채점·오답 필터·틀린 것만 다시, <code>#e=</code> 복원, 새로고침 저장, A4 인쇄·정답지 별도 장, head 필수 태그 2종 확인. PR은 <code>apps/06-exam-maker/index.html</code> + <code>guide.html</code> <b>2파일만</b> — 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>는 머지 후 꼬망이 처리.",
+        "done": "390·320·1280에서 콘솔 에러 0 · 가로 스크롤 0 · 탭 44px · 대비 4.5:1. 프리셋 5종 생성, 시드 재현(같은 자료 → 같은 시험지), 채점·오답 필터·틀린 것만 다시, <code>#e=</code> 복원, 새로고침 저장, A4 인쇄·정답지 별도 장, head 필수 태그 2종 확인. PR은 <code>apps/06-exam-maker/index.html</code> + <code>guide.html</code> <b>2파일만</b> — 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>는 머지 후 꼬망이 처리. <b>(완료)</b> 2026-12-11 꼬망이 이관·보완해 머지: KO/EN 사전, 제목 입력·답안 격자, 4지선다 안내+OX 원클릭, 최근 시험지 점수·개별 삭제, 인쇄지 분리. <code>tools/qa.py --live</code> PASS.",
         "ban": "새 이미지 파일, 외부 폰트·프레임워크, 서버·로그인·결제·외부 API, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·인증 파일·<code>sitemap.xml</code> 수정, <code>main</code> 직접 덮어쓰기, 기출문제·교재 원문 데이터.",
         "oneline": (
             "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 2호'를 읽고, "
@@ -353,7 +353,7 @@ MISSIONS = [
         "no": "Mission 3호",
         "kind": "개발 · 새 앱 (중장기 1/4 · Phase 1)",
         "status": "planned",   # Phase 1 spec fixed 2026-12-11; starts after 06-exam-maker merges
-        "status_line": "아직 404입니다 — 06-exam-maker가 머지된 뒤 착수하는 중장기 프로젝트의 <b>Phase 1만</b>입니다. Phase 2~4는 따로 미션을 엽니다. 검증을 통과해 머지되면 이 주소에 뜹니다.",
+        "status_line": "06-exam-maker가 2026-12-11에 머지·라이브되어 이제 차례입니다. 중장기 프로젝트의 <b>Phase 1만</b>이고 Phase 2~4는 따로 미션을 엽니다. 검증을 통과해 머지되면 이 주소에 뜹니다.",
         "name": "07-mint-dungeon — 민트 던전 (한 손 퍼즐 던전 RPG · Phase 1)",
         "hook": "6×6 판에서 같은 심볼을 한 붓으로 이어 검·방패·물약·마나를 터뜨리고, 예고된 적의 공격을 막아 스테이지 10 보스까지. 로그인도 서버도 없이 폰 한 손으로.",
         "path": "apps/07-mint-dungeon/",
@@ -380,9 +380,9 @@ MISSIONS = [
     },
 ]
 
-# The brief the page leads with is still mission 2: 06-exam-maker is the next
-# thing to build (2026-12-12 04:01). Mission 3 is the long game, queued behind it.
-NEXT_MISSION = next(m for m in MISSIONS if m["app"] == "06-exam-maker")
+# 06-exam-maker shipped on 2026-12-11, so the brief the page leads with is now
+# mission 3: 07-mint-dungeon Phase 1, the long game that was queued behind it.
+NEXT_MISSION = next(m for m in MISSIONS if m["app"] == "07-mint-dungeon")
 DEV_ONELINE = NEXT_MISSION["oneline"]
 
 VOICE = [
@@ -582,7 +582,7 @@ def fact_sheet():
             "never_add": ["new image files (CSS/SVG only)", "external fonts, frameworks", "server, login, payment"],
             "one_line_brief": DEV_ONELINE,
             "one_line_brief_for": NEXT_MISSION["app"],
-            "one_line_brief_note": "06-exam-maker is next (build 2026-12-12 04:01). 07-mint-dungeon Phase 1 is mission 3 and starts after 06 merges; its own 1-line brief is `p-dev-3line`.",
+            "one_line_brief_note": "06-exam-maker is live (merged 2026-12-11, QA PASS) — do not rebuild it. 07-mint-dungeon Phase 1 is mission 3 and is next; its 1-line brief is `p-dev-3line`.",
             "language": {
                 "rule": "every new app ships KO/EN from the start: ?lang=en|ko > localStorage('monomint.lang') > navigator.language (anything but ko renders English), Korean stays as written in the markup, English in data-en / data-en-html / data-en-aria, 44px KR/EN toggle in the header",
                 "reference": "https://monomint-lab.github.io/?lang=en",

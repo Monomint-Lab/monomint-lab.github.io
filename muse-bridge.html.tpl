@@ -422,7 +422,7 @@ https://monomint-lab.github.io/muse-bridge.html#push48
     <p class="sub" style="margin:10px 0 0">두 개가 빠지면 그 페이지만 통계와 광고가 끊깁니다. GA4 <code>G-SLP33NQ8TS</code> · 애드센스 <code>ca-pub-4329093663684341</code>.</p>
 
     <h3 style="margin:30px 0 8px;font-size:15.5px">개발 미션 1호 · 2호 · 3호</h3>
-    <p class="sub">미션 1호(<code>05-prompt-builder</code>)는 도구함(<code>Monomint.Services</code>)에 이미 라이브라 다시 만들지 않습니다. 미션 2호(<code>06-exam-maker</code>) 스펙이 확정됐고 2026-12-12 04:01 제작 — 대상 저장소는 <b>도구함</b>입니다. 미션 3호(<code>07-mint-dungeon</code>)는 <b>게임 저장소</b>의 중장기 Phase 1로, 2호가 머지된 뒤 착수합니다. 카드의 문구·수치를 바꾸지 말고 그대로 구현합니다.</p>
+    <p class="sub">미션 1호(<code>05-prompt-builder</code>)와 미션 2호(<code>06-exam-maker</code>)는 도구함(<code>Monomint.Services</code>)에 이미 라이브라 다시 만들지 않습니다. 미션 3호(<code>07-mint-dungeon</code>)는 <b>게임 저장소</b>의 중장기 Phase 1로, 지금이 다음 차례입니다. 카드의 문구·수치를 바꾸지 말고 그대로 구현합니다.</p>
     <div class="svcs"><!--DEV_MISSIONS--></div>
 
     <h3 style="margin:30px 0 8px;font-size:15.5px">1줄 개발 지시문</h3>

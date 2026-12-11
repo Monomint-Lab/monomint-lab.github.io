@@ -251,8 +251,8 @@ def run(live=False):
                     failures.append("fact sheet mission %s repo is %r, expected %r" % (app, got, want))
             if "06-exam-maker" not in by_app:
                 failures.append("fact sheet has no 06-exam-maker mission")
-            elif by_app["06-exam-maker"].get("status") != "planned":
-                failures.append("fact sheet 06-exam-maker status is %r, expected planned until merge"
+            elif by_app["06-exam-maker"].get("status") != "live":
+                failures.append("fact sheet 06-exam-maker status is %r, expected live after the 2026-12-11 merge"
                                 % by_app["06-exam-maker"].get("status"))
             if "07-mint-dungeon" not in by_app:
                 failures.append("fact sheet has no 07-mint-dungeon mission")
@@ -263,8 +263,8 @@ def run(live=False):
                                     % m3.get("status"))
                 if m3.get("storage_key") != "monomint.dungeon.v1":
                     failures.append("fact sheet 07-mint-dungeon storage_key is %r" % m3.get("storage_key"))
-            if dev.get("one_line_brief_for") != "06-exam-maker":
-                failures.append("fact sheet one_line_brief_for is %r, expected 06-exam-maker"
+            if dev.get("one_line_brief_for") != "07-mint-dungeon":
+                failures.append("fact sheet one_line_brief_for is %r, expected 07-mint-dungeon (06 shipped 2026-12-11)"
                                 % dev.get("one_line_brief_for"))
             head = (dev.get("required_head") or {})
             for key, needle in (("ga4", "G-SLP33NQ8TS"), ("adsense_meta", "ca-pub-4329093663684341")):
