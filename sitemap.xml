@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- This is the studio root (monomint-lab.github.io). The tool pages under
-       /Monomint.Web-Arcade/ are listed in their own sitemap there, so they are
-       intentionally not repeated here. -->
+  <!-- The studio root (monomint-lab.github.io). This file carries only the two pages
+       that belong to this repository. Each tool site under the same origin keeps its
+       own sitemap, and robots.txt lists all five:
+         /Monomint.Web-Arcade/sitemap.xml   apps 01-05 + guide pages + privacy/terms
+         /Monomint.Tools/sitemap.xml        leak finder + guide
+         /Monomint.ReviewReply/sitemap.xml  contract checker
+         /Monomint.ClipBrief/sitemap.xml    meeting cost timer
+       muse-bridge.html is deliberately absent: it is the internal promotion brief and
+       carries <meta name="robots" content="noindex, follow">. -->
   <url>
     <loc>https://monomint-lab.github.io/</loc>
     <lastmod>2026-12-11</lastmod>

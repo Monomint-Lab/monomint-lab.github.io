@@ -47,17 +47,20 @@ MOBILE = (390, 320)
 MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
              "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 
-# Cards the hub must publish, in order. 5 arcade tools + 3 standalone services.
+# Cards the hub must publish, in order: the two games, then the six tools.
 EXPECT_CARDS = (
     ("No.01", "/Monomint.Web-Arcade/apps/01-orbit-merge/"),
-    ("No.02", "/Monomint.Web-Arcade/apps/02-salary-2027/"),
-    ("No.03", "/Monomint.Web-Arcade/apps/03-five-sec/"),
+    ("No.02", "/Monomint.Web-Arcade/apps/03-five-sec/"),
+    ("No.03", "/Monomint.Web-Arcade/apps/02-salary-2027/"),
     ("No.04", "/Monomint.Web-Arcade/apps/04-quick-decision/"),
     ("No.05", "/Monomint.Tools/"),
     ("No.06", "/Monomint.ReviewReply/"),
     ("No.07", "/Monomint.ClipBrief/"),
     ("No.08", "/Monomint.Web-Arcade/apps/05-prompt-builder/"),
 )
+
+# The two category dividers inside the grid, with the cards each one covers.
+EXPECT_GROUPS = (("\uac8c\uc784", 2), ("\ub3c4\uad6c", 6))
 
 # Markers that must survive any hub edit.
 MARKERS = (
@@ -81,6 +84,19 @@ JS_CARDS = r"""
   h3: (c.querySelector('h3') || {}).textContent || '',
   links: Array.from(c.querySelectorAll('a.chip')).map(a => a.getAttribute('href'))
 }))
+"""
+
+# The 게임/도구 dividers and how many cards sit under each one.
+JS_GROUPS = r"""
+() => Array.from(document.querySelectorAll('#tools .group-head')).map(g => {
+  let n = 0, el = g.nextElementSibling;
+  while (el && !el.classList.contains('group-head')) {
+    if (el.matches('article.card')) n++;
+    el = el.nextElementSibling;
+  }
+  const h = (g.querySelector('h3') || {}).textContent || '';
+  return { head: h.replace(/\s+/g, ' ').trim(), cards: n };
+})
 """
 
 JS_SCROLL = r"""
@@ -254,6 +270,32 @@ def run(live=False):
                             failures.append("card order: expected %s, got %r" % (eno, c["no"].strip()))
                         if ehref not in (c["links"] or []):
                             failures.append("card %s missing link %s (has %s)" % (eno, ehref, c["links"]))
+                        if c["no"].count("No.") > 1:
+                            failures.append("card %r prints its number line twice" % c["no"].strip()[:40])
+
+                    # The 게임/도구 dividers and what hangs under each of them.
+                    groups = page.evaluate(JS_GROUPS)
+                    detail["groups"] = groups
+                    if len(groups) != len(EXPECT_GROUPS):
+                        failures.append("hub shows %d category dividers, expected %d"
+                                        % (len(groups), len(EXPECT_GROUPS)))
+                    for (wname, wcount), g in zip(EXPECT_GROUPS, groups):
+                        if not g["head"].startswith(wname) or g["cards"] != wcount:
+                            failures.append("divider %r holds %d cards, expected %s %d"
+                                            % (g["head"], g["cards"], wname, wcount))
+
+                    # Navigation must land somewhere: no empty in-page anchors and no
+                    # fragment pointing into another page (the arcade portal would have
+                    # to define it; #arcade/#calc/#prompt did not and all three died).
+                    anchors = page.evaluate(
+                        "() => Array.from(document.querySelectorAll('a[href]'))"
+                        ".map(a => a.getAttribute('href'))")
+                    for href in anchors:
+                        if href.startswith("#") and len(href) > 1 and \
+                                not page.evaluate("(id) => !!document.getElementById(id)", href[1:]):
+                            failures.append("in-page link %s has no target" % href)
+                        if re.match(r"^/Monomint[^#]*#.+", href or ""):
+                            failures.append("cross-page fragment link %s" % href)
 
                 sw, iw = page.evaluate(JS_SCROLL)
                 detail["views"][w]["scroll"] = [sw, iw]
