@@ -10,7 +10,7 @@
      and crawler cannot read it. follow stays on so the tool links resolve. -->
 <meta name="robots" content="noindex, follow">
 <title>Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)</title>
-<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종, 2026-12-11 확정 팀 운영 7단계(기획→제작→검수→배포→통계집계→그로스→홍보)와 저장소 분리(게임 Web-Arcade / 도구 Services), 개발 미션 1호·2호·3호.">
+<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 5종, 2026-12-11 확정 팀 운영 7단계(기획→제작→검수→배포→통계집계→그로스→홍보)와 저장소 분리(게임 Web-Arcade / 도구 Services), 개발 미션 1호·2호·3호.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/muse-bridge.html">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -231,8 +231,9 @@
     <p class="lede">
       이 페이지는 메타 뮤즈가 MonoMint 홍보와 개발을 바로 시작할 수 있도록 만든 공개 브리프입니다.
       일곱 개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 사용자가 그대로
-      복사해 붙일 수 있는 프롬프트 여섯 가지가 한 화면에 있습니다. 지금은 <b>42시간 집중 홍보</b> 구간이라
-      피클 초대와 메타 뮤즈 추천 코드 두 가지를 먼저 봅니다. 개발에 들어가기 전에 <b>팀 운영 7단계</b>(누가 무엇을 하는지)와
+      복사해 붙일 수 있는 프롬프트 다섯 가지가 한 화면에 있습니다. 지금은 <b>42시간 집중 홍보</b> 구간이라
+      <b>메타 뮤즈 추천 코드</b>와 <b>MonoMint 게임·도구함</b>을 먼저 봅니다(피클 초대 홍보는 2026-12-11부로 중단).
+      개발에 들어가기 전에 <b>팀 운영 7단계</b>(누가 무엇을 하는지)와
       <b>저장소 분리</b>를 먼저 읽고, 개발 투입 규칙과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)·3호(<code>07-mint-dungeon</code> · 중장기 프로젝트 Phase 1)를 이어서 봅니다.
     </p>
     <p class="meta">기준일 <!--UPDATED--> · 운영 by Carpe.diem · 이 페이지의 사실이 바뀌면 포스트보다 먼저 이 페이지가 바뀝니다.</p>
@@ -242,7 +243,7 @@
       <p>1. 아래 <b>브랜드 원칙</b>과 <b>금지 표현</b>을 먼저 읽습니다. 이 두 개를 어기면 나머지는 의미가 없습니다.</p>
       <p>1-1. <b>팀 운영 7단계</b>에서 내 칸을 확인합니다. 쪼꼬는 <b>제작</b>(신작 초안 PR)·<b>홍보</b>(카피 초안)·<b>큰 개선 PR</b>을 맡고, 검수·배포·통계는 꼬망, 일상 개선과 색인은 수박이가 맡습니다.</p>
       <p>2. <b>7개 도구</b>에서 이번에 다룰 하나를 고릅니다. 훅·타깃·해시태그·금지 항목이 카드 안에 다 있습니다.</p>
-      <p>2-1. 지금은 <b>42시간 집중 홍보</b>(~12/13 09:30) 중입니다. 아래 <a href="#push48">집중 홍보</a>를 먼저 읽고 그 두 초대만 다룹니다. 초대 링크처럼 대표(사용자)만 만들 수 있는 링크는 카드의 것을 그대로 씁니다.</p>
+      <p>2-1. 지금은 <b>42시간 집중 홍보</b>(~12/13 09:30) 중입니다. 아래 <a href="#push48">집중 홍보</a>를 먼저 읽고 <b>뮤즈 추천 코드</b>와 <b>게임·도구함에서 고른 도구 하나</b>만 다룹니다. 뮤즈 코드는 링크가 아니라 설정에 직접 입력하는 값이고, 도구 주소는 카드에 있는 것을 그대로 씁니다. <b>피클 초대 홍보는 2026-12-11부로 중단</b>했습니다.</p>
       <p>2-2. 개발을 맡았으면 <b>쪼꼬 개발 투입 규칙</b>과 <b>개발 미션 1호·2호·3호</b>를 읽고, 카드 아래 <b>1줄 개발 지시문</b>을 기준으로 시작합니다. 코드는 내고, 배포는 꼬망/수박이가 합니다. 미션의 저장소는 카드의 <b>저장소</b> 줄을 따릅니다.</p>
       <p>3. <b>복붙용 프롬프트</b>를 쓰거나, 사용자 지시에 따라 포스트를 만들고 초안까지만 냅니다. 발행은 사람이 합니다.</p>
     </div>
@@ -251,7 +252,7 @@
   <!-- ── 48시간 집중 홍보 (최우선) ────────────────────── -->
   <section class="block shell" id="push48" aria-labelledby="push48-h">
     <h2 id="push48-h">🔥 집중 홍보 — 이 구간의 최우선 <span class="tiny">~ 2026-12-13 09:30</span></h2>
-    <p class="sub">기간: <b><!--PUSH_WINDOW--></b> · 이 구간에는 7개 도구 홍보보다 <b>두 초대</b>가 먼저입니다. 링크와 코드는 아래 것 하나뿐이고, 뮤즈 쪽은 시간이 정해져 있습니다.<br><b><!--PUSH_ENDS--></b></p>
+    <p class="sub">기간: <b><!--PUSH_WINDOW--></b> · 이 구간에는 7개 도구를 하나씩 풀어 올리기보다 <b>뮤즈 추천 코드</b>와 <b>MonoMint 게임·도구함</b> 두 가지에 집중합니다. 뮤즈 코드는 시간이 정해져 있고, 도구는 아래 카드의 주소를 그대로 씁니다.<br><b><!--PUSH_ENDS--></b></p>
 
     <div class="svcs">
       <article class="camp">
@@ -270,25 +271,27 @@
           <div><dt>입력 위치</dt><dd>뮤즈 앱 <b>설정 → 일반 → 초대 코드 사용</b>(웹은 설정 → 일반 → 사용량 근처). 계정당 1회, 48시간이 지나면 입력 화면이 사라지고 되돌릴 수 없습니다.</dd></div>
           <div><dt>콘텐츠 각도</dt><dd>① &ldquo;한국 출시 첫 주&rdquo; ② &ldquo;48시간 안에 넣어야 하는 코드&rdquo; ③ &ldquo;AI에게 심부름을 맡기는 화면&rdquo; — 세 각도를 돌려 씁니다.</dd></div>
           <div><dt>금지</dt><dd>보너스 수량 보장(‘Muse 앱 안내 기준’으로만), &ldquo;메타 공식&rdquo;·&ldquo;제휴&rdquo; 표현, 코드로 지역·대기열이 플린다는 설명, 가입 링크에 utm·단축.</dd></div>
-          <div><dt>종료 예정</dt><dd><b>2026-12-13 09:30(42시간)에 이 카드와 위 집중 홍보 섹션을 내립니다.</b> 피클 초대 링크와 랜딩 페이지는 그대로 남습니다. 뮤즈 앱의 코드 입력 유에는 캠페인과 별개로 <b>가입 후 48시간</b>입니다.</dd></div>
+          <div><dt>종료 예정</dt><dd><b>2026-12-13 09:30(42시간)에 이 카드와 위 집중 홍보 섹션을 내립니다.</b> MonoMint 게임·도구함 소개는 그대로 남습니다. 뮤즈 앱의 코드 입력 유에는 캠페인과 별개로 <b>가입 후 48시간</b>입니다.</dd></div>
         </dl>
       </article>
 
       <article class="camp">
-        <div class="camp-top"><span class="no">Push 2 · Pickle</span><span class="kind">개인 링크</span></div>
-        <h3>피클 — 친구가 가입을 마치면 둘 다 티켓</h3>
-        <p class="hook">말만 하는 챗봇 말고, 진짜 일하는 AI 비서. 1인 스튜디오가 AI 셋과 엿새 만에 웹 도구 여덟 개를 만든 실사용기로 밉니다.</p>
+        <div class="camp-top"><span class="no">Push 2 · MonoMint</span><span class="kind">무료 웹서비스</span></div>
+        <h3>MonoMint — 게임은 아케이드, 도구는 도구함</h3>
+        <p class="hook">회원가입도 설치도 없이 링크만 열면 바로. 이틀에 하나씩 새 도구가 더해집니다.</p>
         <div class="url-row">
-          <code id="push-pickle"><!--PUSH_PICKLE--></code>
-          <button class="copy" type="button" data-copy="push-pickle" aria-label="피클 초대 링크 복사">초대 링크 복사</button>
+          <code id="push-games">https://monomint-lab.github.io/Monomint.Web-Arcade/</code>
+          <button class="copy" type="button" data-copy="push-games" aria-label="게임 아케이드 주소 복사">게임 복사</button>
         </div>
         <div class="url-row">
-          <code id="push-landing">https://monomint-lab.github.io/pickle-invite.html</code>
-          <button class="copy" type="button" data-copy="push-landing" aria-label="랜딩 허브 복사">랜딩 복사</button>
+          <code id="push-tools">https://monomint-lab.github.io/Monomint.Services/</code>
+          <button class="copy" type="button" data-copy="push-tools" aria-label="도구함 주소 복사">도구 복사</button>
         </div>
         <dl class="fields">
-          <div><dt>링크 규칙</dt><dd>단축·치환·utm 금지. 이 문자열 그대로만 씁니다. 랜딩(허브)에는 utm을 붙여도 됩니다.</dd></div>
-          <div><dt>콘텐츠 각도</dt><dd>&ldquo;무엇을 시켰고 무엇이 나왔나&rdquo; 화면 중심. 혜택은 &ldquo;가입 화면 안내 기준&rdquo;까지만.</dd></div>
+          <div><dt>고르는 법</dt><dd>아래 <b>7개 도구</b> 카드에서 하나를 골라 그 카드의 주소·훅·해시태그를 그대로 씁니다. 게시물 하나에 도구 하나.</dd></div>
+          <div><dt>콘텐츠 각도</dt><dd>① 계산·점검 결과 화면(예: 2027 실수령 차액) ② 1~3분 손맛 게임 장면 ③ &ldquo;무엇을 시켰고 무엇이 나왔나&rdquo; 화면 중심.</dd></div>
+          <div><dt>금지</dt><dd>수익·절약 보장, &ldquo;100% 정확&rdquo;, &ldquo;광고 없음&rdquo; 단정, 앱 설치·회원가입 안내(둘 다 없음).</dd></div>
+          <div><dt>피클</dt><dd><!--PICKLE_STOPPED--></dd></div>
         </dl>
       </article>
     </div>
@@ -297,46 +300,48 @@
     <ol class="plain">
       <li><b>12/11 저녁 · 스레드</b> — 뮤즈 48시간 코드 각도. 질문형 훅, 링크는 마지막 글에만.</li>
       <li><b>12/11 밤 · 인스타 피드</b> — 뮤즈 &ldquo;한국 출시 첫 주&rdquo; 카드 3장 + 캡션. 코드 입력 화면 캡처 1장 포함.</li>
-      <li><b>12/12 아침 · 스레드</b> — 피클 실사용기 4연속(엿새·도구 여덟 개·AI 셋). 숫자는 이 페이지에 있는 것만.</li>
+      <li><b>12/12 아침 · 스레드</b> — 도구 하나 4연속(결과 화면 → 쓰는 장면 → 숫자 → 주소). 숫자는 이 페이지에 있는 것만.</li>
       <li><b>12/12 점심 · 인스타 릴스</b> — 가입 → 설정 → 코드 입력 → 잔량 확인까지 15초 화면 녹화.</li>
-      <li><b>12/12 저녁 · 페이스북</b> — 피클 후기형 글 1편 + 랜딩 링크.</li>
+      <li><b>12/12 저녁 · 페이스북</b> — 도구 하나 후기형 글 1편 + 그 도구의 주소.</li>
       <li><b>12/13 아침 (09:00 이전) · 스레드·인스타</b> — &ldquo;오늘 오전까지만 도는 코드&rdquo; 마감 각도. <b>09:30에 캠페인 종료.</b></li>
     </ol>
 
     <div class="note">
-      <b>이 구간에만 적용되는 규칙 네 줄</b><br>
-      ① 게시물 하나에 링크 하나. 피클 링크는 단축·utm 금지, 뮤즈 코드는 <b>링크가 아니라 설정에 직접 입력</b>이라고 씁니다.<br>
+      <b>이 구간에만 적용되는 규칙 다섯 줄</b><br>
+      ① 게시물 하나에 링크 하나. 뮤즈 코드는 <b>링크가 아니라 설정에 직접 입력</b>이라고 씁니다. 도구 주소는 카드에 있는 그대로.<br>
       ② 뮤즈 게시물에는 &ldquo;가입 후 48시간 안&rdquo;을 반드시 넣습니다. 그 뒤에는 어떤 코드도 먹히지 않습니다.<br>
       ③ 보너스 규모는 &ldquo;Muse 앱 안내 기준&rdquo;으로만. &ldquo;메타 공식&rdquo;·&ldquo;제휴&rdquo;·&ldquo;무조건&rdquo;·&ldquo;평생&rdquo;·수익 보장·&ldquo;광고 없음&rdquo; 금지.<br>
-      ④ 같은 문장 재사용 금지 — 여섯 칸의 훅 유형이 서로 달라야 합니다. 실명·개인 핸들·전화번호 금지(제작자 표기는 by Carpe.diem만).
+      ④ 같은 문장 재사용 금지 — 여섯 칸의 훅 유형이 서로 달라야 합니다. 실명·개인 핸들·전화번호 금지(제작자 표기는 by Carpe.diem만).<br>
+      ⑤ <b>피클 초대 홍보는 2026-12-11부로 중단</b> — 피클 초대 링크·랜딩 링크·&ldquo;일하는 AI 비서&rdquo; 후기 소재를 쓰지 않습니다.
     </div>
 
     <div class="prompt" style="margin-top:18px">
       <div class="prompt-head">
-        <div><b>E. 48시간 집중 홍보 6칸</b><span>뮤즈 코드 + 피클 초대를 48시간 동안 돌려 올리는 지시문</span></div>
+        <div><b>E. 48시간 집중 홍보 6칸</b><span>뮤즈 코드 + MonoMint 게임·도구함을 48시간 동안 돌려 올리는 지시문</span></div>
         <button class="copy" type="button" data-copy="p-push48" aria-label="E 프롬프트 복사">복사</button>
       </div>
       <pre id="p-push48">너는 MonoMint(모노민트)의 SNS 에디터야. 지금은 짧은 집중 홍보 구간이야 (2026-12-11 15:30 ~ **2026-12-13 09:30 종료**, 총 42시간). 먼저 이 페이지를 읽어:
 https://monomint-lab.github.io/muse-bridge.html#push48
 
-이번 구간의 목표는 딱 두 가지야.
+이번 구간의 목표는 두 가지야.
 1) 메타 뮤즈 추천 코드 — 가입 https://muse.ai/join · 코드 Z26ILC (가입 후 48시간 안에 설정 → 일반 → 초대 코드 사용)
-2) 피클 초대 — https://pickle.com/i/2WLG46HJQCGC (친구가 가입을 마치면 둘 다 전체 초기화 티켓)
+2) MonoMint 도구 — 게임은 https://monomint-lab.github.io/Monomint.Web-Arcade/, 도구는 https://monomint-lab.github.io/Monomint.Services/ 에서 카드 하나를 골라 그 주소를 그대로
 
 올릴 곳과 순서 (42시간 = 6칸)
 - 12/11 저녁 · 스레드 — 뮤즈 48시간 코드 각도 (질문형 훅, 링크는 마지막 글에만)
 - 12/11 밤 · 인스타 피드 — 뮤즈 "한국 출시 첫 주" 카드 3장 + 캡션 (코드 입력 화면 캡처 1장)
-- 12/12 아침 · 스레드 — 피클 실사용기 4연속 (엿새·도구 여덟 개·AI 셋, 숫자는 이 페이지에 있는 것만)
+- 12/12 아침 · 스레드 — 도구 하나 4연속 (결과 화면 → 쓰는 장면 → 숫자 → 주소, 숫자는 이 페이지에 있는 것만)
 - 12/12 점심 · 인스타 릴스 — 가입 → 설정 → 코드 입력 → 잔량 확인 15초 화면 녹화
-- 12/12 저녁 · 페이스북 — 피클 후기형 글 1편 + 피클랜딩 링크
+- 12/12 저녁 · 페이스북 — 도구 하나 후기형 글 1편 + 그 도구의 주소
 - 12/13 아침 (09:00 이전) · 스레드·인스타 — "오늘 오전까지만 도는 코드" 마감 각도. 09:30에 캠페인 종료
 
 매번 지킬 것
-- 게시물 하나에 링크 하나. 피클 링크는 단축·utm 금지. 뮤즈 코드는 링크가 아니라 '설정에 직접 입력'이라고 써.
+- 게시물 하나에 링크 하나. 뮤즈 코드는 링크가 아니라 '설정에 직접 입력'이라고 써. 도구 주소는 카드에 있는 그대로.
 - 뮤즈 게시물에는 "가입 후 48시간 안"을 반드시 넣어. 보너스 수량은 "Muse 앱 안내 기준"으로만.
 - "메타 공식", "제휴", "무조건", "평생", 수익 보장, "광고 없음" 금지.
 - 실명·개인 핸들·전화번호 금지. 제작자 표기는 by Carpe.diem만.
 - 같은 문장 재사용 금지. 여섯 칸의 훅 유형이 서로 달라야 해.
+- 피클(꼬망) 초대 홍보는 2026-12-11부로 중단됐어. 피클 초대 링크·랜딩 링크·"일하는 AI 비서" 후기 소재를 쓰지 마.
 
 출력: 칸마다 [채널 / 올릴 시각 / 본문 / 해시태그 / 링크] 표로만. 서론 없이.</pre>
     </div>
@@ -378,11 +383,10 @@ https://monomint-lab.github.io/muse-bridge.html#push48
 
   <section class="block shell" id="campaign" aria-labelledby="campaign-h">
     <h2 id="campaign-h">지금 미는 캠페인</h2>
-    <p class="sub">도구 홍보와 별개로, 이번 주에 밀어 주는 것이 있습니다. <b>뮤즈 추천 코드가 1순위(48시간 제한)</b>, 피클 초대가 2순위입니다. 링크와 금지 항목이 도구 카드와 다르니 이 카드를 따로 읽으세요.</p>
+    <p class="sub">도구 홍보와 별개로, 이번 주에 밀어 주는 것은 <b>뮤즈 추천 코드 하나</b>입니다(가입 후 48시간 제한, 캠페인은 2026-12-13 09:30 종료). 링크와 금지 항목이 도구 카드와 다르니 이 카드를 따로 읽으세요.</p>
     <div class="svcs"><!--CAMPAIGNS--></div>
     <div class="note">
-      <b>초대 링크는 사람 것이다</b> — 카드의 <code>pickle.com/i/...</code> 링크는 대표(사용자)의 개인 초대 링크입니다.
-      단축 주소를 만들거나 다른 링크로 바꾸거나 새로 생성하면 초대가 엉뚱한 사람에게 붙습니다. 카드에 있는 문자열 그대로만 씁니다.
+      <b>피클 초대 홍보는 중단했습니다</b> — 2026-12-11 대표 지시로 피클(꼬망) 초대 링크 홍보를 내렸습니다. 이 페이지에는 피클 초대 링크도 랜딩 링크도 없고, 쪼꼬는 이 캠페인을 다시 꺼내지 않습니다. <code>pickle-invite.html</code> 파일은 남아 있지만 홍보 대상이 아닙니다.
     </div>
   </section>
 
@@ -431,7 +435,7 @@ https://monomint-lab.github.io/muse-bridge.html#push48
   </section>
 
   <section class="block shell" id="prompts" aria-labelledby="prompts-h">
-    <h2 id="prompts-h">복붙용 프롬프트 6종</h2>
+    <h2 id="prompts-h">복붙용 프롬프트 5종</h2>
     <p class="sub">사용자가 뮤즈에게 그대로 붙여넣는 문장입니다. 브리프 주소가 들어 있어 뮤즈가 웹으로 이 페이지를 다시 읽을 수 있습니다.</p>
 
     <div class="prompt">
@@ -519,41 +523,8 @@ https://monomint-lab.github.io/muse-bridge.html#push48
 
     <div class="prompt">
       <div class="prompt-head">
-        <div><b>D. 피클(꼬망) 초대 캠페인</b><span>일하는 AI 피클 실사용기 + 초대 링크 — 릴스·스레드·캡션</span></div>
-        <button class="copy" type="button" data-copy="p-pickle-invite" aria-label="D 프롬프트 복사">복사</button>
-      </div>
-      <pre id="p-pickle-invite">너는 MonoMint(모노민트)의 SNS 에디터야. 먼저 이 두 페이지를 읽어:
-- 브리프: https://monomint-lab.github.io/muse-bridge.html
-- 캠페인 랜딩: https://monomint-lab.github.io/pickle-invite.html
-
-이번 캠페인은 피클(꼬망) 초대 링크 홍보야. 초대 링크는 https://pickle.com/i/2WLG46HJQCGC 하나뿐이고, 다른 링크를 만들거나 단축하지 마.
-
-만들 것
-1) 인스타 릴스 대본 1편 (20~30초)
-- 0~3초 훅: "말만 하는 챗봇 말고, 진짜 일하는 AI"
-- 3~24초: 장면 4개. 각 장면에 (a) 화면에 보이는 것 (b) 자막 (c) 나레이션
-- 실사용 근거는 랜딩의 스토리(닷새·도구 일곱 개·AI 셋)에서만 가져와. 없는 일화를 만들지 마.
-- 마지막 3초: 초대 링크 화면 + "친구가 가입 마치면 둘 다 전체 초기화 티켓"
-2) 스레드 연속 글 1세트 (4~5개)
-- 1번: 질문형 훅. 링크 없음.
-- 2~4번: 실제로 한 일 하나씩. 숫자는 랜딩에 있는 것만.
-- 마지막: 초대 링크 + "혜택 수량은 가입 화면 안내 기준" 한 줄.
-3) 캡션·해시태그: 캡션 3줄 이내, 해시태그 6개 이내(캠페인 카드의 추천 태그 중에서).
-
-지킬 것
-- 혜택 수량을 숫자로 단정하지 마. "가입 화면 안내 기준"으로만 써.
-- "무조건", "평생 무료", "광고 없음", 수익 보장 표현 금지.
-- 피클 팀 공식·제휴처럼 보이게 쓰지 마. "사용자가 만든 소개 페이지"라는 사실을 유지해.
-- 초대 링크 뒤에 utm을 붙이지 마 (초대 연결이 깨질 수 있음). 랜딩 주소에만 붙여.
-- 실명·개인 핸들·전화번호 금지. 제작자 표기는 by Carpe.diem만.
-
-출력: 표 3개(릴스 / 스레드 / 캡션·해시태그)로만. 서론 없이.</pre>
-    </div>
-
-    <div class="prompt">
-      <div class="prompt-head">
-        <div><b>F. 메타 뮤즈 추천 코드 캠페인</b><span>한국 출시 첫 주 + 48시간 코드 — 릴스·스레드·캡션</span></div>
-        <button class="copy" type="button" data-copy="p-muse-invite" aria-label="F 프롬프트 복사">복사</button>
+        <div><b>D. 메타 뮤즈 추천 코드 캠페인</b><span>한국 출시 첫 주 + 48시간 코드 — 릴스·스레드·캡션</span></div>
+        <button class="copy" type="button" data-copy="p-muse-invite" aria-label="D 프롬프트 복사">복사</button>
       </div>
       <pre id="p-muse-invite">너는 MonoMint(모노민트)의 SNS 에디터야. 먼저 이 두 페이지를 읽어:
 - 브리프: https://monomint-lab.github.io/muse-bridge.html#push48
@@ -589,7 +560,7 @@ https://monomint-lab.github.io/muse-bridge.html#push48
       <b>링크 규칙</b> — 주소는 카드에 있는 그대로 씁니다. 추적이 필요하면 뒤에
       <code>?utm_source=instagram</code> / <code>?utm_source=threads</code> / <code>?utm_source=facebook</code>과
       <code>&amp;utm_medium=social&amp;utm_campaign=muse</code>만 붙입니다. 없는 페이지·단축 주소·앱스토어 링크는 만들지 않습니다.
-      <b>예외 하나</b> — 피클 초대 링크(<code>https://pickle.com/i/2WLG46HJQCGC</code>)에는 어떤 파라미터도 붙이지 않습니다. 초대 연결이 깨질 수 있습니다.
+      <b>뮤즈 추천 코드</b>는 링크가 아니라 설정에 직접 입력하는 값이라 어떤 주소에도 붙이지 않습니다.
     </div>
   </section>
 
@@ -608,8 +579,8 @@ https://monomint-lab.github.io/muse-bridge.html#push48
     <p class="foot-note">이 페이지는 검색 노출을 피하려고 noindex로 두었습니다. robots.txt에서는 막지 않으므로 뮤즈의 브라우저와 크롤러는 그대로 읽을 수 있습니다.</p>
     <ul class="foot-links">
       <li><a href="./">MonoMint 허브</a></li>
-      <li><a href="/Monomint.Web-Arcade/">도구함 포털</a></li>
-      <li><a href="./pickle-invite.html">피클 초대 페이지</a></li>
+      <li><a href="/Monomint.Web-Arcade/">게임 아케이드</a></li>
+      <li><a href="/Monomint.Services/">도구함</a></li>
       <li><a href="/Monomint.Web-Arcade/privacy.html">개인정보처리방침</a></li>
       <li><a href="mailto:monomint.lab@gmail.com">monomint.lab@gmail.com</a></li>
     </ul>

@@ -53,7 +53,7 @@ EXPECT_URLS = (
 )
 
 EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research", "p-head", "p-dev-1line", "p-dev-2line", "p-dev-3line",
-                  "p-pickle-invite", "p-muse-invite", "p-push48")
+                  "p-muse-invite", "p-push48")
 
 MARKERS = (
     ('<meta name="robots" content="noindex, follow">', "noindex, follow meta"),
@@ -79,7 +79,10 @@ MARKERS = (
     ("2026-12-13 09:30", "takedown time of the push"),
     ("집중 홍보 — 이 구간의 최우선", "push heading"),
     ('id="muse-invite"', "Muse campaign card"),
-    ('id="pickle-invite"', "Pickle campaign card"),
+    ("피클 초대 홍보는 2026-12-11부로 중단", "Pickle promotion stop note in the push rules"),
+    ("피클 초대 홍보는 중단했습니다", "Pickle promotion stop note in the campaign section"),
+    ('id="push-games"', "push card: games portal"),
+    ('id="push-tools"', "push card: tools portal"),
     ("Z26ILC", "Muse invite code"),
     ("https://muse.ai/join", "Muse sign-up link"),
     ("Redeem invite code", "where the Muse code is entered"),
@@ -201,6 +204,14 @@ def run(live=False):
         if 'id="%s"' % pid not in src:
             failures.append("prompt missing: %s" % pid)
 
+    # 2026-12-11: the Pickle invite campaign was stopped by the owner. The page
+    # must not hand it back to Muse — no invite link, no landing card, no prompt.
+    if "pickle.com" in src:
+        failures.append("Pickle invite link is still on the bridge (promotion stopped 2026-12-11)")
+    for gone in ('id="pickle-invite"', 'id="p-pickle-invite"', 'id="push-pickle"', 'data-copy="push-pickle"'):
+        if gone in src:
+            failures.append("stopped Pickle promo block still on the page: %s" % gone)
+
     # JSON-LD and fact sheet must parse.
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
     if not m:
@@ -279,25 +290,27 @@ def run(live=False):
                 failures.append("fact sheet has no push_48h block")
             else:
                 items = push.get("items") or {}
-                for key, want in (("pickle_invite", "https://pickle.com/i/2WLG46HJQCGC"),
-                                  ("muse_join", "https://muse.ai/join"),
+                for key, want in (("muse_join", "https://muse.ai/join"),
                                   ("muse_code", "Z26ILC"),
-                                  ("landing", "https://monomint-lab.github.io/pickle-invite.html")):
+                                  ("games", "https://monomint-lab.github.io/Monomint.Web-Arcade/"),
+                                  ("tools", "https://monomint-lab.github.io/Monomint.Services/")):
                     if items.get(key) != want:
                         failures.append("push_48h.%s is %r, expected %r" % (key, items.get(key), want))
+                for gone in ("pickle_invite", "landing"):
+                    if gone in items:
+                        failures.append("push_48h still carries the stopped Pickle item %r" % gone)
+                if "2026-12-11" not in str(push.get("stopped", "")):
+                    failures.append("push_48h has no stopped-Pickle note")
             camps = sheet.get("campaigns") or []
             ids = [c.get("id") for c in camps]
             detail["sheet_campaigns"] = ids
             if "muse-invite" not in ids:
                 failures.append("fact sheet has no muse-invite campaign")
-            if "pickle-invite" not in ids:
-                failures.append("fact sheet has no pickle-invite campaign")
-            else:
-                for c in camps:
-                    if c.get("id") == "pickle-invite" and c.get("invite") != "https://pickle.com/i/2WLG46HJQCGC":
-                        failures.append("fact sheet pickle invite link is %r" % c.get("invite"))
-                    if c.get("id") == "muse-invite" and c.get("code") != "Z26ILC":
-                        failures.append("fact sheet muse code is %r" % c.get("code"))
+            if "pickle-invite" in ids:
+                failures.append("fact sheet still has the stopped pickle-invite campaign")
+            for c in camps:
+                if c.get("id") == "muse-invite" and c.get("code") != "Z26ILC":
+                    failures.append("fact sheet muse code is %r" % c.get("code"))
         except Exception as e:
             failures.append("fact sheet does not parse: %s" % short_err(str(e)))
 

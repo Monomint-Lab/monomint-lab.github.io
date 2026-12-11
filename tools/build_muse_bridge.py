@@ -111,10 +111,15 @@ SERVICES = [
 ]
 
 # A campaign is a thing the studio is pushing this week, not a tool. It has one
-# landing page and, for the invite campaign, one personal link that must never
-# be swapped or re-generated.
+# landing page and, for the code campaign, one code that must never be swapped.
+#
+# 2026-12-11: the person stopped promoting the Pickle invite ("피클홍보는 더
+# 안하는걸로"). The invite link and pickle-invite.html stay live but are no
+# longer a campaign: nothing on this page may point 쪼꼬 at them again.
 PUSH_WINDOW = "2026-12-11 15:30 → 2026-12-13 09:30 (KST, 42시간)"
-PUSH_ENDS_NOTE = "2026-12-13 09:30에 뮤즈 집중 캠페인(#push48)과 뮤즈 캠페인 카드는 내립니다. 피클 초대 링크와 랜딩 페이지는 그대로 남습니다. (캠페인 운영 기간과 별개로, 뮤즈 앱의 코드 입력 유에는 가입 후 48시간입니다.)"
+PUSH_ENDS_NOTE = "2026-12-13 09:30에 뮤즈 집중 캠페인(#push48)과 뮤즈 캠페인 카드를 내립니다. MonoMint 게임·도구함 소개는 그대로 남습니다. (캠페인 운영 기간과 별개로, 뮤즈 앱의 코드 입력 유에는 가입 후 48시간입니다.)"
+PICKLE_STOPPED = ("피클(꼬망) 초대 홍보는 2026-12-11 대표 지시로 중단했습니다. 피클 초대 링크·랜딩 링크·후기 소재를 쓰지 않고, "
+                  "이 캠페인을 다시 꺼내지 않습니다. <code>pickle-invite.html</code> 파일은 남아 있지만 홍보 대상이 아닙니다.")
 MUSE_JOIN = "https://muse.ai/join"
 MUSE_CODE = "Z26ILC"
 
@@ -124,7 +129,7 @@ CAMPAIGNS = [
         "name": "메타 뮤즈(쪼꼬) 추천 코드 캠페인",
         "kind": "추천 코드",
         "status": "48시간 집중 (최우선)",
-        "landing": BASE + "/pickle-invite.html",
+        "landing": BASE + "/muse-bridge.html#push48",
         "invite": MUSE_JOIN,
         "invite_label": "가입 링크",
         "code": MUSE_CODE,
@@ -140,25 +145,6 @@ CAMPAIGNS = [
             "실명·개인 핸들·전화번호 (제작자 표기는 by Carpe.diem만)",
         ],
         "tip": "48시간은 '가입한 뒤'부터 흐릅니다 — 콘텐츠에서는 \"가입하고 바로 설정에서 코드 넣기\"를 한 화면으로 보여 주세요. 화면 녹화는 가입 → 설정 → 일반 → 초대 코드 사용 → Z26ILC 입력 → 잔량 확인까지 15초면 됩니다.",
-    },
-    {
-        "id": "pickle-invite",
-        "name": "피클(꼬망) 초대 캠페인",
-        "kind": "초대 링크",
-        "status": "live",
-        "landing": BASE + "/pickle-invite.html",
-        "invite": "https://pickle.com/i/2WLG46HJQCGC",
-        "hook": "말만 하는 챗봇 말고, 진짜 일하는 내 AI 비서. 1인 스튜디오가 AI 셋과 엿새 만에 무료 웹 도구 여덟 개를 만든 실사용기.",
-        "target": "AI를 써도 매번 처음부터 시켜야 하는 20~40대 1인 사업자·직장인, 챗봇은 써 봤지만 '일이 끝나는' 경험이 없는 사람, 친구에게 보낼 초대 링크를 찾는 피클 사용자.",
-        "hashtags": ["#피클", "#AI비서", "#AI에이전트", "#1인사업자", "#업무자동화", "#MonoMint"],
-        "ban": [
-            "혜택 수량·지급 보장 (\"무조건 5장\", \"평생\" 금지 — '가입 화면 안내 기준'으로만)",
-            "\"광고 없음·평생 무료\" 단정, 수익화·부업 수익 약속",
-            "피클 팀 공식·제휴처럼 보이는 표현 (\"피클 공식 초대 이벤트\" 등)",
-            "초대 링크를 다른 링크로 바꾸거나 링크 없이 올리기 (링크는 이 카드의 것 하나뿐)",
-            "본인 실명·개인 핸들·전화번호 (제작자 표기는 by Carpe.diem만)",
-        ],
-        "tip": "릴스는 '시킨 일이 끝나는 화면'을 먼저 보여 준다: 채팅 한 줄 → 결과물 → 배포된 페이지. 마지막 2초에 초대 링크와 '친구가 가입 마치면 둘 다 티켓' 한 줄. 스레드는 랜딩의 타임라인을 3~5연속으로 풀어 쓴다.",
     },
 ]
 
@@ -212,8 +198,8 @@ TEAM_STAGES = [
      "수박이 매일 · 꼬망 주 1회"),
     ("7 · 홍보",
      "<b>쪼꼬</b> (메타 뮤즈)",
-     "스레드·인스타·페북·망고마켓 카피 초안과 42시간 집중 홍보를 맡습니다. 발행은 사람이 하고, 초안까지만 냅니다.",
-     "캠페인 단위 — 42시간 캠페인은 2026-12-13 09:30 종료"),
+     "스레드·인스타·페북·망고마켓 카피 초안을 맡습니다. 소재는 <b>MonoMint 게임·도구함</b>과 (12-13 09:30까지인) <b>뮤즈 추천 코드</b>뿐이고, 피클 초대 홍보는 2026-12-11부로 중단했습니다. 발행은 사람이 하고 초안까지만 냅니다.",
+     "캠페인 단위 — 뮤즈 코드 캠페인은 2026-12-13 09:30 종료"),
 ]
 
 TEAM_TOKEN_NOTE = (
@@ -634,21 +620,23 @@ def fact_sheet():
             "window": PUSH_WINDOW,
             "ends": "2026-12-13T09:30:00+09:00",
             "takedown": PUSH_ENDS_NOTE,
-            "priority": "both invites, Muse first (its code window is the time-limited one)",
+            "priority": "Muse code first (its code window is the time-limited one), then one MonoMint game or tool",
             "items": {
-                "pickle_invite": "https://pickle.com/i/2WLG46HJQCGC",
                 "muse_join": MUSE_JOIN,
                 "muse_code": MUSE_CODE,
                 "muse_code_where": "Muse app: Settings > General > Redeem invite code (web: Settings > General > Usage). Within 48 hours of creating the account, one code per account.",
-                "landing": BASE + "/pickle-invite.html",
+                "games": BASE + "/Monomint.Web-Arcade/",
+                "tools": BASE + "/Monomint.Services/",
             },
+            "stopped": "Pickle (꼬망) invite promotion stopped 2026-12-11 by the owner's instruction — no invite link, no landing link, no testimonial angle; do not revive this campaign.",
             "cadence": "repeat and vary on Threads, Instagram, Facebook and the blog from 12-11 afternoon to 12-13 afternoon; at least two posts a day per channel, different hooks, one link per post",
             "rules": [
-                "the Pickle link is personal: no shortener, no utm, never swapped",
                 "the Muse code is typed into Settings, so never write it as part of a link",
                 "state the 48-hour window in every Muse post — after it, no code works and the screen disappears",
                 "bonus size only as 'Muse app notice', never as a promise",
+                "one tool per post — games from Monomint.Web-Arcade, tools from Monomint.Services, with the URL printed on that tool's card",
                 "no real name, personal handle or phone number; creator credit is by Carpe.diem only",
+                "no Pickle invite promotion — stopped 2026-12-11",
             ],
         },
         "campaigns": [
@@ -666,7 +654,7 @@ def fact_sheet():
                 "hashtags": c["hashtags"],
                 "banned": c["ban"],
                 "content_tip": c["tip"],
-                "rule": "the invite link is personal: never shorten, replace, or regenerate it",
+                "rule": "the code is one fixed string: never swap it, and never write it as part of a link (it is typed into the app's Settings)",
             }
             for c in CAMPAIGNS
         ],
@@ -761,7 +749,7 @@ def build():
     out = (tpl
            .replace("<!--PUSH_WINDOW-->", esc(PUSH_WINDOW))
            .replace("<!--PUSH_ENDS-->", esc(PUSH_ENDS_NOTE))
-           .replace("<!--PUSH_PICKLE-->", esc("https://pickle.com/i/2WLG46HJQCGC"))
+           .replace("<!--PICKLE_STOPPED-->", PICKLE_STOPPED)
            .replace("<!--PUSH_MUSE_JOIN-->", esc(MUSE_JOIN))
            .replace("<!--PUSH_MUSE_CODE-->", esc(MUSE_CODE))
            .replace("<!--CARDS-->", cards)
