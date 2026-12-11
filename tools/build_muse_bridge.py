@@ -13,6 +13,7 @@ import argparse
 import html
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +41,7 @@ SERVICES = [
         "key": "02-salary-2027",
         "name": "2026 vs 2027 월급 실수령 비교기",
         "kind": "계산기",
-        "url": BASE + "/Monomint.Web-Arcade/apps/02-salary-2027/",
+        "url": BASE + "/Monomint.Services/apps/02-salary-2027/",
         "hook": "2027년 내 월급, 지금보다 얼마나 줄까? 연봉과 부양가족만 넣으면 2026년과 2027년 실수령액이 항목별로 나란히.",
         "target": "연봉 협상과 내년 급여를 앞둔 직장인, 사회초년생, 인사·급여 담당자, 4대보험 인상 뉴스를 본 사람.",
         "hashtags": ["#2027월급", "#실수령액", "#연봉계산기", "#4대보험", "#국민연금", "#직장인", "#연봉협상", "#MonoMint"],
@@ -164,8 +165,62 @@ CAMPAIGNS = [
 # --- AdSense / GA4 ids: the two lines every MonoMint page carries ----------------
 GA4_ID = "G-SLP33NQ8TS"
 ADSENSE_PID = "ca-pub-4329093663684341"
-SITE_REPO = "Monomint-Lab/Monomint.Web-Arcade"
-SITE_LIVE = BASE + "/Monomint.Web-Arcade/"
+
+# 2026-12-11: one origin, two sites. Games stayed in the arcade, tools moved to
+# the toolbox; the old arcade paths for 02 and 05 are redirect stubs, not pages.
+REPOS = {
+    "web-arcade": {
+        "repo": "Monomint-Lab/Monomint.Web-Arcade",
+        "live": BASE + "/Monomint.Web-Arcade/",
+        "label": "게임 아케이드",
+        "apps": "01-orbit-merge · 03-five-sec · 04-quick-decision · 07-mint-dungeon",
+    },
+    "services": {
+        "repo": "Monomint-Lab/Monomint.Services",
+        "live": BASE + "/Monomint.Services/",
+        "label": "도구함",
+        "apps": "02-salary-2027 · 05-prompt-builder · 06-exam-maker",
+    },
+}
+
+# The team pipeline the person fixed on 2026-12-11, in this order. Every stage
+# has one owner, so a request never lands on two people.
+TEAM_STAGES = [
+    ("1 · 기획",
+     "<b>꼬망</b> + <b>수박이</b>",
+     "꼬망은 수익화 기준으로 스펙을 확정합니다(한 줄 가치·타깃·검색 키워드·화면·완료 기준). 수박이가 매일 트렌드와 검색 수요를 수집해 그 재료를 댑니다.",
+     "꼬망 화·금 10:00 · 수박이 매일"),
+    ("2 · 제작",
+     "<b>쪼꼬</b> (메타 뮤즈)",
+     "신작을 새 브랜치 PR로 만듭니다. 첫 커밋부터 KO/EN 전환과 <code>KR/EN</code> 토글을 넣고, 스펙의 문구·수치를 바꾸지 않습니다. <code>main</code>은 직접 건드리지 않습니다.",
+     "미션 단위 — 지금은 06-exam-maker"),
+    ("3 · 개선",
+     "<b>수박이</b> (일상) · <b>꼬망</b>·<b>쪼꼬</b> (큰 개선)",
+     "문구·SEO·작은 UI처럼 되돌리기 쉬운 개선은 수박이가 맥미니에서 24시간 돌립니다(피클 토큰 0). 디자인·구조를 크게 바꾸는 개선은 꼬망 또는 쪼꼬 PR로 갑니다.",
+     "수박이 24시간 · 꼬망 월·목 21:00"),
+    ("4 · 검수·배포",
+     "<b>꼬망</b>",
+     "<code>tools/qa.py --live</code>로 390·320·1280 렌더, 콘솔 에러 0, 가로 스크롤 0, 44px 탭, 계산 회귀를 확인한 뒤 머지하고 라이브 반영까지 확인합니다. 실패하면 머지하지 않습니다.",
+     "배포 전마다 (상시)"),
+    ("5 · 통계집계",
+     "<b>꼬망</b>",
+     "GA4·Search Console·IndexNow 숫자만 추려 하루 한 번 텍스트로 요약합니다. 해석이 필요한 이야기는 다음 기획의 재료로 넘깁니다.",
+     "매일 22:00"),
+    ("6 · 그로스",
+     "<b>수박이</b> + <b>꼬망</b>",
+     "수박이는 IndexNow 즉시 색인과 측정을 자동으로 돌리고, 꼬망은 애드센스·해외 채널·주간 실험을 맡습니다.",
+     "수박이 매일 · 꼬망 주 1회"),
+    ("7 · 홍보",
+     "<b>쪼꼬</b> (메타 뮤즈)",
+     "스레드·인스타·페북·망고마켓 카피 초안과 42시간 집중 홍보를 맡습니다. 발행은 사람이 하고, 초안까지만 냅니다.",
+     "캠페인 단위 — 42시간 캠페인은 2026-12-13 09:30 종료"),
+]
+
+TEAM_TOKEN_NOTE = (
+    "<b>토큰은 한 곳에만</b> — 쪼꼬(메타 뮤즈)와 수박이(맥미니)는 피클 토큰을 쓰지 않고, "
+    "피클 토큰은 꼬망의 <b>기획·검수·배포·통계·큰 개선</b>에만 들어갑니다. 그래서 일상 개선과 홍보 초안은 "
+    "꼬망이 직접 만들지 않고 쪼꼬·수박이에게 먼저 갑니다. 셋 다 같은 브릿지 페이지와 노션 보드를 기준으로 움직입니다."
+)
 
 PRINCIPLES = [
     ("만든 사람", "MonoMint는 <b>by Carpe.diem</b>이라는 이름으로 한 사람이 만들고 운영하는 1인 스튜디오입니다. 실명·개인 계정 핸들·전화번호·주소는 어떤 글에도 쓰지 않습니다."),
@@ -178,8 +233,9 @@ PRINCIPLES = [
 ]
 
 # --- Development intake: Meta Muse (쪼꼬) also writes code for the studio -------
-# Facts here are the repo's own conventions, verified 2026-12-11 against
-# Monomint-Lab/Monomint.Web-Arcade (DESIGN.md, assets/brand.css, tools/qa.py).
+# Facts here are the repos' own conventions, verified 2026-12-11 against
+# Monomint-Lab/Monomint.Web-Arcade and Monomint-Lab/Monomint.Services
+# (DESIGN.md / README.md, assets/brand.css, tools/qa.py in each).
 HEAD_TAGS = """<!-- GA4 — 페이지뷰만 셉니다. 개인정보 없음. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
 <script>
@@ -194,10 +250,13 @@ HEAD_TAGS = """<!-- GA4 — 페이지뷰만 셉니다. 개인정보 없음. -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>"""
 
 DEV_RULES = [
-    ("저장소·디자인",
-     "<code>Monomint-Lab/Monomint.Web-Arcade</code> (라이브 <code>https://monomint-lab.github.io/Monomint.Web-Arcade/</code>). "
+    ("저장소는 둘 (2026-12-11 분리)",
+     "<b>게임·아케이드</b>는 <code>Monomint-Lab/Monomint.Web-Arcade</code> — <code>01-orbit-merge</code>·<code>03-five-sec</code>·<code>04-quick-decision</code>·<code>07-mint-dungeon</code>. "
+     "<b>도구</b>는 <code>Monomint-Lab/Monomint.Services</code> — <code>02-salary-2027</code>·<code>05-prompt-builder</code>·<code>06-exam-maker</code>. "
+     "미션 카드의 <b>저장소</b> 줄이 그 미션의 저장소입니다. 분리 전 주소(Web-Arcade의 <code>02</code>·<code>05</code>)는 새 주소로 넘기는 리다이렉트 스텁이므로 <b>거기에 새로 만들지 않습니다</b>."),
+    ("새 앱 구조·디자인",
      "새 앱은 <code>apps/&lt;번호-슬러그&gt;/index.html</code> + <code>guide.html</code> 두 장(게임은 <code>style.css</code>·<code>game.js</code>를 더해 네 장까지). 그 밖의 파일은 만들지 않습니다. "
-     "디자인은 <code>assets/brand.css</code>와 <code>DESIGN.md</code>가 기준이고, 둘이 다르면 코드가 이깁니다. "
+     "디자인은 그 저장소의 <code>assets/brand.css</code>와 <code>DESIGN.md</code>가 기준이고, 둘이 다르면 코드가 이깁니다. "
      "토큰은 <code>--mm-*</code>만 쓰고 두 번째 포인트색·외부 폰트·프레임워크는 넣지 않습니다."),
     ("필수 head 태그",
      "모든 새 페이지에 GA4(<code>G-SLP33NQ8TS</code>)와 애드센스 메타·스크립트(<code>ca-pub-4329093663684341</code>)를 넣습니다. "
@@ -211,10 +270,10 @@ DEV_RULES = [
     ("작업 제출 방식",
      "<code>main</code>을 직접 덮어쓰지 않습니다. <b>새 브랜치로 PR</b>을 열거나, 로컬에서 끝냈으면 "
      "노션 <code>뮤즈 작업 기록</code>에 완료 보고(바꾼 파일·확인한 화면·남은 것)를 남깁니다. "
-     "그리고 <b>꼬망/수박이가 <code>python3 tools/qa.py --live</code>로 검증한 뒤</b> 머지·배포합니다. "
-     "쪼꼬가 직접 배포하지 않습니다."),
+     "그리고 <b>꼬망/수박이가 그 저장소의 <code>python3 tools/qa.py --live</code>로 검증한 뒤</b> 머지·배포합니다. "
+     "쪼꼬가 직접 배포하지 않습니다(7단계 중 4단계는 꼬망)."),
     ("손대면 안 되는 것",
-     "기존 앱 페이지, <code>ads.txt</code>, <code>privacy.html</code>·<code>terms.html</code>, 구글·네이버 인증 파일"
+     "기존 앱 페이지, 리다이렉트 스텁(Web-Arcade의 <code>02</code>·<code>05</code>), <code>ads.txt</code>, <code>privacy.html</code>·<code>terms.html</code>, 구글·네이버 인증 파일"
      "(<code>googled*.html</code>, <code>naver*.html</code>), <code>robots.txt</code>·<code>sitemap.xml</code>의 삭제·변경 금지. "
      "새 이미지 파일 생성 금지 — 화면 요소는 CSS·SVG로만 그리고, 있는 <code>assets/</code> 아이콘 재사용은 됩니다. "
      "서버·로그인·결제·외부 API도 넣지 않습니다."),
@@ -226,10 +285,11 @@ MISSIONS = [
         "id": "mission-05-prompt-builder",
         "prompt": "p-dev-1line",
         "app": "05-prompt-builder",
+        "repo": "services",
         "no": "Mission 1호",
-        "kind": "개발 · 새 앱",
+        "kind": "개발 · 새 앱 · LIVE",
         "status": "live",   # merged and deployed 2026-12-11 (PR #4), QA PASS
-        "status_line": "검증을 통과해 2026-12-11에 머지·배포되었습니다. 위 주소에서 바로 열리고, 포털 카드·<code>sitemap.xml</code>에도 등록되었습니다.",
+        "status_line": "검증을 통과해 2026-12-11에 머지·배포되었습니다. 같은 날 도구함(<code>Monomint.Services</code>)으로 옮겨 위 주소가 지금의 주소이고, Web-Arcade의 옛 주소는 리다이렉트입니다. <b>다시 만들지 않습니다.</b>",
         "name": "05-prompt-builder — AI 프롬프트 조립기",
         "hook": "역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다. 로그인도 서버도 없이 30초.",
         "path": "apps/05-prompt-builder/",
@@ -241,9 +301,9 @@ MISSIONS = [
         "done": "390·320·1280에서 콘솔 에러 0 · 가로 스크롤 0 · 탭 44px, 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>·버전 pill 동기화, head 필수 태그 2종 확인, 개인정보 경고 문구(\"회사 기밀·개인정보는 붙여넣지 마세요\") 노출.",
         "ban": "새 이미지 파일, 외부 폰트·프레임워크, 서버·로그인·결제, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·인증 파일 수정, <code>main</code> 직접 덮어쓰기.",
         "oneline": (
-            "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 1호'를 읽고, "
-            "Monomint-Lab/Monomint.Web-Arcade에 새 브랜치로 apps/05-prompt-builder/(index.html + guide.html)를 만들어 PR로 올려줘. "
-            "GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마."
+            "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 1호'를 읽어줘. "
+            "05-prompt-builder는 2026-12-11에 Monomint.Services에 이미 라이브라 새로 만들지 마. "
+            "개선할 것이 보이면 Monomint-Lab/Monomint.Services에 새 브랜치 PR로만 올려줘."
         ),
         "presets_list": ["주간보고", "회의록", "업무 메일", "블로그·SNS", "문서 요약", "면접·자기소개"],
         "output_format": ["역할", "맥락", "할 일", "출력 형식", "지킬 것"],
@@ -257,8 +317,9 @@ MISSIONS = [
         "id": "mission-06-exam-maker",
         "prompt": "p-dev-2line",
         "app": "06-exam-maker",
+        "repo": "services",
         "no": "Mission 2호",
-        "kind": "개발 · 새 앱",
+        "kind": "개발 · 새 앱 (도구함)",
         "status": "planned",   # spec fixed 2026-12-11, build run 2026-12-12 04:01
         "status_line": "아직 404입니다 — 2026-12-12 04:01 제작 예정입니다. 검증을 통과해 머지되면 이 주소에 뜨고, 포털·<code>sitemap.xml</code>에도 함께 등록됩니다.",
         "name": "06-exam-maker — 빈칸·객관식 시험지 생성기",
@@ -273,8 +334,8 @@ MISSIONS = [
         "ban": "새 이미지 파일, 외부 폰트·프레임워크, 서버·로그인·결제·외부 API, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·인증 파일·<code>sitemap.xml</code> 수정, <code>main</code> 직접 덮어쓰기, 기출문제·교재 원문 데이터.",
         "oneline": (
             "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 2호'를 읽고, "
-            "Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/06-exam-maker로 apps/06-exam-maker/(index.html + guide.html) 2파일만 만들어 PR로 올려줘. "
-            "GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마."
+            "Monomint-Lab/Monomint.Services에 새 브랜치 feature/06-exam-maker로 apps/06-exam-maker/(index.html + guide.html) 2파일만 만들어 PR로 올려줘. "
+            "게임 저장소(Web-Arcade)가 아니라 도구함이야. GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마."
         ),
         "presets_list": ["한국사·수능 개념", "영어 단어·숙어", "IT·자격증 OX", "회의·매뉴얼 점검", "중·고등 단원 정리"],
         "output_format": ["빈칸 채우기", "4지선다", "OX"],
@@ -288,6 +349,7 @@ MISSIONS = [
         "id": "mission-07-mint-dungeon",
         "prompt": "p-dev-3line",
         "app": "07-mint-dungeon",
+        "repo": "web-arcade",
         "no": "Mission 3호",
         "kind": "개발 · 새 앱 (중장기 1/4 · Phase 1)",
         "status": "planned",   # Phase 1 spec fixed 2026-12-11; starts after 06-exam-maker merges
@@ -384,8 +446,9 @@ def dev_rules_html():
 
 def mission_card(m):
     live = m.get("status") == "live"
-    kind = esc(m["kind"]) + (" · LIVE" if live else " · 제작 예정")
+    kind = esc(m["kind"]) + ("" if "LIVE" in m["kind"] else (" · LIVE" if live else " · 제작 예정"))
     url_id = "url-" + m["id"]
+    repo = REPOS[m["repo"]]
     return f"""
       <article class="camp" id="{esc(m['id'])}">
         <div class="camp-top">
@@ -396,12 +459,13 @@ def mission_card(m):
         <p class="hook">{esc(m['hook'])}</p>
 
         <div class="url-row">
-          <code id="{url_id}">{esc(SITE_LIVE + m['path'])}</code>
+          <code id="{url_id}">{esc(repo['live'] + m['path'])}</code>
           <button class="copy" type="button" data-copy="{url_id}" aria-label="{esc(m['no'])} 주소 복사">주소 복사</button>
         </div>
         <p class="sub" style="margin:0">{m['status_line']}</p>
 
         <dl class="fields">
+          <div><dt>저장소</dt><dd><code>{esc(repo['repo'])}</code> — {esc(repo['label'])}</dd></div>
           <div><dt>타깃</dt><dd>{esc(m['target'])}</dd></div>
           <div><dt>모드</dt><dd>{esc(m['modes'])}</dd></div>
           <div><dt>화면</dt><dd>{esc(m['screen'])}</dd></div>
@@ -468,6 +532,7 @@ def fact_sheet():
         "credit": "by Carpe.diem",
         "updated": UPDATED,
         "language": "ko-KR",
+        "team_pipeline": "기획 → 제작 → 검수 → 배포 → 통계집계 → 그로스 → 홍보",
         "promise": {
             "price": "free",
             "signup": False,
@@ -488,8 +553,23 @@ def fact_sheet():
             "ga4": GA4_ID,
         },
         "development": {
-            "repo": SITE_REPO,
-            "live": SITE_LIVE,
+            "team": {
+                "pipeline": [
+                    {"step": i + 1, "stage": s[0],
+                     "owner": re.sub(r"<[^>]+>", "", s[1]),
+                     "what": re.sub(r"<[^>]+>", "", s[2]),
+                     "rhythm": s[3]}
+                    for i, s in enumerate(TEAM_STAGES)
+                ],
+                "stages": "기획 → 제작 → 검수 → 배포 → 통계집계 → 그로스 → 홍보",
+                "repos": {k: {"repo": v["repo"], "live": v["live"], "apps": v["apps"]}
+                          for k, v in REPOS.items()},
+                "token_rule": "Muse and the Mac mini bot do not spend Pickle tokens; Pickle tokens go to 기획·검수·배포·통계·큰 개선 only",
+                "publishing": "the person publishes and approves; Muse drafts and opens pull requests, 꼬망 merges and deploys",
+            },
+            "repo": REPOS["web-arcade"]["repo"],
+            "live": REPOS["web-arcade"]["live"],
+            "repos": {k: v["repo"] for k, v in REPOS.items()},
             "design": ["assets/brand.css", "DESIGN.md (when they disagree, the code wins)"],
             "required_head": {
                 "ga4": GA4_ID,
@@ -497,8 +577,8 @@ def fact_sheet():
                 "adsense_script": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADSENSE_PID,
                 "snippet": HEAD_TAGS,
             },
-            "submit": "new branch + pull request, or a completion report in Notion '뮤즈 작업 기록'; never overwrite main; 꼬망 or 수박이 runs tools/qa.py --live and merges",
-            "never_touch": ["existing app pages", "ads.txt", "privacy.html / terms.html", "google*.html / naver*.html verification files", "robots.txt / sitemap.xml"],
+            "submit": "new branch + pull request in the mission's own repo, or a completion report in Notion '뮤즈 작업 기록'; never overwrite main; 꼬망 or 수박이 runs that repo's tools/qa.py --live and merges",
+            "never_touch": ["existing app pages", "redirect stubs (Web-Arcade 02 / 05)", "ads.txt", "privacy.html / terms.html", "google*.html / naver*.html verification files", "robots.txt / sitemap.xml"],
             "never_add": ["new image files (CSS/SVG only)", "external fonts, frameworks", "server, login, payment"],
             "one_line_brief": DEV_ONELINE,
             "one_line_brief_for": NEXT_MISSION["app"],
@@ -514,10 +594,11 @@ def fact_sheet():
                     "id": m["id"],
                     "no": m["no"],
                     "app": m["app"],
+                    "repo": REPOS[m["repo"]]["repo"],
                     "status": m.get("status", "planned"),
                     "name": m["name"],
-                    "path": SITE_LIVE + m["path"],
-                    "guide": SITE_LIVE + m["path"] + "guide.html",
+                    "path": REPOS[m["repo"]]["live"] + m["path"],
+                    "guide": REPOS[m["repo"]]["live"] + m["path"] + "guide.html",
                     "hook": m["hook"],
                     "presets": m.get("presets_list", []),
                     "output_format": m.get("output_format", []),
@@ -634,10 +715,34 @@ def json_ld():
     return json.dumps(graph, ensure_ascii=False, indent=2)
 
 
+def team_stages_html():
+    return "".join(
+        '<li><b>%s</b><span>%s — %s<br><b>리듬</b> %s</span></li>'
+        % (esc(no), who, what, esc(rhythm))
+        for no, who, what, rhythm in TEAM_STAGES
+    )
+
+
+def team_repos_html():
+    cards = []
+    for key, r in REPOS.items():
+        cards.append(
+            '<li><b>%s</b><span><b>%s</b> — %s<br><code>%s</code></span></li>'
+            % (esc(r["repo"]), esc(r["label"]), esc(r["apps"]), esc(r["live"]))
+        )
+    cards.append(
+        '<li><b>단일 도구 저장소</b><span>고정비 진단기(<code>Monomint.Tools</code>)·계약서 체크기(<code>Monomint.ReviewReply</code>)·회의 비용(<code>Monomint.ClipBrief</code>)는 '
+        '각자 저장소를 그대로 씁니다. 이번 미션 대상이 아닙니다.</span></li>'
+    )
+    return "".join(cards)
+
+
 def build():
     cards = "".join(service_card(s, i) for i, s in enumerate(SERVICES))
     campaigns = "".join(campaign_card(c) for c in CAMPAIGNS)
     dev_rules = dev_rules_html()
+    team_stages = team_stages_html()
+    team_repos = team_repos_html()
     missions = "".join(mission_card(m) for m in MISSIONS)
     onelines = "".join(oneline_block(m) for m in MISSIONS)
     head_tags = esc(HEAD_TAGS)
@@ -661,6 +766,9 @@ def build():
            .replace("<!--PUSH_MUSE_CODE-->", esc(MUSE_CODE))
            .replace("<!--CARDS-->", cards)
            .replace("<!--CAMPAIGNS-->", campaigns)
+           .replace("<!--TEAM_STAGES-->", team_stages)
+           .replace("<!--TEAM_NOTE-->", TEAM_TOKEN_NOTE)
+           .replace("<!--TEAM_REPOS-->", team_repos)
            .replace("<!--DEV_RULES-->", dev_rules)
            .replace("<!--DEV_MISSIONS-->", missions)
            .replace("<!--DEV_ONELINES-->", onelines)

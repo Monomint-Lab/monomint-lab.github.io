@@ -44,7 +44,7 @@ MOBILE = (390, 320)
 
 EXPECT_URLS = (
     "/Monomint.Web-Arcade/apps/01-orbit-merge/",
-    "/Monomint.Web-Arcade/apps/02-salary-2027/",
+    "/Monomint.Services/apps/02-salary-2027/",
     "/Monomint.Web-Arcade/apps/03-five-sec/",
     "/Monomint.Web-Arcade/apps/04-quick-decision/",
     "/Monomint.Tools/",
@@ -64,11 +64,17 @@ MARKERS = (
     ("금지 표현", "banned-expression section"),
     ('id="dev"', "development intake section"),
     ("쪼꼬 개발 투입 규칙", "development rules heading"),
+    ('id="team"', "team pipeline section"),
+    ("7단계 파이프라인", "7-stage pipeline heading"),
+    ("통계집계", "statistics stage named"),
+    ("수박이", "Mac mini bot named as a stage owner"),
+    ("Monomint-Lab/Monomint.Services", "tool repo named"),
+    ("/Monomint.Services/apps/02-salary-2027/", "tool 02 on the toolbox origin"),
     ("KO/EN 자동 전환", "new-app language rule"),
     ("mission-05-prompt-builder", "development mission 1"),
     ("mission-06-exam-maker", "development mission 2"),
     ("mission-07-mint-dungeon", "development mission 3"),
-    ("중장기 게임 프로젝트의 <b>Phase 1</b>", "mission 3 phase scoping note"),
+    ("중장기 Phase 1", "mission 3 phase scoping note"),
     ('id="push48"', "48-hour push section"),
     ("2026-12-13 09:30", "takedown time of the push"),
     ("집중 홍보 — 이 구간의 최우선", "push heading"),
@@ -219,11 +225,30 @@ def run(live=False):
             if len(sheet["services"]) != 7:
                 failures.append("fact sheet lists %d services, expected 7" % len(sheet["services"]))
             dev = sheet.get("development") or {}
+            team = dev.get("team") or {}
+            pipeline = team.get("pipeline") or []
+            detail["sheet_team"] = [p.get("stage") for p in pipeline]
+            if len(pipeline) != 7:
+                failures.append("fact sheet team.pipeline has %d stages, expected 7" % len(pipeline))
+            elif [p.get("step") for p in pipeline] != list(range(1, 8)):
+                failures.append("fact sheet team.pipeline steps are %r" % [p.get("step") for p in pipeline])
+            repos = team.get("repos") or {}
+            for key, want in (("web-arcade", "Monomint-Lab/Monomint.Web-Arcade"),
+                              ("services", "Monomint-Lab/Monomint.Services")):
+                if (repos.get(key) or {}).get("repo") != want:
+                    failures.append("fact sheet team.repos.%s is %r, expected %r"
+                                    % (key, (repos.get(key) or {}).get("repo"), want))
             missions = dev.get("missions") or []
             detail["sheet_missions"] = [m.get("app") for m in missions]
             if not missions or missions[0].get("app") != "05-prompt-builder":
                 failures.append("fact sheet has no 05-prompt-builder mission")
             by_app = {m.get("app"): m for m in missions}
+            for app, want in (("05-prompt-builder", "Monomint-Lab/Monomint.Services"),
+                              ("06-exam-maker", "Monomint-Lab/Monomint.Services"),
+                              ("07-mint-dungeon", "Monomint-Lab/Monomint.Web-Arcade")):
+                got = (by_app.get(app) or {}).get("repo")
+                if got != want:
+                    failures.append("fact sheet mission %s repo is %r, expected %r" % (app, got, want))
             if "06-exam-maker" not in by_app:
                 failures.append("fact sheet has no 06-exam-maker mission")
             elif by_app["06-exam-maker"].get("status") != "planned":
@@ -303,8 +328,13 @@ def run(live=False):
             disallow = [l for l in robots.splitlines()
                         if l.strip().lower().startswith("disallow") and l.strip().split(":", 1)[1].strip() not in ("", "/")]
             detail["robots_disallow"] = disallow
-            if any("muse-bridge" in l for l in disallow) or any(l.strip().split(":", 1)[1].strip() == "/" for l in disallow):
-                failures.append("robots.txt blocks the bridge: %s" % disallow)
+            # A Disallow blocks only when its path is a prefix of the page path;
+            # "Disallow: /muse-bridge.html.tpl" must not fail the page itself.
+            def _blocks(rule):
+                path = rule.strip().split(":", 1)[1].strip()
+                return path == "/" or ("/muse-bridge.html").startswith(path)
+            if any(_blocks(l) for l in disallow):
+                failures.append("robots.txt blocks the bridge: %s" % [l for l in disallow if _blocks(l)])
         else:
             failures.append("robots.txt -> %s" % code)
 

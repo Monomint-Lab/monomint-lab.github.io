@@ -10,7 +10,7 @@
      and crawler cannot read it. follow stays on so the tool links resolve. -->
 <meta name="robots" content="noindex, follow">
 <title>Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)</title>
-<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종, 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)·2호(06-exam-maker)·3호(07-mint-dungeon · 중장기 Phase 1).">
+<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종, 2026-12-11 확정 팀 운영 7단계(기획→제작→검수→배포→통계집계→그로스→홍보)와 저장소 분리(게임 Web-Arcade / 도구 Services), 개발 미션 1호·2호·3호.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/muse-bridge.html">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)">
-<meta property="og:description" content="뮤즈가 이 페이지 하나로 MonoMint 7개 도구의 주소·훅·타깃·해시태그·금지 표현을 파악하고 포스트를 만들 수 있습니다. 개발 투입 규칙과 개발 미션 1호(05-prompt-builder)·2호(06-exam-maker)·3호(07-mint-dungeon · 중장기 Phase 1)도 같은 페이지에 있습니다.">
+<meta property="og:description" content="뮤즈가 이 페이지 하나로 MonoMint 7개 도구의 주소·훅·타깃·해시태그·금지 표현을 파악하고 포스트를 만들 수 있습니다. 팀 운영 7단계와 저장소 분리(게임 Web-Arcade / 도구 Services), 개발 미션 1호·2호·3호도 같은 페이지에 있습니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/muse-bridge.html">
 <meta name="twitter:card" content="summary">
 
@@ -211,12 +211,13 @@
     </a>
     <nav class="nav" aria-label="이 페이지의 목차">
       <a href="#push48">홍보</a>
+      <a href="#team">팀</a>
       <a class="opt" href="#howto">읽기</a>
       <a class="opt" href="#brand">원칙</a>
-      <a href="#services">7개 도구</a>
+      <a href="#services">도구</a>
       <a class="opt" href="#campaign">캠페인</a>
       <a href="#dev">개발</a>
-      <a href="#prompts">프롬프트</a>
+      <a class="opt" href="#prompts">프롬프트</a>
       <a class="opt" href="#sheet">팩트시트</a>
     </nav>
   </div>
@@ -231,16 +232,18 @@
       이 페이지는 메타 뮤즈가 MonoMint 홍보와 개발을 바로 시작할 수 있도록 만든 공개 브리프입니다.
       일곱 개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 사용자가 그대로
       복사해 붙일 수 있는 프롬프트 여섯 가지가 한 화면에 있습니다. 지금은 <b>42시간 집중 홍보</b> 구간이라
-      피클 초대와 메타 뮤즈 추천 코드 두 가지를 먼저 봅니다. 개발에 들어갈 때 지킬 다섯 줄과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)·3호(<code>07-mint-dungeon</code> · 중장기 프로젝트 Phase 1)도 같은 페이지에 정리했습니다.
+      피클 초대와 메타 뮤즈 추천 코드 두 가지를 먼저 봅니다. 개발에 들어가기 전에 <b>팀 운영 7단계</b>(누가 무엇을 하는지)와
+      <b>저장소 분리</b>를 먼저 읽고, 개발 투입 규칙과 개발 미션 1호(<code>05-prompt-builder</code>)·2호(<code>06-exam-maker</code>)·3호(<code>07-mint-dungeon</code> · 중장기 프로젝트 Phase 1)를 이어서 봅니다.
     </p>
     <p class="meta">기준일 <!--UPDATED--> · 운영 by Carpe.diem · 이 페이지의 사실이 바뀌면 포스트보다 먼저 이 페이지가 바뀝니다.</p>
 
     <div class="callout" id="howto">
       <p><b>뮤즈가 읽는 순서</b></p>
       <p>1. 아래 <b>브랜드 원칙</b>과 <b>금지 표현</b>을 먼저 읽습니다. 이 두 개를 어기면 나머지는 의미가 없습니다.</p>
+      <p>1-1. <b>팀 운영 7단계</b>에서 내 칸을 확인합니다. 쪼꼬는 <b>제작</b>(신작 초안 PR)·<b>홍보</b>(카피 초안)·<b>큰 개선 PR</b>을 맡고, 검수·배포·통계는 꼬망, 일상 개선과 색인은 수박이가 맡습니다.</p>
       <p>2. <b>7개 도구</b>에서 이번에 다룰 하나를 고릅니다. 훅·타깃·해시태그·금지 항목이 카드 안에 다 있습니다.</p>
       <p>2-1. 지금은 <b>42시간 집중 홍보</b>(~12/13 09:30) 중입니다. 아래 <a href="#push48">집중 홍보</a>를 먼저 읽고 그 두 초대만 다룹니다. 초대 링크처럼 대표(사용자)만 만들 수 있는 링크는 카드의 것을 그대로 씁니다.</p>
-      <p>2-2. 개발을 맡았으면 <b>쪼꼬 개발 투입 규칙</b>과 <b>개발 미션 1호·2호·3호</b>를 읽고, 카드 아래 <b>1줄 개발 지시문</b>을 기준으로 시작합니다. 코드는 내고, 배포는 꼬망/수박이가 합니다.</p>
+      <p>2-2. 개발을 맡았으면 <b>쪼꼬 개발 투입 규칙</b>과 <b>개발 미션 1호·2호·3호</b>를 읽고, 카드 아래 <b>1줄 개발 지시문</b>을 기준으로 시작합니다. 코드는 내고, 배포는 꼬망/수박이가 합니다. 미션의 저장소는 카드의 <b>저장소</b> 줄을 따릅니다.</p>
       <p>3. <b>복붙용 프롬프트</b>를 쓰거나, 사용자 지시에 따라 포스트를 만들고 초안까지만 냅니다. 발행은 사람이 합니다.</p>
     </div>
   </div>
@@ -383,9 +386,21 @@ https://monomint-lab.github.io/muse-bridge.html#push48
     </div>
   </section>
 
+  <section class="block shell" id="team" aria-labelledby="team-h">
+    <h2 id="team-h">팀 운영 규칙 — 7단계 파이프라인</h2>
+    <p class="sub">2026-12-11 확정. 사람은 승인·발행만 하고, 일은 <b>꼬망(피클)</b>·<b>쪼꼬(메타 뮤즈)</b>·<b>수박이(텔레그램 봇)</b> 셋이 나눠 돌립니다. 단계마다 담당이 하나라, 같은 일을 둘이 만들지 않습니다. 쪼꼬가 서는 칸은 <b>2 제작</b>·<b>7 홍보</b>와 <b>3 개선의 큰 건(PR)</b>입니다.</p>
+    <ul class="rules"><!--TEAM_STAGES--></ul>
+
+    <div class="note"><!--TEAM_NOTE--></div>
+
+    <h3 style="margin:26px 0 8px;font-size:15.5px">저장소 분리 — 게임과 도구는 다른 곳에 만든다</h3>
+    <p class="sub" style="margin:0 0 10px">2026-12-11에 저장소를 나눴습니다. 번호로 외우지 말고 미션 카드의 <b>저장소</b> 줄을 따르세요. 옛 주소(Web-Arcade의 02·05)는 새 주소로 넘기는 리다이렉트입니다.</p>
+    <ul class="rules"><!--TEAM_REPOS--></ul>
+  </section>
+
   <section class="block shell" id="dev" aria-labelledby="dev-h">
     <h2 id="dev-h">쪼꼬 개발 투입 규칙</h2>
-    <p class="sub">홍보만이 아니라 개발도 맡습니다. 단, <b>배포는 아직 꼬망 몫</b>입니다. 아래 다섯 줄을 지키면 합쳐도 안전합니다.</p>
+    <p class="sub">홍보만이 아니라 개발도 맡습니다. 코드는 쪼꼬가 내고(<b>2단계</b>), 검수·머지·배포는 꼬망이 합니다(<b>4단계</b>). 아래 여섯 줄을 지키면 합쳐도 안전합니다.</p>
 
     <ul class="rules"><!--DEV_RULES--></ul>
 
@@ -407,7 +422,7 @@ https://monomint-lab.github.io/muse-bridge.html#push48
     <p class="sub" style="margin:10px 0 0">두 개가 빠지면 그 페이지만 통계와 광고가 끊깁니다. GA4 <code>G-SLP33NQ8TS</code> · 애드센스 <code>ca-pub-4329093663684341</code>.</p>
 
     <h3 style="margin:30px 0 8px;font-size:15.5px">개발 미션 1호 · 2호 · 3호</h3>
-    <p class="sub">미션 1호는 배포까지 끝났고, 미션 2호 스펙이 확정됐습니다(2026-12-12 04:01 제작). 미션 3호는 중장기 게임 프로젝트의 <b>Phase 1</b>로, 2호가 머지된 뒤 착수합니다. 카드의 문구·수치를 바꾸지 말고 그대로 구현합니다.</p>
+    <p class="sub">미션 1호(<code>05-prompt-builder</code>)는 도구함(<code>Monomint.Services</code>)에 이미 라이브라 다시 만들지 않습니다. 미션 2호(<code>06-exam-maker</code>) 스펙이 확정됐고 2026-12-12 04:01 제작 — 대상 저장소는 <b>도구함</b>입니다. 미션 3호(<code>07-mint-dungeon</code>)는 <b>게임 저장소</b>의 중장기 Phase 1로, 2호가 머지된 뒤 착수합니다. 카드의 문구·수치를 바꾸지 말고 그대로 구현합니다.</p>
     <div class="svcs"><!--DEV_MISSIONS--></div>
 
     <h3 style="margin:30px 0 8px;font-size:15.5px">1줄 개발 지시문</h3>
