@@ -3,10 +3,12 @@ Allow: /
 # The bridge's build source is not a page; the built muse-bridge.html is noindex on its own.
 Disallow: /muse-bridge.html.tpl
 
-# One origin serves five sites; each keeps its own sitemap. A crawler only reads
-# robots.txt at the origin root, so all five are listed here (monomint-root's own
-# pages are in /sitemap.xml, the four tool sites in their folders).
+# One origin serves six sites; each keeps its own sitemap. A crawler only reads
+# robots.txt at the origin root, so all of them are listed here (monomint-root's own
+# pages are in /sitemap.xml, the tool sites in their folders). Games moved to the
+# arcade and the calculators/checkers to the toolbox in the 2026-12-11 split.
 Sitemap: https://monomint-lab.github.io/sitemap.xml
+Sitemap: https://monomint-lab.github.io/Monomint.Services/sitemap.xml
 Sitemap: https://monomint-lab.github.io/Monomint.Web-Arcade/sitemap.xml
 Sitemap: https://monomint-lab.github.io/Monomint.Tools/sitemap.xml
 Sitemap: https://monomint-lab.github.io/Monomint.ReviewReply/sitemap.xml

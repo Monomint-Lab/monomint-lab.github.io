@@ -2,8 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- The studio root (monomint-lab.github.io). This file carries only the two pages
        that belong to this repository. Each tool site under the same origin keeps its
-       own sitemap, and robots.txt lists all five:
-         /Monomint.Web-Arcade/sitemap.xml   apps 01-05 + guide pages + privacy/terms
+       own sitemap, and robots.txt lists all of them:
+         /Monomint.Services/sitemap.xml     toolbox portal, salary and prompt builder
+         /Monomint.Web-Arcade/sitemap.xml   games and the arcade apps + privacy/terms
          /Monomint.Tools/sitemap.xml        leak finder + guide
          /Monomint.ReviewReply/sitemap.xml  contract checker
          /Monomint.ClipBrief/sitemap.xml    meeting cost timer

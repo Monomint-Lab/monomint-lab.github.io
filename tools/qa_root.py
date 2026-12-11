@@ -51,12 +51,12 @@ MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
 EXPECT_CARDS = (
     ("No.01", "/Monomint.Web-Arcade/apps/01-orbit-merge/"),
     ("No.02", "/Monomint.Web-Arcade/apps/03-five-sec/"),
-    ("No.03", "/Monomint.Web-Arcade/apps/02-salary-2027/"),
+    ("No.03", "/Monomint.Services/apps/02-salary-2027/"),
     ("No.04", "/Monomint.Web-Arcade/apps/04-quick-decision/"),
     ("No.05", "/Monomint.Tools/"),
     ("No.06", "/Monomint.ReviewReply/"),
     ("No.07", "/Monomint.ClipBrief/"),
-    ("No.08", "/Monomint.Web-Arcade/apps/05-prompt-builder/"),
+    ("No.08", "/Monomint.Services/apps/05-prompt-builder/"),
 )
 
 # The two category dividers inside the grid, with the cards each one covers.
