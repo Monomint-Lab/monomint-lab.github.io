@@ -409,6 +409,12 @@ https://monomint-lab.github.io/muse-bridge.html#push48
     <ul class="rules"><!--DEV_RULES--></ul>
 
     <div class="note">
+      <b>무엇을 참고하고 개발할지는 색인 한 장으로 정합니다</b> — 목적(디자인·QA·트렌드·패치·자동화·미디어)·보류를
+      저장소 주소와 1줄 적용법으로 정리한 <code>/sources-index.md</code>를 쓰고, 목록을 통째로 읽지 않습니다.
+      화면의 색·타이포·버튼 값은 색인이 아니라 <code>DESIGN.md</code>·<code>assets/brand.css</code>가 기준입니다.
+    </div>
+
+    <div class="note">
       <b>애드센스 상태 (2026-12-11)</b> — 게시자 ID <code>ca-pub-4329093663684341</code>로 게재를 신청하고
       <b>사이트 검토 요청까지 마쳤습니다</b>. <code>ads.txt</code>(<code>https://monomint-lab.github.io/ads.txt</code>)와
       공개 페이지 전부에 광고 메타·스크립트가 들어가 있고, 심사 결과 전이라 아직 광고는 뜨지 않습니다.
@@ -581,6 +587,7 @@ https://monomint-lab.github.io/muse-bridge.html#push48
       <li><a href="./">MonoMint 허브</a></li>
       <li><a href="/Monomint.Web-Arcade/">게임 아케이드</a></li>
       <li><a href="/Monomint.Services/">도구함</a></li>
+      <li><a href="/sources-index.md">개발 소스 색인</a></li>
       <li><a href="/Monomint.Web-Arcade/privacy.html">개인정보처리방침</a></li>
       <li><a href="mailto:monomint.lab@gmail.com">monomint.lab@gmail.com</a></li>
     </ul>

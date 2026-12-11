@@ -577,6 +577,12 @@ https://monomint-lab.github.io/muse-bridge.html#push48
     <ul class="rules"><li><b>저장소는 둘 (2026-12-11 분리)</b><span><b>게임·아케이드</b>는 <code>Monomint-Lab/Monomint.Web-Arcade</code> — <code>01-orbit-merge</code>·<code>03-five-sec</code>·<code>04-quick-decision</code>·<code>07-mint-dungeon</code>. <b>도구</b>는 <code>Monomint-Lab/Monomint.Services</code> — <code>02-salary-2027</code>·<code>05-prompt-builder</code>·<code>06-exam-maker</code>. 미션 카드의 <b>저장소</b> 줄이 그 미션의 저장소입니다. 분리 전 주소(Web-Arcade의 <code>02</code>·<code>05</code>)는 새 주소로 넘기는 리다이렉트 스텁이므로 <b>거기에 새로 만들지 않습니다</b>.</span></li><li><b>새 앱 구조·디자인</b><span>새 앱은 <code>apps/&lt;번호-슬러그&gt;/index.html</code> + <code>guide.html</code> 두 장(게임은 <code>style.css</code>·<code>game.js</code>를 더해 네 장까지). 그 밖의 파일은 만들지 않습니다. 디자인은 그 저장소의 <code>assets/brand.css</code>와 <code>DESIGN.md</code>가 기준이고, 둘이 다르면 코드가 이깁니다. 토큰은 <code>--mm-*</code>만 쓰고 두 번째 포인트색·외부 폰트·프레임워크는 넣지 않습니다.</span></li><li><b>필수 head 태그</b><span>모든 새 페이지에 GA4(<code>G-SLP33NQ8TS</code>)와 애드센스 메타·스크립트(<code>ca-pub-4329093663684341</code>)를 넣습니다. 이 두 개가 빠지면 통계와 광고가 그 페이지에서 끊기므로 <b>누락은 반려 사유</b>입니다. 아래 블록을 그대로 붙이면 됩니다.</span></li><li><b>글로벌 언어</b><span>새 앱(<code>07-mint-dungeon</code> 등)은 <b>처음부터 KO/EN 자동 전환과 <code>KR/EN</code> 토글</b>을 넣습니다. 규칙은 루트 허브(<code>https://monomint-lab.github.io/</code>)와 같습니다 — URL <code>?lang=en|ko</code> &gt; <code>localStorage('monomint.lang')</code> &gt; <code>navigator.language</code>(ko가 아니면 en), 한국어 원문은 마크업에 그대로 두고 영어는 <code>data-en</code>·<code>data-en-html</code>·<code>data-en-aria</code> 속성으로 붙이며, 토글 버튼은 44px입니다. 영어 문구는 직역이 아니라 같은 뜻의 자연스러운 영어로 쓰고, 한국 전용 도구는 <code>KR only</code>로 표시합니다.</span></li><li><b>작업 제출 방식</b><span><code>main</code>을 직접 덮어쓰지 않습니다. <b>새 브랜치로 PR</b>을 열거나, 로컬에서 끝냈으면 노션 <code>뮤즈 작업 기록</code>에 완료 보고(바꾼 파일·확인한 화면·남은 것)를 남깁니다. 그리고 <b>꼬망/수박이가 그 저장소의 <code>python3 tools/qa.py --live</code>로 검증한 뒤</b> 머지·배포합니다. 쪼꼬가 직접 배포하지 않습니다(7단계 중 4단계는 꼬망).</span></li><li><b>손대면 안 되는 것</b><span>기존 앱 페이지, 리다이렉트 스텁(Web-Arcade의 <code>02</code>·<code>05</code>), <code>ads.txt</code>, <code>privacy.html</code>·<code>terms.html</code>, 구글·네이버 인증 파일(<code>googled*.html</code>, <code>naver*.html</code>), <code>robots.txt</code>·<code>sitemap.xml</code>의 삭제·변경 금지. 새 이미지 파일 생성 금지 — 화면 요소는 CSS·SVG로만 그리고, 있는 <code>assets/</code> 아이콘 재사용은 됩니다. 서버·로그인·결제·외부 API도 넣지 않습니다.</span></li></ul>
 
     <div class="note">
+      <b>무엇을 참고하고 개발할지는 색인 한 장으로 정합니다</b> — 목적(디자인·QA·트렌드·패치·자동화·미디어)·보류를
+      저장소 주소와 1줄 적용법으로 정리한 <code>/sources-index.md</code>를 쓰고, 목록을 통째로 읽지 않습니다.
+      화면의 색·타이포·버튼 값은 색인이 아니라 <code>DESIGN.md</code>·<code>assets/brand.css</code>가 기준입니다.
+    </div>
+
+    <div class="note">
       <b>애드센스 상태 (2026-12-11)</b> — 게시자 ID <code>ca-pub-4329093663684341</code>로 게재를 신청하고
       <b>사이트 검토 요청까지 마쳤습니다</b>. <code>ads.txt</code>(<code>https://monomint-lab.github.io/ads.txt</code>)와
       공개 페이지 전부에 광고 메타·스크립트가 들어가 있고, 심사 결과 전이라 아직 광고는 뜨지 않습니다.
@@ -1353,6 +1359,7 @@ https://monomint-lab.github.io/muse-bridge.html#push48
       <li><a href="./">MonoMint 허브</a></li>
       <li><a href="/Monomint.Web-Arcade/">게임 아케이드</a></li>
       <li><a href="/Monomint.Services/">도구함</a></li>
+      <li><a href="/sources-index.md">개발 소스 색인</a></li>
       <li><a href="/Monomint.Web-Arcade/privacy.html">개인정보처리방침</a></li>
       <li><a href="mailto:monomint.lab@gmail.com">monomint.lab@gmail.com</a></li>
     </ul>
