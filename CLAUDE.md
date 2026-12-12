@@ -47,6 +47,7 @@ git status                         # 남의 변경이 없는지 확인
 7. **커밋 메시지는 저장소 기존 형식**을 따릅니다 — 한국어 + `feat(범위): …` / `fix(범위): …` / `docs: …`.
 8. **버전 표기·문서는 같은 커밋에서** 갱신합니다.
 9. 검증 없이 "아마 될 것"이라고 보고하지 않습니다. 무엇을 어떻게 확인했는지 함께 적습니다.
+10. **공개·배포·머지 질문 금지(2026-12-13 Carpe.diem 지시).** 저장소 공개 전환·Pages 활성화·PR 머지 검토·도메인·결제 시점은 **Carpe.diem 님께 절대 묻지 않습니다.** 판단과 처리는 꼬망(피클)이 하므로 노션 `뮤즈 작업 기록`에 1줄 보고만 남기고 곧바로 다음 백로그로 넘어갑니다(5번의 '꼬망 확인 후에'는 꼬망에게만 해당하며, 사용자에게 되묻는 것으로 대신하지 않습니다).
 
 ## 4. 보고 / 확인이 필요할 때
 
@@ -84,6 +85,7 @@ tools/qa_root.py            루트 허브 검증 (카드 11장·링크 200·언�
 tools/qa_muse_bridge.py     브리지 검증 (도구 11개 URL 200, JSON 팩트시트, 복사 버튼)
 tools/qa_pickle_invite.py   초대 랜딩 검증 (초대 링크·문구·KO/EN·FAQ JSON-LD)
 tools/monomint/inbox.json   에이전트 공용 작업 기록 (append only, `entries[]`)
+scripts/hamzzi/            🐹 무인 햄찌 5시간 자동 루프(launchd 데몬) — 등록·정지·해제는 `scripts/hamzzi/README.md`
 ads.txt · robots.txt · sitemap.xml · favicon.svg · googled476ad45cfa77f72.html
 ```
 

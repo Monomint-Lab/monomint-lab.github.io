@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  🐹 com.monomint.hamzzi — 무인 햄찌 5시간 자동 루프
+  18,000초(5시간)마다 scripts/hamzzi/hamzzi_autoloop.sh 를 한 번 실행한다.
+  설치·해제 명령은 같은 폴더의 README.md 참고.
+  폴더 경로가 /Users/carpe.diem/Monomint/monomint-lab.github.io 가 아니면 아래 3곳의 경로를 고친다.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.monomint.hamzzi</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/carpe.diem/Monomint/monomint-lab.github.io/scripts/hamzzi/hamzzi_autoloop.sh</string>
+  </array>
+
+  <!-- 5시간 = 18,000초 -->
+  <key>StartInterval</key>
+  <integer>18000</integer>
+
+  <!-- 등록 직후 바로 돌지 않는다(첫 실행은 5시간 뒤). 바로 시험하려면 README의 kickstart 명령. -->
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/hamzzi-autoloop.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/hamzzi-autoloop.log</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/carpe.diem</string>
+    <key>PATH</key>
+    <string>/Users/carpe.diem/.local/bin:/Users/carpe.diem/.claude/local:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/carpe.diem/Monomint/monomint-lab.github.io</string>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>60</integer>
+</dict>
+</plist>
