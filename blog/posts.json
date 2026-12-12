@@ -215,6 +215,60 @@
       "related": [
         "sequence-memory"
       ]
+    },
+    {
+      "slug": "salary-negotiation-check",
+      "lang": "ko",
+      "category": "finance",
+      "title": "연봉협상 전 실수령액부터 확인하는 법",
+      "description": "연봉협상에서 제시받은 숫자가 실제로 통장에 얼마인지 모르는 분들을 위해, 연봉·부양가족·비과세 식대만 넣으면 2026년과 2027년 월 실수령액을 항목별로 나란히 비교하는 법을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 5,
+      "tool": {
+        "key": "02-salary-2027",
+        "name": "2026 vs 2027 월급 실수령 비교기",
+        "url": "https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/"
+      },
+      "related": [
+        "2027-salary-take-home"
+      ]
+    },
+    {
+      "slug": "subscription-cancel-checklist",
+      "lang": "ko",
+      "category": "life",
+      "title": "구독 해지 체크리스트, 결제일 전에 정리하기",
+      "description": "안 쓰는 구독이 매달 빠져나가는 걸 알면서도 해지를 미루는 분들을 위해, 구독과 고정비를 체크하면 누수 등급과 10년 기회비용, 공식 해지 링크와 결제일 리마인더까지 한 화면에 정리되는 진단기 사용법을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 5,
+      "tool": {
+        "key": "leakfinder",
+        "name": "고정비·구독 누수 진단기",
+        "url": "https://monomint-lab.github.io/Monomint.Tools/"
+      },
+      "related": [
+        "subscription-leak-30s"
+      ]
+    },
+    {
+      "slug": "lease-contract-check",
+      "lang": "ko",
+      "category": "contract",
+      "title": "전월세 특약 체크, 사인 전 봐야 할 문구",
+      "description": "전월세 계약서 특약 문구가 무슨 뜻인지 몰라 그냥 사인하는 분들을 위해, 계약 문구를 붙여넣으면 브라우저 안에서 위험한 조항을 찾아 안전 점수와 법적 근거, 바꿔 쓸 안전 문구까지 정리해 주는 체커 사용법을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 5,
+      "tool": {
+        "key": "ReviewReply",
+        "name": "계약서 독소조항 체크기",
+        "url": "https://monomint-lab.github.io/Monomint.ReviewReply/"
+      },
+      "related": [
+        "contract-red-flags"
+      ]
     }
   ]
 }
