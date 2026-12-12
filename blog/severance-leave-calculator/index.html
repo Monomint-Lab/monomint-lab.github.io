@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>퇴직금·연차수당 계산기, 입사일·월급만 넣으면 끝</title>
+<meta name="description" content="퇴사 앞두고 퇴직금이 얼마인지, 남은 연차가 수당으로 얼마인지 궁금한 분들을 위해 입사일·퇴사일·월급만으로 세전·세금·실수령까지 한 화면에서 계산하는 법을 정리했습니다.">
+<meta name="author" content="MonoMint by Carpe.diem">
+<link rel="canonical" href="https://monomint-lab.github.io/blog/severance-leave-calculator/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퇴직금·연차수당 계산기, 입사일·월급만 넣으면 끝">
+<meta property="og:description" content="입사일·퇴사일·월급만 넣으면 퇴직금과 남은 연차수당이 세금·실수령까지 한 화면에 나옵니다.">
+<meta property="og:url" content="https://monomint-lab.github.io/blog/severance-leave-calculator/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:section" content="재테크">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="퇴직금·연차수당 계산기, 입사일·월급만 넣으면 끝">
+<meta name="twitter:description" content="입사일·퇴사일·월급만 넣으면 퇴직금과 남은 연차수당이 세금·실수령까지 한 화면에 나옵니다.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+
+<link rel="icon" type="image/svg+xml" href="https://monomint-lab.github.io/favicon.svg">
+<link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
+<link rel="stylesheet" href="/blog/assets/blog.css?v=1">
+
+<!-- Google Analytics 4 — same anonymous property as every MonoMint page. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — site ownership + Auto ads. Do not remove. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://monomint-lab.github.io/blog/severance-leave-calculator/#article",
+      "headline": "퇴직금·연차수당 계산기, 입사일·월급만 넣으면 끝",
+      "description": "퇴사 앞두고 퇴직금이 얼마인지, 남은 연차가 수당으로 얼마인지 궁금한 분들을 위해 입사일·퇴사일·월급만으로 세전·세금·실수령까지 한 화면에서 계산하는 법을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "articleSection": "재테크",
+      "keywords": "퇴직금 계산기, 연차수당 계산기, 평균임금 통상임금, 퇴직소득세, 잔여 연차",
+      "image": "https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png",
+      "author": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/" },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://monomint-lab.github.io/#studio",
+        "name": "MonoMint",
+        "url": "https://monomint-lab.github.io/",
+        "logo": { "@type": "ImageObject", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://monomint-lab.github.io/blog/severance-leave-calculator/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://monomint-lab.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "퇴직금·연차수당 계산기, 입사일·월급만 넣으면 끝", "item": "https://monomint-lab.github.io/blog/severance-leave-calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "퇴직금은 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "1일 기준임금 × 30 × (재직일수 ÷ 365)입니다. 재직일수는 입사일과 퇴사일을 모두 포함해 셉니다. 기준임금은 최근 3개월 평균임금과 통상임금 환산액 중 큰 쪽을 씁니다."}},
+        {"@type": "Question", "name": "평균임금과 통상임금 중 무엇으로 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "둘 다 계산해 큰 쪽을 기준으로 합니다. 평균임금이 통상임금 환산액보다 적으면 통상임금으로 계산하고, 그 사실을 결과에 표시합니다."}},
+        {"@type": "Question", "name": "연차수당은 어떻게 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "입사일 기준으로 발생한 연차일수에서 사용일수를 뺀 잔여일수에 1일 통상임금을 곱합니다. 1년 미만은 월 개근 1일씩 최대 11일, 1년 이상 15일, 3년 이상은 2년마다 1일씩 늘어 최대 25일입니다."}},
+        {"@type": "Question", "name": "계산 결과를 그대로 믿어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "모의계산 추정치입니다. 취업규칙·단체협약·근로계약에 따라 달라질 수 있고, 5인 이상 사업장 기준입니다. 금액이 다르면 고용노동부(1350)나 공인노무사에게 확인하세요."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="https://monomint-lab.github.io/" aria-label="MonoMint 홈">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span><b>Mono<span>Mint</span></b> <i>blog</i></span>
+    </a>
+    <div class="top-right">
+      <a class="top-link" href="/blog/">글 목록</a>
+      <a class="top-link" href="https://monomint-lab.github.io/#tools">도구</a>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <nav class="crumbs" aria-label="위치">
+    <a href="https://monomint-lab.github.io/">MonoMint</a><span>/</span><a href="/blog/">블로그</a><span>/</span>재테크
+  </nav>
+
+  <article>
+    <header class="post-head">
+      <p class="post-kicker">
+        <span class="tag cat">재테크</span>
+        <time datetime="2026-12-13">2026-12-13</time>
+        <span>·</span><span>5분</span>
+      </p>
+      <h1>퇴직금·연차수당 계산기, 입사일·월급만 넣으면 끝</h1>
+      <p class="lede">입사일·퇴사일·월급만 넣으면 퇴직금과 남은 연차수당이 한 화면에 나옵니다.</p>
+      <p class="byline"><b>MonoMint</b> · 계산 근거를 단계별로 보여 주는 계산기로 만들었습니다</p>
+    </header>
+
+    <div class="post-body">
+
+      <p>퇴사를 앞두고 있는데 <strong>퇴직금이 얼마인지, 남은 연차가 수당으로 얼마인지</strong> 회사에 물어보기는 애매하고 검색하면 공식만 잔뜩 나오는 분들 많죠. 그래서 입사일·퇴사일·월급만 넣으면 두 금액이 세금·실수령까지 한 화면에 나오는 계산 페이지를 만들었습니다. 가입도 설치도 없이 링크만 열면 바로 계산됩니다.</p>
+
+      <a class="cta cta-top" href="https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/" data-cta="tool" data-tool="10-severance-leave" data-slug="severance-leave-calculator" data-pos="top">
+        <span class="cta-txt">
+          <span class="cta-k">내 금액 바로</span>
+          <span class="cta-t">퇴직금·연차수당 계산기</span>
+          <span class="cta-d">입사일·퇴사일·월급만 넣으면 끝</span>
+        </span>
+        <span class="cta-go">열기 →</span>
+      </a>
+
+      <h2>이렇게 쓰면 끝, 3단계</h2>
+      <ol>
+        <li><strong>입사일과 퇴사일을 넣는다.</strong> 날짜를 고르거나 직접 입력하면 됩니다.</li>
+        <li><strong>월급을 넣는다.</strong> 최근 3개월 임금과 통상임금 기준을 비교해 큰 쪽으로 자동 계산합니다.</li>
+        <li><strong>결과를 본다.</strong> 퇴직금 세전·퇴직소득세·지방소득세·실수령 추정과, 남은 연차일수·연차수당이 한 화면에 나옵니다. 끝입니다.</li>
+      </ol>
+      <p>계산 근거가 단계별로 같이 나오니까, 회사에서 받은 금액과 다르면 어느 단계에서 갈리는지 바로 짚을 수 있습니다.</p>
+
+      <h2>아직 사람들이 모르는 기능 4가지</h2>
+      <ul class="check">
+        <li><strong>평균임금과 통상임금을 비교한다.</strong> 최근 3개월 평균임금이 통상임금 환산액보다 적으면 통상임금으로 계산하고, 그 사실을 결과에 한 줄로 표시합니다. 보너스가 없는 분기였다면 이 비교가 금액을 바꿉니다.</li>
+        <li><strong>연차는 입사일 기준으로 센다.</strong> 1년 미만은 월 개근 1일씩 최대 11일, 1년 이상 15일, 3년 이상이면 2년마다 1일씩 늘어 최대 25일까지. 발생일수에서 사용일수를 빼 잔여일수를 냅니다.</li>
+        <li><strong>1년 미만이면 퇴직금 0이라고 먼저 알려 준다.</strong> 계속근로 1년 미만은 퇴직금이 없는데, 연차수당 계산기는 그대로 쓸 수 있게 분리해 두었습니다.</li>
+        <li><strong>결과 복사·공유가 된다.</strong> 계산 결과를 복사하거나 링크로 공유할 수 있고, 입력값은 이 브라우저에만 남습니다. 영어 화면(KR/EN 토글)도 됩니다.</li>
+      </ul>
+
+      <h2>언제 쓰면 좋은가</h2>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>상황</th><th>확인할 것</th></tr></thead>
+          <tbody>
+            <tr><td>퇴사 날짜를 정하는 중</td><td>퇴사일을 바꿔 가며 퇴직금·연차 잔여가 어떻게 달라지는지</td></tr>
+            <tr><td>회사에서 금액을 통보받음</td><td>계산 근거 단계와 회사 금액이 갈리는 지점</td></tr>
+            <tr><td>연차를 다 못 쓰고 나감</td><td>잔여일수 × 1일 통상임금으로 나오는 연차수당</td></tr>
+            <tr><td>이직 제안과 비교 중</td><td>지금 나가면 받는 돈과 버티면 늘어나는 돈의 차이</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <h3>Q. 퇴직금은 어떻게 계산되나요?</h3>
+        <p>1일 기준임금 × 30 × (재직일수 ÷ 365)입니다. 재직일수는 입사일과 퇴사일을 모두 포함해 셉니다. 기준임금은 최근 3개월 평균임금과 통상임금 환산액 중 큰 쪽을 씁니다.</p>
+        <h3>Q. 평균임금과 통상임금 중 무엇으로 계산하나요?</h3>
+        <p>둘 다 계산해 큰 쪽을 기준으로 합니다. 평균임금이 통상임금 환산액보다 적으면 통상임금으로 계산하고, 그 사실을 결과에 표시합니다.</p>
+        <h3>Q. 연차수당은 어떻게 나오나요?</h3>
+        <p>입사일 기준으로 발생한 연차일수에서 사용일수를 뺀 잔여일수에 1일 통상임금을 곱합니다. 1년 미만은 월 개근 1일씩 최대 11일, 1년 이상 15일, 3년 이상은 2년마다 1일씩 늘어 최대 25일입니다.</p>
+        <h3>Q. 계산 결과를 그대로 믿어도 되나요?</h3>
+        <p>모의계산 추정치입니다. 취업규칙·단체협약·근로계약에 따라 달라질 수 있고, 5인 이상 사업장 기준입니다. 금액이 다르면 고용노동부(1350)나 공인노무사에게 확인하세요.</p>
+      </div>
+
+      <div class="cta cta-bottom">
+        <a class="cta-hit" href="https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/" data-cta="tool" data-tool="10-severance-leave" data-slug="severance-leave-calculator" data-pos="bottom">
+          <span class="cta-k">퇴사 전에 한 번만</span>
+          <span class="cta-t">퇴직금·연차수당 계산기</span>
+          <span class="cta-d">최근 3개월 평균임금과 통상임금 환산액을 비교해 큰 쪽을 기준으로 계산하고, 세전·퇴직소득세·지방소득세·실수령 추정과 계산 근거를 단계별로 보여 줍니다. 입력한 값은 이 브라우저에만 남습니다.</span>
+          <span class="cta-go">내 퇴직금 확인하기 →</span>
+        </a>
+        <span class="cta-sub">
+          <a href="https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/guide.html">계산 가이드</a>
+          <a href="/blog/2027-salary-take-home/">월급이 줄어드는 해, 실수령부터</a>
+        </span>
+      </div>
+
+      <p class="note">계산 결과는 모의계산 추정치이며, 취업규칙·단체협약·근로계약에 따라 달라질 수 있습니다. 5인 이상 사업장 기준이고, 다툼이 있으면 고용노동부(1350)나 공인노무사에게 확인하세요. 최종 수정: 2026-12-13.</p>
+    </div>
+
+    <nav class="related" aria-label="다른 글">
+      <h2>이어서 읽기</h2>
+      <a href="/blog/2027-salary-take-home/">2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나 <span>· 재테크</span></a>
+    </nav>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="row">
+      <a href="https://monomint-lab.github.io/">MonoMint 홈</a>
+      <a href="/blog/">글 목록</a>
+      <a href="https://monomint-lab.github.io/#tools">도구 12종</a>
+    </div>
+    <p>MonoMint by Carpe.diem · 설치 없이 바로 쓰는 무료 웹 도구함</p>
+  </div>
+</footer>
+
+<script src="/blog/blog.js?v=1" defer></script>
+</body>
+</html>
