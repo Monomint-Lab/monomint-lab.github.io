@@ -5,7 +5,7 @@
 - 읽는 사람: 🍫 쪼꼬(메타 뮤즈, 콘텐츠·발행) · 🐹 햄찌(Claude Code, 구현·QA) · 꼬망(검수) · Carpe.diem(결정)
 - 근거 문서: `docs/promo/2026-12-13-launch-promo-pack.md`(글 5편 원고) · `CLAUDE.md`(저장소 규칙) · `Monomint.Web-Arcade/DESIGN.md`(디자인 토큰)
 - 이 문서의 지위: **표시 없는 서술은 이 문서가 정한 사양**이다. 확인이 필요한 것은 "확인 필요"로 표시했다.
-- **참조 구현은 실제로 검증했다**: `docs/specs/blog-ref/`의 6개 파일로 글 한 편짜리 블로그를 조립해 `build_blog.py` → `qa_blog.py` → Playwright(390/320/1280)까지 통과했다(부록 C).
+- **참조 구현은 실제로 검증했다**: `docs/specs/blog-ref/`의 파일로 글 3편짜리 블로그를 조립해 `build_blog.py --check`·`qa_blog.py`(P0·P1 0건)·Playwright(390/320/1280)까지 통과했고, 일부러 깨뜨린 5가지가 모두 P0로 잡히는 것도 확인했다(부록 C).
 
 ---
 
@@ -558,8 +558,8 @@ cp $R/qa_blog.py tools/qa_blog.py
 |---|---|---|
 | 루트 허브 | `python3 tools/qa_root.py` | **PASS** — 11/11 카드, HTTP 29건 200, 콘솔 0, 390/320/1280 스크롤 없음, KO/EN 전환·저장 정상 |
 | 브리지 | `python3 tools/build_muse_bridge.py --check` | **OK** |
-| 블로그 골격(빈 대장) | `build_blog.py` → `qa_blog.py` | OK — 빈 블록 생성, P1("글이 없다")만 |
-| 블로그 3편 조립 | 위 참조 파일 + 글 3편 | **`qa_blog.py` PASS** (P0·P1 0건), `build_blog.py --check` OK |
+| 블로그 골격(빈 대장) | 템플릿 복사 → `build_blog.py --check` → `qa_blog.py` | OK — 첫 `--check`가 바로 통과, P1("글이 없다")만 |
+| 블로그 3편 조립 | 위 참조 템플릿 1편 + 같은 규격으로 쓴 글 2편 | **`qa_blog.py` PASS** (P0·P1 0건), `build_blog.py --check` OK |
 | 브라우저 | Playwright Chromium 390·320·1280 | 칩 최소 높이 44px, 가로 스크롤 없음(390/320/1280), 콘솔 오류 0, 카테고리 필터(계약→0편, 빈 상태 표시), 언어 필터(English→1편), KO/EN 토글→새로고침 뒤 유지, 글 페이지 탭 타깃 44px 미만 0건 |
 | 부정 테스트 | canonical 오타·하단 CTA 삭제·FAQ 문구 불일치·sitemap lastmod 변조·잘못된 카테고리 | **전부 P0로 검출**(exit 1) — 검사기가 실제로 잡는다는 증거 |
 | 디자인 | 스크린샷 확인 | 다크+민트 토큰 일치, 상단/하단 CTA 카드·표·체크리스트·FAQ 렌더 정상 |
