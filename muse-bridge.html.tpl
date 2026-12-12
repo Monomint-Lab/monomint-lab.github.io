@@ -10,7 +10,7 @@
      and crawler cannot read it. follow stays on so the tool links resolve. -->
 <meta name="robots" content="noindex, follow">
 <title>Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)</title>
-<meta name="description" content="MonoMint의 7개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종, 팀 운영 7단계(기획→제작→검수→배포→통계집계→그로스→홍보)와 저장소 분리(게임 Web-Arcade / 도구 Services), 개발 미션 1호·2호·3호·4호.">
+<meta name="description" content="MonoMint의 <!--NTOOLS-->개 무료 웹 도구를 메타 뮤즈가 바로 홍보하고 개발할 수 있도록 정리한 공개 브리프. 정확한 URL, 한 줄 훅, 타깃, 해시태그, 금지 표현, 복붙용 프롬프트 4종, 팀 운영 7단계(기획→제작→검수→배포→통계집계→그로스→홍보)와 저장소 분리(게임 Web-Arcade / 도구 Services), 개발 미션 1호·2호·3호·4호.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/muse-bridge.html">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="Muse Bridge — MonoMint 홍보·개발 브리프 (뮤즈용)">
-<meta property="og:description" content="뮤즈가 이 페이지 하나로 MonoMint 7개 도구의 주소·훅·타깃·해시태그·금지 표현을 파악하고 포스트를 만들 수 있습니다. 팀 운영 7단계와 저장소 분리(게임 Web-Arcade / 도구 Services), 개발 미션 1호·2호·3호·4호도 같은 페이지에 있습니다.">
+<meta property="og:description" content="뮤즈가 이 페이지 하나로 MonoMint <!--NTOOLS-->개 도구의 주소·훅·타깃·해시태그·금지 표현을 파악하고 포스트를 만들 수 있습니다. 팀 운영 7단계와 저장소 분리(게임 Web-Arcade / 도구 Services), 개발 미션 1호·2호·3호·4호도 같은 페이지에 있습니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/muse-bridge.html">
 <meta name="twitter:card" content="summary">
 
@@ -229,7 +229,7 @@
     <h1>뮤즈, <em>여기서 시작해.</em></h1>
     <p class="lede">
       이 페이지는 메타 뮤즈가 MonoMint 홍보와 개발을 바로 시작할 수 있도록 만든 공개 브리프입니다.
-      일곱 개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 사용자가 그대로
+      <!--NTOOLS-->개 무료 웹 도구의 정확한 주소, 한 줄 훅, 타깃, 추천 해시태그, 쓰면 안 되는 표현, 사용자가 그대로
       복사해 붙일 수 있는 프롬프트 네 가지가 한 화면에 있습니다. 홍보는 <b>MonoMint 게임·도구함</b>이 중심이고,
       <b>메타 뮤즈 추천 코드</b>는 <b>주 1회 가볍게</b>만 다룹니다(42시간 집중 홍보는 2026-12-12에 내렸고, 피클 초대 홍보는 2026-12-11부로 중단).
       개발에 들어가기 전에 <b>팀 운영 7단계</b>(누가 무엇을 하는지)와
@@ -241,7 +241,7 @@
       <p><b>뮤즈가 읽는 순서</b></p>
       <p>1. 아래 <b>브랜드 원칙</b>과 <b>금지 표현</b>을 먼저 읽습니다. 이 두 개를 어기면 나머지는 의미가 없습니다.</p>
       <p>1-1. <b>팀 운영 7단계</b>에서 내 칸을 확인합니다. 쪼꼬는 <b>제작</b>(신작 초안 PR)·<b>홍보</b>(카피 초안)·<b>큰 개선 PR</b>을 맡고, 검수·배포·통계는 꼬망, 일상 개선과 색인은 수박이가 맡습니다.</p>
-      <p>2. <b>7개 도구</b>에서 이번에 다룰 하나를 고릅니다. 훅·타깃·해시태그·금지 항목이 카드 안에 다 있습니다.</p>
+      <p>2. <b><!--NTOOLS-->개 도구</b>에서 이번에 다룰 하나를 고릅니다. 훅·타깃·해시태그·금지 항목이 카드 안에 다 있습니다.</p>
       <p>2-1. 홍보는 <a href="#promo">홍보 원칙</a>을 따릅니다 — <b>MonoMint 게임·도구함</b>이 중심이고, <b>뮤즈 추천 코드</b>는 <b>주 1회 가볍게</b>만 다룹니다. 뮤즈 코드는 링크가 아니라 설정에 직접 입력하는 값이고, 코드 입력 기한은 <b>신규 가입자가 가입한 뒤 48시간</b>입니다(대표 등록 시점이나 캠페인 기간과 무관). <b>피클 초대 홍보는 2026-12-11부로 중단</b>했습니다.</p>
       <p>2-2. 개발을 맡았으면 <b>쪼꼬 개발 투입 규칙</b>과 <b>개발 미션 1호·2호·3호·4호</b>를 읽고, 카드 아래 <b>1줄 개발 지시문</b>을 기준으로 시작합니다. 지금 착수할 미션은 <b>4호(<code>10-severance-leave</code>)</b>이고, 3호(<code>07-mint-dungeon</code>)는 보류입니다. 코드는 내고, 배포는 꼬망/수박이가 합니다. 미션의 저장소는 카드의 <b>저장소</b> 줄을 따릅니다.</p>
       <p>3. <b>복붙용 프롬프트</b>를 쓰거나, 사용자 지시에 따라 포스트를 만들고 초안까지만 냅니다. 발행은 사람이 합니다.</p>
@@ -276,7 +276,7 @@
           <button class="copy" type="button" data-copy="push-tools" aria-label="도구함 주소 복사">도구 복사</button>
         </div>
         <dl class="fields">
-          <div><dt>비중</dt><dd>주간 게시물의 <b>대부분</b>을 여기에 씁니다. 아래 <b>7개 도구</b> 카드에서 하나를 골라 그 카드의 주소·훅·해시태그를 그대로. 게시물 하나에 도구 하나.</dd></div>
+          <div><dt>비중</dt><dd>주간 게시물의 <b>대부분</b>을 여기에 씁니다. 아래 <b><!--NTOOLS-->개 도구</b> 카드에서 하나를 골라 그 카드의 주소·훅·해시태그를 그대로. 게시물 하나에 도구 하나.</dd></div>
           <div><dt>콘텐츠 각도</dt><dd>① 계산·점검 결과 화면(예: 2027 실수령 차액, 퇴직금·연차수당) ② 1~3분 손맛 게임 장면 ③ &ldquo;무엇을 시켰고 무엇이 나왔나&rdquo; 화면 중심.</dd></div>
           <div><dt>금지</dt><dd>수익·절약 보장, &ldquo;100% 정확&rdquo;, &ldquo;광고 없음&rdquo; 단정, 앱 설치·회원가입 안내(둘 다 없음).</dd></div>
           <div><dt>피클</dt><dd>피클(꼬망) 초대 홍보는 2026-12-11 대표 지시로 중단했습니다. 피클 초대 링크·랜딩 링크·후기 소재를 쓰지 않고, 이 캠페인을 다시 꺼내지 않습니다. <code>pickle-invite.html</code> 파일은 남아 있지만 홍보 대상이 아닙니다.</dd></div>
@@ -343,7 +343,7 @@
   </section>
 
   <section class="block shell" id="services" aria-labelledby="services-h">
-    <h2 id="services-h">지금 열려 있는 7개 도구</h2>
+    <h2 id="services-h">지금 열려 있는 <!--NTOOLS-->개 도구</h2>
     <p class="sub">주소는 전부 2026-12-11 기준 HTTP 200으로 확인된 실제 페이지입니다. 없는 주소를 만들지 마세요.</p>
     <div class="svcs"><!--CARDS--></div>
   </section>
@@ -409,7 +409,7 @@
       </div>
       <pre id="p-instagram">너는 MonoMint(모노민트)의 인스타그램 에디터야. 먼저 이 브리프를 읽어: https://monomint-lab.github.io/muse-bridge.html
 
-브리프의 7개 도구 중 이번 주에 홍보할 1개를 골라(아직 정해지지 않았으면 02-salary-2027 → Monomint.Tools → 03-five-sec 순서) 아래를 만들어 줘.
+브리프의 <!--NTOOLS-->개 도구 중 이번 주에 홍보할 1개를 골라(아직 정해지지 않았으면 02-salary-2027 → Monomint.Tools → 03-five-sec 순서) 아래를 만들어 줘.
 
 1) 릴스 1편 (15~25초)
 - 0~3초 훅: 한 문장. 질문형이면 더 좋아. 예: "2027년 내 월급, 지금보다 얼마나 줄까?"
@@ -470,7 +470,7 @@
       </div>
       <pre id="p-research">너는 MonoMint(모노민트)의 SNS 리서처야. 브리프: https://monomint-lab.github.io/muse-bridge.html
 
-1. 브리프의 7개 도구 중 2개를 골라. 최근에 안 올린 것 우선.
+1. 브리프의 <!--NTOOLS-->개 도구 중 2개를 골라. 최근에 안 올린 것 우선.
 2. 최근 7일 안에 인스타그램·스레드·페이스북에서 그 주제(예: 2027 월급 실수령, 구독 해지, 전월세 계약서, 회의 비용)로 반응이 큰 게시물을 주제마다 5개씩, 모두 10개 찾아.
 3. 게시물마다 표로: 플랫폼 / 게시 날짜 / 링크 / 첫 문장(훅) / 반응 규모(좋아요·댓글 수가 보이면) / 왜 먹혔는지 한 줄 / 우리 도구에 붙일 아이디어 한 줄
 4. 따로 세 줄을 정리해.
@@ -532,7 +532,7 @@ https://monomint-lab.github.io/muse-bridge.html#promo
     <h2 id="sheet-h">기계용 팩트시트</h2>
     <p class="sub">같은 내용을 한 덩어리로 읽고 싶을 때 여기서 통째로 복사합니다. 페이지 위 카드와 이 JSON은 같은 원본에서 생성됩니다.</p>
     <details class="sheet">
-      <summary>JSON 팩트시트 열기 (7개 도구 전부)</summary>
+      <summary>JSON 팩트시트 열기 (<!--NTOOLS-->개 도구 전부)</summary>
       <pre id="facts"><!--FACTSHEET--></pre>
     </details>
     <p style="margin:12px 0 0"><button class="copy" type="button" data-copy="facts" aria-label="팩트시트 전체 복사">팩트시트 전체 복사</button></p>

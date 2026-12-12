@@ -4,7 +4,7 @@
     python3 tools/build_muse_bridge.py            # writes ../muse-bridge.html
     python3 tools/build_muse_bridge.py --check     # fails if the file is stale
 
-One source of truth for the seven services: the cards and the machine-readable
+One source of truth for the eleven services: the cards and the machine-readable
 fact sheet are generated from SERVICES below, so a copy edit cannot leave the
 human page and the JSON disagreeing. Verify with tools/qa_muse_bridge.py.
 """
@@ -38,18 +38,6 @@ SERVICES = [
     },
     {
         "no": "02",
-        "key": "02-salary-2027",
-        "name": "2026 vs 2027 월급 실수령 비교기",
-        "kind": "계산기",
-        "url": BASE + "/Monomint.Services/apps/02-salary-2027/",
-        "hook": "2027년 내 월급, 지금보다 얼마나 줄까? 연봉과 부양가족만 넣으면 2026년과 2027년 실수령액이 항목별로 나란히.",
-        "target": "연봉 협상과 내년 급여를 앞둔 직장인, 사회초년생, 인사·급여 담당자, 4대보험 인상 뉴스를 본 사람.",
-        "hashtags": ["#2027월급", "#실수령액", "#연봉계산기", "#4대보험", "#국민연금", "#직장인", "#연봉협상", "#MonoMint"],
-        "ban": ["요율을 확정된 법으로 단정 (정부안 기준이고 국회 확정 시 달라질 수 있음)", "세금 환급·연봉 인상 보장", "\"국세청 공식\"처럼 보이게 쓰는 표현"],
-        "tip": "본인 연봉을 넣은 결과 화면을 캡처하고, 항목별 차액 한 줄만 크게 강조한다.",
-    },
-    {
-        "no": "03",
         "key": "03-five-sec",
         "name": "5초 감각 챌린지",
         "kind": "타이밍 게임",
@@ -61,7 +49,43 @@ SERVICES = [
         "tip": "결과 화면의 오차(예: +0.04초)를 그대로 보여 주고, \"오늘 5.000에 가장 가까운 기록\"을 한 줄로 강조한다.",
     },
     {
+        "no": "03",
+        "key": "07-sequence-memory",
+        "name": "순서 기억",
+        "kind": "기억 게임",
+        "url": BASE + "/Monomint.Web-Arcade/apps/07-sequence-memory/",
+        "hook": "3×3 타일이 켜진 순서를 그대로. 단계마다 한 칸씩 길어지고, 두 번 틀리면 끝. 한 판 40초.",
+        "target": "잠깐 머리를 쓰고 싶은 직장인·학생, 기억력·집중력 게임을 좋아하는 사람, 친구와 최고 단계를 겨루는 SNS 이용자.",
+        "hashtags": ["#순서기억", "#기억력게임", "#두뇌게임", "#웹게임", "#무료게임", "#점심시간게임", "#MonoMint"],
+        "ban": ["기억력·집중력 향상 보장, 치매 예방 같은 건강 효능", "아이큐·인지능력 검사처럼 보이는 표현", "랭킹 보상·상금 약속 (기록은 본인 기기에만 저장)"],
+        "tip": "타일이 켜지는 4~6단계 장면을 빠르게 돌리지 말고 그대로. 마지막에 '도달 5단계' 결과 카드 한 장.",
+    },
+    {
         "no": "04",
+        "key": "08-dodge-rush",
+        "name": "닷지 러시",
+        "kind": "회피 게임",
+        "url": BASE + "/Monomint.Web-Arcade/apps/08-dodge-rush/",
+        "hook": "세 차선, 한 손. 탭한 차선으로 즉시 이동해 떨어지는 장벽을 피합니다. 버틴 20초가 200점.",
+        "target": "출퇴근·대기 시간에 30초씩 손을 푸는 사람, 반사신경 게임을 좋아하는 10~30대, 짧은 기록 경쟁을 즐기는 SNS 이용자.",
+        "hashtags": ["#닷지러시", "#회피게임", "#반사신경", "#한손게임", "#웹게임", "#무료게임", "#MonoMint"],
+        "ban": ["반응속도·집중력 검사나 측정이라는 표현 (재미로 하는 게임)", "상금·현금 보상 암시", "앱스토어 다운로드 안내 (설치 없는 웹 게임)"],
+        "tip": "탭 한 번에 차선이 바뀌는 첫 3초, 이어서 실드로 장벽이 부서지는 장면. 마지막은 점수·버틴 시간 결과 화면.",
+    },
+    {
+        "no": "05",
+        "key": "02-salary-2027",
+        "name": "2026 vs 2027 월급 실수령 비교기",
+        "kind": "계산기",
+        "url": BASE + "/Monomint.Services/apps/02-salary-2027/",
+        "hook": "2027년 내 월급, 지금보다 얼마나 줄까? 연봉과 부양가족만 넣으면 2026년과 2027년 실수령액이 항목별로 나란히.",
+        "target": "연봉 협상과 내년 급여를 앞둔 직장인, 사회초년생, 인사·급여 담당자, 4대보험 인상 뉴스를 본 사람.",
+        "hashtags": ["#2027월급", "#실수령액", "#연봉계산기", "#4대보험", "#국민연금", "#직장인", "#연봉협상", "#MonoMint"],
+        "ban": ["요율을 확정된 법으로 단정 (정부안 기준이고 국회 확정 시 달라질 수 있음)", "세금 환급·연봉 인상 보장", "\"국세청 공식\"처럼 보이게 쓰는 표현"],
+        "tip": "본인 연봉을 넣은 결과 화면을 캡처하고, 항목별 차액 한 줄만 크게 강조한다.",
+    },
+    {
+        "no": "06",
         "key": "04-quick-decision",
         "name": "1초 결정기",
         "kind": "결정 도구",
@@ -73,7 +97,31 @@ SERVICES = [
         "tip": "룰렛이 도는 3초를 그대로 올린다. 결과가 정해진 뒤 단체 채팅방에 붙인 화면까지 한 장면으로.",
     },
     {
-        "no": "05",
+        "no": "07",
+        "key": "05-prompt-builder",
+        "name": "AI 프롬프트 조립기",
+        "kind": "작성 도구",
+        "url": BASE + "/Monomint.Services/apps/05-prompt-builder/",
+        "hook": "역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸만 채우면 ChatGPT·클로드에 그대로 붙일 프롬프트가 완성됩니다. 프리셋 6종, 30초.",
+        "target": "ChatGPT·클로드·제미나이를 쓰지만 번마다 빈 창에서 막히는 직장인, 주간보고·회의록·업무 메일을 반복해 쓰는 사람, AI를 처음 배우는 사람.",
+        "hashtags": ["#프롬프트", "#AI활용", "#ChatGPT", "#업무자동화", "#생산성", "#일잘러", "#MonoMint"],
+        "ban": ["AI가 결과물을 대신 써 준다고 단정 (틀만 만들어 줌)", "유료 결제·모델 추천으로 오인되는 표현", "프롬프트 하나로 수익·성과를 보장한다는 표현"],
+        "tip": "빈 칸 다섯 개를 채우는 화면과 완성된 프롬프트가 1탭으로 복사되는 마지막 장면을 한 영상에. 프리셋 6종은 한 줄로 나열.",
+    },
+    {
+        "no": "08",
+        "key": "06-exam-maker",
+        "name": "빈칸·객관식 시험지 만들기",
+        "kind": "시험지 생성 도구",
+        "url": BASE + "/Monomint.Services/apps/06-exam-maker/",
+        "hook": "개념 정리나 단어장을 붙여넣으면 10초 만에 빈칸·4지선다·OX 시험지. 풀고 바로 채점, A4 인쇄·PDF까지.",
+        "target": "시험을 앞둔 학생과 학부모, 단어·개념을 스스로 점검하려는 사람, 사내 교육·매뉴얼 점검지를 만드는 실무자, 과외·스터디 운영자.",
+        "hashtags": ["#시험지만들기", "#단어장", "#빈칸채우기", "#4지선다", "#OX퀴즈", "#공부법", "#자기주도학습", "#MonoMint"],
+        "ban": ["기출문제·교재 본문을 넣어도 된다는 안내 (저작물 책임은 넣은 사람)", "성적·합격 보장", "학교·학원 공식 도구로 오인되는 표현"],
+        "tip": "단어장 20줄을 붙여넣고 시험지가 만들어지는 10초를 끊지 않고. 채점 화면에서 오답만 다시 푸는 장면을 한 컷.",
+    },
+    {
+        "no": "09",
         "key": "Monomint.Tools",
         "name": "고정비·구독 누수 진단기 (LeakFinder v2.0)",
         "kind": "진단 도구",
@@ -85,7 +133,7 @@ SERVICES = [
         "tip": "체크 몇 개만 하고 나온 등급(S~D)과 10년 기회비용 숫자를 한 화면에. 해지 링크 목록은 따로 한 장면.",
     },
     {
-        "no": "06",
+        "no": "10",
         "key": "Monomint.ReviewReply",
         "name": "계약서 독소조항 체크기 (v2.0)",
         "kind": "검토 도구",
@@ -97,7 +145,7 @@ SERVICES = [
         "tip": "위험 조항 하나를 형광펜처럼 표시하고, 옆에 바꿔 쓸 문구를 나란히 보여 준다. 마지막에 \"법률 자문 아님\" 한 줄.",
     },
     {
-        "no": "07",
+        "no": "11",
         "key": "Monomint.ClipBrief",
         "name": "회의 비용 타이머 · 내 진짜 시급 (ClipBrief)",
         "kind": "계산 도구",
@@ -147,7 +195,7 @@ REPOS = {
         "repo": "Monomint-Lab/Monomint.Web-Arcade",
         "live": BASE + "/Monomint.Web-Arcade/",
         "label": "게임 아케이드",
-        "apps": "01-orbit-merge · 03-five-sec · 04-quick-decision · 07-mint-dungeon",
+        "apps": "01-orbit-merge · 03-five-sec · 04-quick-decision · 07-sequence-memory · 08-dodge-rush",
     },
     "services": {
         "repo": "Monomint-Lab/Monomint.Services",
@@ -198,7 +246,7 @@ TEAM_TOKEN_NOTE = (
 
 PRINCIPLES = [
     ("만든 사람", "MonoMint는 <b>by Carpe.diem</b>이라는 이름으로 한 사람이 만들고 운영하는 1인 스튜디오입니다. 실명·개인 계정 핸들·전화번호·주소는 어떤 글에도 쓰지 않습니다."),
-    ("값", "지금 열려 있는 일곱 가지 도구는 <b>전부 무료</b>입니다. 결제·구독·인앱 구매가 없습니다."),
+    ("값", "지금 열려 있는 열한 가지 도구는 <b>전부 무료</b>입니다. 결제·구독·인앱 구매가 없습니다."),
     ("진입", "<b>회원가입도 앱 설치도 없습니다.</b> 링크만 열면 바로 실행됩니다. 앱스토어를 거치지 않습니다."),
     ("데이터", "<b>서버가 없습니다.</b> 입력값과 기록은 그 기기의 브라우저 저장소에만 남습니다. 페이지 조회수만 익명 분석 도구(GA4)로 셉니다."),
     ("도구의 성격", "한국 실무·생활 <b>절약 도구함</b>입니다. 한 화면, 한 동작, 몇 초 안에 결과. 설명서를 읽어야 쓰는 도구는 아직 덜 만든 것입니다."),
@@ -225,7 +273,7 @@ HEAD_TAGS = """<!-- GA4 — 페이지뷰만 셉니다. 개인정보 없음. -->
 
 DEV_RULES = [
     ("저장소는 둘 (2026-12-11 분리)",
-     "<b>게임·아케이드</b>는 <code>Monomint-Lab/Monomint.Web-Arcade</code> — <code>01-orbit-merge</code>·<code>03-five-sec</code>·<code>04-quick-decision</code>·<code>07-mint-dungeon</code>. "
+     "<b>게임·아케이드</b>는 <code>Monomint-Lab/Monomint.Web-Arcade</code> — <code>01-orbit-merge</code>·<code>03-five-sec</code>·<code>04-quick-decision</code>·<code>07-sequence-memory</code>·<code>08-dodge-rush</code>. "
      "<b>도구</b>는 <code>Monomint-Lab/Monomint.Services</code> — <code>02-salary-2027</code>·<code>05-prompt-builder</code>·<code>06-exam-maker</code>. "
      "미션 카드의 <b>저장소</b> 줄이 그 미션의 저장소입니다. 분리 전 주소(Web-Arcade의 <code>02</code>·<code>05</code>)는 새 주소로 넘기는 리다이렉트 스텁이므로 <b>거기에 새로 만들지 않습니다</b>."),
     ("새 앱 구조·디자인",
@@ -713,6 +761,7 @@ def build():
         tpl = f.read()
 
     out = (tpl
+           .replace("<!--NTOOLS-->", str(len(SERVICES)))
            .replace("<!--PUSH_MUSE_JOIN-->", esc(MUSE_JOIN))
            .replace("<!--PUSH_MUSE_CODE-->", esc(MUSE_CODE))
            .replace("<!--CARDS-->", cards)

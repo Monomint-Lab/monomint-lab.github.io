@@ -5,7 +5,7 @@
     python3 tools/qa_root.py --live   # https://monomint-lab.github.io/
     python3 tools/qa_root.py --json
 
-Checks the things this hub has to keep true: the eight tool cards, every card
+Checks the things this hub has to keep true: the eleven tool cards, every card
 link answering 200, no console errors, no horizontal scroll at 390/320/1280,
 44px tap targets, and the markers that must never disappear (two Naver
 ownership metas, the Google verification file, GA4, canonical, sitemap,
@@ -47,20 +47,23 @@ MOBILE = (390, 320)
 MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
              "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 
-# Cards the hub must publish, in order: the two games, then the six tools.
+# Cards the hub must publish, in order: the four games, then the seven tools.
 EXPECT_CARDS = (
     ("No.01", "/Monomint.Web-Arcade/apps/01-orbit-merge/"),
     ("No.02", "/Monomint.Web-Arcade/apps/03-five-sec/"),
-    ("No.03", "/Monomint.Services/apps/02-salary-2027/"),
-    ("No.04", "/Monomint.Web-Arcade/apps/04-quick-decision/"),
-    ("No.05", "/Monomint.Tools/"),
-    ("No.06", "/Monomint.ReviewReply/"),
-    ("No.07", "/Monomint.ClipBrief/"),
-    ("No.08", "/Monomint.Services/apps/05-prompt-builder/"),
+    ("No.03", "/Monomint.Web-Arcade/apps/07-sequence-memory/"),
+    ("No.04", "/Monomint.Web-Arcade/apps/08-dodge-rush/"),
+    ("No.05", "/Monomint.Services/apps/02-salary-2027/"),
+    ("No.06", "/Monomint.Web-Arcade/apps/04-quick-decision/"),
+    ("No.07", "/Monomint.Services/apps/05-prompt-builder/"),
+    ("No.08", "/Monomint.Services/apps/06-exam-maker/"),
+    ("No.09", "/Monomint.Tools/"),
+    ("No.10", "/Monomint.ReviewReply/"),
+    ("No.11", "/Monomint.ClipBrief/"),
 )
 
 # The two category dividers inside the grid, with the cards each one covers.
-EXPECT_GROUPS = (("\uac8c\uc784", 2), ("\ub3c4\uad6c", 6))
+EXPECT_GROUPS = (("\uac8c\uc784", 4), ("\ub3c4\uad6c", 7))
 
 # Markers that must survive any hub edit.
 MARKERS = (

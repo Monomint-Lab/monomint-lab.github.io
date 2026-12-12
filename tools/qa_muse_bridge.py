@@ -6,11 +6,11 @@
     python3 tools/qa_muse_bridge.py --json
 
 What has to stay true for Meta Muse to use the page:
-  * HTTP 200 on the page, and every one of the seven tool URLs still answers 200
+  * HTTP 200 on the page, and every one of the eleven tool URLs still answers 200
   * robots.txt allows the path (a Disallow would blind Muse's crawler)
   * <meta name="robots" content="noindex, follow"> present, no noindex on the hub
   * zero console errors and no horizontal scroll at 390/320/1280
-  * all seven cards, all three prompts, the JSON fact sheet and its JSON-LD parse
+  * all eleven cards, all the prompts, the JSON fact sheet and its JSON-LD parse
   * the copy buttons actually put the card URL on the clipboard
 
 Exit codes: 0 = pass, 1 = a P0 violation, 2 = the observation itself failed.
@@ -42,11 +42,16 @@ LIB_DIRS = (
 VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)
 
+# Card order follows the hub: four games, then seven tools.
 EXPECT_URLS = (
     "/Monomint.Web-Arcade/apps/01-orbit-merge/",
-    "/Monomint.Services/apps/02-salary-2027/",
     "/Monomint.Web-Arcade/apps/03-five-sec/",
+    "/Monomint.Web-Arcade/apps/07-sequence-memory/",
+    "/Monomint.Web-Arcade/apps/08-dodge-rush/",
+    "/Monomint.Services/apps/02-salary-2027/",
     "/Monomint.Web-Arcade/apps/04-quick-decision/",
+    "/Monomint.Services/apps/05-prompt-builder/",
+    "/Monomint.Services/apps/06-exam-maker/",
     "/Monomint.Tools/",
     "/Monomint.ReviewReply/",
     "/Monomint.ClipBrief/",
@@ -235,8 +240,8 @@ def run(live=False):
             ld = json.loads(m.group(1))
             n = len(ld["@graph"][1]["itemListElement"])
             detail["jsonld_items"] = n
-            if n != 7:
-                failures.append("JSON-LD lists %d services, expected 7" % n)
+            if n != 11:
+                failures.append("JSON-LD lists %d services, expected 11" % n)
         except Exception as e:
             failures.append("JSON-LD does not parse: %s" % short_err(str(e)))
     fm = re.search(r'<pre id="facts">(.*?)</pre>', src, re.S)
@@ -247,8 +252,8 @@ def run(live=False):
             sheet = json.loads(fm.group(1).replace("&quot;", '"').replace("&amp;", "&")
                                .replace("&lt;", "<").replace("&gt;", ">"))
             detail["sheet_services"] = len(sheet["services"])
-            if len(sheet["services"]) != 7:
-                failures.append("fact sheet lists %d services, expected 7" % len(sheet["services"]))
+            if len(sheet["services"]) != 11:
+                failures.append("fact sheet lists %d services, expected 11" % len(sheet["services"]))
             dev = sheet.get("development") or {}
             team = dev.get("team") or {}
             pipeline = team.get("pipeline") or []
@@ -424,8 +429,8 @@ def run(live=False):
                                         % (w, g["sel"], g["x"], g["right"]))
                 if w == 1280:
                     detail["struct"] = struct
-                    if len(struct["cards"]) != 7:
-                        failures.append("page shows %d service cards, expected 7" % len(struct["cards"]))
+                    if len(struct["cards"]) != 11:
+                        failures.append("page shows %d service cards, expected 11" % len(struct["cards"]))
                     for c in struct["cards"]:
                         if not c["url"].startswith(LIVE_BASE + "/"):
                             failures.append("card %s url not absolute: %r" % (c["id"], c["url"]))
