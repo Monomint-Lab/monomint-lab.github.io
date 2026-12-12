@@ -107,6 +107,60 @@
       "related": [
         "subscription-leak-30s"
       ]
+    },
+    {
+      "slug": "prompt-builder",
+      "lang": "ko",
+      "category": "life",
+      "title": "AI 프롬프트 조립기, 다섯 칸 채우면 복사 끝",
+      "description": "ChatGPT·클로드·제미나이에게 뭘 어떻게 시켜야 할지 막막한 분들을 위해, 역할·맥락·할 일·출력 형식·지킬 것 다섯 칸만 채우면 그대로 붙여넣을 프롬프트가 완성되는 조립기 사용법을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 5,
+      "tool": {
+        "key": "05-prompt-builder",
+        "name": "AI 프롬프트 조립기",
+        "url": "https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/"
+      },
+      "related": [
+        "exam-maker"
+      ]
+    },
+    {
+      "slug": "exam-maker",
+      "lang": "ko",
+      "category": "life",
+      "title": "시험지 메이커, 붙여넣으면 빈칸·4지선다·OX",
+      "description": "개념 정리나 단어장은 있는데 시험지로 만들 시간이 없는 분들을 위해, 자료를 붙여넣으면 10초 만에 빈칸 뚫기·4지선다·OX 시험지가 되고 채점·오답 다시 풀기·A4 인쇄까지 되는 메이커 사용법을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 5,
+      "tool": {
+        "key": "06-exam-maker",
+        "name": "빈칸·객관식 시험지 메이커",
+        "url": "https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/"
+      },
+      "related": [
+        "prompt-builder"
+      ]
+    },
+    {
+      "slug": "orbit-merge",
+      "lang": "ko",
+      "category": "life",
+      "title": "Orbit Merge, 같은 코어 붙여 올리는 합성 퍼즐",
+      "description": "짧게 한 판 하고 싶은데 설치와 가입이 귀찮은 분들을 위해, 같은 등급 코어를 붙여 한 단계 위로 올리는 5×8 합성 퍼즐 Orbit Merge의 조작법과 고득점 요령, 일일 챌린지를 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 4,
+      "tool": {
+        "key": "01-orbit-merge",
+        "name": "Orbit Merge",
+        "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/01-orbit-merge/"
+      },
+      "related": [
+        "quick-decision"
+      ]
     }
   ]
 }
