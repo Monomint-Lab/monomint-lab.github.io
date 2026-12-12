@@ -97,6 +97,10 @@ MARKERS = (
     ("[꼬망확인필요]", "Notion [꼬망확인필요] status named as the route"),
     ("쪼꼬·수박이·새로 합류하는 에이전트는", "agents other than 꼬망 covered by the rule"),
     ("업무 규칙 — 창구는 하나, 꼬망", "single-window rule repeated in the work-rule section"),
+    ("서비스·개발 지시는 꼬망이 총괄", "role split: service/development orders are 꼬망's"),
+    ("홍보는 대표님이 쪼꼬에게 직접 지시할 수 있습니다", "exception: the owner may order promotion to 쪼꼬 directly"),
+    ("[대표님직접지시]", "owner-direct-order line named"),
+    ("1시간 주기로", "owner-direct orders collected every hour by 꼬망"),
     ("📣 뮤즈 ↔ 꼬망 협업 브릿지", "Notion hub named as the planning/report channel"),
     ("tools/monomint/inbox.json", "inbox.json named as the code channel"),
     ("피클 초대 홍보는 2026-12-11부로 중단", "Pickle promotion stop note in the promotion rules"),
@@ -105,6 +109,10 @@ MARKERS = (
     ("Z26ILC", "Muse invite code"),
     ("https://muse.ai/join", "Muse sign-up link"),
     ("Redeem invite code", "where the Muse code is entered"),
+    ("반응 기반 카피 개선 루프", "winning copy rules section on the page"),
+    ("Winning Copy Rules", "winning copy rules named"),
+    ("첫 줄 훅", "winning copy fields: hook / tone / format / CTA position"),
+    ("안 먹힌 패턴은 규칙에 넣지 않고 버립니다", "losing patterns are dropped"),
     ("G-SLP33NQ8TS", "GA4 id on the page"),
     ("ca-pub-4329093663684341", "AdSense publisher id on the page"),
 )
@@ -274,6 +282,14 @@ def run(live=False):
                 if (repos.get(key) or {}).get("repo") != want:
                     failures.append("fact sheet team.repos.%s is %r, expected %r"
                                     % (key, (repos.get(key) or {}).get("repo"), want))
+            # 2026-12-12: the owner confirmed the role split — 서비스·개발 = 꼬망 총괄,
+            # 홍보 = 대표님이 쪼꼬에게 직접 지시(착수 전 [대표님직접지시] 1줄, 꼬망 1시간 수합).
+            role = str(team.get("role_split") or "")
+            if "promotion" not in role or "꼬망" not in role or "owner" not in role:
+                failures.append("fact sheet team.role_split does not carry the service/promotion split: %r" % role)
+            direct = str(team.get("owner_direct_order") or "")
+            if "[대표님직접지시]" not in direct or "1시간" not in direct:
+                failures.append("fact sheet team.owner_direct_order is %r, expected the [대표님직접지시] line and the hourly collection" % direct)
             missions = dev.get("missions") or []
             detail["sheet_missions"] = [m.get("app") for m in missions]
             if not missions or missions[0].get("app") != "05-prompt-builder":
@@ -347,6 +363,23 @@ def run(live=False):
                 rules = promo.get("rules") or []
                 if not any("주 1회" in r for r in rules):
                     failures.append("promotion rules do not carry the once-a-week code rule")
+                wc = promo.get("winning_copy_rules") or {}
+                if not wc:
+                    failures.append("promotion has no winning_copy_rules block (반응 기반 카피 개선 루프)")
+                else:
+                    if wc.get("cadence") != "weekly":
+                        failures.append("winning_copy_rules.cadence is %r, expected weekly" % wc.get("cadence"))
+                    rec = wc.get("record") or {}
+                    if "뮤즈 작업 기록" not in str(rec.get("where", "")):
+                        failures.append("winning_copy_rules.record.where is %r, expected 뮤즈 작업 기록" % rec.get("where"))
+                    fields = " ".join(str(f) for f in (rec.get("fields") or []))
+                    for want in ("hook", "format", "CTA"):
+                        if want not in fields:
+                            failures.append("winning_copy_rules.record.fields lacks %r" % want)
+                    if "drop" not in str((wc.get("curate") or {}).get("rule", "")):
+                        failures.append("winning_copy_rules.curate.rule does not say losing patterns are dropped")
+                    if "#promo" not in str(wc.get("sync", "")):
+                        failures.append("winning_copy_rules.sync does not point back at #promo")
                 ch = promo.get("channels") or {}
                 if "Notion" not in str(ch.get("planning_instructions_questions_reports", "")):
                     failures.append("promotion.channels does not name Notion for planning/reports")

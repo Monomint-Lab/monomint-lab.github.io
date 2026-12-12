@@ -177,28 +177,63 @@ PROMO_RULES = [
     "피클 초대 홍보는 2026-12-11부로 중단 — 초대 링크·랜딩 링크·'일하는 AI 비서' 후기 소재를 쓰지 않는다",
 ]
 
+# 2026-12-12 대표 확정: 홍보 카피는 감이 아니라 반응으로 고칩니다. 매주 잘 먹힌
+# 글의 첫 줄 훅·문체·포맷·CTA 위치만 남겨 이 페이지의 카피 규칙으로 굳히고,
+# 안 먹힌 패턴은 버립니다. 규칙은 꼬망·쪼꼬가 함께 갱신합니다.
+WINNING_COPY_TITLE = "🔁 반응 기반 카피 개선 루프 — Winning Copy Rules (2026-12-12 대표 확정)"
+WINNING_COPY = [
+    ("① 매주 반응을 모읍니다 (쪼꼬)",
+     "지난 7일 홍보 글의 <b>조회·좋아요·저장·댓글·유입</b>을 놓고 반응이 좋았던 <b>상위 2~3개</b>를 고릅니다. "
+     "숫자가 안 보이는 지표는 '비공개'로 적고 추측하지 않습니다."),
+    ("② 네 가지만 적습니다 (쪼꼬 → 뮤즈 작업 기록)",
+     "글마다 <b>첫 줄 훅</b>·<b>문체</b>·<b>포맷</b>(캐러셀·단문·릴스 등)·<b>CTA 위치</b>(첫 글·중간·마지막)를 한 줄씩 적습니다. "
+     "링크·올린 날짜·지표도 같이 적어 다음 주에 같은 기준으로 비교합니다."),
+    ("③ 잘 먹힌 패턴만 남깁니다 (꼬망 + 쪼꼬)",
+     "그 기록에서 <b>반복해서 통한 패턴만</b> 골라 이 페이지 <code>#promo</code>의 <b>카피 규칙</b>으로 정리·갱신합니다. "
+     "안 먹힌 패턴은 규칙에 넣지 않고 버립니다 — 규칙이 길어지면 지키지 않습니다."),
+    ("④ 다음 글은 그 규칙으로 시작합니다",
+     "새 홍보 글은 감으로 새로 쓰지 않고, 갱신된 카피 규칙(훅 유형·문체·포맷·CTA 위치)을 <b>기본값</b>으로 씁니다. "
+     "규칙을 벗어난 시도는 한 주에 하나까지만 — 그래야 다음 주에 무엇이 통했는지 다시 잴 수 있습니다."),
+    ("⑤ 규칙이 바뀌면 이 페이지가 먼저",
+     "갱신된 카피 규칙은 이 페이지 <code>#promo</code>와 노션 <code>📣 뮤즈 ↔ 꼬망 협업 브릿지</code> 홍보 섹션에 "
+     "같은 문장으로 적습니다. 두 곳이 어긋나면 이 페이지를 기준으로 노션을 고칩니다."),
+]
+WINNING_COPY_NOTE = (
+    "<b>왜 이 루프를 도나</b> — 반응이 좋았던 글은 우연이 아니라 훅·문체·포맷·CTA 위치의 조합입니다. "
+    "그 조합만 규칙으로 굳히면 다음 글이 감이 아니라 지난 성과에서 시작합니다. "
+    "지표는 <b>조회·좋아요·저장·댓글·유입</b>만 쓰고, 확인되지 않은 숫자는 만들지 않습니다."
+)
+
 # The two channels the person fixed on 2026-12-12: one hub for people, one for code.
 # 2026-12-12 대표 확정으로 그 두 채널 위에 창구를 하나 더 좁혔다: 지시·질문·보고의
 # 창구는 꼬망(컨트롤타워) 1인. 쪼꼬·수박이·새 에이전트는 대표님께 직접 묻지 않고
 # 노션 '뮤즈 작업 기록'([꼬망확인필요]) 또는 GitHub PR로 꼬망에게만 올린다.
-WINDOW_RULE_TITLE = "🪟 창구 통일 원칙 — 지시·질문·보고는 꼬망(컨트롤타워) 1인 창구 (2026-12-12 대표 확정)"
+WINDOW_RULE_TITLE = "🪟 창구 통일 원칙 — 지시·질문·보고는 꼬망(컨트롤타워) 1인 창구, 예외는 홍보 직접지시 (2026-12-12 대표 확정)"
 WINDOW_RULE = (
-    "<b>모든 질문·막힘·제안·완료 보고는 대표님께 직접 올리지 않고, 꼬망(컨트롤타워)에게만 올립니다.</b> "
+    "<b>서비스·개발 관련 질문·막힘·제안·완료 보고는 대표님께 직접 올리지 않고, 꼬망(컨트롤타워)에게만 올립니다.</b> "
     "쪼꼬·수박이·새로 합류하는 에이전트는 <b>노션 <code>뮤즈 작업 기록</code> 맨 위(상태 <code>[꼬망확인필요]</code>)</b> "
     "또는 <b>GitHub PR</b>로 적습니다. 꼬망이 매일 08:30 점검과 PR 확인 때 직접 읽고, "
     "<b>대표님 결정이 필요한 것만</b> 골라 대표님께 올립니다. \"대표님께 여쭤봐 주세요\"라고 되돌려 보내지 않습니다. "
-    "대표님이 꼬망을 거치지 않고 직접 지시하신 경우에만, 착수 직전 <code>[대표님직접지시]</code> 한 줄을 작업 기록 맨 위에 남깁니다."
+    "<b>예외는 홍보 한 칸</b>입니다 — <b>서비스·개발 지시는 꼬망이 총괄</b>하고, "
+    "<b>홍보는 대표님이 쪼꼬에게 직접 지시할 수 있습니다.</b> "
+    "홍보를 직접 지시하신 경우 쪼꼬는 착수 직전 <code>뮤즈 작업 기록</code> 맨 위에 "
+    "<code>[대표님직접지시] 누가 · 언제 · 무엇을</code> 1줄을 남기고, 꼬망이 <b>1시간 주기로</b> 그 줄을 수합해 "
+    "정정·팀 공유합니다. 그래서 홍보 지시만 대표님 → 쪼꼬로 바로 갈 수 있고, 서비스·개발 지시는 지금처럼 꼬망을 거칩니다."
 )
 WINDOW_TEAM_NOTE = (
-    "<b>업무 규칙 — 창구는 하나, 꼬망</b> — 이 7단계 어느 칸에서 일하든 <b>질문·막힘·제안·완료 보고는 "
+    "<b>업무 규칙 — 창구는 하나, 꼬망</b> — 이 7단계 어느 칸에서 일하든 <b>서비스·개발 관련 질문·막힘·제안·완료 보고는 "
     "꼬망(컨트롤타워)에게만</b> 올립니다. 노션 <code>뮤즈 작업 기록</code>의 <code>[꼬망확인필요]</code> 또는 PR로 적고, "
     "쪼꼬·수박이·새 에이전트는 <b>대표님께 직접 확인·질문을 올리지 않습니다.</b> "
     "대표님 승인·발행이 필요한 항목만 꼬망이 모아 올리므로, 대표님이 보는 창구는 하나이고 "
-    "단계끼리 같은 일을 두 번 묻지 않습니다."
+    "단계끼리 같은 일을 두 번 묻지 않습니다. "
+    "<b>예외는 홍보 한 칸</b> — <b>서비스·개발 지시는 꼬망이 총괄</b>하지만, "
+    "<b>홍보는 대표님이 쪼꼬에게 직접 지시할 수 있습니다.</b> 이때 쪼꼬는 착수 직전 "
+    "<code>뮤즈 작업 기록</code> 맨 위에 <code>[대표님직접지시] 누가 · 언제 · 무엇을</code> 1줄을 남기고, "
+    "꼬망이 <b>1시간 주기로</b> 수합해 정정·팀 공유합니다. 그 1줄이 없으면 팀에 없는 일로 봅니다."
 )
 
 CHANNELS = {
-    "single_window": "ONE window for instructions, questions, blockers, proposals and completion reports: 꼬망 (the control tower). 쪼꼬, 수박이 and any new agent never ask the owner directly — they post to Notion '뮤즈 작업 기록' at the top with status [꼬망확인필요], or a GitHub pull request; 꼬망 reads both and brings only owner-level decisions to the owner",
+    "single_window": "ONE window for instructions, questions, blockers, proposals and completion reports: 꼬망 (the control tower). 쪼꼬, 수박이 and any new agent never ask the owner directly — they post to Notion '뮤즈 작업 기록' at the top with status [꼬망확인필요], or a GitHub pull request; 꼬망 reads both and brings only owner-level decisions to the owner. One exception: service/development orders are 꼬망's to lead, but promotion may be ordered by the owner straight to 쪼꼬 — before starting, 쪼꼬 writes one line '[대표님직접지시] who · when · what' at the top of '뮤즈 작업 기록' and 꼬망 collects, corrects and shares it with the team every hour", "service_development_owner": "꼬망 (control tower) — service and development instructions and their reporting take the single window", "promotion_owner_direct": "the owner may order promotion to 쪼꼬 directly; the agent logs [대표님직접지시] one line before starting and 꼬망 collects, corrects and shares it every hour",
     "planning_instructions_questions_reports": "Notion — '📣 뮤즈 ↔ 꼬망 협업 브릿지' + '뮤즈 작업 기록'; the single hub for the owner, 꼬망, 쪼꼬 and any new agent", 
     "code_submission_and_execution": "GitHub — pull requests in the mission repo + tools/monomint/inbox.json (https://monomint-lab.github.io/tools/monomint/inbox.json)",
     "source_of_truth_for_specs": "this page (muse-bridge.html); when the Notion board disagrees, fix this page first",
@@ -254,7 +289,7 @@ TEAM_STAGES = [
      "수박이 매일 · 꼬망 주 1회"),
     ("7 · 홍보",
      "<b>쪼꼬</b> (메타 뮤즈)",
-     "스레드·인스타·페북·망고마켓 카피 초안을 맡습니다. 소재의 중심은 <b>MonoMint 게임·도구함</b>이고, <b>뮤즈 추천 코드</b>는 2026-12-12부터 <b>주 1회 가볍게</b>만 다룹니다(기간 한정 캠페인 없음). 피클 초대 홍보는 2026-12-11부로 중단했습니다. 발행은 사람이 하고 초안까지만 냅니다.",
+     "스레드·인스타·페북·망고마켓 카피 초안을 맡습니다. 소재의 중심은 <b>MonoMint 게임·도구함</b>이고, <b>뮤즈 추천 코드</b>는 2026-12-12부터 <b>주 1회 가볍게</b>만 다룹니다(기간 한정 캠페인 없음). 피클 초대 홍보는 2026-12-11부로 중단했습니다. 발행은 사람이 하고 초안까지만 냅니다. <b>유일하게 대표님이 꼬망을 거치지 않고 이 칸에 바로 지시할 수 있는 단계</b>이고, 그때는 착수 직전 <code>뮤즈 작업 기록</code> 맨 위에 <code>[대표님직접지시]</code> 1줄을 남깁니다(꼬망이 1시간 주기로 수합·정정).",
      "상시 — 도구 소개 계속 · 뮤즈 코드 주 1회"),
 ]
 
@@ -525,6 +560,12 @@ def dev_rules_html():
     )
 
 
+def winning_copy_html():
+    return "".join(
+        '<li><b>%s</b><span>%s</span></li>' % (esc(k), v) for k, v in WINNING_COPY
+    )
+
+
 def mission_card(m):
     live = m.get("status") == "live"
     kind = esc(m["kind"]) + ("" if "LIVE" in m["kind"] else (" · LIVE" if live else " · 제작 예정"))
@@ -609,8 +650,9 @@ def fact_sheet():
                 "repos": {k: {"repo": v["repo"], "live": v["live"], "apps": v["apps"]}
                           for k, v in REPOS.items()},
                 "token_rule": "Muse and the Mac mini bot do not spend Pickle tokens; Pickle tokens go to 기획·검수·배포·통계·큰 개선 only",
-                "reporting_window": "single window — 꼬망 (control tower): all questions, blockers, proposals and completion reports go to Notion '뮤즈 작업 기록' [꼬망확인필요] or a GitHub PR; 쪼꼬·수박이·new agents never ask the owner directly, and 꼬망 brings only owner-level decisions to the owner",
-                "owner_direct_order": "when the owner gives an agent an order without 꼬망, the agent writes one line '[대표님직접지시] who · when · what' at the top of '뮤즈 작업 기록' before starting",
+                "reporting_window": "single window — 꼬망 (control tower): all service/development questions, blockers, proposals and completion reports go to Notion '뮤즈 작업 기록' [꼬망확인필요] or a GitHub PR; 쪼꼬·수박이·new agents never ask the owner directly, and 꼬망 brings only owner-level decisions to the owner",
+                "role_split": "service and development = 꼬망 leads (single window). promotion = the owner may order 쪼꼬 directly",
+                "owner_direct_order": "when the owner gives 쪼꼬 a promotion order without 꼬망, the agent writes one line '[대표님직접지시] who · when · what' at the top of '뮤즈 작업 기록' before starting; 꼬망 collects, corrects and shares those lines with the team every hour (1시간 주기 수합·정정·공유)",
                 "publishing": "the person publishes and approves; Muse drafts and opens pull requests, 꼬망 merges and deploys",
             },
             "repo": REPOS["web-arcade"]["repo"],
@@ -693,6 +735,25 @@ def fact_sheet():
             },
             "stopped": "Pickle (꼬망) invite promotion stopped 2026-12-11 by the owner's instruction — no invite link, no landing link, no testimonial angle; do not revive this campaign.",
             "rules": PROMO_RULES,
+            "winning_copy_rules": {
+                "decided": "2026-12-12",
+                "name": "Winning Copy Rules — 반응 기반 카피 개선 루프",
+                "cadence": "weekly",
+                "signals": ["조회", "좋아요", "저장", "댓글", "유입"],
+                "pick": "top 2-3 posts of the last 7 days by those signals; an unseen number is written as 비공개, never guessed",
+                "record": {
+                    "who": "쪼꼬",
+                    "where": "Notion '뮤즈 작업 기록'",
+                    "fields": ["first-line hook", "문체 (tone)", "format (carousel / single post / reel)", "CTA position (first / middle / last)"],
+                    "also": "link, post date and the signal numbers, for a like-for-like comparison the next week",
+                },
+                "curate": {
+                    "who": "꼬망 + 쪼꼬",
+                    "rule": "keep only the patterns that worked, write them into the 카피 규칙 of this page (#promo), drop the patterns that did not",
+                },
+                "reuse": "every new post starts from the updated 카피 규칙 (hook type, tone, format, CTA position) as its default; at most one rule-breaking experiment a week, so the next week can still measure what worked",
+                "sync": "the updated rules are written the same way on this page (#promo) and in the Notion '📣 뮤즈 ↔ 꼬망 협업 브릿지' promotion section; when they disagree, this page wins",
+            },
             "channels": CHANNELS,
         },
     }
@@ -778,6 +839,7 @@ def build():
     bans = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(k), esc(v)) for k, v in BANS_GLOBAL)
     sheet = esc(fact_sheet())
     ld = json_ld()
+    winning = winning_copy_html()
 
     with open(os.path.join(ROOT, "muse-bridge.html.tpl"), encoding="utf-8") as f:
         tpl = f.read()
@@ -799,6 +861,9 @@ def build():
            .replace("<!--HEAD_SNIPPET-->", head_tags)
            .replace("<!--DEV_ONELINE-->", one_line)
            .replace("<!--PRINCIPLES-->", principles)
+           .replace("<!--WINNING_TITLE-->", WINNING_COPY_TITLE)
+           .replace("<!--WINNING_RULES-->", winning)
+           .replace("<!--WINNING_NOTE-->", WINNING_COPY_NOTE)
            .replace("<!--VOICE-->", voice)
            .replace("<!--BANS-->", bans)
            .replace("<!--FACTSHEET-->", sheet)
