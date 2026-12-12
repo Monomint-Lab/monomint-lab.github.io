@@ -14,7 +14,9 @@ What has to stay true (two invites, one page):
   * KO/EN: ?lang=ko renders Korean, ?lang=en renders English, the KR/EN toggle switches
   * zero console errors and no horizontal scroll at 390/320/1280, 44px taps, gutters
   * FAQ JSON-LD parses and lists 5+ questions; GA4 id present; no new images (svg/css only)
-  * sitemap.xml lists the page, the hub links it once, the Muse bridge carries both campaigns
+  * sitemap.xml lists the page, the hub links it once, and the Muse bridge carries the
+    Muse weekly rule (pickle-invite promotion was stopped by Carpe.diem on 2026-12-11,
+    so the bridge must say so instead of promoting this page)
 
 Exit codes: 0 = pass, 1 = a P0 violation, 2 = the observation itself failed.
 """
@@ -263,18 +265,25 @@ def run(live=False):
         failures.append("hub does not link the page")
     if hub.count('href="./pickle-invite.html"') > 2:
         failures.append("hub links the page more than twice")
-    if 'id="pickle-invite"' not in bridge or INVITE not in bridge:
-        failures.append("Muse bridge has no pickle-invite campaign card")
-    if 'id="muse-invite"' not in bridge or MUSE_CODE not in bridge or MUSE_JOIN not in bridge:
-        failures.append("Muse bridge has no muse-invite campaign card")
-    if 'data-copy="p-pickle-invite"' not in bridge:
-        failures.append("Muse bridge has no pickle-invite prompt")
-    if 'data-copy="p-muse-invite"' not in bridge:
-        failures.append("Muse bridge has no muse-invite prompt")
-    if 'id="push48"' not in bridge:
-        failures.append("Muse bridge has no 48-hour push section")
-    if bridge.count('article class="svc"') != 7:
-        failures.append("Muse bridge no longer shows 7 service cards")
+    # The bridge used to carry two campaigns (pickle-invite + Muse) and a 48-hour push.
+    # Carpe.diem stopped the pickle-invite promotion on 2026-12-11 (2b34646) and took the
+    # 42-hour push down on 2026-12-12 (7bc3571); the Muse code stays, weekly and light.
+    # These checks assert today's rule, not the retired one.
+    if 'id="push-muse-code"' not in bridge or 'id="push-muse-join"' not in bridge \
+            or MUSE_CODE not in bridge or MUSE_JOIN not in bridge:
+        failures.append("Muse bridge has no Muse invite card with the code and sign-up link")
+    if 'data-copy="p-muse-weekly"' not in bridge:
+        failures.append("Muse bridge has no weekly Muse prompt")
+    if '주 1회' not in bridge:
+        failures.append("Muse bridge no longer states the 'once a week' promotion rule")
+    if '피클' not in bridge or '중단' not in bridge:
+        failures.append("Muse bridge does not say the pickle-invite promotion is stopped")
+    if '48시간' not in bridge:
+        failures.append("Muse bridge no longer states the 48-hour code window")
+    svc_cards = len(re.findall(r'article class="svc"', bridge))
+    detail["bridge_service_cards"] = svc_cards
+    if svc_cards != 11:
+        failures.append("Muse bridge shows %d service cards, expected 11" % svc_cards)
 
     try:
         if not live:
