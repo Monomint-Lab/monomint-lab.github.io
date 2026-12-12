@@ -1,0 +1,111 @@
+# CLAUDE.md — MonoMint 팀 규칙서 (루트 허브 · monomint-lab.github.io)
+
+이 파일은 맥미니 **Claude Code(🐹 햄찌)**가 이 저장소를 열자마자 읽는 팀 규칙서입니다.
+모르는 것이 있으면 **이 파일 → `sources-index.md` → 노션 MonoMint HQ** 순서로 확인하세요.
+규칙이 서로 어긋나면 우선순위는 **`tools/qa_*.py`가 실제로 검사하는 값 > 이 파일 > 일반 관행**입니다.
+
+---
+
+## 0. 시작 절차 (작업할 때마다)
+
+```bash
+git pull --rebase origin main      # 항상 최신 main에서 시작
+gh auth status                     # GitHub 로그인 확인 (안 되어 있으면 gh auth login)
+git status                         # 남의 변경이 없는지 확인
+```
+
+- 작업 트리가 더러우면 `git stash` 하거나 새 브랜치를 딴 뒤 손대지 않은 변경은 건드리지 않습니다.
+- 커밋 전에 `git diff --stat`으로 실제로 바뀐 파일을 확인합니다.
+
+## 1. 팀 구성
+
+| 이름 | 정체 | 맡는 일 |
+| --- | --- | --- |
+| 꼬망 | 피클(총괄) | 전체 지시·마감·검수, 배포 최종 판단 |
+| 🌸 소피 | Claude Duet (주간 $500 크레딧) | 대형 개발 |
+| 🐹 햄찌 | Claude Code (맥미니 로컬) — **이 파일의 독자** | 로컬 코드·PR·리팩토링·테스트 |
+| 쪼꼬 | 메타 뮤즈 | 홍보·콘텐츠·블로그 |
+| 수박이 | 맥미니 텔레그램 봇(`@monomint_bot`) | 클라우드 무료 API 7종으로 24시간 자동 일꾼 |
+| 올라마 | 맥미니 로컬 모델 | 24시간 보조 |
+
+- 햄찌는 **한 번에 한 가지 일**을 끝까지: 구현 → 검증 → PR → 보고까지 스스로 마칩니다.
+- 이 저장소는 **여섯 사이트가 함께 걸린 입구**입니다. 루트 한 파일을 고치면 다른 다섯 사이트의 검색·광고·언어 동작이 같이 흔들릴 수 있으니, 카드·마커를 지우는 변경은 특히 조심합니다.
+
+## 2. 사용자 호칭
+
+- 사용자는 **`Carpe.diem` 님**입니다. 대화·커밋 본문·노션 기록 모두 이 호칭을 씁니다.
+- GitHub는 조직 `Monomint-Lab`, 푸시 계정은 `woong0327-debug`(noreply 주소)입니다.
+
+## 3. 모든 저장소 공통 절대 규칙
+
+1. **`main` 직접 푸시 금지.** 기본은 브랜치 + PR입니다. 예외적으로 QA·테스트를 100% 통과한 경우에만 직접 푸시를 허용합니다. 검증을 통과하지 못한 커밋은 절대 올리지 않습니다.
+2. **수익화 · 단순성 · 초보자 직관성 최우선.** 새 라이브러리·프레임워크·서버·계정 기능은 꼬망 확인 없이 추가하지 않습니다. 이 저장소는 **정적 HTML/CSS/JS + Python 검증 스크립트**만 씁니다.
+3. **외부 이미지 생성 금지.** 새 이미지 파일을 만들거나 받아 넣지 않고 **CSS·SVG**로 그립니다. 이미 있는 `favicon.svg`·`Monomint.Web-Arcade/assets/icon-*.png` 재사용은 됩니다.
+4. **비밀 금지.** API 키·토큰·`.env`·개인정보·실제 사용자 데이터는 커밋하지 않습니다.
+5. **되돌릴 수 없는 일은 스스로 하지 않습니다.** 배포·도메인·계정·결제·발행·삭제는 꼬망 확인 후에.
+6. **주소는 함부로 바꾸지 않습니다.** 기존 URL은 검색 색인·공유 링크 보존을 위해 남기고, 옮겨야 하면 이전 주소를 리다이렉트로 유지합니다.
+7. **커밋 메시지는 저장소 기존 형식**을 따릅니다 — 한국어 + `feat(범위): …` / `fix(범위): …` / `docs: …`.
+8. **버전 표기·문서는 같은 커밋에서** 갱신합니다.
+9. 검증 없이 "아마 될 것"이라고 보고하지 않습니다. 무엇을 어떻게 확인했는지 함께 적습니다.
+
+## 4. 보고 / 확인이 필요할 때
+
+- 노션의 **`뮤즈 작업 기록`** 페이지(`433e8ab3-314b-8104-8b55-c4bcd966a8d1`)에 **1~2줄** 남깁니다.
+  - 사용자 지시로 시작한 일: `[Carpe.diem직접지시] …`
+  - 판단이 필요해 멈춘 일: `[꼬망확인필요] …`
+- 형식: `[태그] YYYY-MM-DD HH:MM · 저장소 · 한 일 → 다음 할 일`
+- 그 페이지에 쓰는 도구가 없으면 **PR 본문에 같은 1줄**을 적고 꼬망에게 알립니다. 기록을 위해 새 노션 페이지·새 파일을 만들지 않습니다.
+
+## 5. 작업 흐름
+
+1. 지시를 읽고 **무엇을 왜** 하는지 한 줄로 정리합니다.
+2. 브랜치를 땁니다 — `feat/<짧은-이름>`, `fix/<짧은-이름>`.
+3. 구현합니다. 손댄 범위 밖 파일은 포맷·정리 목적으로도 건드리지 않습니다.
+4. **저장소 검증 명령을 모두 통과**시킵니다(아래 §6).
+5. 커밋 → PR(제목·본문에 무엇/왜/**검증 결과**).
+6. 노션 1줄 → 꼬망에게 짧게 보고.
+7. 검증이 두 번 실패하면 되돌리고 **원인 1줄 + 막힌 지점**을 보고합니다. 같은 방법을 세 번 반복하지 않습니다.
+
+---
+
+## 6. 이 저장소 — `Monomint-Lab/monomint-lab.github.io`
+
+**무엇:** MonoMint 스튜디오의 **루트 허브**. 게임 4종 + 도구 7종 = 카드 11장을 한 화면에 걸고, 같은 오리진의 다섯 저장소(`Monomint.Services`·`Monomint.Web-Arcade`·`Monomint.Tools`·`Monomint.ReviewReply`·`Monomint.ClipBrief`)로 내보냅니다. GitHub Pages `main` 브랜치 루트 배포, `https://monomint-lab.github.io/`.
+
+**파일 지도**
+```
+index.html                  루트 허브 (카드 11장, KO/EN, GA4, AdSense)
+muse-bridge.html            쪼꼬(메타 뮤즈)가 읽는 공개 브리프 — ⚠ 생성물, 손으로 고치지 않음
+muse-bridge.html.tpl        그 템플릿 (robots Disallow, 페이지 아님)
+pickle-invite.html          Pickle 초대 랜딩 (초대코드 Z26ILC, KO/EN)
+sources-index.md            에이전트 공용 참고 소스 색인 (목적 → 저장소 → 1줄 적용법)
+tools/build_muse_bridge.py  muse-bridge 생성기 — `SERVICES` 11개가 유일한 출처
+tools/qa_root.py            루트 허브 검증 (카드 11장·링크 200·언어·마커)
+tools/qa_muse_bridge.py     브리지 검증 (도구 11개 URL 200, JSON 팩트시트, 복사 버튼)
+tools/qa_pickle_invite.py   초대 랜딩 검증 (초대 링크·문구·KO/EN·FAQ JSON-LD)
+tools/monomint/inbox.json   에이전트 공용 작업 기록 (append only, `entries[]`)
+ads.txt · robots.txt · sitemap.xml · favicon.svg · googled476ad45cfa77f72.html
+```
+
+**푸시 전 필수 검증 (하나라도 실패하면 푸시 금지)**
+```bash
+python3 tools/build_muse_bridge.py --check   # 브리지가 낡았으면 exit 1 → 먼저 재생성
+python3 tools/qa_root.py           # 로컬 — exit 0 통과 / 1 P0 위반 / 2 관찰 실패
+python3 tools/qa_muse_bridge.py    # 브리지 — 11개 도구 URL이 실제로 200인지까지
+python3 tools/qa_pickle_invite.py  # 초대 랜딩
+python3 tools/qa_root.py --live    # 배포 후 라이브 확인 (셋 다 --live·--json 지원)
+```
+
+**이 저장소 고유 규칙**
+- **카드 11장이 계약입니다.** 순서는 `tools/qa_root.py`의 `EXPECT_CARDS` 그대로 — 게임 4(`01-orbit-merge`·`03-five-sec`·`07-sequence-memory`·`08-dodge-rush`) → 도구 7(`02-salary-2027`·`04-quick-decision`·`05-prompt-builder`·`06-exam-maker`·Tools·ReviewReply·ClipBrief). 카드를 빼거나 순서를 바꾸면 P0입니다.
+- **허브 번호(No.01~11)와 앱 폴더 번호는 다릅니다.** 예: 허브 `No.02`는 `apps/03-five-sec`, 허브 `No.05`는 `Monomint.Services/apps/02-salary-2027`, 허브 `No.06`은 `apps/04-quick-decision`. 카드에 앱 폴더 번호를 그대로 옮겨 적지 않습니다.
+- **지우면 안 되는 마커** (qa_root `MARKERS`): 네이버 소유확인 메타 2개(`628981e2…`·`4683ecd7…`), GA4 `G-SLP33NQ8TS`(로드+config), canonical `https://monomint-lab.github.io/`, `ItemList` JSON-LD, `by Carpe.diem`, 언어 스위치 `data-setlang="en"`, 저장 키 `monomint.lang`. `googled476ad45cfa77f72.html`·`ads.txt`도 삭제·개명 금지.
+- **KO/EN 규칙**: URL `?lang=en|ko` > `localStorage('monomint.lang')` > `navigator.language`(ko가 아니면 en). 한국어 원문은 마크업에 그대로 두고 영어는 `data-en`·`data-en-html`·`data-en-aria`로 붙입니다. 토글 버튼 44px, 한쪽 언어만 고치면 P1. 허브·초대 페이지 모두 같은 규칙입니다.
+- **`muse-bridge.html`은 생성물입니다.** 문구·수치·도구 목록은 `tools/build_muse_bridge.py`의 `SERVICES`·`UPDATED`에서 고치고 `--check`로 최신을 유지합니다. 산출물을 직접 손으로 고치면 다음 생성에서 사라집니다. `.tpl`은 껍데기(robots Disallow), `muse-bridge.html`은 `<meta name="robots" content="noindex, follow">`를 **반드시 유지**하고 `sitemap.xml`에 넣지 않습니다(내부 홍보 브리프).
+- **`robots.txt`는 오리진 루트에서만 읽힙니다.** 그래서 여섯 사이트의 `Sitemap:` 6줄이 모두 이 파일에 있어야 합니다. 새 저장소 폴더를 오리진 아래 붙이면 `Sitemap:` 한 줄을 같은 커밋에서 추가합니다.
+- **`sitemap.xml`은 이 저장소의 두 페이지만** 답니다(`/`, `/pickle-invite.html`). 다른 사이트의 페이지는 각 저장소 sitemap이 답니다 — 여기에 중복으로 넣지 않습니다.
+- **`sources-index.md`는 두 곳이 같은 내용**이어야 합니다: 이 저장소 루트와 `Monomint.Web-Arcade/docs/sources-index.md`. 한쪽만 고치면 P1. 값이 갈릴 때 기준은 `Monomint.Web-Arcade/assets/brand.css` > `DESIGN.md` > 이 문서 순서입니다.
+- **`tools/monomint/inbox.json`은 append only.** 새 항목 하나(`date`·`detail`·`link`·`status`·`title`·`type`)를 더하고 남의 항목은 고치지 않습니다. `muse-bridge`가 이 경로를 공개 코드 제출 채널로 안내하므로(`tools/monomint/inbox.json`) **파일을 옮기거나 이름을 바꾸지 않습니다** — `qa_muse_bridge.py`가 문자열을 검사합니다.
+- **새 도구를 허브에 걸 때 함께 고칠 것**: `index.html` 카드(번호·제목·3줄 설명·링크) → `tools/qa_root.py`의 `EXPECT_CARDS`·`EXPECT_GROUPS` → `tools/build_muse_bridge.py`의 `SERVICES`와 `UPDATED` → `sitemap.xml`(이 저장소 페이지일 때만) → 두 언어 문구. 라이브 반영 뒤 `python3 tools/qa_root.py --live`와 `qa_muse_bridge.py --live`로 카드 링크 200을 확인합니다.
+- **애드센스·GA4는 심사 중 상태**입니다(`ca-pub-4329093663684341`, 검토 요청 2026-12-11). "광고 없음"을 영구 약속처럼 쓰지 않습니다 — 승인되면 광고가 뜹니다. 새 페이지에도 GA4와 AdSense 메타·스크립트를 넣고, 수집 항목이 늘면 `Monomint.Services/privacy.html`·`terms.html` 문구도 같은 날 맞춥니다.
+- 이 저장소에는 README가 없습니다. 사람이 보는 설명은 허브 화면과 `muse-bridge.html`이 대신하므로, **필요해지면 `README.md`를 새로 만들되 허브 카피와 같은 사실만** 적습니다.
