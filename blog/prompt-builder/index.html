@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>AI 프롬프트 조립기, 다섯 칸 채우면 복사 끝</title>
+<meta name="description" content="ChatGPT·클로드·제미나이에게 뭘 어떻게 시켜야 할지 막막한 분들을 위해, 역할·맥락·할 일·출력 형식·지킬 것 다섯 칸만 채우면 그대로 붙여넣을 프롬프트가 완성되는 조립기 사용법을 정리했습니다.">
+<meta name="author" content="MonoMint by Carpe.diem">
+<link rel="canonical" href="https://monomint-lab.github.io/blog/prompt-builder/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI 프롬프트 조립기, 다섯 칸 채우면 복사 끝">
+<meta property="og:description" content="역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 붙여넣을 프롬프트가 완성됩니다. 프리셋 6종 포함.">
+<meta property="og:url" content="https://monomint-lab.github.io/blog/prompt-builder/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:section" content="생활">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 프롬프트 조립기, 다섯 칸 채우면 복사 끝">
+<meta name="twitter:description" content="역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 붙여넣을 프롬프트가 완성됩니다. 프리셋 6종 포함.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+
+<link rel="icon" type="image/svg+xml" href="https://monomint-lab.github.io/favicon.svg">
+<link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
+<link rel="stylesheet" href="/blog/assets/blog.css?v=1">
+
+<!-- Google Analytics 4 — same anonymous property as every MonoMint page. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — site ownership + Auto ads. Do not remove. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://monomint-lab.github.io/blog/prompt-builder/#article",
+      "headline": "AI 프롬프트 조립기, 다섯 칸 채우면 복사 끝",
+      "description": "ChatGPT·클로드·제미나이에게 뭘 어떻게 시켜야 할지 막막한 분들을 위해, 역할·맥락·할 일·출력 형식·지킬 것 다섯 칸만 채우면 그대로 붙여넣을 프롬프트가 완성되는 조립기 사용법을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "articleSection": "생활",
+      "keywords": "프롬프트 조립기, ChatGPT 프롬프트, AI 프롬프트 작성법, 프롬프트 템플릿",
+      "image": "https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png",
+      "author": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/" },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://monomint-lab.github.io/#studio",
+        "name": "MonoMint",
+        "url": "https://monomint-lab.github.io/",
+        "logo": { "@type": "ImageObject", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://monomint-lab.github.io/blog/prompt-builder/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://monomint-lab.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "AI 프롬프트 조립기, 다섯 칸 채우면 복사 끝", "item": "https://monomint-lab.github.io/blog/prompt-builder/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "프롬프트 조립기는 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "프리셋 6종 중 하나를 고르면 역할·맥락·할 일·출력 형식·지킬 것 다섯 칸이 미리 채워집니다. 남은 빈칸만 채우면 완성된 프롬프트가 1탭으로 복사됩니다."}},
+        {"@type": "Question", "name": "어떤 AI에 붙여넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT·클로드·제미나이 등 텍스트를 받는 AI 어디에나 붙여넣을 수 있는 일반 텍스트로 완성됩니다."}},
+        {"@type": "Question", "name": "입력한 내용이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 브라우저에만 남습니다. 서버로 전송되지 않고, 공유 링크를 쓸 때만 주소에 담깁니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="https://monomint-lab.github.io/" aria-label="MonoMint 홈">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span><b>Mono<span>Mint</span></b> <i>blog</i></span>
+    </a>
+    <div class="top-right">
+      <a class="top-link" href="/blog/">글 목록</a>
+      <a class="top-link" href="https://monomint-lab.github.io/#tools">도구</a>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <nav class="crumbs" aria-label="위치">
+    <a href="https://monomint-lab.github.io/">MonoMint</a><span>/</span><a href="/blog/">블로그</a><span>/</span>생활
+  </nav>
+
+  <article>
+    <header class="post-head">
+      <p class="post-kicker">
+        <span class="tag cat">생활</span>
+        <time datetime="2026-12-13">2026-12-13</time>
+        <span>·</span><span>5분</span>
+      </p>
+      <h1>AI 프롬프트 조립기, 다섯 칸 채우면 복사 끝</h1>
+      <p class="lede">다섯 칸만 채우면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다.</p>
+      <p class="byline"><b>MonoMint</b> · 빈칸을 짚어 주는 조립기로 만들었습니다</p>
+    </header>
+
+    <div class="post-body">
+
+      <p>AI를 써 보려고 열었는데 <strong>뭘 어떻게 시켜야 할지 몰라서</strong> 한 줄 치고 닫은 분들 많죠. 답이 밋밋한 건 모델 탓이 아니라, 역할과 맥락을 안 줘서인 경우가 대부분입니다. 그래서 다섯 칸만 채우면 완성된 프롬프트를 복사해 주는 조립 페이지를 만들었습니다.</p>
+
+      <a class="cta cta-top" href="https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/" data-cta="tool" data-tool="05-prompt-builder" data-slug="prompt-builder" data-pos="top">
+        <span class="cta-txt">
+          <span class="cta-k">30초면 완성</span>
+          <span class="cta-t">AI 프롬프트 조립기</span>
+          <span class="cta-d">프리셋 고르고 빈칸만 채우기</span>
+        </span>
+        <span class="cta-go">열기 →</span>
+      </a>
+
+      <h2>이렇게 쓰면 끝, 3단계</h2>
+      <ol>
+        <li><strong>프리셋을 고른다.</strong> 주간보고·회의록·업무 메일·블로그 등 6종이 칸을 미리 채워 줍니다.</li>
+        <li><strong>빈칸을 채운다.</strong> 역할·맥락·할 일·출력 형식·지킬 것, 남은 빈칸을 화면이 짚어 줍니다.</li>
+        <li><strong>복사해서 붙여넣는다.</strong> 완성본은 1탭으로 복사됩니다. ChatGPT·클로드·제미나이 어디에 붙여도 됩니다. 끝입니다.</li>
+      </ol>
+      <p>로그인도 서버도 없이 30초면 됩니다. 입력한 내용은 이 브라우저에만 남습니다.</p>
+
+      <h2>아직 사람들이 모르는 기능 4가지</h2>
+      <ul class="check">
+        <li><strong>톤·길이·형식을 따로 정한다.</strong> 같은 내용도 톤과 출력 형식을 정해 주면 결과가 달라집니다. 세 줄이 결과를 바꿉니다.</li>
+        <li><strong>결과 포맷이 항상 같은 순서다.</strong> 역할 → 맥락 → 할 일 → 형식 → 규칙 순서로 조립되니, 받는 AI가 헷갈리지 않습니다.</li>
+        <li><strong>내 템플릿으로 저장한다.</strong> 자주 쓰는 조합은 템플릿으로 남기고, 공유 링크로 다른 사람에게 그대로 넘길 수 있습니다.</li>
+        <li><strong>영어 화면도 된다.</strong> KR/EN 토글로 영어 프롬프트 조립도 같은 방식으로 됩니다.</li>
+      </ul>
+
+      <h2>이럴 때 쓰면 좋습니다</h2>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>상황</th><th>고르는 프리셋</th></tr></thead>
+          <tbody>
+            <tr><td>금요일 주간보고가 막막할 때</td><td>주간보고 프리셋에 한 일만 적기</td></tr>
+            <tr><td>회의 녹취를 정리해야 할 때</td><td>회의록 프리셋으로 결정·할 일 분리</td></tr>
+            <tr><td>업무 메일 톤이 고민될 때</td><td>업무 메일 프리셋 + 톤 지정</td></tr>
+            <tr><td>블로그 글 구조가 안 잡힐 때</td><td>블로그 프리셋으로 목차부터</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <h3>Q. 프롬프트 조립기는 어떻게 쓰나요?</h3>
+        <p>프리셋 6종 중 하나를 고르면 역할·맥락·할 일·출력 형식·지킬 것 다섯 칸이 미리 채워집니다. 남은 빈칸만 채우면 완성된 프롬프트가 1탭으로 복사됩니다.</p>
+        <h3>Q. 어떤 AI에 붙여넣을 수 있나요?</h3>
+        <p>ChatGPT·클로드·제미나이 등 텍스트를 받는 AI 어디에나 붙여넣을 수 있는 일반 텍스트로 완성됩니다.</p>
+        <h3>Q. 입력한 내용이 저장되나요?</h3>
+        <p>이 브라우저에만 남습니다. 서버로 전송되지 않고, 공유 링크를 쓸 때만 주소에 담깁니다.</p>
+      </div>
+
+      <div class="cta cta-bottom">
+        <a class="cta-hit" href="https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/" data-cta="tool" data-tool="05-prompt-builder" data-slug="prompt-builder" data-pos="bottom">
+          <span class="cta-k">다음에 AI 열 때</span>
+          <span class="cta-t">AI 프롬프트 조립기</span>
+          <span class="cta-d">역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다. 주간보고·회의록·업무 메일·블로그 등 프리셋 6종이 칸을 미리 채워 줍니다.</span>
+          <span class="cta-go">프롬프트 조립하기 →</span>
+        </a>
+        <span class="cta-sub">
+          <a href="https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/guide.html">프리셋 6종 사용법 가이드</a>
+          <a href="/blog/exam-maker/">시험지도 이렇게 만듭니다</a>
+        </span>
+      </div>
+
+      <p class="note">완성된 프롬프트의 결과 품질은 사용하는 AI 모델과 입력 내용에 따라 달라집니다. 최종 수정: 2026-12-13.</p>
+    </div>
+
+    <nav class="related" aria-label="다른 글">
+      <h2>이어서 읽기</h2>
+      <a href="/blog/exam-maker/">시험지 메이커, 붙여넣으면 빈칸·4지선다·OX <span>· 생활</span></a>
+    </nav>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="row">
+      <a href="https://monomint-lab.github.io/">MonoMint 홈</a>
+      <a href="/blog/">글 목록</a>
+      <a href="https://monomint-lab.github.io/#tools">도구 12종</a>
+    </div>
+    <p>MonoMint by Carpe.diem · 설치 없이 바로 쓰는 무료 웹 도구함</p>
+  </div>
+</footer>
+
+<script src="/blog/blog.js?v=1" defer></script>
+</body>
+</html>
