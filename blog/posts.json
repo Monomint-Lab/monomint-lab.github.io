@@ -1,1 +1,112 @@
-{"posts":[{"category":"finance","dateModified":"2026-12-13","datePublished":"2026-12-13","description":"2027년 국민연금 5.0%·장기요양 13.90% 인상으로 월급이 얼마나 줄어드는지, 월급 300만 원과 연봉 구간별 예시로 계산법과 절세 포인트까지 정리했습니다.","lang":"ko","readMin":9,"related":["subscription-leak-30s"],"slug":"2027-salary-take-home","title":"2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나","tool":{"key":"02-salary-2027","name":"2026 vs 2027 월급 실수령 비교기","url":"https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/"}},{"category":"contract","dateModified":"2026-12-13","datePublished":"2026-12-13","description":"위약금·자동 갱신·일방 해지·지재권 양도·관할 조항. 계약서에서 실제로 문제가 되는 5가지 문구와 바꿔 쓸 문장, 근거 법령을 정리했습니다.","lang":"ko","readMin":8,"related":["2027-salary-take-home"],"slug":"contract-red-flags","title":"프리랜서·알바 계약서 독소조항 5가지, 사인 전 확인","tool":{"key":"ReviewReply","name":"계약서 독소조항 체크기","url":"https://monomint-lab.github.io/Monomint.ReviewReply/"}},{"category":"life","dateModified":"2026-12-13","datePublished":"2026-12-13","description":"월 5만 원 새는 돈은 10년이면 865만 원입니다. 금액 입력 없이 버튼 5개로 30초에 누수 등급과 1순위 절감 액션을 찾는 방법을 정리했습니다.","lang":"ko","readMin":6,"related":["2027-salary-take-home"],"slug":"subscription-leak-30s","title":"구독료·고정비 누수 30초 진단, 10년 865만 원","tool":{"key":"leakfinder","name":"고정비·구독 누수 진단기","url":"https://monomint-lab.github.io/Monomint.Tools/"}}]}
+{
+  "posts": [
+    {
+      "category": "finance",
+      "dateModified": "2026-12-13",
+      "datePublished": "2026-12-13",
+      "description": "2027년 국민연금 5.0%·장기요양 13.90% 인상으로 월급이 얼마나 줄어드는지, 월급 300만 원과 연봉 구간별 예시로 계산법과 절세 포인트까지 정리했습니다.",
+      "lang": "ko",
+      "readMin": 9,
+      "related": [
+        "subscription-leak-30s"
+      ],
+      "slug": "2027-salary-take-home",
+      "title": "2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나",
+      "tool": {
+        "key": "02-salary-2027",
+        "name": "2026 vs 2027 월급 실수령 비교기",
+        "url": "https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/"
+      }
+    },
+    {
+      "category": "contract",
+      "dateModified": "2026-12-13",
+      "datePublished": "2026-12-13",
+      "description": "위약금·자동 갱신·일방 해지·지재권 양도·관할 조항. 계약서에서 실제로 문제가 되는 5가지 문구와 바꿔 쓸 문장, 근거 법령을 정리했습니다.",
+      "lang": "ko",
+      "readMin": 8,
+      "related": [
+        "2027-salary-take-home"
+      ],
+      "slug": "contract-red-flags",
+      "title": "프리랜서·알바 계약서 독소조항 5가지, 사인 전 확인",
+      "tool": {
+        "key": "ReviewReply",
+        "name": "계약서 독소조항 체크기",
+        "url": "https://monomint-lab.github.io/Monomint.ReviewReply/"
+      }
+    },
+    {
+      "category": "life",
+      "dateModified": "2026-12-13",
+      "datePublished": "2026-12-13",
+      "description": "월 5만 원 새는 돈은 10년이면 865만 원입니다. 금액 입력 없이 버튼 5개로 30초에 누수 등급과 1순위 절감 액션을 찾는 방법을 정리했습니다.",
+      "lang": "ko",
+      "readMin": 6,
+      "related": [
+        "2027-salary-take-home"
+      ],
+      "slug": "subscription-leak-30s",
+      "title": "구독료·고정비 누수 30초 진단, 10년 865만 원",
+      "tool": {
+        "key": "leakfinder",
+        "name": "고정비·구독 누수 진단기",
+        "url": "https://monomint-lab.github.io/Monomint.Tools/"
+      }
+    },
+    {
+      "slug": "severance-leave-calculator",
+      "lang": "ko",
+      "category": "finance",
+      "title": "퇴직금·연차수당 계산기, 입사일·월급만 넣으면 끝",
+      "description": "퇴사 앞두고 퇴직금이 얼마인지, 남은 연차가 수당으로 얼마인지 궁금한 분들을 위해 입사일·퇴사일·월급만으로 세전·세금·실수령까지 한 화면에서 계산하는 법을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 5,
+      "tool": {
+        "key": "10-severance-leave",
+        "name": "퇴직금·연차수당 계산기",
+        "url": "https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/"
+      },
+      "related": [
+        "2027-salary-take-home"
+      ]
+    },
+    {
+      "slug": "meeting-cost-timer",
+      "lang": "ko",
+      "category": "life",
+      "title": "회의 비용 타이머, 우리 회의 1시간 값은 얼마",
+      "description": "회의가 길어질 때마다 돈이 새는 것 같은데 얼마인지 모르는 분들을 위해, 참석자 수와 연봉만 넣으면 회의 비용을 1초마다 세어 커피·치킨으로 환산해 주는 타이머 사용법을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 5,
+      "tool": {
+        "key": "ClipBrief",
+        "name": "회의 비용 타이머 · 내 진짜 시급",
+        "url": "https://monomint-lab.github.io/Monomint.ClipBrief/"
+      },
+      "related": [
+        "subscription-leak-30s"
+      ]
+    },
+    {
+      "slug": "quick-decision",
+      "lang": "ko",
+      "category": "life",
+      "title": "1초 결정기, 점심 메뉴 못 고를 때 룰렛으로",
+      "description": "점심 메뉴 하나 고르는 데 10분씩 쓰는 분들을 위해, 항목만 넣으면 룰렛·동전·주사위·제비뽑기로 1초 만에 정해 주고 결과를 한 줄로 복사해 단체 채팅방에 붙일 수 있는 결정기 사용법을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 4,
+      "tool": {
+        "key": "04-quick-decision",
+        "name": "1초 결정기",
+        "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/04-quick-decision/"
+      },
+      "related": [
+        "subscription-leak-30s"
+      ]
+    }
+  ]
+}
