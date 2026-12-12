@@ -20,6 +20,7 @@ mkdir -p ~/Library/LaunchAgents && cp ~/Monomint/monomint-lab.github.io/scripts/
 ```
 
 등록 직후에는 **바로 돌지 않습니다**(`RunAtLoad=false`). 첫 자동 실행은 **5시간 뒤**입니다.
+이미 등록돼 있으면 `launchctl bootstrap`이 실패합니다 — 아래 ③ `launchctl bootout`으로 먼저 해제한 뒤 다시 실행하세요.
 
 작업 폴더가 `~/Monomint/monomint-lab.github.io`가 아니면, 복사 전에 plist 안 경로 3곳을 바꿉니다:
 
