@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>회의 비용 타이머, 우리 회의 1시간 값은 얼마</title>
+<meta name="description" content="회의가 길어질 때마다 돈이 새는 것 같은데 얼마인지 모르는 분들을 위해, 참석자 수와 연봉만 넣으면 회의 비용을 1초마다 세어 커피·치킨으로 환산해 주는 타이머 사용법을 정리했습니다.">
+<meta name="author" content="MonoMint by Carpe.diem">
+<link rel="canonical" href="https://monomint-lab.github.io/blog/meeting-cost-timer/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="회의 비용 타이머, 우리 회의 1시간 값은 얼마">
+<meta property="og:description" content="참석자 수와 연봉만 넣으면 회의 비용이 1초마다 올라갑니다. 커피·치킨으로 환산해서 보여 줍니다.">
+<meta property="og:url" content="https://monomint-lab.github.io/blog/meeting-cost-timer/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:section" content="생활">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="회의 비용 타이머, 우리 회의 1시간 값은 얼마">
+<meta name="twitter:description" content="참석자 수와 연봉만 넣으면 회의 비용이 1초마다 올라갑니다. 커피·치킨으로 환산해서 보여 줍니다.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+
+<link rel="icon" type="image/svg+xml" href="https://monomint-lab.github.io/favicon.svg">
+<link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
+<link rel="stylesheet" href="/blog/assets/blog.css?v=1">
+
+<!-- Google Analytics 4 — same anonymous property as every MonoMint page. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — site ownership + Auto ads. Do not remove. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://monomint-lab.github.io/blog/meeting-cost-timer/#article",
+      "headline": "회의 비용 타이머, 우리 회의 1시간 값은 얼마",
+      "description": "회의가 길어질 때마다 돈이 새는 것 같은데 얼마인지 모르는 분들을 위해, 참석자 수와 연봉만 넣으면 회의 비용을 1초마다 세어 커피·치킨으로 환산해 주는 타이머 사용법을 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "articleSection": "생활",
+      "keywords": "회의 비용 계산기, 회의 타이머, 진짜 시급 계산기, 회의 시간 비용",
+      "image": "https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png",
+      "author": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/" },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://monomint-lab.github.io/#studio",
+        "name": "MonoMint",
+        "url": "https://monomint-lab.github.io/",
+        "logo": { "@type": "ImageObject", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://monomint-lab.github.io/blog/meeting-cost-timer/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://monomint-lab.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "회의 비용 타이머, 우리 회의 1시간 값은 얼마", "item": "https://monomint-lab.github.io/blog/meeting-cost-timer/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "회의 비용은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "참석자 수와 평균 연봉을 시간당 비용으로 나눠, 회의가 진행되는 동안 1초마다 누적합니다. 결과는 금액과 함께 커피·치킨 같은 일상 단위로 환산해서 보여 줍니다."}},
+        {"@type": "Question", "name": "연봉을 정확히 몰라도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "됩니다. 대략의 평균 구간만 넣어도 회의 값의 크기를 가늠하기에 충분합니다. 입력값은 이 브라우저에만 남습니다."}},
+        {"@type": "Question", "name": "내 진짜 시급은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "계약서 시급이 아니라 야근·출퇴근·준비 시간까지 포함한 실제 근무 시간으로 나눈 시간당 값입니다. 두 숫자의 차이를 한 화면에서 비교합니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="https://monomint-lab.github.io/" aria-label="MonoMint 홈">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span><b>Mono<span>Mint</span></b> <i>blog</i></span>
+    </a>
+    <div class="top-right">
+      <a class="top-link" href="/blog/">글 목록</a>
+      <a class="top-link" href="https://monomint-lab.github.io/#tools">도구</a>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <nav class="crumbs" aria-label="위치">
+    <a href="https://monomint-lab.github.io/">MonoMint</a><span>/</span><a href="/blog/">블로그</a><span>/</span>생활
+  </nav>
+
+  <article>
+    <header class="post-head">
+      <p class="post-kicker">
+        <span class="tag cat">생활</span>
+        <time datetime="2026-12-13">2026-12-13</time>
+        <span>·</span><span>5분</span>
+      </p>
+      <h1>회의 비용 타이머, 우리 회의 1시간 값은 얼마</h1>
+      <p class="lede">참석자 수와 연봉만 넣으면 회의 비용이 1초마다 올라갑니다.</p>
+      <p class="byline"><b>MonoMint</b> · 회의 값을 숫자로 보여 주는 타이머로 만들었습니다</p>
+    </header>
+
+    <div class="post-body">
+
+      <p>회의가 길어질 때마다 <strong>"이 시간에 돈이 얼마나 새는 거지"</strong> 싶은데, 막상 계산하려면 참석자 연봉부터 막막한 분들 많죠. 그래서 참석자 수와 연봉만 넣으면 회의 비용을 1초마다 세어 주는 타이머 페이지를 만들었습니다. 회의 시작할 때 켜 두면 숫자가 알아서 올라갑니다.</p>
+
+      <a class="cta cta-top" href="https://monomint-lab.github.io/Monomint.ClipBrief/" data-cta="tool" data-tool="ClipBrief" data-slug="meeting-cost-timer" data-pos="top">
+        <span class="cta-txt">
+          <span class="cta-k">회의 시작 전에 켜 두기</span>
+          <span class="cta-t">회의 비용 타이머 · 내 진짜 시급</span>
+          <span class="cta-d">참석자·연봉만 넣으면 1초마다 계산</span>
+        </span>
+        <span class="cta-go">열기 →</span>
+      </a>
+
+      <h2>이렇게 쓰면 끝, 3단계</h2>
+      <ol>
+        <li><strong>참석자 수를 넣는다.</strong> 회의에 들어온 사람 수면 됩니다.</li>
+        <li><strong>평균 연봉을 넣는다.</strong> 정확한 연봉을 몰라도 대략의 구간이면 충분합니다.</li>
+        <li><strong>타이머를 켠다.</strong> 회의 비용이 1초마다 올라가고, 커피 몇 잔·치킨 몇 마리인지로 환산해서 보여 줍니다. 끝입니다.</li>
+      </ol>
+      <p>숫자가 눈앞에서 올라가면 "이 안건은 다음에"라는 말이 훨씬 쉽게 나옵니다. 회의가 끝나면 총비용을 그대로 공유할 수도 있습니다.</p>
+
+      <h2>아직 사람들이 모르는 기능 3가지</h2>
+      <ul class="check">
+        <li><strong>커피·치킨으로 환산한다.</strong> "32만 원"보다 "치킨 16마리"가 회의실에서 훨씬 잘 통합니다. 금액을 일상 단위로 바꿔 보여 줍니다.</li>
+        <li><strong>내 진짜 시급 계산기가 같이 있다.</strong> 야근·출퇴근·준비 시간까지 넣으면 계약서에 적힌 시급과 실제로 쓰는 시간당 시급의 차이를 숫자로 보여 줍니다.</li>
+        <li><strong>입력값이 밖으로 안 나간다.</strong> 연봉 같은 민감한 숫자는 이 브라우저에만 남고 서버로 전송되지 않습니다. 공유 링크를 쓸 때만 주소에 담깁니다.</li>
+      </ul>
+
+      <h2>언제 쓰면 좋은가</h2>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>상황</th><th>쓰는 법</th></tr></thead>
+          <tbody>
+            <tr><td>정기 회의가 매주 길어짐</td><td>타이머를 화면에 띄워 두고 안건별 시간을 의식하게 만들기</td></tr>
+            <tr><td>회의를 줄이자고 제안할 때</td><td>한 달 회의 총비용을 숫자로 보여 주기</td></tr>
+            <tr><td>이직·연봉협상 전</td><td>진짜 시급으로 지금 회사의 실제 시간당 값을 확인하기</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <h3>Q. 회의 비용은 어떻게 계산하나요?</h3>
+        <p>참석자 수와 평균 연봉을 시간당 비용으로 나눠, 회의가 진행되는 동안 1초마다 누적합니다. 결과는 금액과 함께 커피·치킨 같은 일상 단위로 환산해서 보여 줍니다.</p>
+        <h3>Q. 연봉을 정확히 몰라도 되나요?</h3>
+        <p>됩니다. 대략의 평균 구간만 넣어도 회의 값의 크기를 가늠하기에 충분합니다. 입력값은 이 브라우저에만 남습니다.</p>
+        <h3>Q. 내 진짜 시급은 무엇인가요?</h3>
+        <p>계약서 시급이 아니라 야근·출퇴근·준비 시간까지 포함한 실제 근무 시간으로 나눈 시간당 값입니다. 두 숫자의 차이를 한 화면에서 비교합니다.</p>
+      </div>
+
+      <div class="cta cta-bottom">
+        <a class="cta-hit" href="https://monomint-lab.github.io/Monomint.ClipBrief/" data-cta="tool" data-tool="ClipBrief" data-slug="meeting-cost-timer" data-pos="bottom">
+          <span class="cta-k">다음 회의부터</span>
+          <span class="cta-t">회의 비용 타이머 · 내 진짜 시급</span>
+          <span class="cta-d">회의 비용을 1초마다 세는 타이머와, 야근·출퇴근·준비 시간까지 넣은 내 진짜 시급 계산기가 한 화면에 있습니다. 회의 값이 커피·치킨으로 환산돼서 나옵니다.</span>
+          <span class="cta-go">회의 비용 세어 보기 →</span>
+        </a>
+        <span class="cta-sub">
+          <a href="/blog/subscription-leak-30s/">새는 돈부터 막기</a>
+          <a href="https://monomint-lab.github.io/#tools">도구 12종 한눈에</a>
+        </span>
+      </div>
+
+      <p class="note">연봉을 시간당으로 나눈 단순 환산이며, 실제 인건비(4대보험 사업주 부담 등)까지 포함한 금액은 아닙니다. 최종 수정: 2026-12-13.</p>
+    </div>
+
+    <nav class="related" aria-label="다른 글">
+      <h2>이어서 읽기</h2>
+      <a href="/blog/subscription-leak-30s/">구독료·고정비 누수 30초 진단, 10년 865만 원 <span>· 생활</span></a>
+    </nav>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="row">
+      <a href="https://monomint-lab.github.io/">MonoMint 홈</a>
+      <a href="/blog/">글 목록</a>
+      <a href="https://monomint-lab.github.io/#tools">도구 12종</a>
+    </div>
+    <p>MonoMint by Carpe.diem · 설치 없이 바로 쓰는 무료 웹 도구함</p>
+  </div>
+</footer>
+
+<script src="/blog/blog.js?v=1" defer></script>
+</body>
+</html>
