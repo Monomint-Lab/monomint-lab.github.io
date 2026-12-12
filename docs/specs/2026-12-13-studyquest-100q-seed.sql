@@ -1,7 +1,7 @@
 -- =============================================================================
 -- StudyQuest · 100문항 퀴즈 시드 팩 (5과목 × 20문항)
 --   작성: 2026-12-13 · 꼬망(피클)
---   배치: projects/study-quest/supabase/migrations/0003_seed_100q.sql
+--   배치: supabase/migrations/ 의 다음 빈 번호 (main이 0005까지 사용 중 → 0006_seed_100q.sql)
 --   실행 순서: 0001_init.sql → 0002_seed_curriculum.sql → 이 파일
 --   스키마 근거: 0001_init.sql
 --     · quiz_questions.answer_index 는 0부터 시작(0~3 사용) · options 4개 고정
@@ -902,7 +902,7 @@ values ('50000000-0000-4000-8000-000000000200', '40000000-0000-4000-8000-0000000
 
 -- 6. 이력
 insert into public.schema_migrations (version, note)
-values ('0003_seed_100q', '퀴즈 100문항 · 단원 15 · 강의 25 (5과목 × 20문항, 초4–6·중1–2)')
+values ('seed_100q', '퀴즈 100문항 · 단원 15 · 강의 25 (5과목 × 20문항, 초4–6·중1–2)')
   on conflict (version) do nothing;
 
 commit;
