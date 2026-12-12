@@ -76,6 +76,9 @@ git status                         # 남의 변경이 없는지 확인
 **파일 지도**
 ```
 index.html                  루트 허브 (카드 11장, KO/EN, GA4, AdSense)
+privacy.html · terms.html  루트 허브 전용 법적 문서 (v1.0, 2026-12-13) — GA4·AdSense 포함
+assets/legal.css            법적 문서 레이아웃 (Monomint.Tools 사본)
+assets/brand.css            공용 디자인 시스템 사본 (문서형 페이지용)
 muse-bridge.html            쪼꼬(메타 뮤즈)가 읽는 공개 브리프 — ⚠ 생성물, 손으로 고치지 않음
 muse-bridge.html.tpl        그 템플릿 (robots Disallow, 페이지 아님)
 pickle-invite.html          Pickle 초대 랜딩 (초대코드 Z26ILC, KO/EN)
@@ -105,9 +108,9 @@ python3 tools/qa_root.py --live    # 배포 후 라이브 확인 (셋 다 --live
 - **KO/EN 규칙**: URL `?lang=en|ko` > `localStorage('monomint.lang')` > `navigator.language`(ko가 아니면 en). 한국어 원문은 마크업에 그대로 두고 영어는 `data-en`·`data-en-html`·`data-en-aria`로 붙입니다. 토글 버튼 44px, 한쪽 언어만 고치면 P1. 허브·초대 페이지 모두 같은 규칙입니다.
 - **`muse-bridge.html`은 생성물입니다.** 문구·수치·도구 목록은 `tools/build_muse_bridge.py`의 `SERVICES`·`UPDATED`에서 고치고 `--check`로 최신을 유지합니다. 산출물을 직접 손으로 고치면 다음 생성에서 사라집니다. `.tpl`은 껍데기(robots Disallow), `muse-bridge.html`은 `<meta name="robots" content="noindex, follow">`를 **반드시 유지**하고 `sitemap.xml`에 넣지 않습니다(내부 홍보 브리프).
 - **`robots.txt`는 오리진 루트에서만 읽힙니다.** 그래서 여섯 사이트의 `Sitemap:` 6줄이 모두 이 파일에 있어야 합니다. 새 저장소 폴더를 오리진 아래 붙이면 `Sitemap:` 한 줄을 같은 커밋에서 추가합니다.
-- **`sitemap.xml`은 이 저장소의 두 페이지만** 답니다(`/`, `/pickle-invite.html`). 다른 사이트의 페이지는 각 저장소 sitemap이 답니다 — 여기에 중복으로 넣지 않습니다.
+- **`sitemap.xml`은 이 저장소의 네 페이지**를 답니다(`/`, `/privacy.html`, `/terms.html`, `/pickle-invite.html`). 다른 사이트의 페이지는 각 저장소 sitemap이 답니다 — 여기에 중복으로 넣지 않습니다.
 - **`sources-index.md`는 두 곳이 같은 내용**이어야 합니다: 이 저장소 루트와 `Monomint.Web-Arcade/docs/sources-index.md`. 한쪽만 고치면 P1. 값이 갈릴 때 기준은 `Monomint.Web-Arcade/assets/brand.css` > `DESIGN.md` > 이 문서 순서입니다.
 - **`tools/monomint/inbox.json`은 append only.** 새 항목 하나(`date`·`detail`·`link`·`status`·`title`·`type`)를 더하고 남의 항목은 고치지 않습니다. `muse-bridge`가 이 경로를 공개 코드 제출 채널로 안내하므로(`tools/monomint/inbox.json`) **파일을 옮기거나 이름을 바꾸지 않습니다** — `qa_muse_bridge.py`가 문자열을 검사합니다.
 - **새 도구를 허브에 걸 때 함께 고칠 것**: `index.html` 카드(번호·제목·3줄 설명·링크) → `tools/qa_root.py`의 `EXPECT_CARDS`·`EXPECT_GROUPS` → `tools/build_muse_bridge.py`의 `SERVICES`와 `UPDATED` → `sitemap.xml`(이 저장소 페이지일 때만) → 두 언어 문구. 라이브 반영 뒤 `python3 tools/qa_root.py --live`와 `qa_muse_bridge.py --live`로 카드 링크 200을 확인합니다.
-- **애드센스·GA4는 심사 중 상태**입니다(`ca-pub-4329093663684341`, 검토 요청 2026-12-11). "광고 없음"을 영구 약속처럼 쓰지 않습니다 — 승인되면 광고가 뜹니다. 새 페이지에도 GA4와 AdSense 메타·스크립트를 넣고, 수집 항목이 늘면 `Monomint.Services/privacy.html`·`terms.html` 문구도 같은 날 맞춥니다.
+- **애드센스·GA4는 심사 중 상태**입니다(`ca-pub-4329093663684341`, 검토 요청 2026-12-11). "광고 없음"을 영구 약속처럼 쓰지 않습니다 — 승인되면 광고가 뜹니다. 새 페이지에도 GA4와 AdSense 메타·스크립트를 넣고, 수집 항목이 늘면 루트 `privacy.html`·`terms.html`과 해당 도구 사이트의 법적 페이지 문구를 같은 날 맞춥니다. `tools/qa_root.py`의 `LEGAL_MARKERS`·`SITEMAP_PAGES`가 이 페이지들의 마커·링크·사이트맵을 검사합니다.
 - 이 저장소에는 README가 없습니다. 사람이 보는 설명은 허브 화면과 `muse-bridge.html`이 대신하므로, **필요해지면 `README.md`를 새로 만들되 허브 카피와 같은 사실만** 적습니다.

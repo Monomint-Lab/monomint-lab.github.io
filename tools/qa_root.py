@@ -79,7 +79,26 @@ MARKERS = (
 )
 
 STATIC_FILES = ("index.html", "favicon.svg", "sitemap.xml", "robots.txt",
-                "googled476ad45cfa77f72.html")
+                "googled476ad45cfa77f72.html", "privacy.html", "terms.html")
+
+# The hub's own legal documents. Each one has to keep the analytics and ad
+# markers (a policy page is still a page Google reads) and point at its sibling.
+LEGAL_PAGES = (("privacy.html", ("terms.html", "privacy.html")),
+               ("terms.html", ("privacy.html", "terms.html")))
+LEGAL_MARKERS = (
+    ("googletagmanager.com/gtag/js?id=G-SLP33NQ8TS", "GA4 tag"),
+    ('name="google-adsense-account" content="ca-pub-4329093663684341"', "AdSense meta"),
+    ("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "AdSense script"),
+    ('rel="canonical" href="https://monomint-lab.github.io/', "canonical"),
+    ("monomint.lab@gmail.com", "contact email"),
+    ("by Carpe.diem", "by Carpe.diem credit"),
+)
+
+# Pages this repository owns; each must appear in sitemap.xml.
+SITEMAP_PAGES = ("https://monomint-lab.github.io/",
+                 "https://monomint-lab.github.io/privacy.html",
+                 "https://monomint-lab.github.io/terms.html",
+                 "https://monomint-lab.github.io/pickle-invite.html")
 
 JS_CARDS = r"""
 () => Array.from(document.querySelectorAll('#tools article.card')).map(c => ({
@@ -209,6 +228,27 @@ def run(live=False):
     for no, href in EXPECT_CARDS:
         if 'href="%s"' % href not in html:
             failures.append("card %s does not link %s" % (no, href))
+
+    # The hub's legal pages: markers, sibling links, and the footer links in
+    # index.html that have to reach them (the hub used to borrow the arcade's).
+    for page, (sibling, self_ref) in LEGAL_PAGES:
+        legal = open(os.path.join(ROOT, page), encoding="utf-8").read()
+        for needle, label in LEGAL_MARKERS:
+            ok = needle in legal
+            detail["markers"].append({"marker": "%s: %s" % (page, label), "ok": ok})
+            if not ok:
+                failures.append("missing marker in %s: %s" % (page, label))
+        if 'href="%s"' % sibling not in legal:
+            failures.append("%s does not link %s" % (page, sibling))
+        if page not in html:
+            failures.append("index.html footer does not link ./%s" % page)
+
+    sitemap = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+    for loc in SITEMAP_PAGES:
+        ok = "<loc>%s</loc>" % loc in sitemap
+        detail["markers"].append({"marker": "sitemap: %s" % loc, "ok": ok})
+        if not ok:
+            failures.append("sitemap.xml is missing %s" % loc)
 
     try:
         if not live:

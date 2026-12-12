@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- The studio root (monomint-lab.github.io). This file carries only the two pages
-       that belong to this repository. Each tool site under the same origin keeps its
-       own sitemap, and robots.txt lists all of them:
+  <!-- The studio root (monomint-lab.github.io). This file carries only the pages
+       that belong to this repository — the hub, its two legal documents, and the
+       invite page. Each tool site under the same origin keeps its own sitemap, and
+       robots.txt lists all of them:
          /Monomint.Services/sitemap.xml     toolbox portal, salary and prompt builder
          /Monomint.Web-Arcade/sitemap.xml   games and the arcade apps + privacy/terms
          /Monomint.Tools/sitemap.xml        leak finder + guide
@@ -12,9 +13,21 @@
        carries <meta name="robots" content="noindex, follow">. -->
   <url>
     <loc>https://monomint-lab.github.io/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/privacy.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/terms.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://monomint-lab.github.io/pickle-invite.html</loc>
