@@ -710,7 +710,7 @@ const PLATFORMS = {
     label: 'Etsy',
     listing: 20,                     // $0.20 per listing / per extra unit
     transactionPct: 6.5,
-    processing: { default: 'US', by: { US: { pct: 3.0, fixed: 25 }, KR: { pct: 6.5, fixed: 30 }, GB: { pct: 4.0, fixed: 20 } } },
+    processing: { default: 'US', by: { US: { pct: 3.0, fixed: 25 }, KR: { pct: 6.5, fixed: 30 } } },  // USD로 고정비가 매겨지는 국가만. GB(4%+£0.20)는 통화가 달라 v1 제외 → 'Other' 직접 입력
     offsite: { low: 15, high: 12, threshold: 1_000_000, cap: 10_000 },   // 15%/12%, $10k 기준, 주문당 $100 상한
     source: 'https://help.etsy.com/hc/en-us/articles/115014483627'
   },
@@ -754,6 +754,7 @@ const PLATFORMS = {
 **`확인 필요`(상수로 넣지 말 것)**
 - Etsy **규제 운영 수수료(regulatory operating fee)**: 국가별로만 부과(영국·프랑스·이탈리아·스페인·튀르키예 등). 요율이 공개 표로 확인되지 않아 **사용자 입력 %(기본 0)** 로 둔다.
 - Etsy 수수료에 붙는 VAT(영국·EU 판매자): 사용자 입력 토글.
+- **Etsy 영국 처리 4%+£0.20처럼 고정비가 GBP·EUR인 국가**: USD 계산에 섞으면 숫자가 틀린다. v1 상수는 USD 고정비인 **US·KR만** 넣고, 그 외 국가는 `Other`에서 %·고정비를 직접 입력받는다(가이드에 이유 1줄).
 - Upwork 출금 수수료: 결제수단별로 다르고 자주 바뀐다 → **사용자 입력 금액(기본 0)**.
 - Gumroad 한국 정산 경로·수수료: 확인 필요.
 - Fiverr 수수료에 대한 VAT: 확인 필요(사용자 입력).
@@ -837,7 +838,7 @@ function solvePrice(id, input, targetNet, hi = 10_000_000) {  // hi = $100,000
 탭: [One platform]  [Compare 5]  [Target net]
 
 One platform
-  플랫폼 칩 5개 + 그 플랫폼 전용 필드(예: Etsy → 판매자 계좌 국가 US/KR/GB + 직접 입력, Offsite Ads %)
+  플랫폼 칩 5개 + 그 플랫폼 전용 필드(예: Etsy → 판매자 계좌 국가 US/KR + 직접 입력(기타), Offsite Ads %)
   공통 입력: Sale price · Shipping charged · Shipping cost · Item cost · Units ·
              Ad spend % · Returns % · Tax % (+ included 토글) · Withdrawal fee
   결과:  You keep $18.22  (52.1% margin)
