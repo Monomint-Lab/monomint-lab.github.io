@@ -161,6 +161,60 @@
       "related": [
         "quick-decision"
       ]
+    },
+    {
+      "slug": "five-sec-challenge",
+      "lang": "ko",
+      "category": "life",
+      "title": "5초 감각 챌린지, 5.000초에 멈출 수 있나",
+      "description": "5초를 감으로 맞히는 게 얼마나 어려운지 궁금한 분들을 위해, 2.0초 뒤 숫자가 가려지고 오직 감각만으로 정확히 5.000초에 멈추는 초단기 타이밍 게임의 규칙과 시간 감각 훈련 팁을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 4,
+      "tool": {
+        "key": "03-five-sec",
+        "name": "5초 감각 챌린지",
+        "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/03-five-sec/"
+      },
+      "related": [
+        "orbit-merge"
+      ]
+    },
+    {
+      "slug": "sequence-memory",
+      "lang": "ko",
+      "category": "life",
+      "title": "순서 기억 게임, 켜진 순서 그대로 누르기",
+      "description": "기억력이 예전 같지 않다고 느끼는 분들을 위해, 3×3 타일이 켜진 순서를 그대로 누르는 기억 게임의 규칙과, 숫자로 세기보다 모양으로 묶어 외우는 요령을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 4,
+      "tool": {
+        "key": "07-sequence-memory",
+        "name": "순서 기억",
+        "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/07-sequence-memory/"
+      },
+      "related": [
+        "five-sec-challenge"
+      ]
+    },
+    {
+      "slug": "dodge-rush",
+      "lang": "ko",
+      "category": "life",
+      "title": "닷지 러시, 한 손으로 장벽 피하기",
+      "description": "한 손으로 가볍게 즐길 게임을 찾는 분들을 위해, 세 차선 사이를 탭으로 오가며 떨어지는 장벽을 피하는 닷지 러시의 규칙과, 구슬·실드 활용법, 오래 버티는 요령을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 4,
+      "tool": {
+        "key": "08-dodge-rush",
+        "name": "닷지 러시",
+        "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/08-dodge-rush/"
+      },
+      "related": [
+        "sequence-memory"
+      ]
     }
   ]
 }
