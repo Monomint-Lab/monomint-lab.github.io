@@ -213,7 +213,7 @@ r/SideProject 상위 글 제목 예: *"I built free browser games where phones p
 | 항목 | 값 |
 |---|---|
 | 슬러그 | `/blog/2027-salary-take-home/` |
-| SEO 제목 | **2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나** (27자) |
+| SEO 제목 | **2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나** (29자) |
 | 메타 설명 | 2027년 국민연금 5.0%·장기요양 13.90% 인상으로 월급이 얼마나 줄어드는지, 월급 300만 원과 연봉 구간별 예시로 계산법과 절세 포인트까지 정리했습니다. |
 | 대표 키워드 | 2027 연봉 실수령액, 2027 4대보험 요율 |
 | 보조 키워드 | 국민연금 5.0%, 장기요양 13.90%, 실수령액 계산법, 부양가족 공제 완화, 비과세 식대 |
@@ -348,7 +348,7 @@ r/SideProject 상위 글 제목 예: *"I built free browser games where phones p
 | 항목 | 값 |
 |---|---|
 | 슬러그 | `/blog/contract-red-flags/` |
-| SEO 제목 | **프리랜서·알바 계약서 독소조항 5가지, 사인 전 확인** (26자) |
+| SEO 제목 | **프리랜서·알바 계약서 독소조항 5가지, 사인 전 확인** (29자) |
 | 메타 설명 | 위약금·자동 갱신·일방 해지·지재권 양도·관할 조항. 계약서에서 실제로 문제가 되는 5가지 문구와 바꿔 쓸 문장, 근거 법령을 정리했습니다. |
 | 대표 키워드 | 계약서 독소조항, 알바 근로계약서 위약금 |
 | 보조 키워드 | 프리랜서 외주 계약서, 지재권 양도, 자동 갱신, 관할 법원, 근로기준법 제20조 |
@@ -481,7 +481,7 @@ r/SideProject 상위 글 제목 예: *"I built free browser games where phones p
 | 항목 | 값 |
 |---|---|
 | 슬러그 | `/blog/subscription-leak-30s/` |
-| SEO 제목 | **구독료·고정비 누수 30초 진단, 10년 865만 원** (26자) |
+| SEO 제목 | **구독료·고정비 누수 30초 진단, 10년 865만 원** (29자) |
 | 메타 설명 | 월 5만 원 새는 돈은 10년이면 865만 원입니다. 금액 입력 없이 버튼 5개로 30초에 누수 등급과 1순위 절감 액션을 찾는 방법을 정리했습니다. |
 | 대표 키워드 | 구독료 정리, 고정비 줄이는 법 |
 | 보조 키워드 | 안 쓰는 구독 해지, 카드 연회비, 통신비 절감, 구독 누수, 30초 진단 |
@@ -592,7 +592,7 @@ r/SideProject 상위 글 제목 예: *"I built free browser games where phones p
 | 항목 | 값 |
 |---|---|
 | 슬러그 | `/blog/1099-quarterly-tax-hourly-rate/` |
-| SEO title (58) | **2026 US 1099 Freelancer Quarterly Tax & Hourly Rate Guide** |
+| SEO title (57) | **2026 US 1099 Freelancer Quarterly Tax & Hourly Rate Guide** |
 | H1 | US 1099 freelancer guide: quarterly taxes and the rate you actually need |
 | Meta description (152) | Self-employment tax, 2027 brackets, four quarterly dates and the hourly rate behind a take-home goal — worked out with real numbers. Free calculator, no sign-up. |
 | Primary keywords | 1099 tax calculator, freelance hourly rate calculator, quarterly estimated tax 2027 |
@@ -658,6 +658,8 @@ Single filer, 5% state income tax, **$120,000 invoiced**, **$3,000** of business
 | **Effective rate on net profit** | **28.0%** |
 | **Each quarterly payment** | **$8,181** |
 | **Set aside per $1,000 invoiced** | **$280** |
+
+*Rounded to the nearest dollar; the rounded lines can add up to $1 off the total.*
 
 Notice the shape of it. The SE tax alone is $16,532 — more than the federal income tax. That is the line new freelancers miss, because a W-2 paycheck only shows their own 7.65%.
 
@@ -761,7 +763,7 @@ I built this after watching a friend quote $65 an hour against a $90,000 salary 
 | 항목 | 값 |
 |---|---|
 | 슬러그 | `/blog/w2-vs-1099-2026/` |
-| SEO title (57) | **W-2 vs 1099: How Much More Should a Contractor Charge in 2026?** |
+| SEO title (62) | **W-2 vs 1099: How Much More Should a Contractor Charge in 2026?** |
 | H1 | W-2 vs 1099: how much more should a contractor charge? |
 | Meta description (149) | A $90,000 salary and a $65/hour contract are closer than they look. Here is the break-even rate, the four things that move it, and how to negotiate with it. |
 | Primary keywords | W-2 vs 1099, contractor rate vs salary, 1099 vs salary calculator |
@@ -900,10 +902,12 @@ The number that convinced me was $846. A friend had "negotiated up" from a salar
 Mint Dungeon
 ```
 
-**Short description (browse 페이지에 노출 · 한 문장)**
+**Short description (browse 페이지에 노출 · itch 한도 120자 안전)**
 ```
-Link the same symbols in one stroke to attack, block and heal — a turn-based puzzle roguelite you can finish in one hand.
+Link symbols in one stroke to attack, block and heal — a turn-based puzzle dungeon in one hand.
 ```
+> 긴 버전(다른 채널용, 121자 · itch 숏디스크립션 한도를 넘을 수 있어 쓰지 않는다):
+> "Link the same symbols in one stroke to attack, block and heal — a turn-based puzzle roguelite you can finish in one hand."
 
 **Classification / metadata**
 | 항목 | 값 |
@@ -968,13 +972,13 @@ v1.2.0 adds two things: twenty floors with four bosses (5/10/15/20), and three d
 #### A안 — Mint Dungeon (게임)
 
 **Name**: Mint Dungeon
-**Tagline (57/60)**:
+**Tagline (54/60)**:
 ```
 A one-stroke puzzle dungeon you can finish in one hand
 ```
-**Description (247/260)**:
+**Description (242/260)**:
 ```
-Draw one line through a 6x6 board of swords, shields and potions. Every run of three fires: attack, block, heal. Enemies show their next move, so the puzzle is choosing which three things to do at once. 20 floors, 5 bosses, a daily dungeon. Free in the browser, no sign-up.
+Draw one line through a 6x6 board of swords, shields and potions. Runs of three fire: attack, block, heal. Enemies show their next move, so the puzzle is choosing which three effects fire at once. 20 floors, a daily dungeon. Free, no sign-up.
 ```
 **Topics**: Games · Puzzle Games · Browser Games · Indie
 **Gallery**: ① 6×6 board with a long trail drawn ② boss card + locked tiles ③ clear sheet with 3 upgrades ④ 8초 GIF: 드래그 → 연쇄 → 클리어
@@ -993,11 +997,11 @@ It is free, runs in the browser, no account. If you try it, tell me which floor 
 **Name**: Freelance Rate & Quarterly Tax Calculator
 **Tagline (59/60)**:
 ```
-Set your take-home goal, get the rate and the tax to set aside
+Set a take-home goal, get the rate and the tax to set aside
 ```
-**Description (258/260)**:
+**Description (259/260)**:
 ```
-Enter the take-home pay you want and how many hours you can bill. It returns the hourly rate you need, self-employment and federal tax for 2027, your four quarterly due dates and how much to set aside per $1,000 invoiced. Free, no sign-up, nothing leaves the browser.
+Enter the take-home pay you want and how many hours you can bill. It returns the hourly rate you need, 2027 self-employment and federal tax, four quarterly due dates, and how much to set aside per $1,000 invoiced. Free, no sign-up, nothing leaves the browser.
 ```
 **Topics**: Productivity · Fintech · Freelance · Web App
 **First comment (maker)**
