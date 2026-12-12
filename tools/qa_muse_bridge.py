@@ -53,7 +53,7 @@ EXPECT_URLS = (
 )
 
 EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research", "p-head", "p-dev-1line", "p-dev-2line", "p-dev-3line",
-                  "p-dev-4line", "p-muse-invite", "p-push48")
+                  "p-dev-4line", "p-muse-weekly")
 
 MARKERS = (
     ('<meta name="robots" content="noindex, follow">', "noindex, follow meta"),
@@ -79,14 +79,18 @@ MARKERS = (
     ("/Monomint.Services/apps/10-severance-leave/", "severance calculator path on the toolbox origin"),
     ("중장기 프로젝트 Phase 1", "mission 3 phase scoping note"),
     ("3호(<code>07-mint-dungeon</code>)는 <b>보류</b>", "mission 3 hold note"),
-    ('id="push48"', "48-hour push section"),
-    ("2026-12-13 09:30", "takedown time of the push"),
-    ("집중 홍보 — 이 구간의 최우선", "push heading"),
-    ('id="muse-invite"', "Muse campaign card"),
-    ("피클 초대 홍보는 2026-12-11부로 중단", "Pickle promotion stop note in the push rules"),
-    ("피클 초대 홍보는 중단했습니다", "Pickle promotion stop note in the campaign section"),
-    ('id="push-games"', "push card: games portal"),
-    ('id="push-tools"', "push card: tools portal"),
+    ('id="promo"', "promotion principle section (2026-12-12)"),
+    ("홍보 원칙 — 우리 서비스 중심", "promotion heading"),
+    ("주 1회 가볍게", "Muse code cadence: once a week, light touch"),
+    ("신규 가입자가 가입한 뒤 48시간", "Muse code condition is the new signup's 48 hours"),
+    ("기간 한정 캠페인 없음", "no time-limited campaign for the code"),
+    ('id="channels"', "communication-channel rule callout"),
+    ("소통 채널은 둘로 고정", "channel unification rule"),
+    ("📣 뮤즈 ↔ 꼬망 협업 브릿지", "Notion hub named as the planning/report channel"),
+    ("tools/monomint/inbox.json", "inbox.json named as the code channel"),
+    ("피클 초대 홍보는 2026-12-11부로 중단", "Pickle promotion stop note in the promotion rules"),
+    ('id="push-games"', "promotion card: games portal"),
+    ('id="push-tools"', "promotion card: tools portal"),
     ("Z26ILC", "Muse invite code"),
     ("https://muse.ai/join", "Muse sign-up link"),
     ("Redeem invite code", "where the Muse code is entered"),
@@ -215,6 +219,12 @@ def run(live=False):
     for gone in ('id="pickle-invite"', 'id="p-pickle-invite"', 'id="push-pickle"', 'data-copy="push-pickle"'):
         if gone in src:
             failures.append("stopped Pickle promo block still on the page: %s" % gone)
+    # 2026-12-12: the owner took the 42-hour push campaign down. It must not
+    # come back — the code is a once-a-week, no-deadline mention now.
+    for gone in ('id="push48"', 'id="p-push48"', 'id="muse-invite"', 'id="p-muse-invite"',
+                 'href="#campaign"', 'id="campaign"'):
+        if gone in src:
+            failures.append("removed 42-hour campaign block still on the page: %s" % gone)
 
     # JSON-LD and fact sheet must parse.
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S)
@@ -300,33 +310,43 @@ def run(live=False):
             ads = ((sheet.get("ops") or {}).get("adsense") or {})
             if not ads.get("publisher"):
                 failures.append("fact sheet has no AdSense status block")
-            push = sheet.get("push_48h") or {}
-            detail["sheet_push"] = bool(push)
-            if not push:
-                failures.append("fact sheet has no push_48h block")
+            promo = sheet.get("promotion") or {}
+            detail["sheet_promotion"] = bool(promo)
+            if not promo:
+                failures.append("fact sheet has no promotion block")
             else:
-                items = push.get("items") or {}
-                for key, want in (("muse_join", "https://muse.ai/join"),
-                                  ("muse_code", "Z26ILC"),
-                                  ("games", "https://monomint-lab.github.io/Monomint.Web-Arcade/"),
+                if "2026-12-12" not in str(promo.get("decided", "")):
+                    failures.append("promotion.decided is %r, expected 2026-12-12" % promo.get("decided"))
+                code = promo.get("muse_code") or {}
+                if code.get("code") != "Z26ILC":
+                    failures.append("promotion muse code is %r" % code.get("code"))
+                if code.get("join") != "https://muse.ai/join":
+                    failures.append("promotion muse join is %r" % code.get("join"))
+                if "48 hours" not in str(code.get("condition", "")):
+                    failures.append("promotion muse condition does not state the 48-hour signup rule")
+                if "week" not in str(code.get("cadence", "")):
+                    failures.append("promotion muse cadence is %r, expected once a week" % code.get("cadence"))
+                items = promo.get("items") or {}
+                for key, want in (("games", "https://monomint-lab.github.io/Monomint.Web-Arcade/"),
                                   ("tools", "https://monomint-lab.github.io/Monomint.Services/")):
                     if items.get(key) != want:
-                        failures.append("push_48h.%s is %r, expected %r" % (key, items.get(key), want))
-                for gone in ("pickle_invite", "landing"):
-                    if gone in items:
-                        failures.append("push_48h still carries the stopped Pickle item %r" % gone)
-                if "2026-12-11" not in str(push.get("stopped", "")):
-                    failures.append("push_48h has no stopped-Pickle note")
-            camps = sheet.get("campaigns") or []
-            ids = [c.get("id") for c in camps]
-            detail["sheet_campaigns"] = ids
-            if "muse-invite" not in ids:
-                failures.append("fact sheet has no muse-invite campaign")
-            if "pickle-invite" in ids:
-                failures.append("fact sheet still has the stopped pickle-invite campaign")
-            for c in camps:
-                if c.get("id") == "muse-invite" and c.get("code") != "Z26ILC":
-                    failures.append("fact sheet muse code is %r" % c.get("code"))
+                        failures.append("promotion.items.%s is %r, expected %r" % (key, items.get(key), want))
+                if "2026-12-11" not in str(promo.get("stopped", "")):
+                    failures.append("promotion has no stopped-Pickle note")
+                rules = promo.get("rules") or []
+                if not any("주 1회" in r for r in rules):
+                    failures.append("promotion rules do not carry the once-a-week code rule")
+                ch = promo.get("channels") or {}
+                if "Notion" not in str(ch.get("planning_instructions_questions_reports", "")):
+                    failures.append("promotion.channels does not name Notion for planning/reports")
+                if "GitHub" not in str(ch.get("code_submission_and_execution", "")):
+                    failures.append("promotion.channels does not name GitHub for code submission")
+                if "inbox.json" not in str(ch.get("code_submission_and_execution", "")):
+                    failures.append("promotion.channels does not name inbox.json")
+            if sheet.get("campaigns"):
+                failures.append("fact sheet still carries a campaigns list (42-hour campaign removed 2026-12-12)")
+            if "push_48h" in sheet:
+                failures.append("fact sheet still carries push_48h (42-hour campaign removed 2026-12-12)")
         except Exception as e:
             failures.append("fact sheet does not parse: %s" % short_err(str(e)))
 

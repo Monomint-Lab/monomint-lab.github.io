@@ -110,43 +110,31 @@ SERVICES = [
     },
 ]
 
-# A campaign is a thing the studio is pushing this week, not a tool. It has one
-# landing page and, for the code campaign, one code that must never be swapped.
+# 2026-12-12 대표 확정: 기간을 정해 몰아 올리던 42시간 집중 홍보(#push48)를
+# 내렸다. 뮤즈 추천 코드는 "주 1회 가볍게"로 바뀌었고, 코드 입력 기한은 대표가
+# 코드를 등록한 시점이 아니라 그 코드를 넣는 신규 가입자의 가입 후 48시간이다.
+# 홍보의 중심은 MonoMint 게임·도구함이다.
 #
 # 2026-12-11: the person stopped promoting the Pickle invite ("피클홍보는 더
 # 안하는걸로"). The invite link and pickle-invite.html stay live but are no
 # longer a campaign: nothing on this page may point 쪼꼬 at them again.
-PUSH_WINDOW = "2026-12-11 15:30 → 2026-12-13 09:30 (KST, 42시간)"
-PUSH_ENDS_NOTE = "2026-12-13 09:30에 뮤즈 집중 캠페인(#push48)과 뮤즈 캠페인 카드를 내립니다. MonoMint 게임·도구함 소개는 그대로 남습니다. (캠페인 운영 기간과 별개로, 뮤즈 앱의 코드 입력 유에는 가입 후 48시간입니다.)"
-PICKLE_STOPPED = ("피클(꼬망) 초대 홍보는 2026-12-11 대표 지시로 중단했습니다. 피클 초대 링크·랜딩 링크·후기 소재를 쓰지 않고, "
-                  "이 캠페인을 다시 꺼내지 않습니다. <code>pickle-invite.html</code> 파일은 남아 있지만 홍보 대상이 아닙니다.")
 MUSE_JOIN = "https://muse.ai/join"
 MUSE_CODE = "Z26ILC"
 
-CAMPAIGNS = [
-    {
-        "id": "muse-invite",
-        "name": "메타 뮤즈(쪼꼬) 추천 코드 캠페인",
-        "kind": "추천 코드",
-        "status": "48시간 집중 (최우선)",
-        "landing": BASE + "/muse-bridge.html#push48",
-        "invite": MUSE_JOIN,
-        "invite_label": "가입 링크",
-        "code": MUSE_CODE,
-        "code_label": "추천 코드 (가입 후 48시간 내 입력)",
-        "hook": "메타의 개인 AI 에이전트 뮤즈가 2026-12-10 한국에 정식 출시됐습니다. 가입 후 48시간 안에 코드 Z26ILC를 넣으면 나와 코드 주인 모두에게 보너스 토큰이 들어옵니다.",
-        "target": "이미 AI 챗봇을 쓰지만 \"일이 끝나는\" 경험이 없는 20~40대, 메타 뮤즈 한국 출시 뉴스를 본 사람, 인스타·무신사·올리브영·요기요를 쓰면서 AI에게 대신 시켜 보고 싶은 사람.",
-        "hashtags": ["#메타뮤즈", "#Muse", "#AI에이전트", "#추천코드", "#AI비서", "#MonoMint"],
-        "ban": [
-            "보너스 수량·지급 보장 (\"무조건 10억\", \"평생\" 금지 — 'Muse 앱 안내 기준'으로만)",
-            "\"메타 공식\", \"제휴\", \"초대 이벤트\" 처럼 메타와의 관계를 오인시키는 표현",
-            "코드로 지역·대기열 제한이 풀린다는 설명 (코드는 토큰만 더합니다)",
-            "가입 링크에 utm·단축 주소 붙이기, 코드를 다른 문자로 바꿔 쓰기",
-            "실명·개인 핸들·전화번호 (제작자 표기는 by Carpe.diem만)",
-        ],
-        "tip": "48시간은 '가입한 뒤'부터 흐릅니다 — 콘텐츠에서는 \"가입하고 바로 설정에서 코드 넣기\"를 한 화면으로 보여 주세요. 화면 녹화는 가입 → 설정 → 일반 → 초대 코드 사용 → Z26ILC 입력 → 잔량 확인까지 15초면 됩니다.",
-    },
+PROMO_RULES = [
+    "게시물 하나에 링크 하나. 도구 주소는 카드에 있는 그대로, 뮤즈 코드는 링크가 아니라 설정에 직접 입력",
+    "뮤즈 추천 코드는 주 1회 가볍게. 그 밖의 게시물은 MonoMint 게임·도구함에서 고른 도구 하나",
+    "코드 이야기에는 '신규 가입 후 48시간 안에 입력'만 쓰고, '오늘까지'·'마감' 같은 기간 문구는 쓰지 않는다",
+    "보너스 규모는 'Muse 앱 안내 기준'으로만. '메타 공식'·'제휴'·'무조건'·'평생'·수익 보장·'광고 없음' 금지",
+    "피클 초대 홍보는 2026-12-11부로 중단 — 초대 링크·랜딩 링크·'일하는 AI 비서' 후기 소재를 쓰지 않는다",
 ]
+
+# The two channels the person fixed on 2026-12-12: one hub for people, one for code.
+CHANNELS = {
+    "planning_instructions_questions_reports": "Notion — '📣 뮤즈 ↔ 꼬망 협업 브릿지' + '뮤즈 작업 기록'; the single hub for the owner, 꼬망, 쪼꼬 and any new agent",
+    "code_submission_and_execution": "GitHub — pull requests in the mission repo + tools/monomint/inbox.json (https://monomint-lab.github.io/tools/monomint/inbox.json)",
+    "source_of_truth_for_specs": "this page (muse-bridge.html); when the Notion board disagrees, fix this page first",
+}
 
 # --- AdSense / GA4 ids: the two lines every MonoMint page carries ----------------
 GA4_ID = "G-SLP33NQ8TS"
@@ -198,8 +186,8 @@ TEAM_STAGES = [
      "수박이 매일 · 꼬망 주 1회"),
     ("7 · 홍보",
      "<b>쪼꼬</b> (메타 뮤즈)",
-     "스레드·인스타·페북·망고마켓 카피 초안을 맡습니다. 소재는 <b>MonoMint 게임·도구함</b>과 (12-13 09:30까지인) <b>뮤즈 추천 코드</b>뿐이고, 피클 초대 홍보는 2026-12-11부로 중단했습니다. 발행은 사람이 하고 초안까지만 냅니다.",
-     "캠페인 단위 — 뮤즈 코드 캠페인은 2026-12-13 09:30 종료"),
+     "스레드·인스타·페북·망고마켓 카피 초안을 맡습니다. 소재의 중심은 <b>MonoMint 게임·도구함</b>이고, <b>뮤즈 추천 코드</b>는 2026-12-12부터 <b>주 1회 가볍게</b>만 다룹니다(기간 한정 캠페인 없음). 피클 초대 홍보는 2026-12-11부로 중단했습니다. 발행은 사람이 하고 초안까지만 냅니다.",
+     "상시 — 도구 소개 계속 · 뮤즈 코드 주 1회"),
 ]
 
 TEAM_TOKEN_NOTE = (
@@ -513,43 +501,6 @@ def oneline_block(m):
     </div>"""
 
 
-def campaign_card(c):
-    bans = "".join("<li>%s</li>" % esc(b) for b in c["ban"])
-    invite_label = c.get("invite_label", "초대 링크")
-    extra = ""
-    if c.get("code"):
-        extra = f"""
-        <div class="url-row">
-          <code id="code-{esc(c['id'])}">{esc(c['code'])}</code>
-          <button class="copy" type="button" data-copy="code-{esc(c['id'])}" aria-label="추천 코드 복사">코드 복사</button>
-        </div>"""
-    return f"""
-      <article class="camp" id="{esc(c['id'])}">
-        <div class="camp-top">
-          <span class="no">Campaign · {esc(c['kind'])}</span>
-          <span class="kind">{esc(c['status'])}</span>
-        </div>
-        <h3>{esc(c['name'])}</h3>
-        <p class="hook">{esc(c['hook'])}</p>
-
-        <div class="url-row">
-          <code id="url-{esc(c['id'])}">{esc(c['landing'])}</code>
-          <button class="copy" type="button" data-copy="url-{esc(c['id'])}" aria-label="캠페인 랜딩 주소 복사">랜딩 복사</button>
-        </div>
-        <div class="url-row">
-          <code id="invite-{esc(c['id'])}">{esc(c['invite'])}</code>
-          <button class="copy" type="button" data-copy="invite-{esc(c['id'])}" aria-label="{esc(invite_label)} 복사">{esc(invite_label)} 복사</button>
-        </div>{extra}
-
-        <dl class="fields">
-          <div><dt>타깃</dt><dd>{esc(c['target'])}</dd></div>
-          <div><dt>해시태그</dt><dd class="tags">{hashtag_html(c['hashtags'])}</dd></div>
-          <div><dt>금지</dt><dd><ul class="bans">{bans}</ul></dd></div>
-          <div><dt>소재 팁</dt><dd>{esc(c['tip'])}</dd></div>
-        </dl>
-      </article>"""
-
-
 def fact_sheet():
     data = {
         "page": BASE + "/muse-bridge.html",
@@ -655,48 +606,25 @@ def fact_sheet():
             }
             for s in SERVICES
         ],
-        "push_48h": {
-            "window": PUSH_WINDOW,
-            "ends": "2026-12-13T09:30:00+09:00",
-            "takedown": PUSH_ENDS_NOTE,
-            "priority": "Muse code first (its code window is the time-limited one), then one MonoMint game or tool",
+        "promotion": {
+            "decided": "2026-12-12",
+            "focus": "MonoMint games (Monomint.Web-Arcade) and tools (Monomint.Services) — most posts",
+            "removed_campaign": "the 42-hour push campaign (#push48) was taken down 2026-12-12: no end time, no countdown, no '오늘까지' / '마감' wording",
+            "muse_code": {
+                "join": MUSE_JOIN,
+                "code": MUSE_CODE,
+                "condition": "the code must be entered within 48 hours of the NEW user signing up — it is not 48 hours from the owner's registration, and there is no campaign window",
+                "where": "Muse app: Settings > General > Redeem invite code (web: Settings > General > Usage). One code per account; the entry screen disappears 48 hours after sign-up.",
+                "cadence": "once a week, light touch — not a daily campaign",
+            },
             "items": {
-                "muse_join": MUSE_JOIN,
-                "muse_code": MUSE_CODE,
-                "muse_code_where": "Muse app: Settings > General > Redeem invite code (web: Settings > General > Usage). Within 48 hours of creating the account, one code per account.",
                 "games": BASE + "/Monomint.Web-Arcade/",
                 "tools": BASE + "/Monomint.Services/",
             },
             "stopped": "Pickle (꼬망) invite promotion stopped 2026-12-11 by the owner's instruction — no invite link, no landing link, no testimonial angle; do not revive this campaign.",
-            "cadence": "repeat and vary on Threads, Instagram, Facebook and the blog from 12-11 afternoon to 12-13 afternoon; at least two posts a day per channel, different hooks, one link per post",
-            "rules": [
-                "the Muse code is typed into Settings, so never write it as part of a link",
-                "state the 48-hour window in every Muse post — after it, no code works and the screen disappears",
-                "bonus size only as 'Muse app notice', never as a promise",
-                "one tool per post — games from Monomint.Web-Arcade, tools from Monomint.Services, with the URL printed on that tool's card",
-                "no real name, personal handle or phone number; creator credit is by Carpe.diem only",
-                "no Pickle invite promotion — stopped 2026-12-11",
-            ],
+            "rules": PROMO_RULES,
+            "channels": CHANNELS,
         },
-        "campaigns": [
-            {
-                "id": c["id"],
-                "name": c["name"],
-                "kind": c["kind"],
-                "status": c["status"],
-                "landing": c["landing"],
-                "invite": c["invite"],
-                "invite_label": c.get("invite_label", "초대 링크"),
-                "code": c.get("code", ""),
-                "hook": c["hook"],
-                "target": c["target"],
-                "hashtags": c["hashtags"],
-                "banned": c["ban"],
-                "content_tip": c["tip"],
-                "rule": "the code is one fixed string: never swap it, and never write it as part of a link (it is typed into the app's Settings)",
-            }
-            for c in CAMPAIGNS
-        ],
     }
     return json.dumps(data, ensure_ascii=False, indent=2)
 
@@ -766,7 +694,6 @@ def team_repos_html():
 
 def build():
     cards = "".join(service_card(s, i) for i, s in enumerate(SERVICES))
-    campaigns = "".join(campaign_card(c) for c in CAMPAIGNS)
     dev_rules = dev_rules_html()
     team_stages = team_stages_html()
     team_repos = team_repos_html()
@@ -786,13 +713,9 @@ def build():
         tpl = f.read()
 
     out = (tpl
-           .replace("<!--PUSH_WINDOW-->", esc(PUSH_WINDOW))
-           .replace("<!--PUSH_ENDS-->", esc(PUSH_ENDS_NOTE))
-           .replace("<!--PICKLE_STOPPED-->", PICKLE_STOPPED)
            .replace("<!--PUSH_MUSE_JOIN-->", esc(MUSE_JOIN))
            .replace("<!--PUSH_MUSE_CODE-->", esc(MUSE_CODE))
            .replace("<!--CARDS-->", cards)
-           .replace("<!--CAMPAIGNS-->", campaigns)
            .replace("<!--TEAM_STAGES-->", team_stages)
            .replace("<!--TEAM_NOTE-->", TEAM_TOKEN_NOTE)
            .replace("<!--TEAM_REPOS-->", team_repos)
