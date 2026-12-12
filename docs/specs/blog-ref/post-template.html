@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- ✏️ 글 하나 만들기: 이 파일을 blog/{slug}/index.html 로 복사한 뒤 (예시는 한글① 연봉 글)
+     ✏️ 표시가 있는 곳만 바꾼다. 본문은 프로모 팩의 '본문 (그대로 붙여넣기)'를 붙인다.
+     바꾼 뒤 `python3 tools/build_blog.py` → `python3 tools/qa_blog.py`를 통과해야 올린다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나</title>
+<meta name="description" content="2027년 국민연금 5.0%·장기요양 13.90% 인상으로 월급이 얼마나 줄어드는지, 월급 300만 원과 연봉 구간별 예시로 계산법과 절세 포인트까지 정리했습니다.">
+<meta name="author" content="MonoMint by Carpe.diem">
+<link rel="canonical" href="https://monomint-lab.github.io/blog/2027-salary-take-home/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나">
+<meta property="og:description" content="월급 300만 원 기준 2026년 2,611,530원 → 2027년 2,604,590원. 연봉 구간별 차액과 절세 포인트 5가지.">
+<meta property="og:url" content="https://monomint-lab.github.io/blog/2027-salary-take-home/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:section" content="재테크">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나">
+<meta name="twitter:description" content="월급 300만 원 기준 월 6,940원, 연 83,280원 줄어듭니다. 구간별 차액과 절세 포인트.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+
+<link rel="icon" type="image/svg+xml" href="https://monomint-lab.github.io/favicon.svg">
+<link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
+<link rel="stylesheet" href="/blog/assets/blog.css?v=1">
+
+<!-- Google Analytics 4 — same anonymous property as every MonoMint page. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<!-- AdSense — site ownership + Auto ads. Do not remove. -->
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://monomint-lab.github.io/blog/2027-salary-take-home/#article",
+      "headline": "2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나",
+      "description": "2027년 국민연금 5.0%·장기요양 13.90% 인상으로 월급이 얼마나 줄어드는지, 월급 300만 원과 연봉 구간별 예시로 계산법과 절세 포인트까지 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "articleSection": "재테크",
+      "keywords": "2027 연봉 실수령액, 2027 4대보험 요율, 국민연금 5.0%, 장기요양 13.90%, 실수령액 계산법, 비과세 식대",
+      "image": "https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png",
+      "author": { "@type": "Organization", "name": "MonoMint", "url": "https://monomint-lab.github.io/" },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://monomint-lab.github.io/#studio",
+        "name": "MonoMint",
+        "url": "https://monomint-lab.github.io/",
+        "logo": { "@type": "ImageObject", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://monomint-lab.github.io/blog/2027-salary-take-home/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MonoMint", "item": "https://monomint-lab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://monomint-lab.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나", "item": "https://monomint-lab.github.io/blog/2027-salary-take-home/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "2027년 실수령액은 왜 줄어드나요?", "acceptedAnswer": { "@type": "Answer", "text": "국민연금 근로자 부담이 4.75%에서 5.00%로 오르고 장기요양보험료율이 건강보험료의 13.14%에서 13.90%로 인상되기 때문입니다. 연금 공제가 늘어 소득세는 소폭 줄지만 보험료 증가분을 모두 상쇄하지는 못합니다. 월급 300만 원 기준 월 6,940원, 연 83,280원 줄어듭니다." } },
+        { "@type": "Question", "name": "2027년 고용보험 1.0%는 확정인가요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 2027년 고용보험료율 1.0%는 정부안으로 입법예고 단계입니다. 계산기 기본값은 현행 0.9%이고, 토글로 1.0% 결과를 비교할 수 있습니다." } },
+        { "@type": "Question", "name": "건강보험료는 2027년에 오르지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "건강보험료율은 7.19%(근로자 3.595%)로 동결로 반영했습니다. 다만 장기요양보험료는 건강보험료에 곱하는 비율이 13.14%에서 13.90%로 올라 함께 증가합니다." } },
+        { "@type": "Question", "name": "부양가족 공제는 어떻게 달라지나요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 2일 통과한 세법 개정으로 2027년부터 기본공제 소득요건이 연 소득 100만 원에서 300만 원, 총급여 500만 원에서 750만 원으로 완화됩니다. 공제대상자가 한 명 늘면 과세표준이 150만 원 줄어듭니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="https://monomint-lab.github.io/" aria-label="MonoMint 홈">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span><b>Mono<span>Mint</span></b> <i>blog</i></span>
+    </a>
+    <div class="top-right">
+      <a class="top-link" href="/blog/">글 목록</a>
+      <a class="top-link" href="https://monomint-lab.github.io/#tools">도구</a>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <nav class="crumbs" aria-label="위치">
+    <a href="https://monomint-lab.github.io/">MonoMint</a><span>/</span><a href="/blog/">블로그</a><span>/</span>재테크
+  </nav>
+
+  <article>
+    <header class="post-head">
+      <p class="post-kicker">
+        <span class="tag cat">재테크</span>
+        <time datetime="2026-12-13">2026-12-13</time>
+        <span>·</span><span>9분</span>
+      </p>
+      <h1>2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나</h1>
+      <p class="lede">월급 300만 원 기준 2026년 2,611,530원에서 2027년 2,604,590원으로, 월 6,940원 줄어듭니다.</p>
+      <p class="byline"><b>MonoMint</b> · 직접 만든 계산기로 확인한 숫자만 씁니다</p>
+    </header>
+
+    <div class="post-body">
+
+      <p>결론부터 말하면, 2027년 월급은 <strong>국민연금과 장기요양보험료가 더 빠지고 건강보험료는 그대로</strong>입니다. 월급 300만 원 기준으로 2026년 2,611,530원에서 2027년 2,604,590원으로 <strong>월 6,940원, 연 83,280원</strong>이 줄어듭니다. 금액은 작아 보이지만 연봉이 높아질수록 커지고, 부양가족 공제 요건이 넓어져 되돌려 받는 쪽도 생깁니다.</p>
+
+      <!-- ✏️ 상단 CTA 카드 — 본문 첫 단락 바로 뒤. href·data-tool은 posts.json의 tool과 같아야 한다. -->
+      <a class="cta cta-top" href="https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/" data-cta="tool" data-tool="02-salary-2027" data-slug="2027-salary-take-home" data-pos="top">
+        <span class="cta-txt">
+          <span class="cta-k">내 숫자로 바로</span>
+          <span class="cta-t">2026 vs 2027 월급 실수령 비교기</span>
+          <span class="cta-d">연봉·부양가족만 넣으면 항목별로 나란히</span>
+        </span>
+        <span class="cta-go">열기 →</span>
+      </a>
+
+      <p>이 글에서는 ① 2027년에 무엇이 바뀌는지, ② 내 실수령액을 계산하는 순서, ③ 연봉 구간별로 얼마가 달라지는지, ④ 실제로 줄일 수 있는 절세 포인트를 순서대로 정리합니다. 마지막에 계산기를 붙여 두었으니 내 숫자는 거기서 바로 확인할 수 있습니다.</p>
+
+      <h2>2027년에 바뀌는 것: 국민연금 +0.25%p, 장기요양 +0.76%p</h2>
+      <p>근로자가 부담하는 4대보험 중 2027년에 달라지는 것은 두 가지입니다.</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>항목</th><th>2026</th><th>2027</th><th>근로자 부담 변화</th></tr></thead>
+          <tbody>
+            <tr><td>국민연금</td><td>4.75%</td><td>5.00%</td><td>+0.25%p (부칙 확정)</td></tr>
+            <tr><td>건강보험</td><td>3.595% (총 7.19%)</td><td>3.595% (총 7.19%)</td><td>동결</td></tr>
+            <tr><td>장기요양</td><td>건강보험료의 13.14%</td><td>건강보험료의 13.90%</td><td>건강보험료가 같아도 증가</td></tr>
+            <tr><td>고용보험</td><td>0.9%</td><td>0.9% (1.0%는 정부안)</td><td>확정 전</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>국민연금은 2026년 4.75%에서 2027년 5.00%로 오릅니다. 사업주 부담까지 합치면 9.5%에서 10.0%가 됩니다. 장기요양보험료는 건강보험료에 곱하는 비율이 13.14%에서 13.90%로 올라, 건강보험료가 그대로여도 금액은 늘어납니다.</p>
+
+      <h2>월급 300만 원이면 얼마나 달라지나</h2>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>항목(월)</th><th>2026</th><th>2027</th><th>증감</th></tr></thead>
+          <tbody>
+            <tr><td>국민연금</td><td>142,500</td><td>150,000</td><td>+7,500</td></tr>
+            <tr><td>건강보험</td><td>107,850</td><td>107,850</td><td>—</td></tr>
+            <tr><td>장기요양</td><td>14,170</td><td>14,990</td><td>+820</td></tr>
+            <tr><td>고용보험</td><td>27,000</td><td>27,000</td><td>—</td></tr>
+            <tr><td>소득세+지방세</td><td>96,950</td><td>95,570</td><td>−1,380</td></tr>
+            <tr><td><strong>실수령액</strong></td><td><strong>2,611,530</strong></td><td><strong>2,604,590</strong></td><td><strong>−6,940</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ✏️ 본문의 나머지 절(연봉 구간표·절세 포인트 5가지·'만들면서 확인한 것')은
+           docs/promo/2026-12-13-launch-promo-pack.md §2-1에서 그대로 붙여넣는다. -->
+
+      <h2>실제로 줄일 수 있는 절세 포인트 5가지</h2>
+      <ul class="check">
+        <li><strong>비과세 식대를 챙긴다.</strong> 월 20만 원을 비과세로 받으면 4대보험과 소득세 기준이 그만큼 줄어듭니다.</li>
+        <li><strong>부양가족 공제 요건이 넓어졌다.</strong> 2027년부터 기본공제 소득요건이 연 소득 300만 원, 총급여 750만 원으로 완화됩니다.</li>
+        <li><strong>연금저축·IRP를 채운다.</strong> 연금저축 600만 원(IRP 합산 900만 원)까지 세액공제가 됩니다.</li>
+        <li><strong>의료비·월세·기부처럼 빠뜨리기 쉬운 공제를 모은다.</strong> 홈택스 '미리보기'로 먼저 확인합니다.</li>
+        <li><strong>부양가족 수에 본인을 포함한다.</strong> 계산기와 서류 모두 본인을 포함한 수를 씁니다.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+            <div class="faq">
+        <h3>Q. 2027년 실수령액은 왜 줄어드나요?</h3>
+        <p>국민연금 근로자 부담이 4.75%에서 5.00%로 오르고 장기요양보험료율이 13.14%에서 13.90%로 인상되기 때문입니다. 월급 300만 원 기준 월 6,940원, 연 83,280원 줄어듭니다.</p>
+        <h3>Q. 2027년 고용보험 1.0%는 확정인가요?</h3>
+        <p>아닙니다. 정부안으로 입법예고 단계입니다. 계산기의 '2027 고용보험 1.0% 정부안 반영' 토글을 켜면 1.0% 결과를 바로 비교할 수 있습니다.</p>
+        <h3>Q. 건강보험료는 2027년에 오르지 않나요?</h3>
+        <p>건강보험료율은 7.19%(근로자 3.595%)로 동결로 반영했습니다. 다만 장기요양보험료는 건강보험료에 곱하는 비율이 올라 함께 증가합니다.</p>
+        <h3>Q. 부양가족 공제는 어떻게 달라지나요?</h3>
+        <p>2026년 12월 2일 통과한 세법 개정으로 2027년부터 기본공제 소득요건이 연 소득 300만 원, 총급여 750만 원으로 완화됩니다.</p>
+      </div>
+      </div>
+
+      <!-- ✏️ 하단 CTA 카드 — 글 끝. 보조 링크는 가이드 또는 관련 글 1개. -->
+      <div class="cta cta-bottom">
+        <a class="cta-hit" href="https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/" data-cta="tool" data-tool="02-salary-2027" data-slug="2027-salary-take-home" data-pos="bottom">
+          <span class="cta-k">30초면 끝</span>
+          <span class="cta-t">2026 vs 2027 월급 실수령 비교기</span>
+          <span class="cta-d">연봉·부양가족 수·비과세 식대만 넣으면 2027년 월 실수령액을 2026년과 항목별로 나란히 보여 줍니다. 입력한 값은 서버로 가지 않고 이 브라우저에만 남습니다.</span>
+          <span class="cta-go">내 숫자 확인하기 →</span>
+        </a>
+        <span class="cta-sub">
+          <a href="https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/guide.html">2027 요율 가이드</a>
+          <a href="/blog/subscription-leak-30s/">줄어든 월급, 새는 돈부터 막기</a>
+        </span>
+      </div>
+
+      <p class="note">이 글은 일반 정보이며 세무 자문이 아닙니다. 요율·공제는 국회 의결과 고시에 따라 달라질 수 있습니다. 최종 수정: 2026-12-13.</p>
+    </div>
+
+    <nav class="related" aria-label="다른 글">
+      <h2>이어서 읽기</h2>
+      <a href="/blog/subscription-leak-30s/">구독료·고정비 누수 30초 진단, 10년 865만 원 <span>· 생활</span></a>
+    </nav>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="row">
+      <a href="https://monomint-lab.github.io/">MonoMint 홈</a>
+      <a href="/blog/">글 목록</a>
+      <a href="https://monomint-lab.github.io/#tools">도구 11종</a>
+    </div>
+    <p>MonoMint by Carpe.diem · 설치 없이 바로 쓰는 무료 웹 도구함</p>
+  </div>
+</footer>
+
+<script src="/blog/blog.js?v=1" defer></script>
+</body>
+</html>

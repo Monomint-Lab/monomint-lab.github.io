@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- ✏️ blog/index.html — 목록 페이지. 카드 묶음은 tools/build_blog.py가 다시 그리므로
+     BLOG:LIST 사이는 손으로 고치지 않는다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<title>MonoMint 블로그 — 숫자로 확인하는 돈·계약·생활</title>
+<meta name="description" content="2027 연봉 실수령액, 계약서 독소조항, 구독료 누수, 미국 프리랜서 세금까지. 직접 만든 도구로 계산한 숫자와 근거를 글로 정리합니다.">
+<meta name="author" content="MonoMint by Carpe.diem">
+<link rel="canonical" href="https://monomint-lab.github.io/blog/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonoMint">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="MonoMint 블로그 — 숫자로 확인하는 돈·계약·생활">
+<meta property="og:description" content="직접 만든 도구로 계산한 숫자와 근거를 글로 정리합니다. 재테크·계약·생활·글로벌.">
+<meta property="og:url" content="https://monomint-lab.github.io/blog/">
+<meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MonoMint 블로그">
+<meta name="twitter:description" content="직접 만든 도구로 계산한 숫자와 근거를 글로 정리합니다.">
+<meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
+
+<link rel="icon" type="image/svg+xml" href="https://monomint-lab.github.io/favicon.svg">
+<link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
+<link rel="stylesheet" href="/blog/assets/blog.css?v=1">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "https://monomint-lab.github.io/blog/#blog",
+  "name": "MonoMint 블로그",
+  "url": "https://monomint-lab.github.io/blog/",
+  "description": "직접 만든 도구로 계산한 숫자와 근거를 글로 정리합니다.",
+  "inLanguage": "ko-KR",
+  "publisher": { "@type": "Organization", "@id": "https://monomint-lab.github.io/#studio", "name": "MonoMint" }
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="https://monomint-lab.github.io/" aria-label="MonoMint 홈" data-en-aria="MonoMint home">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+      </svg>
+      <span><b>Mono<span>Mint</span></b> <i>blog</i></span>
+    </a>
+    <div class="top-right">
+      <a class="top-link" href="https://monomint-lab.github.io/#tools" data-en="Tools">도구</a>
+      <div class="lang" role="group" aria-label="언어" data-en-aria="Language">
+        <button type="button" data-setlang="ko" aria-pressed="true" class="is-on">KO</button>
+        <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="shell shell--wide">
+  <section class="hero">
+    <h1><span data-en="MonoMint blog">MonoMint 블로그</span></h1>
+    <p><span data-en="Every number here comes out of a tool we built, with the dates and limits written next to it. Free calculators, no sign-up.">여기 있는 숫자는 모두 우리가 만든 도구가 계산한 값이고, 언제·어디까지 확실한지 함께 적습니다. 도구는 설치·회원가입 없이 바로 씁니다.</span></p>
+
+    <div class="filters" role="group" aria-label="글 거르기" data-en-aria="Filter posts">
+      <div class="grp" role="group" aria-label="분야" data-en-aria="Category">
+        <button type="button" class="chip" data-filter="cat" data-value="all" data-en="All" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-filter="cat" data-value="finance" data-en="Money" aria-pressed="false">재테크</button>
+        <button type="button" class="chip" data-filter="cat" data-value="contract" data-en="Contracts" aria-pressed="false">계약</button>
+        <button type="button" class="chip" data-filter="cat" data-value="life" data-en="Everyday" aria-pressed="false">생활</button>
+        <button type="button" class="chip" data-filter="cat" data-value="global" data-en="Global" aria-pressed="false">글로벌</button>
+      </div>
+      <div class="grp" role="group" aria-label="언어" data-en-aria="Language">
+        <button type="button" class="chip" data-filter="lang" data-value="all" data-en="All" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-filter="lang" data-value="ko" data-en="Korean" aria-pressed="false">한국어</button>
+        <button type="button" class="chip" data-filter="lang" data-value="en" data-en="English" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <p class="count" id="post-count">0편</p>
+  </section>
+
+  <ul class="list" id="post-list">
+    <!-- BLOG:LIST:START — generated by tools/build_blog.py from blog/posts.json; do not hand-edit -->
+
+    <!-- BLOG:LIST:END -->
+  </ul>
+  <p class="empty" id="post-empty" hidden data-en="No posts in this filter yet.">이 조건에 맞는 글이 아직 없습니다.</p>
+</main>
+
+<footer class="foot">
+  <div class="shell shell--wide">
+    <div class="row">
+      <a href="https://monomint-lab.github.io/" data-en="MonoMint home">MonoMint 홈</a>
+      <a href="https://monomint-lab.github.io/#tools" data-en="All 11 tools">도구 11종</a>
+      <a href="https://monomint-lab.github.io/Monomint.Services/privacy.html" data-en="Privacy">개인정보</a>
+    </div>
+    <p>MonoMint by Carpe.diem · <span data-en="Free browser tools, built by one person.">한 사람이 만들고 운영하는 무료 웹 도구함</span></p>
+  </div>
+</footer>
+
+<script src="/blog/blog.js?v=1" defer></script>
+</body>
+</html>

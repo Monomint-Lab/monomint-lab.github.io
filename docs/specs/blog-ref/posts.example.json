@@ -1,0 +1,37 @@
+{
+  "_readme": "blog/posts.json 형식 예시. 실제 파일에는 글이 실제로 존재하는 항목만 넣는다 — 넣는 순간 sitemap과 목록이 그 글을 가리키고 qa_blog.py가 페이지 존재를 요구한다.",
+  "posts": [
+    {
+      "slug": "2027-salary-take-home",
+      "lang": "ko",
+      "category": "finance",
+      "title": "2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나",
+      "description": "2027년 국민연금 5.0%·장기요양 13.90% 인상으로 월급이 얼마나 줄어드는지, 월급 300만 원과 연봉 구간별 예시로 계산법과 절세 포인트까지 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 9,
+      "tool": {
+        "key": "02-salary-2027",
+        "name": "2026 vs 2027 월급 실수령 비교기",
+        "url": "https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/"
+      },
+      "related": ["subscription-leak-30s"]
+    },
+    {
+      "slug": "subscription-leak-30s",
+      "lang": "ko",
+      "category": "life",
+      "title": "구독료·고정비 누수 30초 진단, 10년 865만 원",
+      "description": "월 5만 원 새는 돈은 10년이면 865만 원입니다. 금액 입력 없이 버튼 5개로 30초에 누수 등급과 1순위 절감 액션을 찾는 방법을 정리했습니다.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "readMin": 6,
+      "tool": {
+        "key": "leakfinder",
+        "name": "고정비·구독 누수 진단기",
+        "url": "https://monomint-lab.github.io/Monomint.Tools/"
+      },
+      "related": ["2027-salary-take-home"]
+    }
+  ]
+}
