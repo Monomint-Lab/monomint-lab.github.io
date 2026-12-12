@@ -19,7 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "muse-bridge.html")
 BASE = "https://monomint-lab.github.io"
-UPDATED = "2026-12-11"
+UPDATED = "2026-12-12"
 
 # Facts below are the studio's own published copy (hub cards + each page).
 # Nothing here should be a number we cannot point at on the live page.
@@ -338,8 +338,8 @@ MISSIONS = [
         "repo": "web-arcade",
         "no": "Mission 3호",
         "kind": "개발 · 새 앱 (중장기 1/4 · Phase 1)",
-        "status": "planned",   # Phase 1 spec fixed 2026-12-11; starts after 06-exam-maker merges
-        "status_line": "06-exam-maker가 2026-12-11에 머지·라이브되어 이제 차례입니다. 중장기 프로젝트의 <b>Phase 1만</b>이고 Phase 2~4는 따로 미션을 엽니다. 검증을 통과해 머지되면 이 주소에 뜹니다.",
+        "status": "planned",   # Phase 1 spec fixed 2026-12-11; held 2026-12-12 (별도 저장소 09-mint-dungeon으로 이동 예정)
+        "status_line": "2026-12-12 기준 <b>보류</b>입니다 — 별도 저장소로 옮겨 <code>09-mint-dungeon</code>으로 진행할 예정이라 <b>지금은 착수하지 않습니다.</b> 지금 착수할 미션은 4호(<code>10-severance-leave</code>)입니다. 중장기 프로젝트의 <b>Phase 1만</b>이고 Phase 2~4는 따로 미션을 엽니다.",
         "name": "07-mint-dungeon — 민트 던전 (한 손 퍼즐 던전 RPG · Phase 1)",
         "hook": "6×6 판에서 같은 심볼을 한 붓으로 이어 검·방패·물약·마나를 터뜨리고, 예고된 적의 공격을 막아 스테이지 10 보스까지. 로그인도 서버도 없이 폰 한 손으로.",
         "path": "apps/07-mint-dungeon/",
@@ -364,11 +364,50 @@ MISSIONS = [
         "spec_source": "docs/puzzle-dungeon-roadmap.md (repo) — 이 문서가 규칙·수치의 기준",
         "branch": "feature/07-mint-dungeon",
     },
+    {
+        # 2026-12-12: 쪼꼬가 뮤즈 작업 기록에서 요청하고 컨트롤타워가 확정한 다음 도구.
+        # 07은 07-sequence-memory가, 08은 08-dodge-rush가, 09는 09-mint-dungeon(보류)이
+        # 이미 가져가서 스튜디오 공통 번호의 다음 빈 칸은 10이다.
+        "id": "mission-10-severance-leave",
+        "prompt": "p-dev-4line",
+        "app": "10-severance-leave",
+        "repo": "services",
+        "no": "Mission 4호",
+        "kind": "개발 · 새 앱 (도구함) · 지금 착수",
+        "status": "planned",   # spec fixed 2026-12-12; 쪼꼬가 PR로 올리면 꼬망이 검증·머지
+        "status_line": "2026-12-12에 스펙을 확정해 올렸습니다. <b>지금 착수할 미션입니다</b> — 쪼꼬가 새 브랜치 PR로 올리고, 꼬망이 <code>tools/qa.py --live</code>로 검증한 뒤 머지하면 아래 주소에 뜹니다(지금은 아직 없습니다).",
+        "name": "10-severance-leave — 연차수당·퇴직금 계산기",
+        "hook": "퇴직 앞두고 얼마 받는지, 남은 연차가 얼마인지. 입사일과 급여만 넣으면 퇴직금과 미사용 연차수당이 한 화면에. 로그인도 서버도 없습니다.",
+        "path": "apps/10-severance-leave/",
+        "target": "① 이직·퇴사를 앞두고 정산 금액을 미리 확인하려는 직장인(가장 큰 볼륨) ② 계약 만료를 앞둔 기간제·계약직 ③ 연차를 못 쓰고 남은 채 정산을 받는 사람 ④ 인사·급여 담당자의 1차 확인용.",
+        "modes": "계산기 2종 — ① <b>퇴직금</b>: 계속근로 1년 이상, 3개월 평균임금과 통상임금 환산을 나란히 비교해 큰 쪽을 기준임금으로, 세전·퇴직소득세·지방소득세 추정·실수령 추정 ② <b>미사용 연차수당</b>: 입사일 기준 발생일수 자동 계산(1년 미만 월 1일 최대 11일 · 1년 이상 15일 · 3년 이상 2년마다 1일 가산 최대 25일), 1일 통상임금 환산. 프리셋 5종 — 1년차 퇴사 · 5년 근속 · 10년 근속 관리자 · 계약직 만료 · 연차만 정산.",
+        "screen": "상단 바(<code>.mm-bar</code>) → H1 → 계산기 탭 2개(퇴직금 / 연차수당) → 프리셋 칩 5종 → 입력(입사일·퇴사일, 최근 3개월 임금총액 또는 월급여, 1일 소정근로시간, 시간급 통상임금, 연차 사용일수) → <code>계산</code> → 결과 요약 카드(세전·퇴직소득세·지방소득세·실수령 추정 / 발생·사용·잔여 연차일수·연차수당) → 항목별 상세 표(재직일수·1일 평균임금·1일 통상임금·기준임금·산식) → <code>결과 복사</code>·<code>공유</code>·<code>다시 계산</code> → 함께 쓰는 도구 2개 + 가이드 카드 → 푸터.",
+        "rules": "퇴직금 = 1일 기준임금 × 30 × (재직일수 ÷ 365), 재직일수는 입사일·퇴사일 모두 포함. 1일 평균임금 = 최근 3개월 임금총액 ÷ 그 기간의 총 일수, 1일 통상임금 = 시간급 통상임금 × 1일 소정근로시간. <b>평균임금이 통상임금 환산액보다 적으면 통상임금 쪽으로 계산</b>하고 그 사실을 결과에 한 줄로 표시. 계속근로 1년 미만은 퇴직금 0 + 이유 안내. 연차는 <b>입사일 기준만</b>(회계연도 기준 없음), 잔여일수 음수는 0. 연차수당은 세전 금액만 보여 주고 <b>근로소득 합산 과세</b> 안내 한 줄. 퇴직소득세는 근속연수공제·환산급여 방식 근사 + 지방소득세 10%, 세율표 기준 연도를 화면·가이드에 명시. 고정 면책 문구: &quot;참고용 추정이며 취업규칙·단체협약·근로계약에 따라 달라질 수 있습니다. 5인 이상 사업장 기준, 다툼이 있으면 고용노동부(1350)나 공인노무사에게 확인하세요.&quot; 저장 키 <code>monomint.severance.v1</code>(마지막 입력값·탭·언어만), 링크 공유는 <code>location.hash</code>(<code>#s=</code>)에만. GA 이벤트 <code>app_start</code>·<code>preset_select</code>·<code>calc_severance</code>·<code>calc_leave</code>·<code>copy_result</code>·<code>share_result</code> — 입력값·금액은 파라미터로 보내지 않음.",
+        "guide": "<code>guide.html</code> — H2 7개(계산기 소개 / 퇴직금 계산법 / 평균임금과 통상임금 차이 / 연차 발생 규칙(입사일 기준) / 연차수당 계산 / 세금과 실수령 / FAQ), 표 1개 이상. <b>한국어 본문 2,500자 이상 + 영어 본문 2,500자 이상</b>, <b>FAQ 8문항 + FAQPage JSON-LD</b>(화면 FAQ와 100% 일치).",
+        "done": "390·320·1280에서 콘솔 에러 0 · 가로 스크롤 0 · 탭 44px · 대비 4.5:1, 포털 카드 폭 균등(Δ≤1px). KO/EN 자동 전환·<code>?lang=en</code>·토글 상태 저장. 계산 회귀: 1년 미만(퇴직금 0 안내)·1년 이상·3년 이상 가산·11일/25일 상한·잔여일수 음수 0·퇴사일 &lt; 입사일 방어. 프리셋 5종, 결과 복사·공유, head 필수 태그 2종, 면책 문구 노출. PR은 <code>apps/10-severance-leave/</code> <b>3파일만</b>(<code>index.html</code>·<code>guide.html</code>·<code>i18n.js</code>) — 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>·<code>tools/qa.py</code> 등록은 머지 후 꼬망이 처리.",
+        "ban": "새 이미지·오디오 파일, 외부 CDN·폰트·프레임워크(아이콘 폰트·차트 라이브러리 포함), 서버·로그인·결제·외부 API, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·<code>terms.html</code>·인증 파일·<code>robots.txt</code>·<code>sitemap.xml</code> 수정, <code>main</code> 직접 덮어쓰기, \"정확한 금액 보장\"·\"100% 정확\"·\"노무사 대신\"·\"퇴직금 더 받는 법\" 같은 단정·과장, 회계연도 기준 연차(v1.1 후보).",
+        "oneline": (
+            "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 4호'를 읽고, "
+            "Monomint-Lab/Monomint.Services에 새 브랜치 feature/10-severance-leave로 apps/10-severance-leave/"
+            "(index.html·guide.html·i18n.js) 3파일만 만들어 PR로 올려줘. 퇴직금(3개월 평균임금·통상임금 비교, 세전/실수령 추정)과 "
+            "미사용 연차수당(입사일 기준) 계산기야. KO/EN 자동 전환(?lang=en)·KR/EN 토글, 다크 민트 테마, 외부 CDN 없이, "
+            "가이드 2,500자 이상(한국어·영어)+FAQ 8문항. GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마."
+        ),
+        "presets_list": ["1년차 퇴사", "5년 근속", "10년 근속 관리자", "계약직 만료", "연차만 정산"],
+        "output_format": ["퇴직금", "미사용 연차수당", "결과 요약 카드"],
+        "storage_key": "monomint.severance.v1",
+        "ga_events": ["app_start", "preset_select", "calc_severance", "calc_leave", "copy_result", "share_result"],
+        "guide_rule": "guide.html 2,500+ Korean and 2,500+ English characters, FAQ 8 items with FAQPage JSON-LD matching the visible FAQ",
+        "spec_source": "docs/specs/2026-12-12-10-severance-leave.md (꼬망 작업 공간) — 이 문서가 규칙·수치의 기준",
+        "branch": "feature/10-severance-leave",
+    },
 ]
 
-# 06-exam-maker shipped on 2026-12-11, so the brief the page leads with is now
-# mission 3: 07-mint-dungeon Phase 1, the long game that was queued behind it.
-NEXT_MISSION = next(m for m in MISSIONS if m["app"] == "07-mint-dungeon")
+# 2026-12-12: the person picked the severance/leave calculator as the next tool
+# (쪼꼬 asked for its spec in 뮤즈 작업 기록). Mission 3 (07-mint-dungeon) is on
+# hold — it moves to its own repo as 09-mint-dungeon — so the brief the page
+# leads with is mission 4.
+NEXT_MISSION = next(m for m in MISSIONS if m["app"] == "10-severance-leave")
 DEV_ONELINE = NEXT_MISSION["oneline"]
 
 VOICE = [
@@ -568,7 +607,7 @@ def fact_sheet():
             "never_add": ["new image files (CSS/SVG only)", "external fonts, frameworks", "server, login, payment"],
             "one_line_brief": DEV_ONELINE,
             "one_line_brief_for": NEXT_MISSION["app"],
-            "one_line_brief_note": "06-exam-maker is live (merged 2026-12-11, QA PASS) — do not rebuild it. 07-mint-dungeon Phase 1 is mission 3 and is next; its 1-line brief is `p-dev-3line`.",
+            "one_line_brief_note": "06-exam-maker is live (merged 2026-12-11, QA PASS) — do not rebuild it. 10-severance-leave is mission 4 and is the one to start now; its 1-line brief is `p-dev-4line`. 07-mint-dungeon Phase 1 (mission 3) is on hold: it moves to its own repo as 09-mint-dungeon, so do not start it.",
             "language": {
                 "rule": "every new app ships KO/EN from the start: ?lang=en|ko > localStorage('monomint.lang') > navigator.language (anything but ko renders English), Korean stays as written in the markup, English in data-en / data-en-html / data-en-aria, 44px KR/EN toggle in the header",
                 "reference": "https://monomint-lab.github.io/?lang=en",

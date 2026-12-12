@@ -53,7 +53,7 @@ EXPECT_URLS = (
 )
 
 EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research", "p-head", "p-dev-1line", "p-dev-2line", "p-dev-3line",
-                  "p-muse-invite", "p-push48")
+                  "p-dev-4line", "p-muse-invite", "p-push48")
 
 MARKERS = (
     ('<meta name="robots" content="noindex, follow">', "noindex, follow meta"),
@@ -74,7 +74,11 @@ MARKERS = (
     ("mission-05-prompt-builder", "development mission 1"),
     ("mission-06-exam-maker", "development mission 2"),
     ("mission-07-mint-dungeon", "development mission 3"),
-    ("중장기 Phase 1", "mission 3 phase scoping note"),
+    ("mission-10-severance-leave", "development mission 4 (severance/leave calculator)"),
+    ("10-severance-leave", "severance calculator slug"),
+    ("/Monomint.Services/apps/10-severance-leave/", "severance calculator path on the toolbox origin"),
+    ("중장기 프로젝트 Phase 1", "mission 3 phase scoping note"),
+    ("3호(<code>07-mint-dungeon</code>)는 <b>보류</b>", "mission 3 hold note"),
     ('id="push48"', "48-hour push section"),
     ("2026-12-13 09:30", "takedown time of the push"),
     ("집중 홍보 — 이 구간의 최우선", "push heading"),
@@ -256,7 +260,8 @@ def run(live=False):
             by_app = {m.get("app"): m for m in missions}
             for app, want in (("05-prompt-builder", "Monomint-Lab/Monomint.Services"),
                               ("06-exam-maker", "Monomint-Lab/Monomint.Services"),
-                              ("07-mint-dungeon", "Monomint-Lab/Monomint.Web-Arcade")):
+                              ("07-mint-dungeon", "Monomint-Lab/Monomint.Web-Arcade"),
+                              ("10-severance-leave", "Monomint-Lab/Monomint.Services")):
                 got = (by_app.get(app) or {}).get("repo")
                 if got != want:
                     failures.append("fact sheet mission %s repo is %r, expected %r" % (app, got, want))
@@ -274,8 +279,19 @@ def run(live=False):
                                     % m3.get("status"))
                 if m3.get("storage_key") != "monomint.dungeon.v1":
                     failures.append("fact sheet 07-mint-dungeon storage_key is %r" % m3.get("storage_key"))
-            if dev.get("one_line_brief_for") != "07-mint-dungeon":
-                failures.append("fact sheet one_line_brief_for is %r, expected 07-mint-dungeon (06 shipped 2026-12-11)"
+            if "10-severance-leave" not in by_app:
+                failures.append("fact sheet has no 10-severance-leave mission")
+            else:
+                m4 = by_app["10-severance-leave"]
+                if m4.get("status") != "planned":
+                    failures.append("fact sheet 10-severance-leave status is %r, expected planned"
+                                    % m4.get("status"))
+                if m4.get("storage_key") != "monomint.severance.v1":
+                    failures.append("fact sheet 10-severance-leave storage_key is %r" % m4.get("storage_key"))
+                if m4.get("guide_rule") and "2,500+" not in str(m4.get("guide_rule")):
+                    failures.append("fact sheet 10-severance-leave guide_rule lacks the 2,500+ rule")
+            if dev.get("one_line_brief_for") != "10-severance-leave":
+                failures.append("fact sheet one_line_brief_for is %r, expected 10-severance-leave (mission 4, 2026-12-12)"
                                 % dev.get("one_line_brief_for"))
             head = (dev.get("required_head") or {})
             for key, needle in (("ga4", "G-SLP33NQ8TS"), ("adsense_meta", "ca-pub-4329093663684341")):
