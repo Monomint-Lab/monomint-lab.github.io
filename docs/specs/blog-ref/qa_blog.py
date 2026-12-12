@@ -239,6 +239,9 @@ def check_common(label, doc, fail, warn, need_canonical=None, need_blog_jsonld=F
         fail.append("%s: <title> is empty" % label)
     if not doc.meta("description").strip():
         fail.append("%s: meta description is empty" % label)
+    robots = doc.meta("robots").lower()
+    if "noindex" in robots or "index" not in robots:
+        fail.append("%s: meta robots is %r — a blog page must be index,follow" % (label, robots))
     for s in doc.scripts:
         src = s["src"]
         if src and not any(k in src for k in ALLOWED_SCRIPT_SRC) and not src.startswith("/blog/"):

@@ -363,6 +363,7 @@ python3 tools/qa_blog.py --json
 | P0 CTA | `data-cta="tool"` 카드 ≥2, `top`·`bottom` 둘 다, `href == tool.url`, `data-tool == tool.key`, `data-slug == slug` |
 | P0 링크 | `/blog/...` 링크가 실제 파일로 존재, `href=""`·`#` 없음, `/Monomint…` 프래그먼트 링크 없음, `related` 글이 링크됨 |
 | P0 자산 | 외부 이미지 0, `/blog/` 밖 스타일시트 0, 허용 스크립트(gtag·adsbygoogle·blog.js) 외 0, CSS에 `@import`·외부 `url()` 없음 |
+| P0 색인 | `meta robots`에 `noindex` 없음·`index` 포함 (목록·글 모두) |
 | P0 문구 | 금지어("광고 없음", `ad-free`, `no ads`, `revolutionary`, `세계 최고` …) 없음 |
 | P0 목록 | 칩 4카테고리+3언어, KO/EN 스위치, `blog.js`, 글마다 카드 1개 |
 | P0 sitemap | BLOG 블록이 생성기 출력과 **문자열 동일**, 중복 `<loc>` 없음, 글마다 1개 |
@@ -561,7 +562,7 @@ cp $R/qa_blog.py tools/qa_blog.py
 | 블로그 골격(빈 대장) | 템플릿 복사 → `build_blog.py --check` → `qa_blog.py` | OK — 첫 `--check`가 바로 통과, P1("글이 없다")만 |
 | 블로그 3편 조립 | 위 참조 템플릿 1편 + 같은 규격으로 쓴 글 2편 | **`qa_blog.py` PASS** (P0·P1 0건), `build_blog.py --check` OK |
 | 브라우저 | Playwright Chromium 390·320·1280 | 칩 최소 높이 44px, 가로 스크롤 없음(390/320/1280), 콘솔 오류 0, 카테고리 필터(계약→0편, 빈 상태 표시), 언어 필터(English→1편), KO/EN 토글→새로고침 뒤 유지, 글 페이지 탭 타깃 44px 미만 0건 |
-| 부정 테스트 | canonical 오타·하단 CTA 삭제·FAQ 문구 불일치·sitemap lastmod 변조·잘못된 카테고리 | **전부 P0로 검출**(exit 1) — 검사기가 실제로 잡는다는 증거 |
+| 부정 테스트 | canonical 오타·하단 CTA 삭제·FAQ 문구 불일치·sitemap lastmod 변조·잘못된 카테고리·`noindex` | **전부 P0로 검출**(exit 1) — 검사기가 실제로 잡는다는 증거 |
 | 디자인 | 스크린샷 확인 | 다크+민트 토큰 일치, 상단/하단 CTA 카드·표·체크리스트·FAQ 렌더 정상 |
 
 > 검증에 쓴 조립본은 저장소에 넣지 않았다(원고는 프로모 팩이 원본). 참조 파일만 `docs/specs/blog-ref/`에 둔다.
