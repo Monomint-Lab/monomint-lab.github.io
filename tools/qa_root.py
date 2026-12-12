@@ -5,7 +5,7 @@
     python3 tools/qa_root.py --live   # https://monomint-lab.github.io/
     python3 tools/qa_root.py --json
 
-Checks the things this hub has to keep true: the eleven tool cards, every card
+Checks the things this hub has to keep true: the twelve tool cards, every card
 link answering 200, no console errors, no horizontal scroll at 390/320/1280,
 44px tap targets, and the markers that must never disappear (two Naver
 ownership metas, the Google verification file, GA4, canonical, sitemap,
@@ -47,7 +47,7 @@ MOBILE = (390, 320)
 MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
              "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 
-# Cards the hub must publish, in order: the four games, then the seven tools.
+# Cards the hub must publish, in order: the four games, then the eight tools.
 EXPECT_CARDS = (
     ("No.01", "/Monomint.Web-Arcade/apps/01-orbit-merge/"),
     ("No.02", "/Monomint.Web-Arcade/apps/03-five-sec/"),
@@ -60,10 +60,11 @@ EXPECT_CARDS = (
     ("No.09", "/Monomint.Tools/"),
     ("No.10", "/Monomint.ReviewReply/"),
     ("No.11", "/Monomint.ClipBrief/"),
+    ("No.12", "/Monomint.Services/apps/10-severance-leave/"),
 )
 
 # The two category dividers inside the grid, with the cards each one covers.
-EXPECT_GROUPS = (("\uac8c\uc784", 4), ("\ub3c4\uad6c", 7))
+EXPECT_GROUPS = (("\uac8c\uc784", 4), ("\ub3c4\uad6c", 8))
 
 # Markers that must survive any hub edit.
 MARKERS = (
@@ -398,7 +399,7 @@ def run(live=False):
                         failures.append("English FAQ heading is %r" % st["faq"])
                     if st["nav"][:1] != ["Tools"]:
                         failures.append("English nav is %r" % st["nav"])
-                    if "KR only" not in st["badges"] or len(st["badges"]) != 2:
+                    if "KR only" not in st["badges"] or len(st["badges"]) != 3:
                         failures.append("Korean-only badges in English mode: %r" % st["badges"])
                 ctx.close()
 

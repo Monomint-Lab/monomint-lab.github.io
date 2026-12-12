@@ -6,11 +6,11 @@
     python3 tools/qa_muse_bridge.py --json
 
 What has to stay true for Meta Muse to use the page:
-  * HTTP 200 on the page, and every one of the eleven tool URLs still answers 200
+  * HTTP 200 on the page, and every one of the twelve tool URLs still answers 200
   * robots.txt allows the path (a Disallow would blind Muse's crawler)
   * <meta name="robots" content="noindex, follow"> present, no noindex on the hub
   * zero console errors and no horizontal scroll at 390/320/1280
-  * all eleven cards, all the prompts, the JSON fact sheet and its JSON-LD parse
+  * all twelve cards, all the prompts, the JSON fact sheet and its JSON-LD parse
   * the copy buttons actually put the card URL on the clipboard
 
 Exit codes: 0 = pass, 1 = a P0 violation, 2 = the observation itself failed.
@@ -42,7 +42,7 @@ LIB_DIRS = (
 VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)
 
-# Card order follows the hub: four games, then seven tools.
+# Card order follows the hub: four games, then eight tools.
 EXPECT_URLS = (
     "/Monomint.Web-Arcade/apps/01-orbit-merge/",
     "/Monomint.Web-Arcade/apps/03-five-sec/",
@@ -55,6 +55,7 @@ EXPECT_URLS = (
     "/Monomint.Tools/",
     "/Monomint.ReviewReply/",
     "/Monomint.ClipBrief/",
+    "/Monomint.Services/apps/10-severance-leave/",
 )
 
 EXPECT_PROMPTS = ("p-instagram", "p-threads", "p-research", "p-head", "p-dev-1line", "p-dev-2line", "p-dev-3line",
@@ -254,8 +255,8 @@ def run(live=False):
             ld = json.loads(m.group(1))
             n = len(ld["@graph"][1]["itemListElement"])
             detail["jsonld_items"] = n
-            if n != 11:
-                failures.append("JSON-LD lists %d services, expected 11" % n)
+            if n != 12:
+                failures.append("JSON-LD lists %d services, expected 12" % n)
         except Exception as e:
             failures.append("JSON-LD does not parse: %s" % short_err(str(e)))
     fm = re.search(r'<pre id="facts">(.*?)</pre>', src, re.S)
@@ -266,8 +267,8 @@ def run(live=False):
             sheet = json.loads(fm.group(1).replace("&quot;", '"').replace("&amp;", "&")
                                .replace("&lt;", "<").replace("&gt;", ">"))
             detail["sheet_services"] = len(sheet["services"])
-            if len(sheet["services"]) != 11:
-                failures.append("fact sheet lists %d services, expected 11" % len(sheet["services"]))
+            if len(sheet["services"]) != 12:
+                failures.append("fact sheet lists %d services, expected 12" % len(sheet["services"]))
             dev = sheet.get("development") or {}
             team = dev.get("team") or {}
             pipeline = team.get("pipeline") or []
@@ -320,8 +321,8 @@ def run(live=False):
                 failures.append("fact sheet has no 10-severance-leave mission")
             else:
                 m4 = by_app["10-severance-leave"]
-                if m4.get("status") != "planned":
-                    failures.append("fact sheet 10-severance-leave status is %r, expected planned"
+                if m4.get("status") != "live":
+                    failures.append("fact sheet 10-severance-leave status is %r, expected live after the 2026-12-13 merge"
                                     % m4.get("status"))
                 if m4.get("storage_key") != "monomint.severance.v1":
                     failures.append("fact sheet 10-severance-leave storage_key is %r" % m4.get("storage_key"))
@@ -479,8 +480,8 @@ def run(live=False):
                                         % (w, g["sel"], g["x"], g["right"]))
                 if w == 1280:
                     detail["struct"] = struct
-                    if len(struct["cards"]) != 11:
-                        failures.append("page shows %d service cards, expected 11" % len(struct["cards"]))
+                    if len(struct["cards"]) != 12:
+                        failures.append("page shows %d service cards, expected 12" % len(struct["cards"]))
                     for c in struct["cards"]:
                         if not c["url"].startswith(LIVE_BASE + "/"):
                             failures.append("card %s url not absolute: %r" % (c["id"], c["url"]))

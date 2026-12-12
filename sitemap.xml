@@ -4,7 +4,7 @@
        that belong to this repository — the hub, its two legal documents, and the
        invite page. Each tool site under the same origin keeps its own sitemap, and
        robots.txt lists all of them:
-         /Monomint.Services/sitemap.xml     toolbox portal, salary and prompt builder
+         /Monomint.Services/sitemap.xml     toolbox portal, salary, prompt builder, exam maker, severance
          /Monomint.Web-Arcade/sitemap.xml   games and the arcade apps + privacy/terms
          /Monomint.Tools/sitemap.xml        leak finder + guide
          /Monomint.ReviewReply/sitemap.xml  contract checker

@@ -4,7 +4,7 @@
     python3 tools/build_muse_bridge.py            # writes ../muse-bridge.html
     python3 tools/build_muse_bridge.py --check     # fails if the file is stale
 
-One source of truth for the eleven services: the cards and the machine-readable
+One source of truth for the twelve services: the cards and the machine-readable
 fact sheet are generated from SERVICES below, so a copy edit cannot leave the
 human page and the JSON disagreeing. Verify with tools/qa_muse_bridge.py.
 """
@@ -19,7 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "muse-bridge.html")
 BASE = "https://monomint-lab.github.io"
-UPDATED = "2026-12-12"
+UPDATED = "2026-12-13"
 
 # Facts below are the studio's own published copy (hub cards + each page).
 # Nothing here should be a number we cannot point at on the live page.
@@ -156,6 +156,18 @@ SERVICES = [
         "ban": ["회의 폐지·비용 절감 보장", "연봉 협상 성공 보장", "노동법 판단·법적 효력", "회사 예산을 실제로 청구한다는 오해"],
         "tip": "타이머가 1초마다 오르는 화면을 3초만. 이어서 커피·치킨 환산 화면으로 넘어가면 반응이 좋다.",
     },
+    {
+        "no": "12",
+        "key": "10-severance-leave",
+        "name": "퇴직금·연차수당 계산기",
+        "kind": "계산기",
+        "url": BASE + "/Monomint.Services/apps/10-severance-leave/",
+        "hook": "퇴직 앞두고 얼마 받는지, 남은 연차가 얼마인지. 입사일과 월급만 넣으면 퇴직금(세전·퇴직소득세·실수령 추정)과 미사용 연차수당이 한 화면에.",
+        "target": "이직·퇴사를 앞두고 정산 금액을 미리 확인하려는 직장인, 계약 만료를 앞둔 기간제·계약직, 연차를 못 쓰고 남은 채 정산을 받는 사람, 인사·급여 담당자의 1차 확인용.",
+        "hashtags": ["#퇴직금계산기", "#연차수당", "#퇴직금", "#연차계산", "#퇴사준비", "#이직준비", "#직장인", "#MonoMint"],
+        "ban": ["\"정확한 금액 보장\"·\"100% 정확\"·\"노무사 대신\" 같은 단정", "\"퇴직금 더 받는 법\" 같은 과장 (법정 산식 안내임)", "취업규칙·단체협약과 무관하게 회사 규칙을 확정해 주는 것처럼 쓰는 표현"],
+        "tip": "입사일·퇴사일·월급만 넣고 결과 요약 카드(세전·퇴직소득세·실수령 추정)가 뜨는 화면을 3초. 이어서 연차 잔여일수·연차수당 한 줄, 마지막에 계산 근거 표 한 컷.",
+    },
 ]
 
 # 2026-12-12 대표 확정: 기간을 정해 몰아 올리던 42시간 집중 홍보(#push48)를
@@ -256,7 +268,7 @@ REPOS = {
         "repo": "Monomint-Lab/Monomint.Services",
         "live": BASE + "/Monomint.Services/",
         "label": "도구함",
-        "apps": "02-salary-2027 · 05-prompt-builder · 06-exam-maker",
+        "apps": "02-salary-2027 · 05-prompt-builder · 06-exam-maker · 10-severance-leave",
     },
 }
 
@@ -301,11 +313,11 @@ TEAM_TOKEN_NOTE = (
 
 PRINCIPLES = [
     ("만든 사람", "MonoMint는 <b>by Carpe.diem</b>이라는 이름으로 한 사람이 만들고 운영하는 1인 스튜디오입니다. 실명·개인 계정 핸들·전화번호·주소는 어떤 글에도 쓰지 않습니다."),
-    ("값", "지금 열려 있는 열한 가지 도구는 <b>전부 무료</b>입니다. 결제·구독·인앱 구매가 없습니다."),
+    ("값", "지금 열려 있는 열두 가지 도구는 <b>전부 무료</b>입니다. 결제·구독·인앱 구매가 없습니다."),
     ("진입", "<b>회원가입도 앱 설치도 없습니다.</b> 링크만 열면 바로 실행됩니다. 앱스토어를 거치지 않습니다."),
     ("데이터", "<b>서버가 없습니다.</b> 입력값과 기록은 그 기기의 브라우저 저장소에만 남습니다. 페이지 조회수만 익명 분석 도구(GA4)로 셉니다."),
     ("도구의 성격", "한국 실무·생활 <b>절약 도구함</b>입니다. 한 화면, 한 동작, 몇 초 안에 결과. 설명서를 읽어야 쓰는 도구는 아직 덜 만든 것입니다."),
-    ("리듬", "<b>이틀에 하나</b> 새 도구가 더해집니다. 현재 열한 개가 열려 있습니다."),
+    ("리듬", "<b>이틀에 하나</b> 새 도구가 더해집니다. 현재 열둔 개가 열려 있습니다."),
     ("광고", "2026-12-11에 애드센스 게재를 신청하고 <b>사이트 검토를 요청</b>했습니다(게시자 ID <code>ca-pub-4329093663684341</code>). <code>ads.txt</code>와 전 페이지 광고 태그도 넣어 두었습니다. 심사 결과 전이라 아직 광고는 뜨지 않지만, 승인되면 뜹니다. 그래서 <b>\"광고 없음\"을 영구 약속처럼 쓰면 안 됩니다.</b>"),
 ]
 
@@ -465,8 +477,8 @@ MISSIONS = [
         "repo": "services",
         "no": "Mission 4호",
         "kind": "개발 · 새 앱 (도구함)",
-        "status": "planned",   # spec fixed 2026-12-12; 쪼꼬가 PR로 올리면 꼬망이 검증·머지
-        "status_line": "2026-12-12에 스펙을 확정해 올렸습니다. <b>지금 착수할 미션입니다</b> — 쪼꼬가 새 브랜치 PR로 올리고, 꼬망이 <code>tools/qa.py --live</code>로 검증한 뒤 머지하면 아래 주소에 뜹니다(지금은 아직 없습니다).",
+        "status": "live",   # merged and deployed 2026-12-13 (PR #3, v1.0.0), QA PASS
+        "status_line": "2026-12-13에 도구함(<code>Monomint.Services</code>) <code>main</code>에 머지·배포되어 <b>v1.0.0으로 라이브</b>입니다(PR #3, 커밋 <code>fe9c290</code>). 포털 NO.10 카드·<code>sitemap.xml</code>·<code>tools/qa.py</code> 검사도 같은 커밋에 들어갔고 <code>tools/qa.py --live</code> PASS를 확인했습니다. <b>다시 만들지 않습니다.</b>",
         "name": "10-severance-leave — 연차수당·퇴직금 계산기",
         "hook": "퇴직 앞두고 얼마 받는지, 남은 연차가 얼마인지. 입사일과 급여만 넣으면 퇴직금과 미사용 연차수당이 한 화면에. 로그인도 서버도 없습니다.",
         "path": "apps/10-severance-leave/",
@@ -670,7 +682,7 @@ def fact_sheet():
             "never_add": ["new image files (CSS/SVG only)", "external fonts, frameworks", "server, login, payment"],
             "one_line_brief": DEV_ONELINE,
             "one_line_brief_for": NEXT_MISSION["app"],
-            "one_line_brief_note": "06-exam-maker is live (merged 2026-12-11, QA PASS) — do not rebuild it. 10-severance-leave is mission 4 and is the one to start now; its 1-line brief is `p-dev-4line`. 07-mint-dungeon Phase 1 (mission 3) is on hold: it moves to its own repo as 09-mint-dungeon, so do not start it.",
+            "one_line_brief_note": "05-prompt-builder, 06-exam-maker and 10-severance-leave are live (10-severance-leave merged 2026-12-13, QA PASS) — do not rebuild them. 10-severance-leave's 1-line brief (`p-dev-4line`) stays on the page as the reference for mission 4. No new mission is open until 꼬망 posts the next spec. 07-mint-dungeon Phase 1 (mission 3) is on hold: it moves to its own repo as 09-mint-dungeon, so do not start it.",
             "language": {
                 "rule": "every new app ships KO/EN from the start: ?lang=en|ko > localStorage('monomint.lang') > navigator.language (anything but ko renders English), Korean stays as written in the markup, English in data-en / data-en-html / data-en-aria, 44px KR/EN toggle in the header",
                 "reference": "https://monomint-lab.github.io/?lang=en",
