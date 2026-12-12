@@ -199,7 +199,8 @@ def replace_block(text, start, end, body, path):
     line_end = len(text) if line_end < 0 else line_end
     marker_a = text[line_start:start_line_end]
     marker_b = text[text.rfind("\n", 0, j) + 1:line_end]
-    return text[:line_start] + marker_a + "\n" + body + "\n" + marker_b + text[line_end:]
+    inner = (body + "\n") if body else ""          # an empty block keeps the two markers adjacent
+    return text[:line_start] + marker_a + "\n" + inner + marker_b + text[line_end:]
 
 
 def current_block(text, start, end):
