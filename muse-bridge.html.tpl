@@ -344,7 +344,7 @@
 
   <section class="block shell" id="services" aria-labelledby="services-h">
     <h2 id="services-h">지금 열려 있는 <!--NTOOLS-->개 도구</h2>
-    <p class="sub">주소는 전부 2026-12-11 기준 HTTP 200으로 확인된 실제 페이지입니다. 없는 주소를 만들지 마세요.</p>
+    <p class="sub">주소는 전부 2026-12-12 기준 HTTP 200으로 확인된 실제 페이지입니다. 없는 주소를 만들지 마세요.</p>
     <div class="svcs"><!--CARDS--></div>
   </section>
 
