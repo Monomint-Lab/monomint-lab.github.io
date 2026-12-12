@@ -197,14 +197,16 @@ r/SideProject 상위 글 제목 예: *"I built free browser games where phones p
 **내부 링크 맵(5편이 서로를 받쳐 주는 구조)**
 
 ```
-한글① 연봉 실수령 ──→ 한글③ 고정비 누수 ("줄어든 월급, 새는 돈부터 막기")
+한글① 연봉 실수령 ←→ 한글③ 고정비 누수 ("줄어든 월급, 새는 돈부터 막기")
    │                      │
    └→ 도구 02-salary        └→ 도구 Tools
-한글② 계약서 독소조항 ──→ 영문② W-2 vs 1099 ("계약 형태가 바뀌면 세금도 바뀐다")
+한글② 계약서 독소조항 ──→ 한글① 연봉 실수령 ("계약 정리 후 내 통장")
    └→ 도구 ReviewReply
-영문① 1099 분기세금 ──→ 영문② W-2 vs 1099 ──→ 영문① (서로 순환)
+영문① 1099 분기세금 ←→ 영문② W-2 vs 1099 (서로 순환)
    └→ 도구 Global 1호        └→ 도구 Global 2호
 ```
+
+> 본문 안의 `/blog/...` 상대 링크는 `/blog/`가 생긴 뒤에 동작한다. 네이버·티스토리에 먼저 올릴 때는 `https://monomint-lab.github.io/blog/...` 절대 주소로 바꾸거나, 그 줄을 빼고 발행한다(죽은 내부 링크는 검색 평가에 손해).
 
 ---
 
@@ -316,6 +318,7 @@ r/SideProject 상위 글 제목 예: *"I built free browser games where phones p
 
 → **[2026 vs 2027 월급 실수령 비교기](https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/)**
 → 요율과 계산 근거를 더 자세히: [2027 요율 가이드](https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/guide.html)
+→ 월급이 줄어든 해, 새는 돈부터 막기: [구독료·고정비 누수 30초 진단](/blog/subscription-leak-30s/)
 
 ## 만들면서 확인한 것
 
@@ -443,6 +446,7 @@ r/SideProject 상위 글 제목 예: *"I built free browser games where phones p
 종이 계약서밖에 없다면 사진을 찍어 올리세요. 브라우저 안에서 글자를 읽어(한글·영문 OCR) 위험 조항을 찾아 주고, **100점 만점 안전 점수**와 리스크 분포, 조항별 법적 근거, 바꿔 쓸 안전 문구까지 보여 줍니다. 사진과 문구는 서버로 전송되지 않습니다.
 
 → **[계약서 독소조항 체크기 열기](https://monomint-lab.github.io/Monomint.ReviewReply/)**
+→ 계약을 정리했다면 내 통장도: [2027 연봉 실수령액, 4대보험 오르면 얼마 빠지나](/blog/2027-salary-take-home/)
 
 ## 자주 묻는 질문
 
@@ -561,6 +565,7 @@ r/SideProject 상위 글 제목 예: *"I built free browser games where phones p
 
 → **[고정비·구독 누수 진단기 열기](https://monomint-lab.github.io/Monomint.Tools/)**
 → 등급 기준과 사례 3건: [누수 진단 가이드](https://monomint-lab.github.io/Monomint.Tools/guide.html)
+→ 줄어든 월급, 미리 알고 대비하려면: [2027 연봉 실수령액](/blog/2027-salary-take-home/)
 
 ## 만들면서 확인한 것
 
