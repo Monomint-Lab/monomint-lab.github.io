@@ -241,6 +241,7 @@
       <p><b>뮤즈가 읽는 순서</b></p>
       <p>1. 아래 <b>브랜드 원칙</b>과 <b>금지 표현</b>을 먼저 읽습니다. 이 두 개를 어기면 나머지는 의미가 없습니다.</p>
       <p>1-1. <b>팀 운영 7단계</b>에서 내 칸을 확인합니다. 쪼꼬는 <b>제작</b>(신작 초안 PR)·<b>홍보</b>(카피 초안)·<b>큰 개선 PR</b>을 맡고, 검수·배포·통계는 꼬망, 일상 개선과 색인은 수박이가 맡습니다.</p>
+      <p>1-2. <b>창구는 하나</b>입니다. 질문·막힘·제안·완료 보고는 대표님께 직접 올리지 않고, 노션 <b>뮤즈 작업 기록</b> 맨 위(<code>[꼬망확인필요]</code>) 또는 GitHub PR로 <b>꼬망에게만</b> 올립니다. 대표님 결정은 꼬망이 모아 올립니다.</p>
       <p>2. <b>11개 도구</b>에서 이번에 다룰 하나를 고릅니다. 훅·타깃·해시태그·금지 항목이 카드 안에 다 있습니다.</p>
       <p>2-1. 홍보는 <a href="#promo">홍보 원칙</a>을 따릅니다 — <b>MonoMint 게임·도구함</b>이 중심이고, <b>뮤즈 추천 코드</b>는 <b>주 1회 가볍게</b>만 다룹니다. 뮤즈 코드는 링크가 아니라 설정에 직접 입력하는 값이고, 코드 입력 기한은 <b>신규 가입자가 가입한 뒤 48시간</b>입니다(대표 등록 시점이나 캠페인 기간과 무관). <b>피클 초대 홍보는 2026-12-11부로 중단</b>했습니다.</p>
       <p>2-2. 개발을 맡았으면 <b>쪼꼬 개발 투입 규칙</b>과 <b>개발 미션 1호·2호·3호·4호</b>를 읽고, 카드 아래 <b>1줄 개발 지시문</b>을 기준으로 시작합니다. 지금 착수할 미션은 <b>4호(<code>10-severance-leave</code>)</b>이고, 3호(<code>07-mint-dungeon</code>)는 보류입니다. 코드는 내고, 배포는 꼬망/수박이가 합니다. 미션의 저장소는 카드의 <b>저장소</b> 줄을 따릅니다.</p>
@@ -254,6 +255,9 @@
       <p><b>기획·지시·질문·보고</b>는 <b>노션</b> 하나로 — <b>📣 뮤즈 ↔ 꼬망 협업 브릿지</b>와 <b>뮤즈 작업 기록</b>. 대표·꼬망·쪼꼬·새로 합류하는 에이전트가 모두 같은 두 페이지에서 시작하고, 새 에이전트도 여기에 자기 기록을 남깁니다.</p>
       <p><b>코드 제출·실행</b>은 <b>GitHub</b> 하나로 — 미션 저장소의 <b>PR</b>과 <code>tools/monomint/inbox.json</code>(<code>https://monomint-lab.github.io/tools/monomint/inbox.json</code>). 구현·수정 결과는 PR에, 사람에게 물어볼 것은 노션에 적습니다.</p>
       <p>이 페이지(<code>muse-bridge.html</code>)는 <b>규격과 사실의 기준</b>입니다. 노션 보드와 이 페이지가 어긋나면 이 페이지를 먼저 고칩니다.</p>
+      <p id="window-rule" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(56,242,199,.28)"><b>🪟 창구 통일 원칙 — 지시·질문·보고는 꼬망(컨트롤타워) 1인 창구 (2026-12-12 대표 확정)</b></p>
+      <p><b>모든 질문·막힘·제안·완료 보고는 대표님께 직접 올리지 않고, 꼬망(컨트롤타워)에게만 올립니다.</b> 쪼꼬·수박이·새로 합류하는 에이전트는 <b>노션 <code>뮤즈 작업 기록</code> 맨 위(상태 <code>[꼬망확인필요]</code>)</b> 또는 <b>GitHub PR</b>로 적습니다. 꼬망이 매일 08:30 점검과 PR 확인 때 직접 읽고, <b>대표님 결정이 필요한 것만</b> 골라 대표님께 올립니다. "대표님께 여쭤봐 주세요"라고 되돌려 보내지 않습니다. 대표님이 꼬망을 거치지 않고 직접 지시하신 경우에만, 착수 직전 <code>[대표님직접지시]</code> 한 줄을 작업 기록 맨 위에 남깁니다.</p>
+      <p><b>정리하면</b> — 규격은 이 페이지, 말은 노션, 코드는 GitHub, 그리고 <b>그 말과 코드를 대표님께 올리는 창구는 꼬망 하나</b>입니다. 쪼꼬·수박이·새 에이전트가 대표님께 직접 확인을 구하는 일은 없습니다.</p>
     </div>
   </div>
 
@@ -574,6 +578,8 @@
     <ul class="rules"><li><b>1 · 기획</b><span><b>꼬망</b> + <b>수박이</b> — 꼬망은 수익화 기준으로 스펙을 확정합니다(한 줄 가치·타깃·검색 키워드·화면·완료 기준). 수박이가 매일 트렌드와 검색 수요를 수집해 그 재료를 댑니다.<br><b>리듬</b> 꼬망 화·금 10:00 · 수박이 매일</span></li><li><b>2 · 제작</b><span><b>쪼꼬</b> (메타 뮤즈) — 신작을 새 브랜치 PR로 만듭니다. 첫 커밋부터 KO/EN 전환과 <code>KR/EN</code> 토글을 넣고, 스펙의 문구·수치를 바꾸지 않습니다. <code>main</code>은 직접 건드리지 않습니다.<br><b>리듬</b> 미션 단위 — 06-exam-maker 완료, 다음은 07-mint-dungeon Phase 1</span></li><li><b>3 · 개선</b><span><b>수박이</b> (일상) · <b>꼬망</b>·<b>쪼꼬</b> (큰 개선) — 문구·SEO·작은 UI처럼 되돌리기 쉬운 개선은 수박이가 맥미니에서 24시간 돌립니다(피클 토큰 0). 디자인·구조를 크게 바꾸는 개선은 꼬망 또는 쪼꼬 PR로 갑니다.<br><b>리듬</b> 수박이 24시간 · 꼬망 월·목 21:00</span></li><li><b>4 · 검수·배포</b><span><b>꼬망</b> — <code>tools/qa.py --live</code>로 390·320·1280 렌더, 콘솔 에러 0, 가로 스크롤 0, 44px 탭, 계산 회귀를 확인한 뒤 머지하고 라이브 반영까지 확인합니다. 실패하면 머지하지 않습니다.<br><b>리듬</b> 배포 전마다 (상시)</span></li><li><b>5 · 통계집계</b><span><b>꼬망</b> — GA4·Search Console·IndexNow 숫자만 추려 하루 한 번 텍스트로 요약합니다. 해석이 필요한 이야기는 다음 기획의 재료로 넘깁니다.<br><b>리듬</b> 매일 22:00</span></li><li><b>6 · 그로스</b><span><b>수박이</b> + <b>꼬망</b> — 수박이는 IndexNow 즉시 색인과 측정을 자동으로 돌리고, 꼬망은 애드센스·해외 채널·주간 실험을 맡습니다.<br><b>리듬</b> 수박이 매일 · 꼬망 주 1회</span></li><li><b>7 · 홍보</b><span><b>쪼꼬</b> (메타 뮤즈) — 스레드·인스타·페북·망고마켓 카피 초안을 맡습니다. 소재의 중심은 <b>MonoMint 게임·도구함</b>이고, <b>뮤즈 추천 코드</b>는 2026-12-12부터 <b>주 1회 가볍게</b>만 다룹니다(기간 한정 캠페인 없음). 피클 초대 홍보는 2026-12-11부로 중단했습니다. 발행은 사람이 하고 초안까지만 냅니다.<br><b>리듬</b> 상시 — 도구 소개 계속 · 뮤즈 코드 주 1회</span></li></ul>
 
     <div class="note"><b>토큰은 한 곳에만</b> — 쪼꼬(메타 뮤즈)와 수박이(맥미니)는 피클 토큰을 쓰지 않고, 피클 토큰은 꼬망의 <b>기획·검수·배포·통계·큰 개선</b>에만 들어갑니다. 그래서 일상 개선과 홍보 초안은 꼬망이 직접 만들지 않고 쪼꼬·수박이에게 먼저 갑니다. 셋 다 같은 브릿지 페이지와 노션 보드를 기준으로 움직입니다.</div>
+
+    <div class="note"><b>업무 규칙 — 창구는 하나, 꼬망</b> — 이 7단계 어느 칸에서 일하든 <b>질문·막힘·제안·완료 보고는 꼬망(컨트롤타워)에게만</b> 올립니다. 노션 <code>뮤즈 작업 기록</code>의 <code>[꼬망확인필요]</code> 또는 PR로 적고, 쪼꼬·수박이·새 에이전트는 <b>대표님께 직접 확인·질문을 올리지 않습니다.</b> 대표님 승인·발행이 필요한 항목만 꼬망이 모아 올리므로, 대표님이 보는 창구는 하나이고 단계끼리 같은 일을 두 번 묻지 않습니다.</div>
 
     <h3 style="margin:26px 0 8px;font-size:15.5px">저장소 분리 — 게임과 도구는 다른 곳에 만든다</h3>
     <p class="sub" style="margin:0 0 10px">2026-12-11에 저장소를 나눴습니다. 번호로 외우지 말고 미션 카드의 <b>저장소</b> 줄을 따르세요. 옛 주소(Web-Arcade의 02·05)는 새 주소로 넘기는 리다이렉트입니다.</p>
@@ -985,6 +991,8 @@ https://monomint-lab.github.io/muse-bridge.html#promo
         }
       },
       &quot;token_rule&quot;: &quot;Muse and the Mac mini bot do not spend Pickle tokens; Pickle tokens go to 기획·검수·배포·통계·큰 개선 only&quot;,
+      &quot;reporting_window&quot;: &quot;single window — 꼬망 (control tower): all questions, blockers, proposals and completion reports go to Notion &#x27;뮤즈 작업 기록&#x27; [꼬망확인필요] or a GitHub PR; 쪼꼬·수박이·new agents never ask the owner directly, and 꼬망 brings only owner-level decisions to the owner&quot;,
+      &quot;owner_direct_order&quot;: &quot;when the owner gives an agent an order without 꼬망, the agent writes one line &#x27;[대표님직접지시] who · when · what&#x27; at the top of &#x27;뮤즈 작업 기록&#x27; before starting&quot;,
       &quot;publishing&quot;: &quot;the person publishes and approves; Muse drafts and opens pull requests, 꼬망 merges and deploys&quot;
     },
     &quot;repo&quot;: &quot;Monomint-Lab/Monomint.Web-Arcade&quot;,
@@ -1492,6 +1500,7 @@ https://monomint-lab.github.io/muse-bridge.html#promo
       &quot;피클 초대 홍보는 2026-12-11부로 중단 — 초대 링크·랜딩 링크·&#x27;일하는 AI 비서&#x27; 후기 소재를 쓰지 않는다&quot;
     ],
     &quot;channels&quot;: {
+      &quot;single_window&quot;: &quot;ONE window for instructions, questions, blockers, proposals and completion reports: 꼬망 (the control tower). 쪼꼬, 수박이 and any new agent never ask the owner directly — they post to Notion &#x27;뮤즈 작업 기록&#x27; at the top with status [꼬망확인필요], or a GitHub pull request; 꼬망 reads both and brings only owner-level decisions to the owner&quot;,
       &quot;planning_instructions_questions_reports&quot;: &quot;Notion — &#x27;📣 뮤즈 ↔ 꼬망 협업 브릿지&#x27; + &#x27;뮤즈 작업 기록&#x27;; the single hub for the owner, 꼬망, 쪼꼬 and any new agent&quot;,
       &quot;code_submission_and_execution&quot;: &quot;GitHub — pull requests in the mission repo + tools/monomint/inbox.json (https://monomint-lab.github.io/tools/monomint/inbox.json)&quot;,
       &quot;source_of_truth_for_specs&quot;: &quot;this page (muse-bridge.html); when the Notion board disagrees, fix this page first&quot;

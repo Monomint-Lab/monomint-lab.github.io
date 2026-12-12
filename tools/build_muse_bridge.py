@@ -178,8 +178,28 @@ PROMO_RULES = [
 ]
 
 # The two channels the person fixed on 2026-12-12: one hub for people, one for code.
+# 2026-12-12 대표 확정으로 그 두 채널 위에 창구를 하나 더 좁혔다: 지시·질문·보고의
+# 창구는 꼬망(컨트롤타워) 1인. 쪼꼬·수박이·새 에이전트는 대표님께 직접 묻지 않고
+# 노션 '뮤즈 작업 기록'([꼬망확인필요]) 또는 GitHub PR로 꼬망에게만 올린다.
+WINDOW_RULE_TITLE = "🪟 창구 통일 원칙 — 지시·질문·보고는 꼬망(컨트롤타워) 1인 창구 (2026-12-12 대표 확정)"
+WINDOW_RULE = (
+    "<b>모든 질문·막힘·제안·완료 보고는 대표님께 직접 올리지 않고, 꼬망(컨트롤타워)에게만 올립니다.</b> "
+    "쪼꼬·수박이·새로 합류하는 에이전트는 <b>노션 <code>뮤즈 작업 기록</code> 맨 위(상태 <code>[꼬망확인필요]</code>)</b> "
+    "또는 <b>GitHub PR</b>로 적습니다. 꼬망이 매일 08:30 점검과 PR 확인 때 직접 읽고, "
+    "<b>대표님 결정이 필요한 것만</b> 골라 대표님께 올립니다. \"대표님께 여쭤봐 주세요\"라고 되돌려 보내지 않습니다. "
+    "대표님이 꼬망을 거치지 않고 직접 지시하신 경우에만, 착수 직전 <code>[대표님직접지시]</code> 한 줄을 작업 기록 맨 위에 남깁니다."
+)
+WINDOW_TEAM_NOTE = (
+    "<b>업무 규칙 — 창구는 하나, 꼬망</b> — 이 7단계 어느 칸에서 일하든 <b>질문·막힘·제안·완료 보고는 "
+    "꼬망(컨트롤타워)에게만</b> 올립니다. 노션 <code>뮤즈 작업 기록</code>의 <code>[꼬망확인필요]</code> 또는 PR로 적고, "
+    "쪼꼬·수박이·새 에이전트는 <b>대표님께 직접 확인·질문을 올리지 않습니다.</b> "
+    "대표님 승인·발행이 필요한 항목만 꼬망이 모아 올리므로, 대표님이 보는 창구는 하나이고 "
+    "단계끼리 같은 일을 두 번 묻지 않습니다."
+)
+
 CHANNELS = {
-    "planning_instructions_questions_reports": "Notion — '📣 뮤즈 ↔ 꼬망 협업 브릿지' + '뮤즈 작업 기록'; the single hub for the owner, 꼬망, 쪼꼬 and any new agent",
+    "single_window": "ONE window for instructions, questions, blockers, proposals and completion reports: 꼬망 (the control tower). 쪼꼬, 수박이 and any new agent never ask the owner directly — they post to Notion '뮤즈 작업 기록' at the top with status [꼬망확인필요], or a GitHub pull request; 꼬망 reads both and brings only owner-level decisions to the owner",
+    "planning_instructions_questions_reports": "Notion — '📣 뮤즈 ↔ 꼬망 협업 브릿지' + '뮤즈 작업 기록'; the single hub for the owner, 꼬망, 쪼꼬 and any new agent", 
     "code_submission_and_execution": "GitHub — pull requests in the mission repo + tools/monomint/inbox.json (https://monomint-lab.github.io/tools/monomint/inbox.json)",
     "source_of_truth_for_specs": "this page (muse-bridge.html); when the Notion board disagrees, fix this page first",
 }
@@ -589,6 +609,8 @@ def fact_sheet():
                 "repos": {k: {"repo": v["repo"], "live": v["live"], "apps": v["apps"]}
                           for k, v in REPOS.items()},
                 "token_rule": "Muse and the Mac mini bot do not spend Pickle tokens; Pickle tokens go to 기획·검수·배포·통계·큰 개선 only",
+                "reporting_window": "single window — 꼬망 (control tower): all questions, blockers, proposals and completion reports go to Notion '뮤즈 작업 기록' [꼬망확인필요] or a GitHub PR; 쪼꼬·수박이·new agents never ask the owner directly, and 꼬망 brings only owner-level decisions to the owner",
+                "owner_direct_order": "when the owner gives an agent an order without 꼬망, the agent writes one line '[대표님직접지시] who · when · what' at the top of '뮤즈 작업 기록' before starting",
                 "publishing": "the person publishes and approves; Muse drafts and opens pull requests, 꼬망 merges and deploys",
             },
             "repo": REPOS["web-arcade"]["repo"],
@@ -767,6 +789,9 @@ def build():
            .replace("<!--CARDS-->", cards)
            .replace("<!--TEAM_STAGES-->", team_stages)
            .replace("<!--TEAM_NOTE-->", TEAM_TOKEN_NOTE)
+           .replace("<!--WINDOW_TITLE-->", WINDOW_RULE_TITLE)
+           .replace("<!--WINDOW_RULE-->", WINDOW_RULE)
+           .replace("<!--WINDOW_TEAM_NOTE-->", WINDOW_TEAM_NOTE)
            .replace("<!--TEAM_REPOS-->", team_repos)
            .replace("<!--DEV_RULES-->", dev_rules)
            .replace("<!--DEV_MISSIONS-->", missions)

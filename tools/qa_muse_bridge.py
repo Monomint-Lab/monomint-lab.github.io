@@ -91,6 +91,12 @@ MARKERS = (
     ("기간 한정 캠페인 없음", "no time-limited campaign for the code"),
     ('id="channels"', "communication-channel rule callout"),
     ("소통 채널은 둘로 고정", "channel unification rule"),
+    ('id="window-rule"', "single-window (꼬망) principle block"),
+    ("창구 통일 원칙", "single-window principle named"),
+    ("컨트롤타워", "control tower (꼬망) named as the only window"),
+    ("[꼬망확인필요]", "Notion [꼬망확인필요] status named as the route"),
+    ("쪼꼬·수박이·새로 합류하는 에이전트는", "agents other than 꼬망 covered by the rule"),
+    ("업무 규칙 — 창구는 하나, 꼬망", "single-window rule repeated in the work-rule section"),
     ("📣 뮤즈 ↔ 꼬망 협업 브릿지", "Notion hub named as the planning/report channel"),
     ("tools/monomint/inbox.json", "inbox.json named as the code channel"),
     ("피클 초대 홍보는 2026-12-11부로 중단", "Pickle promotion stop note in the promotion rules"),
@@ -348,6 +354,17 @@ def run(live=False):
                     failures.append("promotion.channels does not name GitHub for code submission")
                 if "inbox.json" not in str(ch.get("code_submission_and_execution", "")):
                     failures.append("promotion.channels does not name inbox.json")
+                # 2026-12-12: the owner made 꼬망 the one window for every
+                # question and report. It must stay in the machine sheet too.
+                single = str(ch.get("single_window", ""))
+                if "꼬망" not in single or "control tower" not in single:
+                    failures.append("promotion.channels.single_window does not name 꼬망 as the control tower")
+                if "[꼬망확인필요]" not in single:
+                    failures.append("promotion.channels.single_window does not name the [꼬망확인필요] route")
+                if "pull request" not in single and "PR" not in single:
+                    failures.append("promotion.channels.single_window does not name the PR route")
+                if "owner" not in single:
+                    failures.append("promotion.channels.single_window does not say agents must not ask the owner directly")
             if sheet.get("campaigns"):
                 failures.append("fact sheet still carries a campaigns list (42-hour campaign removed 2026-12-12)")
             if "push_48h" in sheet:
