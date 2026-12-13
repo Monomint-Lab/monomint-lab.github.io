@@ -1,12 +1,12 @@
-# 🐹 무인 햄찌 — 5시간 자동 루프 (launchd)
+# 🐹 무인 햄찌 — 1시간 자동 루프 (launchd)
 
-맥미니가 **5시간마다 혼자 깨어나** 노션/저장소 백로그 **1건**을 골라 PR로 올리고 노션에 1줄 보고한 뒤 멈추는 데몬입니다.
+맥미니가 **1시간마다 혼자 깨어나** ① 셀프 머지된 `[사후QA필요]` PR 사후 QA → ② 노션 지시함의 `[배정→🐹 햄찌]` 지시(회차당 최대 3건, `[착수]` 잠금) → ③ 게이트 백로그(CI 실패·충돌 PR) 순서로 처리하고 멈추는 데몬입니다. 일반 수정은 저장소별로 묶어 PR 1개로 올립니다.
 Claude Code(🐹 햄찌)는 이미 맥미니에 Pro 구독으로 로그인돼 있으므로 **API 키는 넣지 않습니다.**
 
 | 파일 | 역할 |
 | --- | --- |
 | `hamzzi_autoloop.sh` | 1회 실행분. 킬 스위치 → 락 → 사용량 가드 → `git pull` → `claude -p`(20분) |
-| `com.monomint.hamzzi.plist` | launchd 설정. `StartInterval` **18000초 = 5시간** |
+| `com.monomint.hamzzi.plist` | launchd 설정. `StartInterval` **3600초 = 1시간** |
 | `README.md` | 이 문서(등록·정지·해제 명령) |
 
 로그: **`/tmp/hamzzi-autoloop.log`** (2MB 넘으면 `.log.1`로 한 번 돌림)
@@ -19,7 +19,7 @@ Claude Code(🐹 햄찌)는 이미 맥미니에 Pro 구독으로 로그인돼 �
 mkdir -p ~/Library/LaunchAgents && cp ~/Monomint/monomint-lab.github.io/scripts/hamzzi/com.monomint.hamzzi.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.monomint.hamzzi.plist
 ```
 
-등록 직후에는 **바로 돌지 않습니다**(`RunAtLoad=false`). 첫 자동 실행은 **5시간 뒤**입니다.
+등록 직후에는 **바로 돌지 않습니다**(`RunAtLoad=false`). 첫 자동 실행은 **1시간 뒤**입니다.
 이미 등록돼 있으면 `launchctl bootstrap`이 실패합니다 — 아래 ③ `launchctl bootout`으로 먼저 해제한 뒤 다시 실행하세요.
 
 작업 폴더가 `~/Monomint/monomint-lab.github.io`가 아니면, 복사 전에 plist 안 경로 3곳을 바꿉니다:
@@ -34,7 +34,7 @@ sed -i '' "s#/Users/carpe.diem#${HOME}#g" ~/Monomint/monomint-lab.github.io/scri
 launchctl print gui/$(id -u)/com.monomint.hamzzi | grep -E 'state|program|runs|interval'
 ```
 
-`state = not running`, `interval = 18000` 이면 정상입니다(지금은 잘 시간이라 안 도는 게 맞습니다).
+`state = not running`, `interval = 3600` 이면 정상입니다(지금은 잘 시간이라 안 도는 게 맞습니다).
 
 ### 지금 한 번 시험 실행 (선택)
 
@@ -83,7 +83,7 @@ ls -l ~/.monomint-hamzzi-pause 2>/dev/null && echo "⏸ 일시정지 중" || ech
 launchctl print gui/$(id -u)/com.monomint.hamzzi >/dev/null 2>&1 && echo "등록됨" || echo "해제됨"
 ```
 
-> 파일 하나(`~/.monomint-hamzzi-pause`)만 있으면 5시간 뒤에 깨어나도 즉시 `exit 0`으로 끝납니다. 스크립트 맨 앞에서 확인합니다.
+> 파일 하나(`~/.monomint-hamzzi-pause`)만 있으면 다음 주기에 깨어나도 즉시 `exit 0`으로 끝납니다. 스크립트 맨 앞에서 확인합니다.
 
 ---
 
@@ -110,7 +110,7 @@ launchctl print gui/$(id -u)/com.monomint.hamzzi >/dev/null 2>&1 && echo "등록
 | --- | --- |
 | `PAUSE: … 있음` | 일시정지 파일이 있음 → `rm ~/.monomint-hamzzi-pause` |
 | `LOCK: 이미 실행 중` | 앞 회차가 아직 돌고 있음(정상 skip) |
-| `USAGE: 90% 이상` | 5시간 한도를 아끼는 중 → 다음 5시간 뒤 자동 재개 |
+| `USAGE: 90% 이상` | 5시간 한도를 아끼는 중 → 다음 주기(1시간 뒤)에 자동 재개 |
 | `GIT: 작업트리에 커밋 안 된 변경` | 사람이 정리해야 함. `cd ~/Monomint/monomint-lab.github.io && git status` |
 | `GIT: main 체크아웃 실패` | 다른 브랜치에 있음 → `git checkout main` |
 | `ENV: 'claude' 없음` | `claude`가 PATH에 없음 → `which claude` 확인 후 plist의 PATH에 추가 |
