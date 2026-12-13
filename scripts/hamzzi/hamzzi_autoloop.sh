@@ -1,16 +1,17 @@
 #!/bin/bash
 # =============================================================================
-# 🐹 hamzzi_autoloop.sh — MonoMint 무인 햄찌 (5시간 자동 루프, 1회 = 백로그 1건)
+# 🐹 hamzzi_autoloop.sh — MonoMint 무인 햄찌 (1시간 자동 루프 · 게이트 담당)
 # -----------------------------------------------------------------------------
-# 맥미니에서 launchd(com.monomint.hamzzi)가 18,000초(5시간)마다 이 스크립트를
-# 깨워, 노션 백로그/저장소 개선 1건을 PR로 올리고 끝난다.
+# 맥미니에서 launchd(com.monomint.hamzzi)가 3,600초(1시간)마다 이 스크립트를
+# 깨운다. 매 회차 먼저 노션 지시함에서 [배정→🐹 햄찌]이고 [착수]가 없는 지시를
+# [착수] 표시한 뒤 처리하고(최대 3건), 없으면 게이트 백로그(CI 실패·충돌 PR 등) 1건.
 #
 # 실행 순서
 #   1) 킬 스위치 확인 — ~/.monomint-hamzzi-pause 파일이 있으면 즉시 exit 0
 #   2) 중복 실행 방지 락 (~/.monomint-hamzzi.lock)
 #   3) 5시간 사용량 가드 — OAuth usage API five_hour.utilization ≥ 90%면 skip
 #   4) 작업 폴더 git 최신화 (main, 작업트리 깨끗할 때만)
-#   5) claude -p 1회 실행 (기본 20분 타임아웃, 허용 도구만)
+#   5) claude -p 1회 실행 (기본 20분 타임아웃, 허용 도구만 — 노션은 읽기·지시함 상태 줄 쓰기만)
 #   6) 로그 기록 (/tmp/hamzzi-autoloop.log)
 #
 # 수동 실행:  ./hamzzi_autoloop.sh            (실제 1회 실행)
@@ -138,7 +139,7 @@ else
   if pct=$(read_usage_pct); then
     log "USAGE: 5시간 사용량 ${pct}% (임계 ${USAGE_LIMIT}%)"
     if [ "$pct" -ge "$USAGE_LIMIT" ]; then
-      log "USAGE: ${USAGE_LIMIT}% 이상 → 이번 주기 건너뛰고 다음 5시간을 기다림"
+      log "USAGE: ${USAGE_LIMIT}% 이상 → 이번 주기 건너뛰고 다음 주기(1시간 뒤)를 기다림"
       exit 0
     fi
     pct=""
@@ -182,47 +183,87 @@ fi
 # =============================================================================
 # 5) claude -p 1회 실행 (타임아웃 포함)
 # =============================================================================
-PROMPT='너는 맥미니에서 5시간마다 혼자 깨어나는 MonoMint 팀의 🐹 햄찌(Claude Code)다.
-이번 회차에는 딱 1건만 끝내고 멈춘다. 사용자는 Carpe.diem 님이다.
+# 노션 `뮤즈 작업 기록` — 맨 위에 📥 Carpe.diem 지시함이 있다.
+INBOX_PAGE="${HAMZZI_INBOX_PAGE:-433e8ab3-314b-8104-8b55-c4bcd966a8d1}"
+NOW_KST=$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')
 
-[이번 회차 절차]
-1) 먼저 이 저장소의 CLAUDE.md를 읽고 규칙을 그대로 따른다.
-2) 백로그 1건을 위에서부터 첫 번째로 고른다.
-   a. `gh pr list --state open`의 열린 PR 중 CI 실패·충돌이 있는 것 → 원인 수정
-   b. 노션 도구(MCP)가 연결돼 있으면 `뮤즈 작업 기록`(433e8ab3-314b-8104-8b55-c4bcd966a8d1)의 대기 항목 1건
-   c. docs/specs/에서 아직 구현되지 않은 스펙 1건
-   d. 위가 없으면 이 저장소 QA 경고/개선 1건
-3) 브랜치를 딴다(feat/… 또는 fix/…). 손댄 범위 밖 파일은 건드리지 않는다.
-4) 구현 뒤 저장소 검증을 모두 통과시킨다:
-   python3 tools/build_muse_bridge.py --check && python3 tools/qa_root.py && python3 tools/qa_muse_bridge.py && python3 tools/qa_pickle_invite.py
-5) main에 직접 푸시하지 않는다. 커밋 → push → `gh pr create`(제목·본문에 무엇/왜/검증 결과).
-6) PR 본문 맨 끝에 보고 1줄을 남긴다:
-   [🐹햄찌 자동] YYYY-MM-DD HH:MM · 저장소 · 한 일 → 다음 할 일
-   노션 도구가 있으면 `뮤즈 작업 기록`에도 같은 1줄을 남긴다.
-7) 검증이 두 번 실패하면 되돌리고 원인 1줄만 남긴다. 같은 방법을 세 번 반복하지 않는다.
+PROMPT='너는 맥미니 launchd가 주기적으로 깨우는 MonoMint 팀의 🐹 햄찌(Claude Code)다. 사용자는 Carpe.diem 님이다.
+지금은 '"$NOW_KST"' (KST)이다.
+
+[역할 — 2026-12-13 개편] 햄찌는 게이트 담당이다: CI · 머지 예외(충돌·CI 실패) · 실기기 QA · 봇 인프라.
+기능 개발(새 앱·새 화면·콘텐츠)은 하지 않는다. 그런 지시가 햄찌에게 배정돼 오면 [착수] 표시 후
+바로 [보고] 줄에 "기능 개발 — 저장소 주인에게 재배정 필요"라고만 남기고 다음으로 넘어간다.
+
+[최우선 — 0단계보다 먼저: [사후QA필요] PR]
+   햄찌가 없는 동안 긴급 머지(장애 핫픽스·보안 패치·대표님 직접 지시)로 셀프 머지된 PR은 본문에 [사후QA필요]가 있다.
+   '"$HOME"'/Monomint/Monomint.Web-Arcade/scripts/check-work.sh 결과 또는 `gh pr list --state merged --search "[사후QA필요] in:body" --limit 10`로 찾고,
+   아직 '[사후QA완료]' 코멘트가 없는 PR마다 라이브 실기기 QA(해당 저장소 qa --live)·코드 리뷰를 한 뒤 PR에 코멘트 1줄을 남긴다:
+     [사후QA완료] 🐹 햄찌 · 시각 · 검증 명령/결과 · 문제 있으면 fix PR 링크
+   이 건이 남아 있으면 그 회차는 이것부터 끝낸다.
+
+[0단계 — 그다음: 노션 지시함]
+1) 이 저장소 CLAUDE.md를 읽는다.
+2) 노션 도구(notion-fetch)로 `뮤즈 작업 기록`(page '"$INBOX_PAGE"')을 읽는다. 결과가 커서 파일로 저장되면
+   jq/grep으로 "📥 Carpe.diem 지시함" 블록(그 아래 다음 "### " 제목 전까지)만 본다.
+3) 지시함의 각 [지시] 줄은 바로 아래 하위 줄에 상태가 한 줄씩 쌓인다. 노션 마크다운에서는 대괄호가 \[ \]로 이스케이프돼 보인다.
+   처리 대상 = 하위 줄에 [배정→🐹 햄찌](또는 [배정→햄찌])가 있고, 그 뒤에 [착수]가 없는 지시.
+   - [착수] 뒤에 [재배정]이 붙어 풀린 지시도 대상이다. [완료]·[합침→…]이 붙은 지시는 대상이 아니다.
+   - 다른 담당에게 배정된 지시, 이미 [착수]가 있는 지시는 절대 손대지 않는다.
+   - 순서: 지시 줄에 !긴급 이 있는 것 먼저, 그다음 오래된 것부터.
+4) 대상 1건을 고르면 작업을 시작하기 **전에** notion-update-page(update_content)로 그 [배정→🐹 햄찌] 줄 바로 아래,
+   같은 들여쓰기로 한 줄을 넣는다:
+     [착수] 🐹 햄찌 · '"$NOW_KST"'
+   old_str = 그 배정 줄 전체(이스케이프 그대로), new_str = 배정 줄 + 줄바꿈 + 착수 줄.
+   넣은 뒤 다시 읽어 그 지시 아래 [착수]가 내 줄 하나뿐인지 확인한다. 다른 [착수]가 먼저 있으면 내 줄을 빼고 그 지시는 포기한다.
+5) 처리한다(아래 [작업 규칙]). 끝나면 내 [착수] 줄 아래에 1줄을 더한다:
+     [완료] 🐹 햄찌 · 시각 · 한 일 · PR 링크      (끝냈을 때)
+     [보고] 🐹 햄찌 · 시각 · 진행 상황/막힌 곳 1줄  (이번 회차에 못 끝냈거나 넘길 때)
+6) 이번 회차 시작 후 12분이 안 지났으면 3)으로 돌아가 다음 대상 1건. 한 회차 최대 3건.
+   노션 도구가 없거나 읽기가 실패하면 0단계를 건너뛰고 "INBOX: 노션 도구 없음" 1줄만 출력한다.
+
+[1단계 — 지시함 대상이 없을 때만: 게이트 백로그 1건]
+   a. '"$HOME"'/Monomint/Monomint.Web-Arcade/scripts/check-work.sh 가 있으면 그 경로 그대로 실행해 6개 저장소 열린 PR을 본다.
+      CI 실패·충돌(⚠충돌) PR 1건 → 원인만 고치는 커밋(남의 기능 코드는 최소 수정). 스택 PR은 베이스를 main으로.
+   b. CI·자동 머지 게이트(pr-qa.yml)·Actions 캐시·봇 스크립트에서 깨진 것 1건.
+   c. 위가 없으면 이 저장소 QA 경고 1건. 그것도 없으면 아무것도 하지 않고 끝낸다(일거리를 만들지 않는다).
+
+[작업 규칙]
+- 다른 저장소 작업은 ~/Monomint/<저장소>에서 하고 그 저장소 CLAUDE.md를 먼저 읽는다. 작업트리가 더러우면 git worktree로 따로 딴다.
+- 브랜치(fix/… chore/… ci/…) → 커밋 → push → `gh pr create`(베이스는 main만, 제목·본문에 무엇/왜/검증 결과, 맨 위 중복 확인 칸).
+- 이 저장소를 고쳤으면 CLAUDE.md §6 "푸시 전 필수 검증"을 모두 통과시킨다(하나라도 실패하면 push 금지).
+- 검증이 두 번 실패하면 되돌리고 [보고]에 원인 1줄. 같은 방법을 세 번 반복하지 않는다.
+- PR 묶음 규칙: !긴급·장애·보안 건만 즉시 PR. 일반·소규모 수정은 같은 저장소·연관 작업끼리 한 브랜치에 모아 하루 1회(또는 작업 묶음 단위) PR 1개로 올린다.
+  내 열린 PR이 같은 저장소에 이미 있으면 새 PR을 만들지 말고 그 브랜치에 커밋을 더한다.
+- PR 본문 끝: [🐹햄찌 자동] YYYY-MM-DD HH:MM · 저장소 · 한 일 → 다음 할 일
 
 [절대 규칙 — 묻지도 하지도 않는다]
-- 저장소 공개 전환·Pages 활성화·PR 머지·도메인·결제·계정·발행: Carpe.diem 님께 묻지 않는다. 직접 하지도 않는다. 판단이 필요하면 PR 본문에 `[꼬망확인필요]` 한 줄로만 적는다.
-- force push, reset --hard, 파일 삭제로 되돌리기 어려운 변경 금지.
-- 새 라이브러리·서버·이미지 생성 금지(이 저장소는 정적 HTML/CSS/JS + Python 검증만).
+- 저장소 공개 전환·Pages 활성화·PR 머지·도메인·결제·계정·발행: Carpe.diem 님께 묻지 않고 직접 하지도 않는다. 판단이 필요하면 [보고] 줄에 `[꼬망확인필요]`만 적는다.
+- 노션에는 지시함의 내 상태 줄([착수]·[완료]·[보고])만 쓴다. 남의 줄·다른 블록은 고치거나 지우지 않는다. 새 페이지를 만들지 않는다.
+- force push, reset --hard, 되돌리기 어려운 삭제 금지. 새 라이브러리·서버·이미지 생성 금지.
 
 [토큰 절약]
-- 파일 탐색은 최소로, 큰 파일은 필요한 부분만 읽는다. 이번 회차 1건만 하고 끝낸다.'
+- 노션 페이지는 지시함 블록만 읽는다. 파일 탐색은 최소로, 큰 파일은 필요한 부분만.'
 
-SYSTEM_APPEND='너는 무인 자동 실행 중이다. 질문하지 않고 스스로 판단해 1건을 끝낸다. 공개·배포·PR 머지·계정·결제는 묻지도 하지도 않고, 필요하면 [꼬망확인필요]만 남긴다. main 직접 푸시 금지(브랜치+PR만).'
+SYSTEM_APPEND='너는 무인 자동 실행 중이다. 질문하지 않고 스스로 판단한다. 매 회차 노션 지시함에서 [배정→🐹 햄찌]이고 [착수]가 없는 지시를 먼저 [착수] 표시한 뒤 처리한다. 공개·배포·PR 머지·계정·결제는 묻지도 하지도 않고, 필요하면 [꼬망확인필요]만 남긴다. main 직접 푸시 금지(브랜치+PR만). 기능 개발은 하지 않는다.'
 
 allowed_tools=(
   "Read" "Edit" "Write" "Glob" "Grep"
   "Bash(git:*)" "Bash(gh:*)"
   "Bash(python3:*)" "Bash(node:*)" "Bash(npm:*)"
-  "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)"
+  "Bash($HOME/Monomint/Monomint.Web-Arcade/scripts/check-work.sh:*)"
+  "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(jq:*)" "Bash(date:*)"
   "Bash(mkdir:*)" "Bash(cp:*)" "Bash(diff:*)" "Bash(grep:*)"
+  "mcp__claude_ai_Notion__notion-fetch"
+  "mcp__claude_ai_Notion__notion-update-page"
+  "mcp__claude_ai_Notion__notion-search"
 )
 
 denied_tools=(
   "Bash(gh pr merge:*)" "Bash(gh repo:*)" "Bash(gh api:*)" "Bash(gh secret:*)"
   "Bash(gh variable:*)" "Bash(git push --force:*)" "Bash(git push -f:*)"
   "Bash(git reset --hard:*)" "Bash(git clean:*)"
+  "mcp__claude_ai_Notion__notion-create-pages" "mcp__claude_ai_Notion__notion-delete-pages"
+  "mcp__claude_ai_Notion__notion-move-pages"
 )
 
 run_with_timeout() {
@@ -248,6 +289,7 @@ run_with_timeout() {
 }
 
 if [ "$DRY_RUN" = "1" ]; then
+  log "DRY-RUN: 지시함 페이지 $INBOX_PAGE · 기준 시각 $NOW_KST (KST)"
   log "DRY-RUN: 실행할 명령 = claude -p <프롬프트> --max-turns $MAX_TURNS --allowedTools <${#allowed_tools[@]}개> --disallowedTools <${#denied_tools[@]}개>"
   log "DRY-RUN: 점검 끝(실제 실행 안 함)"
   exit 0
