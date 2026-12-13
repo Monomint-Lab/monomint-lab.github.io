@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060809">
+<meta name="robots" content="noindex, follow">
+<title>오프라인 — MonoMint</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- The service worker shows this page when the network is gone and the page
+     asked for has never been opened here. GA4/AdSense load like on every page
+     and simply fail while offline. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SLP33NQ8TS');
+</script>
+<meta name="google-adsense-account" content="ca-pub-4329093663684341">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
+<style>
+  :root{--bg:#060809;--ink:#f0f4f2;--soft:#c2ccc9;--dim:#8d9995;--mint:#38f2c7;--mint-ink:#04120e;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16)}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 18px;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:15.5px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+  html[lang="en"] body{word-break:normal}
+  main{width:100%;max-width:460px;text-align:center}
+  svg{width:56px;height:56px;display:block;margin:0 auto 18px}
+  h1{margin:0 0 10px;font-size:24px;line-height:1.3;letter-spacing:-.02em}
+  p{margin:0 0 22px;color:var(--soft);font-size:14.5px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;
+    font:inherit;font-size:14.5px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--ink)}
+  .btn--solid{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+  .lang{margin-top:26px}
+  .lang button{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--dim);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--mint);color:var(--mint-ink);border-color:var(--mint)}
+  :where(a,button):focus-visible{outline:2px solid rgba(56,242,199,.62);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+    <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1 data-en="You are offline">인터넷 연결이 끊겼어요</h1>
+  <p data-en="This page has not been opened on this device yet, so there is no saved copy. The MonoMint hub and pages you have opened before still work offline.">이 페이지는 아직 이 기기에서 연 적이 없어 저장된 사본이 없습니다. MonoMint 허브와 한 번 연 페이지는 연결 없이도 열립니다.</p>
+  <div class="row">
+    <button class="btn btn--solid" type="button" id="retry" data-en="Try again">다시 시도</button>
+    <a class="btn" href="/" data-en="Back to the hub">허브로 가기</a>
+  </div>
+  <div class="lang" role="group" aria-label="언어 / Language">
+    <button type="button" data-setlang="ko" aria-pressed="true">KR</button>
+    <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+  </div>
+</main>
+<script>
+(function () {
+  var KEY = 'monomint.lang';
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  function pick() {
+    var m = /[?&]lang=(en|ko)(?:&|$)/.exec(location.search);
+    if (m) return m[1];
+    try { var s = localStorage.getItem(KEY); if (s === 'en' || s === 'ko') return s; } catch (e) {}
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'ko';
+    return /^ko\b/i.test(nav) ? 'ko' : 'en';
+  }
+  function apply(lang) {
+    var en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'ko';
+    document.title = en ? 'Offline — MonoMint' : '오프라인 — MonoMint';
+    nodes.forEach(function (el) {
+      if (!('ko' in el.dataset)) el.dataset.ko = el.textContent;
+      el.textContent = en ? el.getAttribute('data-en') : el.dataset.ko;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-setlang]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-setlang') === lang ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-setlang]'), function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-setlang');
+      try { localStorage.setItem(KEY, lang); } catch (e) {}
+      apply(lang);
+    });
+  });
+  document.getElementById('retry').addEventListener('click', function () { location.reload(); });
+  apply(pick());
+})();
+</script>
+</body>
+</html>
