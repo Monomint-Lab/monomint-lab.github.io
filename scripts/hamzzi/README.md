@@ -1,13 +1,13 @@
-# 🐹 무인 햄찌 — 1시간 자동 루프 (launchd)
+# 🐹 무인 햄찌 — 30분 자동 루프 (launchd)
 
-맥미니가 **1시간마다 혼자 깨어나** ① 셀프 머지된 `[사후QA필요]` PR 사후 QA → ② 노션 `뮤즈 작업 기록`의 `## 지금 진행 중` 섹션에서 `[배정→🐹 햄찌]` 지시(회차당 최대 3건) — 작업 전 페이지 최상단에 `[착수]`, 끝나면 최상단에 `[완료]`/`[보고]` + 수박이 배정 지시 중계 → ③ 게이트 백로그(CI 실패·충돌 PR) 순서로 처리하고 멈추는 데몬입니다. 일반 수정은 저장소별로 묶어 PR 1개로 올립니다.
+맥미니가 **30분마다 혼자 깨어나** ① 셀프 머지된 `[사후QA필요]` PR 사후 QA → ② 노션 `뮤즈 작업 기록`의 `## 지금 진행 중` 섹션에서 `[배정→🐹 햄찌]` 지시(회차당 최대 3건) — 작업 전 페이지 최상단에 `[착수]`, 끝나면 최상단에 `[완료]`/`[보고]` + 수박이 배정 지시 중계 → ③ 게이트 백로그(CI 실패·충돌 PR) 순서로 처리하고 멈추는 데몬입니다. 일반 수정은 저장소별로 묶어 PR 1개로 올립니다.
 Claude Code(🐹 햄찌)는 이미 맥미니에 Pro 구독으로 로그인돼 있으므로 **API 키는 넣지 않습니다.**
 
 | 파일 | 역할 |
 | --- | --- |
 | `hamzzi_autoloop.sh` | 1회 실행분. 킬 스위치 → 락 → 사용량 가드 → `git pull` → `claude -p`(20분) |
 | `subaki_relay.sh` | 노션 → 🍉 수박이 큐 중계. 수박이는 노션 토큰이 없어, 햄찌가 `지금 진행 중`의 수박이 배정 지시를 `/improve`·`/build` 등 명령으로 바꿔 `Monomint.Web-Arcade/tools/monomint/inbox.json`에 넣고(`enqueue`), 다음 회차에 결과(`status <id>`)를 노션 최상단 `[완료]`/`[보고]`로 대신 적는다 |
-| `com.monomint.hamzzi.plist` | launchd 설정. `StartInterval` **3600초 = 1시간** |
+| `com.monomint.hamzzi.plist` | launchd 설정. `StartInterval` **1800초 = 30분** (12-15 08:20 Carpe.diem 지시, 이전 3600초) |
 | `README.md` | 이 문서(등록·정지·해제 명령) |
 
 로그: **`/tmp/hamzzi-autoloop.log`** (2MB 넘으면 `.log.1`로 한 번 돌림)
@@ -20,7 +20,7 @@ Claude Code(🐹 햄찌)는 이미 맥미니에 Pro 구독으로 로그인돼 �
 mkdir -p ~/Library/LaunchAgents && cp ~/Monomint/monomint-lab.github.io/scripts/hamzzi/com.monomint.hamzzi.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.monomint.hamzzi.plist
 ```
 
-등록 직후에는 **바로 돌지 않습니다**(`RunAtLoad=false`). 첫 자동 실행은 **1시간 뒤**입니다.
+등록 직후에는 **바로 돌지 않습니다**(`RunAtLoad=false`). 첫 자동 실행은 **30분 뒤**입니다.
 이미 등록돼 있으면 `launchctl bootstrap`이 실패합니다 — 아래 ③ `launchctl bootout`으로 먼저 해제한 뒤 다시 실행하세요.
 
 작업 폴더가 `~/Monomint/monomint-lab.github.io`가 아니면, 복사 전에 plist 안 경로 3곳을 바꿉니다:
@@ -35,7 +35,7 @@ sed -i '' "s#/Users/carpe.diem#${HOME}#g" ~/Monomint/monomint-lab.github.io/scri
 launchctl print gui/$(id -u)/com.monomint.hamzzi | grep -E 'state|program|runs|interval'
 ```
 
-`state = not running`, `interval = 3600` 이면 정상입니다(지금은 잘 시간이라 안 도는 게 맞습니다).
+`state = not running`, `interval = 1800` 이면 정상입니다(지금은 잘 시간이라 안 도는 게 맞습니다).
 
 ### 지금 한 번 시험 실행 (선택)
 
@@ -111,7 +111,7 @@ launchctl print gui/$(id -u)/com.monomint.hamzzi >/dev/null 2>&1 && echo "등록
 | --- | --- |
 | `PAUSE: … 있음` | 일시정지 파일이 있음 → `rm ~/.monomint-hamzzi-pause` |
 | `LOCK: 이미 실행 중` | 앞 회차가 아직 돌고 있음(정상 skip) |
-| `USAGE: 90% 이상` | 5시간 한도를 아끼는 중 → 다음 주기(1시간 뒤)에 자동 재개 |
+| `USAGE: 90% 이상` | 5시간 한도를 아끼는 중 → 다음 주기(30분 뒤)에 자동 재개 |
 | `GIT: 작업트리에 커밋 안 된 변경` | 사람이 정리해야 함. `cd ~/Monomint/monomint-lab.github.io && git status` |
 | `GIT: main 체크아웃 실패` | 다른 브랜치에 있음 → `git checkout main` |
 | `ENV: 'claude' 없음` | `claude`가 PATH에 없음 → `which claude` 확인 후 plist의 PATH에 추가 |

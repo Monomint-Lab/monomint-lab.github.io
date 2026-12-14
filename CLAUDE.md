@@ -111,7 +111,7 @@ tools/qa_muse_bridge.py     브리지 검증 (도구 11개 URL 200, JSON 팩트�
 tools/qa_pickle_invite.py   초대 랜딩 검증 (초대 링크·문구·KO/EN·FAQ JSON-LD)
 tools/qa_pwa.py             허브 2.0 검증 (manifest·SW·apps.json·검색·즐겨찾기·최근·오프라인 열기, `--live`)
 tools/monomint/inbox.json   에이전트 공용 작업 기록 (append only, `entries[]`)
-scripts/hamzzi/            🐹 무인 햄찌 1시간 자동 루프(launchd 데몬, 사용량 가드는 5시간 창 기준) — 등록·정지·해제는 `scripts/hamzzi/README.md`
+scripts/hamzzi/            🐹 무인 햄찌 30분 자동 루프(launchd 데몬, 사용량 가드는 5시간 창 기준) — 등록·정지·해제는 `scripts/hamzzi/README.md`
 ads.txt · robots.txt · sitemap.xml · favicon.svg · googled476ad45cfa77f72.html
 ```
 
