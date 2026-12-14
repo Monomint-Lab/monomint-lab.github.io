@@ -79,12 +79,12 @@ MARKERS = (
     ("KO/EN 자동 전환", "new-app language rule"),
     ("mission-05-prompt-builder", "development mission 1"),
     ("mission-06-exam-maker", "development mission 2"),
-    ("mission-07-mint-dungeon", "development mission 3"),
+    ("mission-09-mint-dungeon", "development mission 3"),
     ("mission-10-severance-leave", "development mission 4 (severance/leave calculator)"),
     ("10-severance-leave", "severance calculator slug"),
     ("/Monomint.Services/apps/10-severance-leave/", "severance calculator path on the toolbox origin"),
     ("중장기 프로젝트 Phase 1", "mission 3 phase scoping note"),
-    ("3호(<code>07-mint-dungeon</code>)는 <b>보류</b>", "mission 3 hold note"),
+    ("3호(<code>09-mint-dungeon</code>)는 <b>보류</b>", "mission 3 hold note"),
     ('id="promo"', "promotion principle section (2026-12-12)"),
     ("홍보 원칙 — 우리 서비스 중심", "promotion heading"),
     ("주 1회 가볍게", "Muse code cadence: once a week, light touch"),
@@ -99,8 +99,8 @@ MARKERS = (
     ("쪼꼬·수박이·새로 합류하는 에이전트는", "agents other than 꼬망 covered by the rule"),
     ("업무 규칙 — 창구는 하나, 꼬망", "single-window rule repeated in the work-rule section"),
     ("서비스·개발 지시는 꼬망이 총괄", "role split: service/development orders are 꼬망's"),
-    ("홍보는 대표님이 쪼꼬에게 직접 지시할 수 있습니다", "exception: the owner may order promotion to 쪼꼬 directly"),
-    ("[대표님직접지시]", "owner-direct-order line named"),
+    ("홍보는 Carpe.diem이 쪼꼬에게 직접 지시할 수 있습니다", "exception: the owner may order promotion to 쪼꼬 directly"),
+    ("[Carpe.diem직접지시]", "owner-direct-order line named"),
     ("1시간 주기로", "owner-direct orders collected every hour by 꼬망"),
     ("📣 뮤즈 ↔ 꼬망 협업 브릿지", "Notion hub named as the planning/report channel"),
     ("tools/monomint/inbox.json", "inbox.json named as the code channel"),
@@ -284,13 +284,13 @@ def run(live=False):
                     failures.append("fact sheet team.repos.%s is %r, expected %r"
                                     % (key, (repos.get(key) or {}).get("repo"), want))
             # 2026-12-12: the owner confirmed the role split — 서비스·개발 = 꼬망 총괄,
-            # 홍보 = 대표님이 쪼꼬에게 직접 지시(착수 전 [대표님직접지시] 1줄, 꼬망 1시간 수합).
+            # 홍보 = Carpe.diem이 쪼꼬에게 직접 지시(착수 전 [Carpe.diem직접지시] 1줄, 꼬망 1시간 수합).
             role = str(team.get("role_split") or "")
             if "promotion" not in role or "꼬망" not in role or "owner" not in role:
                 failures.append("fact sheet team.role_split does not carry the service/promotion split: %r" % role)
             direct = str(team.get("owner_direct_order") or "")
-            if "[대표님직접지시]" not in direct or "1시간" not in direct:
-                failures.append("fact sheet team.owner_direct_order is %r, expected the [대표님직접지시] line and the hourly collection" % direct)
+            if "[Carpe.diem직접지시]" not in direct or "1시간" not in direct:
+                failures.append("fact sheet team.owner_direct_order is %r, expected the [Carpe.diem직접지시] line and the hourly collection" % direct)
             missions = dev.get("missions") or []
             detail["sheet_missions"] = [m.get("app") for m in missions]
             if not missions or missions[0].get("app") != "05-prompt-builder":
@@ -298,7 +298,7 @@ def run(live=False):
             by_app = {m.get("app"): m for m in missions}
             for app, want in (("05-prompt-builder", "Monomint-Lab/Monomint.Services"),
                               ("06-exam-maker", "Monomint-Lab/Monomint.Services"),
-                              ("07-mint-dungeon", "Monomint-Lab/Monomint.Web-Arcade"),
+                              ("09-mint-dungeon", "Monomint-Lab/Monomint.Web-Arcade"),
                               ("10-severance-leave", "Monomint-Lab/Monomint.Services")):
                 got = (by_app.get(app) or {}).get("repo")
                 if got != want:
@@ -308,15 +308,15 @@ def run(live=False):
             elif by_app["06-exam-maker"].get("status") != "live":
                 failures.append("fact sheet 06-exam-maker status is %r, expected live after the 2026-12-11 merge"
                                 % by_app["06-exam-maker"].get("status"))
-            if "07-mint-dungeon" not in by_app:
-                failures.append("fact sheet has no 07-mint-dungeon mission")
+            if "09-mint-dungeon" not in by_app:
+                failures.append("fact sheet has no 09-mint-dungeon mission")
             else:
-                m3 = by_app["07-mint-dungeon"]
+                m3 = by_app["09-mint-dungeon"]
                 if m3.get("status") != "planned":
-                    failures.append("fact sheet 07-mint-dungeon status is %r, expected planned"
+                    failures.append("fact sheet 09-mint-dungeon status is %r, expected planned"
                                     % m3.get("status"))
                 if m3.get("storage_key") != "monomint.dungeon.v1":
-                    failures.append("fact sheet 07-mint-dungeon storage_key is %r" % m3.get("storage_key"))
+                    failures.append("fact sheet 09-mint-dungeon storage_key is %r" % m3.get("storage_key"))
             if "10-severance-leave" not in by_app:
                 failures.append("fact sheet has no 10-severance-leave mission")
             else:

@@ -218,34 +218,34 @@ WINNING_COPY_NOTE = (
 
 # The two channels the person fixed on 2026-12-12: one hub for people, one for code.
 # 2026-12-12 대표 확정으로 그 두 채널 위에 창구를 하나 더 좁혔다: 지시·질문·보고의
-# 창구는 꼬망(컨트롤타워) 1인. 쪼꼬·수박이·새 에이전트는 대표님께 직접 묻지 않고
+# 창구는 꼬망(컨트롤타워) 1인. 쪼꼬·수박이·새 에이전트는 Carpe.diem께 직접 묻지 않고
 # 노션 '뮤즈 작업 기록'([꼬망확인필요]) 또는 GitHub PR로 꼬망에게만 올린다.
 WINDOW_RULE_TITLE = "🪟 창구 통일 원칙 — 지시·질문·보고는 꼬망(컨트롤타워) 1인 창구, 예외는 홍보 직접지시 (2026-12-12 대표 확정)"
 WINDOW_RULE = (
-    "<b>서비스·개발 관련 질문·막힘·제안·완료 보고는 대표님께 직접 올리지 않고, 꼬망(컨트롤타워)에게만 올립니다.</b> "
+    "<b>서비스·개발 관련 질문·막힘·제안·완료 보고는 Carpe.diem께 직접 올리지 않고, 꼬망(컨트롤타워)에게만 올립니다.</b> "
     "쪼꼬·수박이·새로 합류하는 에이전트는 <b>노션 <code>뮤즈 작업 기록</code> 맨 위(상태 <code>[꼬망확인필요]</code>)</b> "
     "또는 <b>GitHub PR</b>로 적습니다. 꼬망이 매일 08:30 점검과 PR 확인 때 직접 읽고, "
-    "<b>대표님 결정이 필요한 것만</b> 골라 대표님께 올립니다. \"대표님께 여쭤봐 주세요\"라고 되돌려 보내지 않습니다. "
+    "<b>Carpe.diem 결정이 필요한 것만</b> 골라 Carpe.diem께 올립니다. \"Carpe.diem께 여쭤봐 주세요\"라고 되돌려 보내지 않습니다. "
     "<b>예외는 홍보 한 칸</b>입니다 — <b>서비스·개발 지시는 꼬망이 총괄</b>하고, "
-    "<b>홍보는 대표님이 쪼꼬에게 직접 지시할 수 있습니다.</b> "
+    "<b>홍보는 Carpe.diem이 쪼꼬에게 직접 지시할 수 있습니다.</b> "
     "홍보를 직접 지시하신 경우 쪼꼬는 착수 직전 <code>뮤즈 작업 기록</code> 맨 위에 "
-    "<code>[대표님직접지시] 누가 · 언제 · 무엇을</code> 1줄을 남기고, 꼬망이 <b>1시간 주기로</b> 그 줄을 수합해 "
-    "정정·팀 공유합니다. 그래서 홍보 지시만 대표님 → 쪼꼬로 바로 갈 수 있고, 서비스·개발 지시는 지금처럼 꼬망을 거칩니다."
+    "<code>[Carpe.diem직접지시] 누가 · 언제 · 무엇을</code> 1줄을 남기고, 꼬망이 <b>1시간 주기로</b> 그 줄을 수합해 "
+    "정정·팀 공유합니다. 그래서 홍보 지시만 Carpe.diem → 쪼꼬로 바로 갈 수 있고, 서비스·개발 지시는 지금처럼 꼬망을 거칩니다."
 )
 WINDOW_TEAM_NOTE = (
     "<b>업무 규칙 — 창구는 하나, 꼬망</b> — 이 7단계 어느 칸에서 일하든 <b>서비스·개발 관련 질문·막힘·제안·완료 보고는 "
     "꼬망(컨트롤타워)에게만</b> 올립니다. 노션 <code>뮤즈 작업 기록</code>의 <code>[꼬망확인필요]</code> 또는 PR로 적고, "
-    "쪼꼬·수박이·새 에이전트는 <b>대표님께 직접 확인·질문을 올리지 않습니다.</b> "
-    "대표님 승인·발행이 필요한 항목만 꼬망이 모아 올리므로, 대표님이 보는 창구는 하나이고 "
+    "쪼꼬·수박이·새 에이전트는 <b>Carpe.diem께 직접 확인·질문을 올리지 않습니다.</b> "
+    "Carpe.diem 승인·발행이 필요한 항목만 꼬망이 모아 올리므로, Carpe.diem이 보는 창구는 하나이고 "
     "단계끼리 같은 일을 두 번 묻지 않습니다. "
     "<b>예외는 홍보 한 칸</b> — <b>서비스·개발 지시는 꼬망이 총괄</b>하지만, "
-    "<b>홍보는 대표님이 쪼꼬에게 직접 지시할 수 있습니다.</b> 이때 쪼꼬는 착수 직전 "
-    "<code>뮤즈 작업 기록</code> 맨 위에 <code>[대표님직접지시] 누가 · 언제 · 무엇을</code> 1줄을 남기고, "
+    "<b>홍보는 Carpe.diem이 쪼꼬에게 직접 지시할 수 있습니다.</b> 이때 쪼꼬는 착수 직전 "
+    "<code>뮤즈 작업 기록</code> 맨 위에 <code>[Carpe.diem직접지시] 누가 · 언제 · 무엇을</code> 1줄을 남기고, "
     "꼬망이 <b>1시간 주기로</b> 수합해 정정·팀 공유합니다. 그 1줄이 없으면 팀에 없는 일로 봅니다."
 )
 
 CHANNELS = {
-    "single_window": "ONE window for instructions, questions, blockers, proposals and completion reports: 꼬망 (the control tower). 쪼꼬, 수박이 and any new agent never ask the owner directly — they post to Notion '뮤즈 작업 기록' at the top with status [꼬망확인필요], or a GitHub pull request; 꼬망 reads both and brings only owner-level decisions to the owner. One exception: service/development orders are 꼬망's to lead, but promotion may be ordered by the owner straight to 쪼꼬 — before starting, 쪼꼬 writes one line '[대표님직접지시] who · when · what' at the top of '뮤즈 작업 기록' and 꼬망 collects, corrects and shares it with the team every hour", "service_development_owner": "꼬망 (control tower) — service and development instructions and their reporting take the single window", "promotion_owner_direct": "the owner may order promotion to 쪼꼬 directly; the agent logs [대표님직접지시] one line before starting and 꼬망 collects, corrects and shares it every hour",
+    "single_window": "ONE window for instructions, questions, blockers, proposals and completion reports: 꼬망 (the control tower). 쪼꼬, 수박이 and any new agent never ask the owner directly — they post to Notion '뮤즈 작업 기록' at the top with status [꼬망확인필요], or a GitHub pull request; 꼬망 reads both and brings only owner-level decisions to the owner. One exception: service/development orders are 꼬망's to lead, but promotion may be ordered by the owner straight to 쪼꼬 — before starting, 쪼꼬 writes one line '[Carpe.diem직접지시] who · when · what' at the top of '뮤즈 작업 기록' and 꼬망 collects, corrects and shares it with the team every hour", "service_development_owner": "꼬망 (control tower) — service and development instructions and their reporting take the single window", "promotion_owner_direct": "the owner may order promotion to 쪼꼬 directly; the agent logs [Carpe.diem직접지시] one line before starting and 꼬망 collects, corrects and shares it every hour",
     "planning_instructions_questions_reports": "Notion — '📣 뮤즈 ↔ 꼬망 협업 브릿지' + '뮤즈 작업 기록'; the single hub for the owner, 꼬망, 쪼꼬 and any new agent", 
     "code_submission_and_execution": "GitHub — pull requests in the mission repo + tools/monomint/inbox.json (https://monomint-lab.github.io/tools/monomint/inbox.json)",
     "source_of_truth_for_specs": "this page (muse-bridge.html); when the Notion board disagrees, fix this page first",
@@ -282,26 +282,26 @@ TEAM_STAGES = [
     ("2 · 제작",
      "<b>쪼꼬</b> (메타 뮤즈)",
      "신작을 새 브랜치 PR로 만듭니다. 첫 커밋부터 KO/EN 전환과 <code>KR/EN</code> 토글을 넣고, 스펙의 문구·수치를 바꾸지 않습니다. <code>main</code>은 직접 건드리지 않습니다.",
-     "미션 단위 — 06-exam-maker 완료, 다음은 07-mint-dungeon Phase 1"),
+     "미션 단위 — 06-exam-maker 완료, 다음은 09-mint-dungeon Phase 1"),
     ("3 · 개선",
      "<b>수박이</b> (일상) · <b>꼬망</b>·<b>쪼꼬</b> (큰 개선)",
      "문구·SEO·작은 UI처럼 되돌리기 쉬운 개선은 수박이가 맥미니에서 24시간 돌립니다(피클 토큰 0). 디자인·구조를 크게 바꾸는 개선은 꼬망 또는 쪼꼬 PR로 갑니다.",
      "수박이 24시간 · 꼬망 월·목 21:00"),
     ("4 · 검수·배포",
-     "<b>꼬망</b>",
+     "<b>꼬망</b>(검수) → <b>🐹 햄찌</b>(머지·배포)",
      "<code>tools/qa.py --live</code>로 390·320·1280 렌더, 콘솔 에러 0, 가로 스크롤 0, 44px 탭, 계산 회귀를 확인한 뒤 머지하고 라이브 반영까지 확인합니다. 실패하면 머지하지 않습니다.",
      "배포 전마다 (상시)"),
     ("5 · 통계집계",
      "<b>꼬망</b>",
      "GA4·Search Console·IndexNow 숫자만 추려 하루 한 번 텍스트로 요약합니다. 해석이 필요한 이야기는 다음 기획의 재료로 넘깁니다.",
-     "매일 22:00"),
+     "13:00·21:00"),
     ("6 · 그로스",
      "<b>수박이</b> + <b>꼬망</b>",
      "수박이는 IndexNow 즉시 색인과 측정을 자동으로 돌리고, 꼬망은 애드센스·해외 채널·주간 실험을 맡습니다.",
      "수박이 매일 · 꼬망 주 1회"),
     ("7 · 홍보",
      "<b>쪼꼬</b> (메타 뮤즈)",
-     "스레드·인스타·페북·망고마켓 카피 초안을 맡습니다. 소재의 중심은 <b>MonoMint 게임·도구함</b>이고, <b>뮤즈 추천 코드</b>는 2026-12-12부터 <b>주 1회 가볍게</b>만 다룹니다(기간 한정 캠페인 없음). 피클 초대 홍보는 2026-12-11부로 중단했습니다. 발행은 사람이 하고 초안까지만 냅니다. <b>유일하게 대표님이 꼬망을 거치지 않고 이 칸에 바로 지시할 수 있는 단계</b>이고, 그때는 착수 직전 <code>뮤즈 작업 기록</code> 맨 위에 <code>[대표님직접지시]</code> 1줄을 남깁니다(꼬망이 1시간 주기로 수합·정정).",
+     "스레드·인스타·페북·망고마켓 카피 초안을 맡습니다. 소재의 중심은 <b>MonoMint 게임·도구함</b>이고, <b>뮤즈 추천 코드</b>는 2026-12-12부터 <b>주 1회 가볍게</b>만 다룹니다(기간 한정 캠페인 없음). 피클 초대 홍보는 2026-12-11부로 중단했습니다. 발행은 사람이 하고 초안까지만 냅니다. <b>유일하게 Carpe.diem이 꼬망을 거치지 않고 이 칸에 바로 지시할 수 있는 단계</b>이고, 그때는 착수 직전 <code>뮤즈 작업 기록</code> 맨 위에 <code>[Carpe.diem직접지시]</code> 1줄을 남깁니다(꼬망이 1시간 주기로 수합·정정).",
      "상시 — 도구 소개 계속 · 뮤즈 코드 주 1회"),
 ]
 
@@ -351,7 +351,7 @@ DEV_RULES = [
      "모든 새 페이지에 GA4(<code>G-SLP33NQ8TS</code>)와 애드센스 메타·스크립트(<code>ca-pub-4329093663684341</code>)를 넣습니다. "
      "이 두 개가 빠지면 통계와 광고가 그 페이지에서 끊기므로 <b>누락은 반려 사유</b>입니다. 아래 블록을 그대로 붙이면 됩니다."),
     ("글로벌 언어",
-     "새 앱(<code>07-mint-dungeon</code> 등)은 <b>처음부터 KO/EN 자동 전환과 <code>KR/EN</code> 토글</b>을 넣습니다. "
+     "새 앱(<code>09-mint-dungeon</code> 등)은 <b>처음부터 KO/EN 자동 전환과 <code>KR/EN</code> 토글</b>을 넣습니다. "
      "규칙은 루트 허브(<code>https://monomint-lab.github.io/</code>)와 같습니다 — URL <code>?lang=en|ko</code> &gt; "
      "<code>localStorage('monomint.lang')</code> &gt; <code>navigator.language</code>(ko가 아니면 en), 한국어 원문은 마크업에 그대로 두고 "
      "영어는 <code>data-en</code>·<code>data-en-html</code>·<code>data-en-aria</code> 속성으로 붙이며, 토글 버튼은 44px입니다. "
@@ -435,27 +435,27 @@ MISSIONS = [
         "branch": "feature/06-exam-maker",
     },
     {
-        "id": "mission-07-mint-dungeon",
+        "id": "mission-09-mint-dungeon",
         "prompt": "p-dev-3line",
-        "app": "07-mint-dungeon",
+        "app": "09-mint-dungeon",
         "repo": "web-arcade",
         "no": "Mission 3호",
         "kind": "개발 · 새 앱 (중장기 1/4 · Phase 1)",
         "status": "planned",   # Phase 1 spec fixed 2026-12-11; held 2026-12-12 (별도 저장소 09-mint-dungeon으로 이동 예정)
-        "status_line": "2026-12-12 기준 <b>보류</b>입니다 — 별도 저장소로 옮겨 <code>09-mint-dungeon</code>으로 진행할 예정이라 <b>지금은 착수하지 않습니다.</b> 지금 착수할 미션은 4호(<code>10-severance-leave</code>)입니다. 중장기 프로젝트의 <b>Phase 1만</b>이고 Phase 2~4는 따로 미션을 엽니다.",
-        "name": "07-mint-dungeon — 민트 던전 (한 손 퍼즐 던전 RPG · Phase 1)",
+        "status_line": "2026-12-13 기준 <b>보류</b>입니다 — 별도 저장소로 옮겨 <code>09-mint-dungeon</code>으로 진행할 예정이라 <b>지금은 착수하지 않습니다.</b> 지금 착수할 미션은 4호(<code>10-severance-leave</code>)입니다. 중장기 프로젝트의 <b>Phase 1만</b>이고 Phase 2~4는 따로 미션을 엽니다.",
+        "name": "09-mint-dungeon — 민트 던전 (한 손 퍼즐 던전 RPG · Phase 1)",
         "hook": "6×6 판에서 같은 심볼을 한 붓으로 이어 검·방패·물약·마나를 터뜨리고, 예고된 적의 공격을 막아 스테이지 10 보스까지. 로그인도 서버도 없이 폰 한 손으로.",
-        "path": "apps/07-mint-dungeon/",
+        "path": "apps/09-mint-dungeon/",
         "target": "① 출퇴근·점심시간에 3~10분씩 손으로 하는 퍼즐을 원하는 20~40대 ② 2048·매치3·간단 RPG를 좋아하는 사람 ③ 설치 없이 폰 브라우저로 게임을 하는 사람.",
         "modes": "심볼 5종(검·방패·물약·마나·동전) · 한 턴 한 붓(같은 심볼 3타일 이상 구간마다 발동, 되돌아가기로 취소) · 스킬 3종(강타·방벽·정화) · 스테이지 1~10(보스 5·10) · 클리어마다 강화 3장 중 1개 구매.",
         "screen": "시작 화면(제목·모험 시작·이어하기·최고 기록·사운드 토글) → 전투(위: 적 이름·HP·다음 공격 예고 / 가운데: 내 HP·방어도·마나·골드·스테이지 / 아래: 6×6 판 + 스킬 3버튼) → 스테이지 클리어 시트(골드·강화 선택) → 결과(도달 스테이지·점수·기록·결과 복사) → 가이드 링크.",
         "rules": "한 턴 = 한 붓. 경로는 상하좌우 인접, 같은 타일 재방문 불가, 같은 심볼 3타일 이상 구간마다 발동(검=피해, 방패=방어도, 물약=회복, 마나=마나, 동전=골드). 해결 순서: 효과 → 낙하·리필 → 일직선 3+ 자동 연쇄(50%, 최대 3회) → 적 턴. 저장 키 <code>monomint.dungeon.v1</code>, 입력은 PointerEvents + <code>touch-action:none</code>, 사운드는 Web Audio 신디사이저(음소거 저장). GA 이벤트 <code>app_start</code> · <code>stage_start</code> · <code>stage_clear</code> · <code>run_end</code> · <code>skill_cast</code> · <code>share_result</code>.",
         "guide": "<code>guide.html</code> — 게임 소개, 한 붓 규칙, 심볼·스킬 표, 스테이지 1~10 공략, 강화 고르는 법, 점수·기록, FAQ 8문항. 본문 <b>2,500자 이상</b>, <b>FAQPage JSON-LD</b>(화면 FAQ와 100% 일치).",
-        "done": "390·320·1280 콘솔 에러 0 · 가로 스크롤 0 · 타일 44px 이상 · 대비 4.5:1. 스테이지 1~10 진행·보스 패턴·패배·이어하기·새로고침 저장·음소거 유지·결과 복사, 같은 시드 → 같은 판. head 필수 태그 2종 확인. PR은 <code>apps/07-mint-dungeon/</code> 4파일(<code>index.html</code>·<code>style.css</code>·<code>game.js</code>·<code>guide.html</code>)만 — 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>는 머지 후 꼬망이 처리.",
+        "done": "390·320·1280 콘솔 에러 0 · 가로 스크롤 0 · 타일 44px 이상 · 대비 4.5:1. 스테이지 1~10 진행·보스 패턴·패배·이어하기·새로고침 저장·음소거 유지·결과 복사, 같은 시드 → 같은 판. head 필수 태그 2종 확인. PR은 <code>apps/09-mint-dungeon/</code> 4파일(<code>index.html</code>·<code>style.css</code>·<code>game.js</code>·<code>guide.html</code>)만 — 포털 카드·<code>sitemap.xml</code>·<code>CHANGELOG.md</code>는 머지 후 꼬망이 처리.",
         "ban": "새 이미지·오디오 파일, 외부 폰트·프레임워크·게임엔진(Phaser 등), 서버·로그인·결제·외부 API, 기존 앱·<code>ads.txt</code>·<code>privacy.html</code>·<code>terms.html</code>·인증 파일·<code>sitemap.xml</code>·<code>robots.txt</code> 수정, <code>main</code> 직접 덮어쓰기, 중독·도박·현금 보상·랭킹 약속 표현(랭킹은 Phase 3).",
         "oneline": (
             "https://monomint-lab.github.io/muse-bridge.html 의 '쪼꼬 개발 투입 규칙'과 '개발 미션 3호'를 읽고, "
-            "Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/07-mint-dungeon으로 apps/07-mint-dungeon/ 4파일"
+            "Monomint-Lab/Monomint.Web-Arcade에 새 브랜치 feature/09-mint-dungeon으로 apps/09-mint-dungeon/ 4파일"
             "(index.html·style.css·game.js·guide.html)만 만들어 PR로 올려줘. Phase 1 범위만 — 스테이지 1~10, 심볼 5종, 스킬 3종. "
             "GA4·애드센스 head 태그는 넣고, main 직접 수정·새 이미지·기존 파일 변경은 하지 마. 규칙 수치는 저장소 docs/puzzle-dungeon-roadmap.md를 기준으로 해."
         ),
@@ -465,7 +465,7 @@ MISSIONS = [
         "ga_events": ["app_start", "stage_start", "stage_clear", "run_end", "skill_cast", "share_result"],
         "guide_rule": "guide.html 2,500+ characters, 8 FAQ items with FAQPage JSON-LD matching the visible FAQ",
         "spec_source": "docs/puzzle-dungeon-roadmap.md (repo) — 이 문서가 규칙·수치의 기준",
-        "branch": "feature/07-mint-dungeon",
+        "branch": "feature/09-mint-dungeon",
     },
     {
         # 2026-12-12: 쪼꼬가 뮤즈 작업 기록에서 요청하고 컨트롤타워가 확정한 다음 도구.
@@ -507,7 +507,7 @@ MISSIONS = [
 ]
 
 # 2026-12-12: the person picked the severance/leave calculator as the next tool
-# (쪼꼬 asked for its spec in 뮤즈 작업 기록). Mission 3 (07-mint-dungeon) is on
+# (쪼꼬 asked for its spec in 뮤즈 작업 기록). Mission 3 (09-mint-dungeon) is on
 # hold — it moves to its own repo as 09-mint-dungeon — so the brief the page
 # leads with is mission 4.
 NEXT_MISSION = next(m for m in MISSIONS if m["app"] == "10-severance-leave")
@@ -664,7 +664,7 @@ def fact_sheet():
                 "token_rule": "Muse and the Mac mini bot do not spend Pickle tokens; Pickle tokens go to 기획·검수·배포·통계·큰 개선 only",
                 "reporting_window": "single window — 꼬망 (control tower): all service/development questions, blockers, proposals and completion reports go to Notion '뮤즈 작업 기록' [꼬망확인필요] or a GitHub PR; 쪼꼬·수박이·new agents never ask the owner directly, and 꼬망 brings only owner-level decisions to the owner",
                 "role_split": "service and development = 꼬망 leads (single window). promotion = the owner may order 쪼꼬 directly",
-                "owner_direct_order": "when the owner gives 쪼꼬 a promotion order without 꼬망, the agent writes one line '[대표님직접지시] who · when · what' at the top of '뮤즈 작업 기록' before starting; 꼬망 collects, corrects and shares those lines with the team every hour (1시간 주기 수합·정정·공유)",
+                "owner_direct_order": "when the owner gives 쪼꼬 a promotion order without 꼬망, the agent writes one line '[Carpe.diem직접지시] who · when · what' at the top of '뮤즈 작업 기록' before starting; 꼬망 collects, corrects and shares those lines with the team every hour (1시간 주기 수합·정정·공유)",
                 "publishing": "the person publishes and approves; Muse drafts and opens pull requests, 꼬망 merges and deploys",
             },
             "repo": REPOS["web-arcade"]["repo"],
@@ -682,7 +682,7 @@ def fact_sheet():
             "never_add": ["new image files (CSS/SVG only)", "external fonts, frameworks", "server, login, payment"],
             "one_line_brief": DEV_ONELINE,
             "one_line_brief_for": NEXT_MISSION["app"],
-            "one_line_brief_note": "05-prompt-builder, 06-exam-maker and 10-severance-leave are live (10-severance-leave merged 2026-12-13, QA PASS) — do not rebuild them. 10-severance-leave's 1-line brief (`p-dev-4line`) stays on the page as the reference for mission 4. No new mission is open until 꼬망 posts the next spec. 07-mint-dungeon Phase 1 (mission 3) is on hold: it moves to its own repo as 09-mint-dungeon, so do not start it.",
+            "one_line_brief_note": "05-prompt-builder, 06-exam-maker and 10-severance-leave are live (10-severance-leave merged 2026-12-13, QA PASS) — do not rebuild them. 10-severance-leave's 1-line brief (`p-dev-4line`) stays on the page as the reference for mission 4. No new mission is open until 꼬망 posts the next spec. 09-mint-dungeon Phase 1 (mission 3) is on hold: it moves to its own repo as 09-mint-dungeon, so do not start it.",
             "language": {
                 "rule": "every new app ships KO/EN from the start: ?lang=en|ko > localStorage('monomint.lang') > navigator.language (anything but ko renders English), Korean stays as written in the markup, English in data-en / data-en-html / data-en-aria, 44px KR/EN toggle in the header",
                 "reference": "https://monomint-lab.github.io/?lang=en",

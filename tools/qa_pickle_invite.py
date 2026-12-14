@@ -282,8 +282,8 @@ def run(live=False):
         failures.append("Muse bridge no longer states the 48-hour code window")
     svc_cards = len(re.findall(r'article class="svc"', bridge))
     detail["bridge_service_cards"] = svc_cards
-    if svc_cards != 11:
-        failures.append("Muse bridge shows %d service cards, expected 11" % svc_cards)
+    if svc_cards != 12:  # 12 since 93b6477 (10-severance-leave card)
+        failures.append("Muse bridge shows %d service cards, expected 12" % svc_cards)
 
     try:
         if not live:
