@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "MonoMint — 설치 없이 바로 쓰는 무료 웹 도구함",
+  "short_name": "MonoMint",
+  "description": "게임 4종과 도구 8종을 한 화면에서. 즐겨찾기·최근 사용·검색, 오프라인에서도 열리는 허브.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#060809",
+  "theme_color": "#060809",
+  "categories": ["productivity", "utilities", "games"],
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/Monomint.Web-Arcade/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/Monomint.Web-Arcade/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "2026 vs 2027 월급 실수령", "short_name": "월급 실수령", "url": "/Monomint.Services/apps/02-salary-2027/" },
+    { "name": "퇴직금·연차수당 계산기", "short_name": "퇴직금", "url": "/Monomint.Services/apps/10-severance-leave/" },
+    { "name": "Orbit Merge", "short_name": "Orbit Merge", "url": "/Monomint.Web-Arcade/apps/01-orbit-merge/" }
+  ]
+}

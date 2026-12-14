@@ -29,6 +29,13 @@
 
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
+<!-- Hub 2.0 (PWA): installable, offline shell, search, favourites — assets/hub.js -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MonoMint">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/assets/hub.js?v=2.0.0" defer></script>
 
 <!-- Google Analytics 4 — the same anonymous property the tool pages use.
      Page views only: no user id, no personal data, nothing typed into a tool. -->
@@ -259,6 +266,64 @@
   .foot-badge a{display:block;line-height:0}
   .foot-badge img{display:block;width:200px;max-width:100%;height:auto;border:0}
 
+  /* ---------- hub 2.0: search · favourites · recent · install (assets/hub.js) ---------- */
+  [hidden]{display:none!important}
+  .finder{display:grid;gap:10px;margin:0 0 16px}
+  .search{position:relative}
+  .search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;stroke:var(--dim);fill:none;stroke-width:2;pointer-events:none}
+  .search input{
+    width:100%;min-height:48px;padding:0 54px 0 42px;border-radius:12px;
+    border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);
+    font:inherit;font-size:16px;-webkit-appearance:none;appearance:none;
+  }
+  .search input::placeholder{color:var(--dim)}
+  .search input:focus{outline:2px solid rgba(56,242,199,.62);outline-offset:1px;border-color:transparent}
+  .search input::-webkit-search-cancel-button{display:none}
+  .search kbd{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    padding:1px 8px;border-radius:6px;border:1px solid var(--line-2);color:var(--dim);font:inherit;font-size:12px;
+  }
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fchip{
+    display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 14px;border-radius:999px;
+    border:1px solid var(--line-2);background:transparent;color:var(--soft);font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .fchip:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+  .fchip[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+  .hub-count{margin:0 0 0 auto;font-size:12.5px;color:var(--dim)}
+  .hub-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0;padding:18px;border-radius:14px;border:1px dashed var(--line-2);color:var(--soft);font-size:13.5px}
+  .hub-empty .fchip{color:var(--ink)}
+  .card{position:relative}
+  .card .no{padding-right:40px}
+  .fav{
+    position:absolute;top:6px;right:6px;width:var(--tap);height:var(--tap);display:grid;place-items:center;
+    border:0;border-radius:12px;background:transparent;color:var(--dim);cursor:pointer;padding:0;
+  }
+  .fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+  .fav:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  .fav[aria-pressed="true"]{color:var(--mint)}
+  .fav[aria-pressed="true"] svg{fill:currentColor}
+  .mine{display:grid;gap:14px;margin:0 0 18px;padding:16px;border-radius:16px;border:1px solid rgba(56,242,199,.28);background:rgba(56,242,199,.04)}
+  .mine-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+  .mine h3{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:800}
+  .mine-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .mine-link{
+    display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);max-width:100%;padding:0 14px;border-radius:10px;
+    border:1px solid var(--line-2);background:rgba(255,255,255,.03);text-decoration:none;font-size:13.5px;font-weight:700;
+  }
+  .mine-link:hover{background:rgba(255,255,255,.08)}
+  .mine-kind{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
+  .mine-clear{min-height:var(--tap);padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--dim);font:inherit;font-size:12.5px;cursor:pointer}
+  .mine-clear:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  .ios-hint{margin:12px 0 0;max-width:34em;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--soft);font-size:13px}
+  button.btn{font-family:inherit;cursor:pointer}
+  .toast{
+    position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;
+    display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:8px 8px 8px 16px;border-radius:14px;
+    background:#121a19;border:1px solid rgba(56,242,199,.4);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:13.5px;
+  }
+  .toast button{min-height:var(--tap);padding:0 14px;border:0;border-radius:10px;background:var(--mint);color:var(--mint-ink);font:inherit;font-weight:800;cursor:pointer}
+
   @media (max-width:560px){
     /* the language toggle takes the right side of the bar; the four section
        links step aside (the sections are one scroll away) */
@@ -318,7 +383,9 @@
     <div class="cta-row">
       <a class="btn btn--solid" href="/Monomint.Services/"><span data-en="Open the toolbox">도구함 열기</span> <span aria-hidden="true">→</span></a>
       <a class="btn btn--ghost" href="#tools" data-en="See all twelve tools">도구 열두 가지 보기</a>
+      <button class="btn btn--ghost" type="button" id="installBtn" aria-controls="iosHint" aria-expanded="false" hidden data-en="Add to home screen">홈 화면에 추가</button>
     </div>
+    <p class="ios-hint" id="iosHint" hidden data-en="On iPhone and iPad: tap Safari's Share button, then &lsquo;Add to Home Screen&rsquo;. MonoMint then opens full screen, and the hub opens even offline.">아이폰·아이패드는 Safari 아래쪽 공유 버튼을 누른 뒤 &lsquo;홈 화면에 추가&rsquo;를 고르세요. 주소창 없는 전체 화면으로 열리고, 허브는 인터넷이 끊겨도 열립니다.</p>
     <p class="hero-note" data-en="No account · No install · Records stay on this device">계정 없음 · 설치 없음 · 기록은 이 기기에만</p>
   </div>
 
@@ -327,6 +394,35 @@
     <h2 id="tools-h" data-en="Twelve tools, open right now">지금 열려 있는 도구 열두 가지</h2>
     <p class="sub" data-en="Four games and eight tools. All of them work today, and the ten with a guide link to it from their card.">게임 넷, 도구 여덟. 모두 오늘 바로 쓸 수 있고, 가이드가 있는 열 개는 카드 안 &lsquo;가이드&rsquo;에서 더 볼 수 있습니다.</p>
 
+    <div class="finder" role="search">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="hubSearch" type="search" autocomplete="off" enterkeyhint="search"
+               aria-label="도구 찾기" data-en-aria="Search tools"
+               placeholder="도구 이름이나 할 일로 찾기 (예: 퇴직금, 퍼즐)"
+               data-ko-ph="도구 이름이나 할 일로 찾기 (예: 퇴직금, 퍼즐)" data-en-ph="Search by name or task (e.g. severance, puzzle)">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <div class="filters" role="group" aria-label="분류" data-en-aria="Category">
+        <button class="fchip" type="button" data-hubfilter="all" aria-pressed="true" data-en="All">전체</button>
+        <button class="fchip" type="button" data-hubfilter="game" aria-pressed="false" data-en="Games">게임</button>
+        <button class="fchip" type="button" data-hubfilter="tool" aria-pressed="false" data-en="Tools">도구</button>
+        <button class="fchip" type="button" data-hubfilter="fav" aria-pressed="false" data-en="★ Favourites">★ 즐겨찾기</button>
+        <p class="hub-count" id="hubCount" aria-live="polite">도구 12개</p>
+      </div>
+    </div>
+
+    <div class="mine" id="mine" hidden>
+      <div id="mineFavs" hidden>
+        <div class="mine-head"><h3 data-en="Favourites">즐겨찾기</h3></div>
+        <ul class="mine-list" id="favList"></ul>
+      </div>
+      <div id="mineRecent" hidden>
+        <div class="mine-head"><h3 data-en="Recently opened">최근 사용</h3><button class="mine-clear" type="button" id="recentClear" data-en="Clear">지우기</button></div>
+        <ul class="mine-list" id="recentList"></ul>
+      </div>
+    </div>
+
     <div class="grid">
 
       <div class="group-head" id="g-games">
@@ -334,7 +430,7 @@
         <p data-en="A short break — four of them start the second the page opens.">잠깐 쉬어 가는 네 가지. 페이지를 열면 바로 시작합니다.</p>
       </div>
 
-      <article class="card">
+      <article class="card" data-slug="01-orbit-merge" data-kind="game">
         <p class="no"><span data-en="No.01 · Puzzle">No.01 · 퍼즐</span></p>
         <h3>Orbit Merge</h3>
         <p class="desc" data-en="A 5×8 merge puzzle: drop a core, let equal ones touch, and it rises one tier. Gravity fall and slam landing, a double-sided merge that clears several at once, a hold slot and a two-core preview, plus a daily challenge that changes every day.">같은 등급 코어를 붙여 한 단계 위로 올리는 5×8 합성 퍼즐. 중력 낙하와 슬램 착지, 양쪽에 끼워 한 번에 합치는 동시 합체, 코어 보류와 두 수 미리보기, 매일 바뀌는 일일 챌린지까지 들어 있습니다.</p>
@@ -344,7 +440,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-slug="03-five-sec" data-kind="game">
         <p class="no"><span data-en="No.02 · Timing">No.02 · 타이밍</span></p>
         <h3 data-en="5-second sense challenge">5초 감각 챌린지</h3>
         <p class="desc" data-en="One round lasts five seconds, and the number hides itself after two. From there it is feel alone: stop it at exactly 5.000. Starts instantly with no waiting room, and the result copies as a single line.">한 판 5초, 2.0초 뒤에 숫자가 가려집니다. 그다음은 오직 감각만으로 정확히 5.000초에 멈추는 초단기 타이밍 게임. 대기 시간 없이 바로 시작하고, 기록은 한 줄로 공유할 수 있습니다.</p>
@@ -354,7 +450,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-slug="07-sequence-memory" data-kind="game">
         <p class="no"><span data-en="No.03 · Memory">No.03 · 기억</span></p>
         <h3 data-en="Sequence memory">순서 기억</h3>
         <p class="desc" data-en="A memory game on a 3×3 grid: press the tiles in the order they lit up. Every cleared step adds one more tile, two misses in the same step end the run, and a round lasts about 40 seconds. The guide covers how to hold the pattern as a shape instead of counting tiles.">3×3 타일이 켜진 순서를 그대로 누르는 기억 게임. 단계를 넘길 때마다 한 칸씩 길어지고, 한 단계에 두 번 틀리면 끝나며, 한 판은 40초 남짓입니다. 켜진 칸을 숫자로 세기보다 모양으로 묶어 외우는 요령을 가이드에 적어 두었습니다.</p>
@@ -364,7 +460,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-slug="08-dodge-rush" data-kind="game">
         <p class="no"><span data-en="No.04 · Dodging">No.04 · 회피</span></p>
         <h3 data-en="Dodge Rush">닷지 러시</h3>
         <p class="desc" data-en="A one-hand dodger: tap between three lanes and stay clear of the barriers falling from above. Time survived is the score, and the orbs you collect can bring a shield that smashes one barrier. Die and you restart instantly; twenty seconds is worth around 200 points.">세 차선 사이를 탭으로 오가며 위에서 떨어지는 장벽을 피하는 한 손 회피 게임. 버틴 시간이 점수가 되고, 구슬을 모으면 장벽 하나를 부수는 실드를 얻습니다. 죽으면 바로 다시 시작하고, 20초를 버티면 200점 안팎입니다.</p>
@@ -379,7 +475,7 @@
         <p data-en="The ones you reach for several times a day: pay, exam papers, small choices, money leaks, contracts, meetings, writing, severance.">하루에 몇 번씩 꺼내 쓰는 것들. 급여·시험지·고르기·새는 돈·계약서·회의·글쓰기·퇴직 정산.</p>
       </div>
 
-      <article class="card">
+      <article class="card" data-slug="02-salary-2027" data-kind="tool">
         <p class="no"><span data-en="No.05 · Pay">No.05 · 급여</span> <span class="only" data-en="KR only">한국 전용</span></p>
         <h3 data-en="2026 vs 2027 take-home pay">2026 vs 2027 월급 실수령</h3>
         <p class="desc" data-en="Applies the 2027 proposals for national pension (5.0%), long-term care (13.90%) and employment insurance (1.0%), then shows the 2027 monthly take-home beside 2026, item by item. Enter salary, dependants and tax-free meal allowance. Korean payroll rules only.">국민연금 5.0%, 장기요양 13.90% 인상과 고용보험 1.0% 정부안을 반영해 4대보험과 근로소득세를 계산합니다. 연봉·부양가족·비과세 식대만 넣으면 2027년 월 실수령액을 2026년과 항목별로 나란히 볼 수 있습니다.</p>
@@ -389,7 +485,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-slug="04-quick-decision" data-kind="tool">
         <p class="no"><span data-en="No.06 · Pick">No.06 · 선택</span></p>
         <h3 data-en="One-second decider">1초 결정기</h3>
         <p class="desc" data-en="For when lunch, a weekend plan or the presentation order will not settle. Add the options and let the wheel, coin, die or lots decide, then copy the result as one line into the group chat.">점심 메뉴, 주말 계획, 발표 순서처럼 고르지 못할 때 씁니다. 항목을 넣고 룰렛·동전·주사위·제비뽑기 중 하나로 바로 정하고, 결과는 한 줄로 복사해 단체 채팅방에 붙일 수 있습니다.</p>
@@ -399,7 +495,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-slug="05-prompt-builder" data-kind="tool">
         <p class="no"><span data-en="No.07 · Prompts">No.07 · 프롬프트</span></p>
         <h3 data-en="AI prompt builder">AI 프롬프트 조립기</h3>
         <p class="desc" data-en="Fill five boxes — role, context, task, output format, rules — and the prompt is ready to paste into ChatGPT, Claude or Gemini. Six presets (weekly report, meeting notes, work email, blog, document summary, interview intro) prefill them and point at the blanks you left; the finished prompt copies in one tap. No login, no server, 30 seconds.">역할·맥락·할 일·출력 형식·지킬 것, 다섯 칸을 채우면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다. 주간보고·회의록·업무 메일·블로그 등 프리셋 6종이 칸을 미리 채우고, 남은 빈칸을 짚어 주며, 완성본은 1탭으로 복사합니다. 로그인도 서버도 없이 30초.</p>
@@ -409,7 +505,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-slug="06-exam-maker" data-kind="tool">
         <p class="no"><span data-en="No.08 · Exam papers">No.08 · 시험지</span></p>
         <h3 data-en="Exam paper maker">빈칸·객관식 시험지</h3>
         <p class="desc" data-en="Paste a concept list or a vocabulary list and ten seconds later you have a fill-in-the-blank, four-choice or true/false paper. Mark it right away, retry only the misses, and print to A4 or save a PDF. The text stays in this browser; no login, no server.">개념 정리나 단어장을 붙여넣으면 10초 만에 빈칸 뚫기·4지선다·OX 시험지가 됩니다. 풀고 바로 채점하고 오답만 다시 풀 수 있으며, A4 인쇄와 PDF 저장까지. 자료는 이 브라우저에만 남고 로그인도 서버도 없습니다.</p>
@@ -419,7 +515,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-slug="tools" data-kind="tool">
         <p class="no"><span data-en="No.09 · Subscriptions">No.09 · 고정비</span></p>
         <h3 data-en="Subscription leak finder">고정비·구독 누수 진단기</h3>
         <p class="desc" data-en="Tick the subscriptions, phone bill, delivery and café habits, card fees and memberships you pay for, and it returns a leak grade (S–D), a score out of 100 and where you stand against your age group. Monthly, yearly, 5-year and 10-year compound cost, official cancellation links, a billing calendar and CSV export on one screen.">넷플릭스·유튜브·티빙 같은 구독과 통신비, 배달·카페 습관 지출, 카드 연회비·보험·멤버십을 체크하면 누수 건강 등급(S~D)과 100점 스코어, 또래 대비 위치가 바로 나옵니다. 월·1년·5년·10년 복리 기회비용과 공식 해지 링크, 결제일 캘린더 리마인더, CSV 내보내기까지 한 화면에서 정리합니다.</p>
@@ -429,7 +525,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-slug="review-reply" data-kind="tool">
         <p class="no"><span data-en="No.10 · Contracts">No.10 · 계약</span> <span class="only" data-en="KR only">한국 전용</span></p>
         <h3 data-en="Contract red-flag checker">계약서 독소조항 체크기</h3>
         <p class="desc" data-en="Paste a lease, freelance or part-time contract and it finds risky clauses in the browser: a safety score out of 100, a risk breakdown and the legal basis. Each flagged clause comes with safer wording to swap in, and the report saves as a PDF. Built on Korean contract practice.">전월세 특약, 프리랜서 외주 계약, 알바 근로계약서 문구를 붙여넣으면 브라우저 안에서 위험한 조항을 찾아 100점 만점 안전 점수와 리스크 분포, 법적 근거를 정리합니다. 위험하다고 짚은 조항은 바꿔 쓸 안전 문구까지 제안하고, 결과는 PDF 리포트로 저장할 수 있습니다.</p>
@@ -438,7 +534,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-slug="clip-brief" data-kind="tool">
         <p class="no"><span data-en="No.11 · Meetings">No.11 · 회의</span></p>
         <h3 data-en="Meeting cost timer · real hourly wage">회의 비용 타이머 · 내 진짜 시급</h3>
         <p class="desc" data-en="A timer that counts what a meeting costs, second by second, plus a calculator for the hour you actually spend, overtime and commute included. Enter attendee count and salaries and the meeting turns into coffees and fried chicken; the gap between the hourly rate on your contract and the real one shows up as a number.">회의 비용을 1초마다 세는 타이머와, 야근·출퇴근·준비 시간까지 넣은 내 진짜 시급 계산기입니다. 참석자 수와 연봉만 넣으면 회의 값이 커피·치킨으로 환산되고, 계약서에 적힌 시급과 실제로 쓰는 시간당 시급의 차이를 숫자로 보여 줍니다.</p>
@@ -447,7 +543,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-slug="10-severance-leave" data-kind="tool">
         <p class="no"><span data-en="No.12 · Severance">No.12 · 퇴직</span> <span class="only" data-en="KR only">한국 전용</span></p>
         <h3 data-en="Severance &amp; unused leave pay">퇴직금·연차수당 계산기</h3>
         <p class="desc" data-en="Enter the first day, the last day and your pay, and your severance and unused leave pay come out on one screen. It compares the three-month average wage with the ordinary-wage conversion and uses the larger one, then counts leave days from your hire date and subtracts what you used. Pre-tax, estimated severance income tax, local income tax and take-home, with every step of the arithmetic shown. Korean labour rules only.">입사일·퇴사일·월급만 넣으면 퇴직금과 남은 연차수당이 한 화면에 나옵니다. 최근 3개월 평균임금과 통상임금 환산액을 비교해 큰 쪽을 기준으로 계산하고, 연차는 입사일 기준 발생일수에서 사용일수를 빼 잔여일수를 냅니다. 세전·퇴직소득세·지방소득세·실수령 추정과 계산 근거를 단계별로 보여 줍니다.</p>
@@ -457,6 +553,11 @@
         </div>
       </article>
 
+    </div>
+
+    <div class="hub-empty" id="hubEmpty" hidden>
+      <span id="hubEmptyText">맞는 도구가 없어요. 다른 말로 찾아보세요.</span>
+      <button class="fchip" type="button" id="hubReset" data-en="Show all">전체 보기</button>
     </div>
 
     <div class="portals">
@@ -552,7 +653,7 @@
       </details>
       <details>
         <summary data-en="Does it work offline?">인터넷이 끊겨도 쓸 수 있나요?</summary>
-        <div class="ans"><p data-en="A page you have already opened is usually kept by the browser and still works. A tool you have never opened needs a connection.">한 번 연 페이지는 브라우저에 남아 있어 다시 열면 대부분 그대로 동작합니다. 처음 여는 도구는 연결이 필요합니다.</p></div>
+        <div class="ans"><p data-en="The hub itself opens offline once you have visited it, with your favourites and recent tools; add it to your home screen and it opens like an app. A tool you have already opened is usually kept by the browser too. A tool you have never opened needs a connection.">허브는 한 번 방문하면 인터넷이 끊겨도 즐겨찾기·최근 사용과 함께 열리고, 홈 화면에 추가하면 앱처럼 뜹니다. 한 번 연 도구도 대부분 브라우저에 남아 그대로 동작합니다. 처음 여는 도구는 연결이 필요합니다.</p></div>
       </details>
       <details>
         <summary data-en="Can I rely on the payroll numbers?">월급 계산 결과를 그대로 믿어도 되나요?</summary>
@@ -595,6 +696,11 @@
   </footer>
 
 </main>
+
+<div class="toast" id="swToast" role="status" hidden>
+  <span data-en="A new version is ready.">새 버전이 준비됐어요.</span>
+  <button type="button" id="swReload" data-en="Reload">새로고침</button>
+</div>
 
 <script type="application/ld+json">
 {
