@@ -1,8 +1,8 @@
 #!/bin/bash
 # =============================================================================
-# 🐹 hamzzi_autoloop.sh — MonoMint 무인 햄찌 (30분 자동 루프 · 게이트 담당)
+# 🐹 hamzzi_autoloop.sh — MonoMint 무인 햄찌 (1시간 자동 루프 · 게이트 담당)
 # -----------------------------------------------------------------------------
-# 맥미니에서 launchd(com.monomint.hamzzi)가 1,800초(30분)마다 이 스크립트를
+# 맥미니에서 launchd(com.monomint.hamzzi)가 매시 10분(StartCalendarInterval)에 이 스크립트를
 # 깨운다. 매 회차 먼저 노션 지시함에서 [배정→🐹 햄찌]이고 [착수]가 없는 지시를
 # [착수] 표시한 뒤 처리하고(최대 3건), 없으면 게이트 백로그(CI 실패·충돌 PR 등) 1건.
 #
@@ -139,7 +139,7 @@ else
   if pct=$(read_usage_pct); then
     log "USAGE: 5시간 사용량 ${pct}% (임계 ${USAGE_LIMIT}%)"
     if [ "$pct" -ge "$USAGE_LIMIT" ]; then
-      log "USAGE: ${USAGE_LIMIT}% 이상 → 이번 주기 건너뛰고 다음 주기(30분 뒤)를 기다림"
+      log "USAGE: ${USAGE_LIMIT}% 이상 → 이번 주기 건너뛰고 다음 주기(다음 매시 10분)를 기다림"
       exit 0
     fi
     pct=""

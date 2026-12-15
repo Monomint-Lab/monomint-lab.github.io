@@ -32,7 +32,7 @@ git status                         # 남의 변경이 없는지 확인
 
 **배분 담당 · 1시간 순환 시간표 (2026-12-14 08:47 Carpe.diem 직접지시)**
 - 🤖 자동 배정기는 **폐기·중단**되었습니다(2026-12-14 09:57). 배정·재배정·직접지시 수합·햄찌 무응답 시 긴급 머지 재배정은 모두 🍫 쪼꼬가 맡습니다. 스크립트·문서에서 자동 배정기를 호출하거나 기다리지 않습니다.
-- 매시 순환(KST): **05분** 🍫 쪼꼬 배분(미배정 `[지시]`·`[건의]`·바통) + 🦙 올라마 아카이브 이동 → **15분** 🌸 소피·🍉 수박이 착수·제작 → **40분** 🐹 햄찌 QA·머지·수박이 큐 중계 → **56~59분** 🧠 꼬망 상단 25줄 정리.
+- 매시 순환(KST): **05분** 🍫 쪼꼬 배분(미배정 `[지시]`·`[건의]`·바통) + 🦙 올라마 아카이브 이동 → **10분** 🐹 햄찌 개발·빌드·QA·머지·수박이 큐 중계(12-15 09:17 확정, plist `StartCalendarInterval Minute=10`) → **15분** 🌸 소피·🍉 수박이 착수·제작 → **56~59분** 🧠 꼬망 상단 25줄 정리.
 
 **역할표 보완 규칙 (2026-12-13 19:40)**
 - **SSOT** — 역할표 원본은 노션 브릿지 ▶ 새 역할표 하나이고, 저장소 쪽 사본은 **이 파일 §1뿐**입니다. 하위 저장소 `CLAUDE.md`에는 공통 역할표 전문을 복붙하지 않고 **그 저장소 주인 역할 요약 2~3줄 + 이 파일 링크**(`https://github.com/Monomint-Lab/monomint-lab.github.io/blob/main/CLAUDE.md`)만 둡니다.
@@ -111,7 +111,7 @@ tools/qa_muse_bridge.py     브리지 검증 (도구 11개 URL 200, JSON 팩트�
 tools/qa_pickle_invite.py   초대 랜딩 검증 (초대 링크·문구·KO/EN·FAQ JSON-LD)
 tools/qa_pwa.py             허브 2.0 검증 (manifest·SW·apps.json·검색·즐겨찾기·최근·오프라인 열기, `--live`)
 tools/monomint/inbox.json   에이전트 공용 작업 기록 (append only, `entries[]`)
-scripts/hamzzi/            🐹 무인 햄찌 30분 자동 루프(launchd 데몬, 사용량 가드는 5시간 창 기준) — 등록·정지·해제는 `scripts/hamzzi/README.md`
+scripts/hamzzi/            🐹 무인 햄찌 1시간 자동 루프(매시 10분)(launchd 데몬, 사용량 가드는 5시간 창 기준) — 등록·정지·해제는 `scripts/hamzzi/README.md`
 ads.txt · robots.txt · sitemap.xml · favicon.svg · googled476ad45cfa77f72.html
 ```
 
