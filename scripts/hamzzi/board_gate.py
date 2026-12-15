@@ -21,6 +21,8 @@ def judge(lines):
     for t in lines:
         m = re.match(r"\W*\[([^\]]*)\]", t)
         tag = m.group(1) if m else ""
+        if "중단" in tag or "재개" in tag:  # 상태 줄은 할 일이 아니다(재개 뒤 남은 옛 중단 줄)
+            continue
         if re.search(r"배정|지시|긴급", tag):
             # 받는 사람이 적혀 있으면 햄찌·수박이·전원만, 없으면 하위 줄에 있을 수 있으니 실행
             if "→" not in tag or MINE.search(tag.split("→", 1)[1]):

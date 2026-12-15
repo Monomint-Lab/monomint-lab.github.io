@@ -213,6 +213,8 @@ PROMPT='너는 맥미니 launchd가 주기적으로 깨우는 MonoMint 팀의 �
 
 [0단계 — 그다음: 노션 `뮤즈 작업 기록` (12-14 대시보드 개편 구조)]
 1) 이 저장소 CLAUDE.md를 읽는다.
+   노션 도구는 시작 직후 연결 중이라 목록에 안 보일 수 있다. ToolSearch로 select:mcp__claude_ai_Notion__notion-fetch,mcp__claude_ai_Notion__notion-update-page 를 찾고,
+   없으면 sleep 10 뒤 다시 찾는다(최대 3번). 그래도 없을 때만 "노션 도구 없음"으로 본다.
 2) notion-fetch로 page '"$INBOX_PAGE"'를 읽는다(결과가 파일로 저장되면 jq/grep으로 필요한 부분만).
    페이지 구조: ① 맨 위 몇 줄 = 최신 로그(`- \[지시\]`·`- \[착수\]`·`- \[완료\]`, 최신이 맨 위)
    ② `## 지금 진행 중 · 확인 필요` 섹션(제목에 🔥 등 이모지가 붙거나 빠질 수 있으니 "지금 진행 중" 글자로 찾는다)
@@ -295,7 +297,7 @@ allowed_tools=(
   "Bash($HOME/Monomint/Monomint.Web-Arcade/scripts/check-work.sh:*)"
   "Bash($WORK_DIR/scripts/hamzzi/subaki_relay.sh:*)"
   "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(jq:*)" "Bash(date:*)"
-  "Bash(mkdir:*)" "Bash(cp:*)" "Bash(diff:*)" "Bash(grep:*)"
+  "Bash(sleep:*)" "Bash(mkdir:*)" "Bash(cp:*)" "Bash(diff:*)" "Bash(grep:*)"
   "mcp__claude_ai_Notion__notion-fetch"
   "mcp__claude_ai_Notion__notion-update-page"
   "mcp__claude_ai_Notion__notion-search"
