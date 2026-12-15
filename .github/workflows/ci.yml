@@ -1,0 +1,41 @@
+# 허브 자동 검사 — CLAUDE.md §6 "푸시 전 필수 검증"을 PR마다 실행한다.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 키 유출 검사 (값은 출력하지 않음)
+        run: |
+          P='AIza[0-9A-Za-z_-]{35}|gsk_[A-Za-z0-9]{40}|sk-(or-v1-|ant-|proj-)[A-Za-z0-9_-]{30}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60}|(ntn_|secret_)[A-Za-z0-9]{40}|[0-9]{8,10}:AA[A-Za-z0-9_-]{32}|AKIA[0-9A-Z]{16}|sb_secret_[A-Za-z0-9_-]{20}'
+          if git grep -IlE -e "$P"; then echo "::error::위 파일에 API 키로 보이는 값이 있습니다"; exit 1; fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright (Chromium) + Korean fonts
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - run: for f in scripts/hamzzi/*.sh; do bash -n "$f"; done
+      - run: python3 tools/build_muse_bridge.py --check
+      - run: python3 tools/build_blog.py --check
+      - run: python3 tools/qa_root.py
+      - run: python3 tools/qa_blog.py
+      - run: python3 tools/qa_muse_bridge.py
+      - run: python3 tools/qa_pickle_invite.py
+      - run: python3 tools/qa_pwa.py
