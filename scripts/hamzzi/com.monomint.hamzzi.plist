@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  🐹 com.monomint.hamzzi — 무인 햄찌 1시간 자동 루프
-  3,600초(1시간)마다 scripts/hamzzi/hamzzi_autoloop.sh 를 한 번 실행한다.
+  🐹 com.monomint.hamzzi — 무인 햄찌 1시간 자동 루프 (12-15 09:15·09:17 Carpe.diem 확정: 30분 취소, 매시 20분 실행)
+  매시 20분(KST)에 scripts/hamzzi/hamzzi_autoloop.sh 를 한 번 실행한다.
   설치·해제 명령은 같은 폴더의 README.md 참고.
   폴더 경로가 /Users/carpe.diem/Monomint/monomint-lab.github.io 가 아니면 아래 3곳의 경로를 고친다.
 -->
@@ -17,11 +17,14 @@
     <string>/Users/carpe.diem/Monomint/monomint-lab.github.io/scripts/hamzzi/hamzzi_autoloop.sh</string>
   </array>
 
-  <!-- 1시간 = 3,600초 -->
-  <key>StartInterval</key>
-  <integer>3600</integer>
+  <!-- 매시 20분 = 05분 쪼꼬 배분 직후. 1회 최대 20분 + 락이라 겹치지 않는다. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Minute</key>
+    <integer>20</integer>
+  </dict>
 
-  <!-- 등록 직후 바로 돌지 않는다(첫 실행은 1시간 뒤). 바로 시험하려면 README의 kickstart 명령. -->
+  <!-- 등록 직후 바로 돌지 않는다(첫 실행은 다음 매시 20분). 바로 시험하려면 README의 kickstart 명령. -->
   <key>RunAtLoad</key>
   <false/>
 

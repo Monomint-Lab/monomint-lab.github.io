@@ -340,7 +340,11 @@ def browser_checks(base, failures, warnings, detail, go_offline=None):
                 failures.append("offline hub did not open: %r" % res.get("hub"))
             if not res.get("blog") or res["blog"].startswith("ERR") or "인터넷 연결" in res["blog"]:
                 failures.append("offline /blog/ (opened before) did not open: %r" % res.get("blog"))
-            if "인터넷 연결이 끊겼어요" not in res.get("new", ""):
+            if go_offline is None and res.get("new", "").strip() == "404":
+                # GitHub Pages' own 404 came back: the worker still had a network (see above),
+                # so the fallback was not exercised here — the local run covers it.
+                warnings.append("live: offline fallback not verifiable (service worker still online) — run locally")
+            elif "인터넷 연결이 끊겼어요" not in res.get("new", ""):
                 failures.append("offline unknown page did not fall back to offline.html: %r" % res.get("new"))
         if errors:
             failures.append("session console errors: %s" % " | ".join(errors[:3]))
