@@ -10,6 +10,33 @@ import urllib.request
 URL = "https://monomint-lab.github.io/Monomint.CommandCenter/board.json"
 MAX_AGE_MIN = 120
 MINE = re.compile(r"햄찌|수박|전원")
+NUM = re.compile(r"(?<![\d-])(?!20\d\d-)\d{4}-\d{1,3}(?![\d-])")  # 일 번호(예: 1216-8). 2026-12 같은 날짜는 뺀다
+
+
+def open_for_me(num, lines):
+    """같은 번호의 줄을 최신부터 읽어 내가 지금 할 일이 남았는지 본다(배정 변경·취소·넘김 포함)."""
+    started = handed = False
+    for i, t in enumerate(lines):
+        m = re.match(r"\W*\[([^\]]*)\]", t)
+        if not m or num not in NUM.findall(t):
+            continue
+        tag = m.group(1)
+        if re.search(r"완료|취소|막힘", tag):
+            return False
+        if "넘김" in tag:
+            handed = True
+        elif "착수" in tag and MINE.search(t):
+            started = True
+        elif "변경" in tag:
+            old, _, new = t.partition("→")
+            if MINE.search(new.split("·")[0]):
+                return not started
+            # 남에게 넘어갔다. 내가 이미 시작했고 아직 넘기지 않았으면 [넘김]을 쓰러 한 번 깬다
+            mine_before = any(re.match(r"\W*\[착수", x) and MINE.search(x) and num in NUM.findall(x) for x in lines[i + 1:])
+            return bool(MINE.search(old)) and mine_before and not handed
+        elif re.search(r"배정|지시|긴급", tag):
+            return not started and ("→" not in tag or bool(MINE.search(tag.split("→", 1)[1])))
+    return False
 
 
 def judge(lines):
@@ -21,6 +48,11 @@ def judge(lines):
     for t in lines:
         m = re.match(r"\W*\[([^\]]*)\]", t)
         tag = m.group(1) if m else ""
+        num = NUM.search(t)
+        if num and re.search(r"배정|지시|긴급|변경", tag):
+            if open_for_me(num.group(0), lines):
+                return "WORK"
+            continue
         if "중단" in tag or "재개" in tag:  # 상태 줄은 할 일이 아니다(재개 뒤 남은 옛 중단 줄)
             continue
         if re.search(r"배정|지시|긴급", tag):
