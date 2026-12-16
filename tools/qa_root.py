@@ -61,10 +61,11 @@ EXPECT_CARDS = (
     ("No.10", "/Monomint.ReviewReply/"),
     ("No.11", "/Monomint.ClipBrief/"),
     ("No.12", "/Monomint.Services/apps/10-severance-leave/"),
+    ("No.13", "/Monomint.Web-Arcade/apps/09-mint-runner/"),
 )
 
 # The two category dividers inside the grid, with the cards each one covers.
-EXPECT_GROUPS = (("\uac8c\uc784", 4), ("\ub3c4\uad6c", 8))
+EXPECT_GROUPS = (("\uac8c\uc784", 5), ("\ub3c4\uad6c", 8))
 
 # Markers that must survive any hub edit.
 MARKERS = (
