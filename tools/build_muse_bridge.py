@@ -4,7 +4,7 @@
     python3 tools/build_muse_bridge.py            # writes ../muse-bridge.html
     python3 tools/build_muse_bridge.py --check     # fails if the file is stale
 
-One source of truth for the twelve services: the cards and the machine-readable
+One source of truth for the thirteen services: the cards and the machine-readable
 fact sheet are generated from SERVICES below, so a copy edit cannot leave the
 human page and the JSON disagreeing. Verify with tools/qa_muse_bridge.py.
 """
@@ -19,7 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "muse-bridge.html")
 BASE = "https://monomint-lab.github.io"
-UPDATED = "2026-12-13"
+UPDATED = "2026-12-17"
 
 # Facts below are the studio's own published copy (hub cards + each page).
 # Nothing here should be a number we cannot point at on the live page.
@@ -71,6 +71,18 @@ SERVICES = [
         "hashtags": ["#닷지러시", "#회피게임", "#반사신경", "#한손게임", "#웹게임", "#무료게임", "#MonoMint"],
         "ban": ["반응속도·집중력 검사나 측정이라는 표현 (재미로 하는 게임)", "상금·현금 보상 암시", "앱스토어 다운로드 안내 (설치 없는 웹 게임)"],
         "tip": "탭 한 번에 차선이 바뀌는 첫 3초, 이어서 실드로 장벽이 부서지는 장면. 마지막은 점수·버틴 시간 결과 화면.",
+    },
+    {
+        "no": "13",
+        "key": "09-mint-runner",
+        "name": "민트 러너",
+        "kind": "횡스크롤 러너 게임",
+        "url": BASE + "/Monomint.Web-Arcade/apps/09-mint-runner/",
+        "hook": "민트 젤리 캐릭터가 네온 밤거리를 달립니다. 탭하면 점프, 공중에서 한 번 더 탭하면 2단 점프, 꾹 누르면 슬라이드. 코인 30개면 6초 FEVER.",
+        "target": "출퇴근·대기 시간에 한 판씩 손을 푸는 사람, 러너·아케이드 게임을 좋아하는 10~30대, 설치 없이 바로 하는 게임을 찾는 사람.",
+        "hashtags": ["#민트러너", "#러너게임", "#횡스크롤", "#웹게임", "#무료게임", "#캐주얼게임", "#MonoMint"],
+        "ban": ["앱스토어·플레이스토어 다운로드 안내 (설치 없는 웹 게임)", "상금·현금 보상·환전 암시", "랭킹 보상 약속 (기록은 본인 기기에만 저장)"],
+        "tip": "2단 점프로 2단 가시를 넘는 장면을 첫 3초에, 이어서 코인 30개로 FEVER가 켜지는 장면. 마지막은 점수·거리 결과 화면.",
     },
     {
         "no": "05",
@@ -313,7 +325,7 @@ TEAM_TOKEN_NOTE = (
 
 PRINCIPLES = [
     ("만든 사람", "MonoMint는 <b>by Carpe.diem</b>이라는 이름으로 한 사람이 만들고 운영하는 1인 스튜디오입니다. 실명·개인 계정 핸들·전화번호·주소는 어떤 글에도 쓰지 않습니다."),
-    ("값", "지금 열려 있는 열두 가지 도구는 <b>전부 무료</b>입니다. 결제·구독·인앱 구매가 없습니다."),
+    ("값", "지금 열려 있는 열세 가지 도구는 <b>전부 무료</b>입니다. 결제·구독·인앱 구매가 없습니다."),
     ("진입", "<b>회원가입도 앱 설치도 없습니다.</b> 링크만 열면 바로 실행됩니다. 앱스토어를 거치지 않습니다."),
     ("데이터", "<b>서버가 없습니다.</b> 입력값과 기록은 그 기기의 브라우저 저장소에만 남습니다. 페이지 조회수만 익명 분석 도구(GA4)로 셉니다."),
     ("도구의 성격", "한국 실무·생활 <b>절약 도구함</b>입니다. 한 화면, 한 동작, 몇 초 안에 결과. 설명서를 읽어야 쓰는 도구는 아직 덜 만든 것입니다."),

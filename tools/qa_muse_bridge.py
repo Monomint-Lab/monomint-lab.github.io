@@ -42,12 +42,13 @@ LIB_DIRS = (
 VIEWPORTS = ((390, 844), (320, 640), (1280, 900))
 MOBILE = (390, 320)
 
-# Card order follows the hub: four games, then eight tools.
+# Card order follows the hub: five games, then eight tools.
 EXPECT_URLS = (
     "/Monomint.Web-Arcade/apps/01-orbit-merge/",
     "/Monomint.Web-Arcade/apps/03-five-sec/",
     "/Monomint.Web-Arcade/apps/07-sequence-memory/",
     "/Monomint.Web-Arcade/apps/08-dodge-rush/",
+    "/Monomint.Web-Arcade/apps/09-mint-runner/",
     "/Monomint.Services/apps/02-salary-2027/",
     "/Monomint.Web-Arcade/apps/04-quick-decision/",
     "/Monomint.Services/apps/05-prompt-builder/",
