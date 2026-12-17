@@ -259,7 +259,7 @@ def browser_checks(base, failures, warnings, detail, go_offline=None):
             failures.append("'/' does not focus the search box (focus on %r)" % st["focused"])
         page.fill("#hubSearch", "퇴직금")
         st = page.evaluate(JS_STATE)
-        if st["shown"] != ["10-severance-leave"] or "12" not in st["count"] or st["groups"] != 1:
+        if st["shown"] != ["10-severance-leave"] or "13" not in st["count"] or st["groups"] != 1:
             failures.append("search 퇴직금 shows %r, count %r, groups %d" % (st["shown"], st["count"], st["groups"]))
         page.fill("#hubSearch", "puzzle")
         page.wait_for_timeout(300)  # apps.json tags arrive after the first paint
