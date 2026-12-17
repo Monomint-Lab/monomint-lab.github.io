@@ -10,6 +10,7 @@ What has to stay true (two invites, one page):
   * every pickle.com anchor points at the one personal invite link, opened in a new tab
   * every muse.ai anchor points at https://muse.ai/join, opened in a new tab
   * the invite code Z26ILC and the 48-hour rule are on the page and in the JSON-LD
+  * no internal agent names, role-split copy, or expired campaign dates (S14)
   * the copy buttons put the exact string on the clipboard (both Pickle buttons, the code)
   * KO/EN: ?lang=ko renders Korean, ?lang=en renders English, the KR/EN toggle switches
   * zero console errors and no horizontal scroll at 390/320/1280, 44px taps, gutters
@@ -58,7 +59,6 @@ MARKERS = (
     (MUSE_CODE, "Muse invite code"),
     (MUSE_JOIN, "Muse sign-up link"),
     ("48시간", "48-hour rule"),
-    ("2026-12-13 09:30", "takedown time of the Muse push"),
     ("Redeem invite code", "where the code is entered"),
     ('data-setlang="en"', "KR/EN toggle"),
     ("data-en=", "English strings"),
@@ -69,6 +69,13 @@ MARKERS = (
     ("/Monomint.Web-Arcade/privacy.html", "privacy footer link"),
     ("/Monomint.Web-Arcade/terms.html", "terms footer link"),
     ('href="./"', "link back to the hub"),
+)
+
+# S14 (PR #41): internal names / role split / expired push must stay off the page.
+FORBIDDEN = (
+    "꼬망", "쪼꼬", "수박이", "Ggomyang", "Jjokko", "Subagi",
+    "2026-12-13", "집중 홍보", "42시간", "역할 나누기", "Splitting the roles",
+    "MUSE_CAMPAIGN",
 )
 
 JS_SCROLL = "() => [document.documentElement.scrollWidth, window.innerWidth]"
@@ -203,6 +210,9 @@ def run(live=False):
     for needle, label in MARKERS:
         if needle not in src:
             failures.append("missing: %s" % label)
+    for needle in FORBIDDEN:
+        if needle in src:
+            failures.append("forbidden text still on page: %r" % needle)
 
     # The personal invite link must be the only pickle.com target and must be exact.
     hrefs = re.findall(r'href="(https://pickle\.com[^"]*)"', src)
