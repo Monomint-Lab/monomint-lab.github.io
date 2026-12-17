@@ -25,7 +25,7 @@
 
 <link rel="icon" type="image/svg+xml" href="https://monomint-lab.github.io/favicon.svg">
 <link rel="apple-touch-icon" href="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-192.png">
-<link rel="stylesheet" href="/blog/assets/blog.css?v=1">
+<link rel="stylesheet" href="/blog/assets/blog.css?v=2">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
 <script>
@@ -52,6 +52,8 @@
 </head>
 <body>
 
+<a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
+
 <header class="top">
   <div class="top-in">
     <a class="brand" href="https://monomint-lab.github.io/" aria-label="MonoMint 홈" data-en-aria="MonoMint home">
@@ -72,7 +74,7 @@
   </div>
 </header>
 
-<main class="shell shell--wide">
+<main class="shell shell--wide" id="main" tabindex="-1">
   <section class="hero">
     <h1><span data-en="MonoMint blog">MonoMint 블로그</span></h1>
     <p><span data-en="Every number here comes out of a tool we built, with the dates and limits written next to it. Free calculators, no sign-up.">여기 있는 숫자는 모두 우리가 만든 도구가 계산한 값이고, 언제·어디까지 확실한지 함께 적습니다. 도구는 설치·회원가입 없이 바로 씁니다.</span></p>
@@ -91,7 +93,7 @@
         <button type="button" class="chip" data-filter="lang" data-value="en" data-en="English" aria-pressed="false">English</button>
       </div>
     </div>
-    <p class="count" id="post-count">0편</p>
+    <p class="count" id="post-count" role="status" aria-live="polite">0편</p>
   </section>
 
   <ul class="list" id="post-list">
@@ -248,7 +250,7 @@
     </li>
     <!-- BLOG:LIST:END -->
   </ul>
-  <p class="empty" id="post-empty" hidden data-en="No posts in this filter yet.">이 조건에 맞는 글이 아직 없습니다.</p>
+  <p class="empty" id="post-empty" role="status" hidden data-en="No posts in this filter yet.">이 조건에 맞는 글이 아직 없습니다.</p>
 </main>
 
 <footer class="foot">
