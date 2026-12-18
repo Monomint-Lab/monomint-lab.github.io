@@ -99,8 +99,9 @@ launchctl print gui/$(id -u)/com.monomint.hamzzi >/dev/null 2>&1 && echo "등록
 
 ### 허용/금지 도구
 
-- 허용: `Read` `Edit` `Write` `Glob` `Grep` + `git` `gh`(PR 생성) `python3` `node` `npm` `ls` `cat` `head` `tail` `wc` `mkdir` `cp` `diff` `grep`
+- 허용: `Read` `Edit` `Write` `Glob` `Grep` + `git` `gh`(PR 생성) `python3` `node` `npm` `ls` `cat` `head` `tail` `wc` `jq` `date` `sleep` `mkdir` `cp` `diff` `grep` + `check-work.sh`·`subaki_relay.sh` + `WebFetch`(`monomint-lab.github.io`만, board.json 읽기) + 노션 `fetch`·`update-page`·`search`
 - 금지: **`gh pr merge`** `gh repo` `gh api` `gh secret` `gh variable`, `git push --force` `git push -f` `git reset --hard` `git clean`
+- `--bare`는 쓰지 않습니다: 구독 OAuth 로그인을 쓰지 않아 API 키가 필요하고, 노션 도구(MCP)·`CLAUDE.md` 자동 로딩도 건너뜁니다. API 키 방식으로 바꿀 때만 다시 봅니다.
 - **저장소 공개 전환·Pages 활성화·PR 머지·도메인·결제·계정은 묻지도 하지도 않습니다.** 판단이 필요하면 PR 본문에 `[꼬망확인필요]`만 남깁니다.
 
 ---

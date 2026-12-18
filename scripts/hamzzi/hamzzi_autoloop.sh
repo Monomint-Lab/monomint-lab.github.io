@@ -293,6 +293,9 @@ PROMPT='너는 맥미니 launchd가 주기적으로 깨우는 MonoMint 팀의 �
 
 SYSTEM_APPEND='너는 무인 자동 실행 중이다. 질문하지 않고 스스로 판단한다. 매 회차 노션 뮤즈 작업 기록의 "지금 진행 중" 섹션에서 햄찌·수박이 배정 지시를 찾아, 작업 전 최상단에 [착수], 끝나면 최상단에 [완료]/[보고]를 남긴다. 수박이 몫은 subaki_relay.sh로 큐에 중계한다. 공개·배포·PR 머지·계정·결제는 묻지도 하지도 않고, 필요하면 [꼬망확인필요]만 남긴다. main 직접 푸시 금지(브랜치+PR만).'
 
+# --bare는 쓰지 않는다(12-18 cc101③ 점검): 이 루프는 구독 OAuth(키체인 Claude Code-credentials)로
+# 돌고, --bare는 OAuth를 쓰지 않아 ANTHROPIC_API_KEY·apiKeyHelper가 필요하다. 또 --bare는 MCP
+# (노션 도구)·CLAUDE.md 자동 로딩을 건너뛰어 0단계가 깨진다. API 키 방식으로 바꿀 때만 다시 본다.
 allowed_tools=(
   "Read" "Edit" "Write" "Glob" "Grep"
   "Bash(git:*)" "Bash(gh:*)"
@@ -301,6 +304,7 @@ allowed_tools=(
   "Bash($WORK_DIR/scripts/hamzzi/subaki_relay.sh:*)"
   "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(jq:*)" "Bash(date:*)"
   "Bash(sleep:*)" "Bash(mkdir:*)" "Bash(cp:*)" "Bash(diff:*)" "Bash(grep:*)"
+  "WebFetch(domain:monomint-lab.github.io)"   # 프롬프트의 board.json 읽기용 (이 도메인만)
   "mcp__claude_ai_Notion__notion-fetch"
   "mcp__claude_ai_Notion__notion-update-page"
   "mcp__claude_ai_Notion__notion-search"
