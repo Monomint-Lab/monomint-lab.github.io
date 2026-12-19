@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>별씨앗 정원</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1026; --bg2:#141b3d; --panel:#1a2247; --panel2:#222c5c;
+    --ink:#f2f4ff; --muted:#aab4e0; --line:#39437c;
+    --soil:#232c58; --soil2:#1c2450; --cell-line:#39437c;
+    --accent:#ffd166; --accent-ink:#3a2a00; --good:#5eead4; --bad:#fb7185;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+    --star:#ffffff;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#dfe9ff; --bg2:#cddcf8; --panel:#f4f7ff; --panel2:#e6eeff;
+      --ink:#1c2450; --muted:#54619c; --line:#b9c6ee;
+      --soil:#e9efff; --soil2:#dbe6ff; --cell-line:#b9c6ee;
+      --accent:#ffb703; --accent-ink:#3a2a00; --good:#0d9488; --bad:#e11d48;
+      --shadow:0 18px 44px rgba(70,90,180,.25);
+      --star:#8aa2e8;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans KR",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(124,93,250,.35), transparent 60%),
+      radial-gradient(760px 480px at -10% 30%, rgba(45,212,191,.22), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+    min-height:100dvh;word-break:keep-all;
+    padding:14px 14px max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  #stars{position:fixed;top:0;left:0;width:100%;height:100%;max-width:100vw;pointer-events:none;overflow:hidden;z-index:0}
+  #stars i{position:absolute;border-radius:50%;background:var(--star);opacity:.5;animation:tw 2.8s ease-in-out infinite alternate}
+  @keyframes tw{from{opacity:.12;transform:scale(.7)}to{opacity:.85;transform:scale(1.25)}}
+  .layout{
+    position:relative;z-index:1;max-width:520px;margin:0 auto;
+    display:grid;gap:12px;grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"hud" "tray" "board" "msg" "actions" "rules";
+  }
+  @media (min-width:920px){
+    .layout{max-width:980px;grid-template-columns:360px 1fr;align-items:start;
+      grid-template-areas:"hud board" "tray board" "msg board" "actions board" "rules board";}
+    .board-col{position:sticky;top:14px}
+  }
+  .card{background:color-mix(in srgb, var(--panel) 88%, transparent);border:1px solid var(--line);
+    border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+  /* HUD */
+  .hud{grid-area:hud}
+  .hud-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .stage-label{font-family:Jua,sans-serif;font-size:26px;line-height:1;letter-spacing:.5px}
+  .stage-label small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:12px;color:var(--muted);font-weight:700;margin-top:5px;letter-spacing:0}
+  .score-box{text-align:right}
+  .score-box .num{font-family:Jua,sans-serif;font-size:34px;line-height:1;color:var(--accent)}
+  .score-box .cap{font-size:11px;color:var(--muted);font-weight:700;margin-top:3px}
+  .progress{margin-top:12px}
+  .progress-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .progress-meta b{color:var(--ink)}
+  .bar{height:12px;border-radius:99px;background:var(--soil2);border:1px solid var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#2dd4bf,#a3e635,#ffd166);transition:width .5s cubic-bezier(.2,.9,.3,1.2)}
+  /* Tray: moon + seeds + moves */
+  .tray{grid-area:tray;display:flex;align-items:center;gap:14px}
+  .moon-wrap{text-align:center;flex:0 0 auto}
+  .moon{width:74px;height:74px;border-radius:50%;position:relative;margin:0 auto;
+    background:radial-gradient(circle at 35% 32%,#fffbe8,#ffe9a8 55%,#f5c95c);
+    box-shadow:0 0 26px rgba(255,209,102,.55), inset -10px -8px 0 rgba(214,164,65,.35);
+    display:grid;place-items:center}
+  .moon .arrow{font-size:34px;font-weight:900;color:#7c5a00;line-height:1;transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
+  .moon-cap{font-size:11px;font-weight:900;color:var(--muted);margin-top:6px}
+  .moon-cap b{color:var(--accent)}
+  .seed-tray{flex:1;min-width:0}
+  .seed-tray .cap{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.4px}
+  .seed-row{display:flex;align-items:center;gap:10px;margin-top:4px}
+  .seed-now{width:56px;height:56px;border-radius:16px;background:var(--panel2);border:2px solid var(--accent);
+    display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,209,102,.15)}
+  .seed-next{width:42px;height:42px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);
+    display:grid;place-items:center;opacity:.85}
+  .seed-name{font-family:Jua,sans-serif;font-size:19px;line-height:1.15}
+  .seed-name small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;color:var(--muted);font-weight:700}
+  .moves{text-align:center;flex:0 0 auto;min-width:58px}
+  .moves .num{font-family:Jua,sans-serif;font-size:36px;line-height:1}
+  .moves .cap{font-size:11px;font-weight:900;color:var(--muted);margin-top:3px}
+  .moves.danger .num{color:var(--bad);animation:pulse .7s ease-in-out infinite alternate}
+  @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+  /* Board */
+  .board-col{grid-area:board}
+  .board-wrap{position:relative;border-radius:24px;padding:10px;
+    background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);box-shadow:var(--shadow)}
+  .board{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;position:relative;z-index:2}
+  .cell{position:relative;aspect-ratio:1;border-radius:16px;border:1px solid var(--cell-line);
+    background:radial-gradient(circle at 50% 88%, color-mix(in srgb, var(--soil) 55%, #000 0%), var(--soil2) 78%);
+    cursor:pointer;padding:0;display:grid;place-items:center;min-height:44px;
+    transition:transform .12s ease, border-color .12s ease, background .2s ease}
+  .cell:hover{border-color:var(--accent)}
+  .cell:active{transform:scale(.94)}
+  .cell:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .cell .ground{position:absolute;left:14%;right:14%;bottom:9%;height:16%;border-radius:50%;
+    background:rgba(0,0,0,.22)}
+  @media (prefers-color-scheme: light){.cell .ground{background:rgba(90,110,190,.18)}}
+  .cell svg.plant{width:78%;height:86%;position:relative;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+  .cell.rock{cursor:default;background:linear-gradient(150deg,#4b5578,#333c63)}
+  @media (prefers-color-scheme: light){.cell.rock{background:linear-gradient(150deg,#aebadd,#8b9cc9)}}
+  .cell .rock-shape{font-size:30px;filter:grayscale(.2)}
+  .cell.pop svg.plant{animation:pop .42s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{0%{transform:scale(.2) translateY(14px)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .cell.blooming svg.plant{animation:bloom .55s ease forwards}
+  @keyframes bloom{0%{transform:scale(1)}45%{transform:scale(1.45) rotate(-6deg)}100%{transform:scale(1.7) translateY(-8px);opacity:0}}
+  .cell.wilting svg.plant{animation:wiltShake .5s ease-in-out infinite alternate;filter:grayscale(.55) drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+  @keyframes wiltShake{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+  .cell.shake{animation:shake .3s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .cell.echo-target{border-color:color-mix(in srgb, var(--good) 70%, transparent);border-style:dashed}
+  .echo-badge{position:absolute;top:4px;right:4px;z-index:3;min-width:22px;height:22px;padding:0 5px;
+    border-radius:99px;background:rgba(20,184,166,.92);color:#fff;font-size:11px;font-weight:900;
+    display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .life{position:absolute;left:16%;right:16%;bottom:4px;height:4px;border-radius:99px;background:rgba(0,0,0,.28);z-index:3;overflow:hidden}
+  .life i{display:block;height:100%;border-radius:99px;background:var(--good);transition:width .4s ease}
+  .life.low i{background:var(--bad)}
+  .hybrid-mark{position:absolute;top:3px;left:6px;z-index:3;font-size:14px;color:#fff;
+    text-shadow:0 0 6px #ffd166,0 1px 2px rgba(0,0,0,.6)}
+  .shield-mark{position:absolute;top:3px;left:6px;z-index:3;font-size:13px}
+  .fx{position:absolute;inset:10px;pointer-events:none;z-index:5}
+  .particle{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none}
+  .float-score{position:absolute;transform:translate(-50%,-50%);font-family:Jua,sans-serif;font-size:21px;
+    color:var(--accent);text-shadow:0 2px 6px rgba(0,0,0,.55);pointer-events:none;white-space:nowrap;z-index:6}
+  .vine{position:absolute;height:5px;border-radius:99px;pointer-events:none;z-index:4;
+    background:linear-gradient(90deg,#34d399,#a3e635);box-shadow:0 0 10px rgba(52,211,153,.8)}
+  .ghost{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;z-index:6;pointer-events:none;
+    background:radial-gradient(circle,rgba(94,234,212,.95),rgba(94,234,212,0) 70%)}
+  /* Message + actions + rules */
+  .msg{grid-area:msg;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;line-height:1.45}
+  .msg .dot{flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    background:var(--panel2);border:1px solid var(--line);font-size:17px}
+  .actions{grid-area:actions;display:flex;gap:9px}
+  .btn{flex:1;min-height:48px;border-radius:15px;border:1px solid var(--line);cursor:pointer;
+    background:var(--panel);color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-weight:900;font-size:15px;
+    box-shadow:var(--shadow);transition:transform .1s ease}
+  .btn:active{transform:scale(.96)}
+  .btn.primary{background:linear-gradient(135deg,#ffd166,#ffb703);color:var(--accent-ink);border-color:#ffb703}
+  .rules{grid-area:rules}
+  .rules h2{font-family:Jua,sans-serif;font-size:19px;margin:0 0 10px;font-weight:400}
+  .rule{display:flex;gap:11px;padding:9px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.55;color:var(--muted)}
+  .rule:first-of-type{border-top:none;padding-top:0}
+  .rule .ic{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:var(--panel2);
+    border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+  .rule b{color:var(--ink)}
+  /* Overlay */
+  .overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:rgba(6,9,26,.62);backdrop-filter:blur(5px)}
+  .overlay[hidden]{display:none}
+  .sheet{width:min(430px,calc(100vw - 36px));min-width:0;flex:0 1 auto;max-height:calc(100dvh - 40px);overflow:auto;border-radius:26px;padding:18px 20px 18px;word-break:keep-all;
+    background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    box-shadow:var(--shadow);text-align:center;animation:sheetIn .35s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes sheetIn{from{transform:translateY(26px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+  .sheet .moon-big{font-size:38px;line-height:1}
+  .sheet h1{font-family:Jua,sans-serif;font-weight:400;font-size:33px;margin:5px 0 3px;letter-spacing:.5px}
+  .sheet .sub{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.55;margin:0 0 12px}
+  .sheet .how{text-align:left;display:grid;gap:7px;margin:0 0 14px}
+  .sheet .how > div{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb, var(--panel) 70%, transparent);
+    border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:13px;line-height:1.5;color:var(--muted)}
+  .sheet .how b{color:var(--ink)}
+  .sheet .how span{font-size:18px;line-height:1.3}
+  .sheet .big-score{font-family:Jua,sans-serif;font-size:44px;color:var(--accent);line-height:1.1}
+  .sheet .btn{width:100%;min-height:54px;font-size:17px}
+  .sheet .btn + .btn{margin-top:9px}
+  @media (max-width:480px){
+    .tray{gap:9px;padding:12px}
+    .moon{width:60px;height:60px}
+    .moon .arrow{font-size:27px}
+    .moon-cap{font-size:10px}
+    .seed-now{width:47px;height:47px;border-radius:13px}
+    .seed-next{width:34px;height:34px;border-radius:11px}
+    .seed-row{gap:7px}
+    .seed-name{font-size:15px}
+    .moves{min-width:44px}
+    .moves .num{font-size:30px}
+    .card{padding:13px 14px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+
+<main class="layout">
+  <section class="card hud" aria-label="단계와 점수">
+    <div class="hud-top">
+      <div class="stage-label"><span id="stageName">1단계</span><small id="stageSub">달빛 정원</small></div>
+      <div class="score-box">
+        <div class="num" id="scoreNum">0</div>
+        <div class="cap">총 점수 · 최고 <span id="bestNum">0</span></div>
+      </div>
+    </div>
+    <div class="progress">
+      <div class="progress-meta"><span>단계 목표</span><span><b id="stageScoreNum">0</b> / <span id="goalNum">300</span>점</span></div>
+      <div class="bar" role="progressbar" aria-label="단계 목표 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalBarWrap"><i id="goalBar"></i></div>
+    </div>
+  </section>
+
+  <section class="card tray" aria-label="달빛 방향과 씨앗">
+    <div class="moon-wrap">
+      <div class="moon" aria-hidden="true"><div class="arrow" id="moonArrow">↑</div></div>
+      <div class="moon-cap">달빛 <b id="moonDirName">위</b> · 다음 <span id="moonNextName">오른쪽</span></div>
+    </div>
+    <div class="seed-tray">
+      <div class="cap">지금 심을 씨앗</div>
+      <div class="seed-row">
+        <div class="seed-now" id="seedNow"></div>
+        <div class="seed-name"><span id="seedName">민트 씨앗</span><small>다음 씨앗 →</small></div>
+        <div class="seed-next" id="seedNext1"></div>
+        <div class="seed-next" id="seedNext2"></div>
+      </div>
+    </div>
+    <div class="moves" id="movesBox">
+      <div class="num" id="movesNum">20</div>
+      <div class="cap">남은 수</div>
+    </div>
+  </section>
+
+  <section class="board-col" aria-label="정원">
+    <div class="board-wrap" id="boardWrap">
+      <div class="board" id="board" role="grid" aria-label="5 곱하기 5 정원"></div>
+      <div class="fx" id="fx" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="card msg" aria-live="polite">
+    <div class="dot" id="msgIcon">🌱</div>
+    <div id="msgText">빈 칸을 눌러 씨앗을 심어보세요.</div>
+  </section>
+
+  <nav class="actions" aria-label="게임 메뉴">
+    <button class="btn" id="restartBtn" type="button">↺ 단계 다시</button>
+    <button class="btn" id="soundBtn" type="button" aria-pressed="true">🔊 소리 켬</button>
+    <button class="btn" id="helpBtn" type="button">? 규칙</button>
+  </nav>
+
+  <section class="card rules" aria-label="규칙 요약">
+    <h2>이 정원의 규칙</h2>
+    <div class="rule"><div class="ic">🌙</div><div><b>달빛 방향으로 덩굴이 뻗어요.</b> 씨앗을 심으면 달 화살표 쪽으로 한 칸 자라고, 방향은 매 수 시계 방향으로 돌아갑니다.</div></div>
+    <div class="rule"><div class="ic">🌸</div><div><b>같은 색에 닿으면 수분 폭발.</b> 연결된 같은 색 무리가 한꺼번에 피어납니다. 무리가 클수록 점수가 제곱으로 커져요.</div></div>
+    <div class="rule"><div class="ic">✨</div><div><b>다른 색에 닿으면 잡종이 돼요.</b> 반짝이는 잡종은 어떤 색 무리에도 끼고, 피면 두 배 점수입니다.</div></div>
+    <div class="rule"><div class="ic">🌀</div><div><b>4수 뒤 메아리가 돌아와요.</b> 심었던 칸에 초록 숫자가 붙고, 0이 되면 그 칸이 다시 자라거나 새싹으로 되살아납니다.</div></div>
+    <div class="rule"><div class="ic">🥀</div><div><b>오래 두면 시들어요.</b> 씨앗 아래 막대가 다 줄기 전에 피워야 합니다. 벽이나 돌에 덩굴이 막히면 달빛 충전으로 수명이 늘어요.</div></div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="moon-big" id="sheetIcon">🌙</div>
+    <h1 id="sheetTitle">별씨앗 정원</h1>
+    <p class="sub" id="sheetSub">달빛 방향을 읽고, 4수 뒤 돌아올 메아리까지<br>계획해서 심는 정원 게임입니다.</p>
+    <div id="sheetBody"></div>
+    <button class="btn primary" id="sheetMainBtn" type="button">정원 열기</button>
+    <button class="btn" id="sheetSubBtn" type="button" hidden>처음부터</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var COLS = 5, ROWS = 5, N = COLS * ROWS;
+  var DIRS = [
+    {name:"위",     arrow:"↑", dx:0,  dy:-1, rot:0},
+    {name:"오른쪽", arrow:"→", dx:1,  dy:0,  rot:90},
+    {name:"아래",   arrow:"↓", dx:0,  dy:1,  rot:180},
+    {name:"왼쪽",   arrow:"←", dx:-1, dy:0,  rot:270}
+  ];
+  var COLORS = [
+    {name:"민트",   main:"#2dd4bf", dark:"#0f766e", note:523.25, shape:"circle"},
+    {name:"산호",   main:"#fb7185", dark:"#be123c", note:587.33, shape:"drop"},
+    {name:"제비꽃", main:"#a78bfa", dark:"#6d28d9", note:659.25, shape:"diamond"},
+    {name:"황금",   main:"#fbbf24", dark:"#b45309", note:783.99, shape:"star"},
+    {name:"하늘",   main:"#38bdf8", dark:"#0369a1", note:880.00, shape:"hex"}
+  ];
+  var STAGE_NAMES = ["달빛 정원","돌밭 정원","메아리 정원","잡종 정원","별빛 정원","은하 정원"];
+
+  function stageConfig(s){
+    if (s === 1) return {goal:300,  moves:20, colors:3, rocks:0, life:9};
+    if (s === 2) return {goal:520,  moves:20, colors:4, rocks:2, life:9};
+    if (s === 3) return {goal:780,  moves:22, colors:4, rocks:3, life:8};
+    if (s === 4) return {goal:1080, moves:22, colors:5, rocks:4, life:8};
+    return {goal:1080 + (s-4)*360, moves:22, colors:5,
+            rocks:Math.min(6, s), life:Math.max(6, 9 - Math.floor(s/2))};
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var boardEl=$("board"), fxEl=$("fx");
+
+  var state = null;
+  var best = 0;
+  var soundOn = true;
+  var audioCtx = null;
+  var started = false;
+
+  /* ---------- sound ---------- */
+  function ensureAudio(){
+    if (!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  }
+  function tone(freq, dur, type, vol, delay){
+    if (!soundOn || !audioCtx) return;
+    var t = audioCtx.currentTime + (delay || 0);
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.16, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.25));
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + (dur || 0.25) + 0.05);
+  }
+  function sfx(name, colorIdx, count){
+    if (!soundOn) return;
+    ensureAudio();
+    var base = COLORS[colorIdx == null ? 0 : colorIdx].note;
+    if (name === "plant"){ tone(base, .28, "sine", .18); tone(base/2, .2, "triangle", .10); }
+    else if (name === "sprout"){ tone(base*1.5, .3, "sine", .15, .05); }
+    else if (name === "hybrid"){ tone(base, .35, "sine", .15); tone(base*1.335, .4, "sine", .13, .07); tone(base*2, .35, "sine", .08, .14); }
+    else if (name === "shield"){ tone(1568, .4, "sine", .07); tone(2093, .45, "sine", .05, .08); }
+    else if (name === "bloom"){
+      var steps = Math.min(8, 3 + (count || 2));
+      for (var i=0;i<steps;i++) tone(base * Math.pow(1.122, i), .38, "sine", .15, i*.07);
+      tone(base*2, .6, "triangle", .10, steps*.07);
+    }
+    else if (name === "echo"){ tone(base*2, .3, "sine", .10); tone(base*2, .3, "sine", .06, .16); tone(base*2, .35, "sine", .03, .32); }
+    else if (name === "wilt"){ tone(392, .3, "sine", .10); tone(311, .45, "sine", .10, .14); }
+    else if (name === "deny"){ tone(196, .16, "square", .05); }
+    else if (name === "clear"){ [523,659,784,1047,1319].forEach(function(f,i){ tone(f,.5,"triangle",.15,i*.1); }); }
+    else if (name === "over"){ [440,349,262].forEach(function(f,i){ tone(f,.55,"sine",.13,i*.18); }); }
+  }
+  function buzz(ms){ if (navigator.vibrate) { try{ navigator.vibrate(ms); }catch(e){} } }
+
+  /* ---------- helpers ---------- */
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function idx(x,y){ return y*COLS + x; }
+  function xy(i){ return {x:i%COLS, y:Math.floor(i/COLS)}; }
+  function randColor(){ return Math.floor(Math.random() * state.cfg.colors); }
+  function centerPct(i){ var p=xy(i); return {x:(p.x+.5)/COLS*100, y:(p.y+.5)/ROWS*100}; }
+
+  function shapeSVG(colorIdx, scale, blooming){
+    var c = COLORS[colorIdx], s = scale || 1;
+    var head = "";
+    if (c.shape === "circle") head = '<circle cx="24" cy="17" r="10" fill="'+c.main+'" stroke="'+c.dark+'" stroke-width="2.4"/>';
+    else if (c.shape === "drop") head = '<path d="M24 4 C30 12 34 17 34 22 a10 10 0 1 1 -20 0 C14 17 18 12 24 4 Z" fill="'+c.main+'" stroke="'+c.dark+'" stroke-width="2.4"/>';
+    else if (c.shape === "diamond") head = '<path d="M24 5 L36 18 L24 31 L12 18 Z" fill="'+c.main+'" stroke="'+c.dark+'" stroke-width="2.4" stroke-linejoin="round"/>';
+    else if (c.shape === "star") head = '<path d="M24 4 L28 14 L38.5 14.5 L30.5 21 L33 31 L24 25.5 L15 31 L17.5 21 L9.5 14.5 L20 14 Z" fill="'+c.main+'" stroke="'+c.dark+'" stroke-width="2.2" stroke-linejoin="round"/>';
+    else head = '<path d="M24 6 L35 12.5 L35 24.5 L24 31 L13 24.5 L13 12.5 Z" fill="'+c.main+'" stroke="'+c.dark+'" stroke-width="2.4" stroke-linejoin="round"/>';
+    var petals = "";
+    if (blooming){
+      for (var k=0;k<6;k++){
+        var a = k*Math.PI/3;
+        petals += '<circle cx="'+(24+Math.cos(a)*13).toFixed(1)+'" cy="'+(18+Math.sin(a)*13).toFixed(1)+'" r="6.5" fill="'+c.main+'" opacity=".75"/>';
+      }
+    }
+    return '<svg class="plant" viewBox="0 0 48 48" aria-hidden="true" style="transform:scale('+s+')">'
+      + '<path d="M24 46 C24 38 24 32 24 27" stroke="#34d399" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+      + '<path d="M24 40 C17 40 13 36 12 31 C18 31 22 34 24 40 Z" fill="#34d399"/>'
+      + '<path d="M24 43 C31 43 35 39 36 34 C30 34 26 37 24 43 Z" fill="#10b981"/>'
+      + petals + head
+      + '<circle cx="24" cy="18" r="3.4" fill="#fff" opacity=".9"/>'
+      + '</svg>';
+  }
+  function traySVG(colorIdx, size){
+    return '<div style="width:'+size+'px;height:'+size+'px">' + shapeSVG(colorIdx, 1, false) + '</div>';
+  }
+
+  /* ---------- game setup ---------- */
+  function newStage(stage, keepScore){
+    var cfg = stageConfig(stage);
+    var grid = [];
+    for (var i=0;i<N;i++) grid.push({type:"empty"});
+    var placed = 0, guard = 0;
+    while (placed < cfg.rocks && guard++ < 200){
+      var r = Math.floor(Math.random()*N);
+      if (grid[r].type === "empty"){ grid[r] = {type:"rock"}; placed++; }
+    }
+    state = {
+      stage: stage, cfg: cfg, grid: grid,
+      score: keepScore || 0, stageStartScore: keepScore || 0, stageScore: 0,
+      movesLeft: cfg.moves, moveCount: 0, moon: Math.floor(Math.random()*4),
+      queue: [], echoes: [], lock: false, over: false,
+      popSet: {}, bloomSet: {}, shakeIdx: -1
+    };
+    for (var q=0;q<3;q++) state.queue.push(randColor());
+    render();
+    setMsg("🌱", stage + "단계 시작! 목표 " + cfg.goal + "점, " + cfg.moves + "수 안에 피워보세요. 달빛은 " + DIRS[state.moon].name + " 방향입니다.");
+  }
+
+  function setMsg(icon, text){
+    $("msgIcon").textContent = icon;
+    $("msgText").textContent = text;
+  }
+
+  /* ---------- rendering ---------- */
+  function echoCountdown(i){
+    var bestC = null;
+    state.echoes.forEach(function(e){
+      if (e.idx === i){
+        var c = e.atMove - state.moveCount;
+        if (bestC === null || c < bestC) bestC = c;
+      }
+    });
+    return bestC;
+  }
+
+  function render(){
+    var s = state;
+    $("stageName").textContent = s.stage + "단계";
+    $("stageSub").textContent = STAGE_NAMES[Math.min(s.stage-1, STAGE_NAMES.length-1)]
+      + " · 씨앗 수명 " + s.cfg.life + "수";
+    $("scoreNum").textContent = s.score.toLocaleString("ko-KR");
+    $("bestNum").textContent = Math.max(best, s.score).toLocaleString("ko-KR");
+    $("stageScoreNum").textContent = s.stageScore.toLocaleString("ko-KR");
+    $("goalNum").textContent = s.cfg.goal.toLocaleString("ko-KR");
+    var pct = Math.min(100, Math.round(s.stageScore / s.cfg.goal * 100));
+    $("goalBar").style.width = pct + "%";
+    $("goalBarWrap").setAttribute("aria-valuenow", pct);
+    $("movesNum").textContent = s.movesLeft;
+    $("movesBox").className = "moves" + (s.movesLeft <= 5 ? " danger" : "");
+
+    var dir = DIRS[s.moon], next = DIRS[(s.moon+1)%4];
+    $("moonArrow").style.transform = "rotate(" + dir.rot + "deg)";
+    $("moonDirName").textContent = dir.name;
+    $("moonNextName").textContent = next.name;
+
+    $("seedNow").innerHTML = traySVG(s.queue[0], 46);
+    $("seedNext1").innerHTML = traySVG(s.queue[1], 34);
+    $("seedNext2").innerHTML = traySVG(s.queue[2], 34);
+    $("seedName").textContent = COLORS[s.queue[0]].name + " 씨앗";
+
+    var focusedIdx = -1;
+    if (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.idx != null)
+      focusedIdx = Number(document.activeElement.dataset.idx);
+
+    var html = "";
+    for (var i=0;i<N;i++){
+      var cell = s.grid[i], p = xy(i);
+      var cd = echoCountdown(i);
+      var cls = "cell", inner = '<span class="ground"></span>', label = "";
+      if (cell.type === "rock"){
+        cls += " rock";
+        inner += '<span class="rock-shape" aria-hidden="true">🪨</span>';
+        label = (p.y+1) + "행 " + (p.x+1) + "열, 돌";
+      } else if (cell.type === "seed"){
+        var age = s.moveCount - cell.born;
+        var remain = Math.max(0, s.cfg.life - age);
+        var lifePct = Math.round(remain / s.cfg.life * 100);
+        if (s.popSet[i]) cls += " pop";
+        if (s.bloomSet[i]) cls += " blooming";
+        if (remain <= 2 && !s.bloomSet[i]) cls += " wilting";
+        inner += shapeSVG(cell.color, cell.sprout ? 0.78 : 1, !!s.bloomSet[i]);
+        if (cell.hybrid) inner += '<span class="hybrid-mark" aria-hidden="true">✦</span>';
+        else if (cell.shielded) inner += '<span class="shield-mark" aria-hidden="true">☾</span>';
+        inner += '<span class="life' + (remain <= 2 ? " low" : "") + '"><i style="width:' + lifePct + '%"></i></span>';
+        label = (p.y+1) + "행 " + (p.x+1) + "열, " + COLORS[cell.color].name
+          + (cell.hybrid ? " 잡종" : "") + (cell.sprout ? " 새싹" : " 씨앗")
+          + ", 수명 " + remain + "수 남음";
+      } else {
+        label = (p.y+1) + "행 " + (p.x+1) + "열, 빈 칸. 누르면 " + COLORS[s.queue[0]].name + " 씨앗을 심습니다";
+      }
+      if (cd !== null){
+        cls += " echo-target";
+        inner += '<span class="echo-badge" aria-hidden="true">🌀' + cd + '</span>';
+        label += ", 메아리 " + cd + "수 뒤";
+      }
+      if (s.shakeIdx === i) cls += " shake";
+      html += '<button type="button" role="gridcell" class="' + cls + '" data-idx="' + i
+        + '" aria-label="' + label + '">' + inner + '</button>';
+    }
+    boardEl.innerHTML = html;
+    s.popSet = {}; s.shakeIdx = -1;
+    if (focusedIdx >= 0){
+      var el = boardEl.querySelector('[data-idx="' + focusedIdx + '"]');
+      if (el) el.focus({preventScroll:true});
+    }
+  }
+
+  /* ---------- effects ---------- */
+  function burst(i, colorIdx, count){
+    var c = centerPct(i), col = COLORS[colorIdx].main;
+    for (var k=0;k<(count||14);k++){
+      var p = document.createElement("span");
+      p.className = "particle";
+      p.style.left = c.x + "%"; p.style.top = c.y + "%";
+      p.style.background = k % 3 === 0 ? "#fff" : col;
+      var sz = 5 + Math.random()*7;
+      p.style.width = sz + "px"; p.style.height = sz + "px";
+      fxEl.appendChild(p);
+      var ang = Math.random()*Math.PI*2, dist = 34 + Math.random()*58;
+      p.animate([
+        {transform:"translate(-50%,-50%) scale(1)", opacity:1},
+        {transform:"translate(calc(-50% + " + Math.cos(ang)*dist + "px), calc(-50% + " + (Math.sin(ang)*dist - 26) + "px)) scale(.2)", opacity:0}
+      ], {duration:620 + Math.random()*320, easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish = (function(el){ return function(){ el.remove(); }; })(p);
+    }
+  }
+  function floatScore(i, text, color){
+    var c = centerPct(i);
+    var el = document.createElement("span");
+    el.className = "float-score";
+    el.textContent = text;
+    if (color) el.style.color = color;
+    el.style.left = c.x + "%"; el.style.top = c.y + "%";
+    fxEl.appendChild(el);
+    el.animate([
+      {transform:"translate(-50%,-50%) scale(.7)", opacity:0},
+      {transform:"translate(-50%,-90%) scale(1.15)", opacity:1, offset:.3},
+      {transform:"translate(-50%,-170%) scale(1)", opacity:0}
+    ], {duration:950, easing:"ease-out"}).onfinish = function(){ el.remove(); };
+  }
+  function vineFx(fromIdx, toIdx, colorIdx){
+    var a = centerPct(fromIdx), b = centerPct(toIdx);
+    var el = document.createElement("span");
+    el.className = "vine";
+    var dx = b.x - a.x, dy = b.y - a.y;
+    var len = Math.sqrt(dx*dx + dy*dy);
+    el.style.left = a.x + "%"; el.style.top = "calc(" + a.y + "% - 2px)";
+    el.style.width = len + "%";
+    el.style.transformOrigin = "0 50%";
+    var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    fxEl.appendChild(el);
+    el.animate([
+      {transform:"rotate(" + ang + "deg) scaleX(0)", opacity:1},
+      {transform:"rotate(" + ang + "deg) scaleX(1)", opacity:1, offset:.55},
+      {transform:"rotate(" + ang + "deg) scaleX(1)", opacity:0}
+    ], {duration:520, easing:"ease-out"}).onfinish = function(){ el.remove(); };
+  }
+  function ghostFx(i){
+    var c = centerPct(i);
+    var el = document.createElement("span");
+    el.className = "ghost";
+    el.style.left = c.x + "%"; el.style.top = c.y + "%";
+    fxEl.appendChild(el);
+    el.animate([
+      {transform:"translateY(-46px) scale(.5)", opacity:0},
+      {transform:"translateY(0) scale(1.5)", opacity:1, offset:.45},
+      {transform:"translateY(6px) scale(2.4)", opacity:0}
+    ], {duration:640, easing:"ease-out"}).onfinish = function(){ el.remove(); };
+  }
+  function addScore(i, pts, label){
+    state.score += pts; state.stageScore += pts;
+    if (state.score > best) best = state.score;
+    if (i != null && pts > 0) floatScore(i, "+" + pts + (label ? " " + label : ""));
+  }
+
+  /* ---------- core rules ---------- */
+  function floodGroup(startIdx, triggerColor){
+    var seen = {}, group = [], stack = [startIdx];
+    while (stack.length){
+      var cur = stack.pop();
+      if (seen[cur]) continue;
+      var cell = state.grid[cur];
+      if (cell.type !== "seed") continue;
+      if (cell.color !== triggerColor && !cell.hybrid) continue;
+      seen[cur] = true; group.push(cur);
+      var p = xy(cur);
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+        var nx = p.x + d[0], ny = p.y + d[1];
+        if (nx >= 0 && nx < COLS && ny >= 0 && ny < ROWS) stack.push(idx(nx, ny));
+      });
+    }
+    return group;
+  }
+
+  async function resolveGrowth(srcIdx, isEcho){
+    var s = state;
+    var src = s.grid[srcIdx];
+    if (src.type !== "seed") return;
+    var dir = DIRS[s.moon], p = xy(srcIdx);
+    var tx = p.x + dir.dx, ty = p.y + dir.dy;
+    var prefix = isEcho ? "🌀 메아리가 " : "";
+
+    if (tx < 0 || tx >= COLS || ty < 0 || ty >= ROWS || s.grid[idx(tx,ty)].type === "rock"){
+      src.born += 3; src.shielded = true;
+      addScore(srcIdx, 15, "달빛 충전");
+      sfx("shield", src.color);
+      burst(srcIdx, 3, 8);
+      setMsg("☾", prefix + "덩굴이 막혀 달빛을 머금었어요. 수명 +3수, +15점.");
+      render(); await sleep(380);
+      return;
+    }
+    var tIdx = idx(tx, ty), target = s.grid[tIdx];
+    vineFx(srcIdx, tIdx, src.color);
+    await sleep(240);
+
+    if (target.type === "empty"){
+      s.grid[tIdx] = {type:"seed", color:src.color, hybrid:false, sprout:true, born:s.moveCount, shielded:false};
+      s.popSet[tIdx] = true;
+      addScore(tIdx, 20);
+      sfx("sprout", src.color);
+      burst(tIdx, src.color, 10);
+      setMsg("🌿", prefix + COLORS[src.color].name + " 새싹이 " + dir.name + " 방향으로 뻗었어요. +20점.");
+      render(); await sleep(360);
+      return;
+    }
+    /* target is a seed */
+    if (target.color === src.color || target.hybrid){
+      var group = floodGroup(tIdx, src.color);
+      if (group.indexOf(srcIdx) === -1) group.push(srcIdx);
+      var base = 0;
+      group.forEach(function(gi){ base += s.grid[gi].hybrid ? 80 : 40; });
+      var pts = Math.round(base * (1 + (group.length - 1) * 0.5));
+      group.forEach(function(gi){ s.bloomSet[gi] = true; });
+      sfx("bloom", src.color, group.length);
+      buzz(group.length >= 5 ? [30,40,60] : 35);
+      group.forEach(function(gi){ burst(gi, s.grid[gi].color, 12); });
+      addScore(tIdx, pts);
+      setMsg("🌸", prefix + "수분 폭발! " + group.length + "송이가 한꺼번에 피었어요. +" + pts + "점"
+        + (group.length >= 5 ? " — 대폭발!" : ""));
+      render(); await sleep(560);
+      group.forEach(function(gi){ s.grid[gi] = {type:"empty"}; });
+      s.bloomSet = {};
+      render(); await sleep(120);
+      return;
+    }
+    /* different color -> hybrid */
+    if (!target.hybrid){
+      target.hybrid = true; target.born += 2;
+      s.popSet[tIdx] = true;
+      addScore(tIdx, 30, "잡종");
+      sfx("hybrid", target.color);
+      burst(tIdx, target.color, 16); burst(tIdx, src.color, 10);
+      setMsg("✨", prefix + COLORS[src.color].name + "와 " + COLORS[target.color].name
+        + "이 만나 반짝이는 잡종이 됐어요. 피면 두 배! +30점.");
+      render(); await sleep(420);
+    } else {
+      addScore(tIdx, 10);
+      setMsg("✨", prefix + "이미 잡종이라 반짝임만 더했어요. +10점.");
+      render(); await sleep(280);
+    }
+  }
+
+  async function processEchoes(){
+    var s = state;
+    var due = s.echoes.filter(function(e){ return e.atMove <= s.moveCount; });
+    s.echoes = s.echoes.filter(function(e){ return e.atMove > s.moveCount; });
+    for (var k=0;k<due.length;k++){
+      var e = due[k];
+      ghostFx(e.idx);
+      sfx("echo", e.color);
+      await sleep(300);
+      var cell = s.grid[e.idx];
+      if (cell.type === "seed"){
+        addScore(e.idx, 10, "메아리");
+        render();
+        await resolveGrowth(e.idx, true);
+      } else if (cell.type === "empty"){
+        s.grid[e.idx] = {type:"seed", color:e.color, hybrid:false, sprout:true, born:s.moveCount, shielded:false};
+        s.popSet[e.idx] = true;
+        addScore(e.idx, 10, "메아리");
+        burst(e.idx, e.color, 12);
+        setMsg("🌀", "메아리가 빈자리에 " + COLORS[e.color].name + " 새싹을 되살렸어요. +10점.");
+        render(); await sleep(400);
+      }
+    }
+  }
+
+  async function processWilt(){
+    var s = state, wilted = [];
+    for (var i=0;i<N;i++){
+      var cell = s.grid[i];
+      if (cell.type === "seed" && s.moveCount - cell.born >= s.cfg.life) wilted.push(i);
+    }
+    if (!wilted.length) return;
+    wilted.forEach(function(i){
+      burst(i, s.grid[i].color, 6);
+      s.grid[i] = {type:"empty"};
+    });
+    sfx("wilt", 0);
+    setMsg("🥀", "씨앗 " + wilted.length + "개가 수명을 다해 시들었어요. 다음엔 더 빨리 피워보세요.");
+    render(); await sleep(420);
+  }
+
+  function checkEnd(){
+    var s = state;
+    if (s.stageScore >= s.cfg.goal){
+      s.over = true;
+      var bonus = s.movesLeft * 20;
+      s.score += bonus;
+      if (s.score > best) best = s.score;
+      sfx("clear"); buzz([40,60,40,60,90]);
+      render();
+      showSheet({
+        icon:"🎉", title:s.stage + "단계 통과!",
+        sub:"목표 " + s.cfg.goal + "점을 넘었어요.<br>남은 " + s.movesLeft + "수 보너스 +" + bonus + "점",
+        body:'<div class="big-score">' + s.score.toLocaleString("ko-KR") + '점</div>'
+          + '<p class="sub" style="margin:6px 0 16px">다음 단계는 '
+          + (stageConfig(s.stage+1).rocks > s.cfg.rocks ? "돌이 늘고 " : "")
+          + "목표가 " + stageConfig(s.stage+1).goal + "점으로 높아집니다.</p>",
+        main:(s.stage+1) + "단계로 가기",
+        onMain:function(){ hideSheet(); newStage(s.stage + 1, s.score); },
+        subBtn:"처음부터", onSub:function(){ hideSheet(); newStage(1, 0); }
+      });
+      return true;
+    }
+    if (s.movesLeft <= 0){
+      s.over = true;
+      sfx("over"); buzz(80);
+      render();
+      showSheet({
+        icon:"🌑", title:"달이 졌어요",
+        sub:s.stage + "단계 목표 " + s.cfg.goal + "점 중 " + s.stageScore + "점.<br>"
+          + (s.cfg.goal - s.stageScore) + "점이 모자랐어요.",
+        body:'<div class="big-score">' + s.score.toLocaleString("ko-KR") + '점</div>'
+          + '<p class="sub" style="margin:6px 0 16px">같은 색을 모아두고 달빛이 그쪽을 향할 때 터뜨리면<br>점수가 제곱으로 커집니다.</p>',
+        main:s.stage + "단계 다시 도전",
+        onMain:function(){ hideSheet(); newStage(s.stage, s.stageStartScore); },
+        subBtn:"처음부터", onSub:function(){ hideSheet(); newStage(1, 0); }
+      });
+      return true;
+    }
+    return false;
+  }
+
+  async function plant(i){
+    var s = state;
+    if (!started || s.lock || s.over) return;
+    ensureAudio();
+    var cell = s.grid[i];
+    if (cell.type !== "empty"){
+      s.shakeIdx = i;
+      sfx("deny", 0);
+      setMsg(cell.type === "rock" ? "🪨" : "🌱",
+        cell.type === "rock" ? "돌 위에는 심을 수 없어요." : "이미 씨앗이 자라고 있어요. 빈 칸을 눌러주세요.");
+      render();
+      return;
+    }
+    s.lock = true;
+    var color = s.queue[0];
+    s.grid[i] = {type:"seed", color:color, hybrid:false, sprout:false, born:s.moveCount, shielded:false};
+    s.popSet[i] = true;
+    s.echoes.push({atMove: s.moveCount + 4, idx: i, color: color});
+    addScore(i, 10);
+    sfx("plant", color);
+    buzz(12);
+    burst(i, color, 8);
+    render();
+    await sleep(300);
+
+    await resolveGrowth(i, false);
+
+    s.queue.shift(); s.queue.push(randColor());
+    s.movesLeft--; s.moveCount++;
+    s.moon = (s.moon + 1) % 4;
+    render();
+    await sleep(160);
+
+    await processEchoes();
+    await processWilt();
+    render();
+
+    s.lock = false;
+    if (!checkEnd() && s.movesLeft <= 5 && s.movesLeft > 0){
+      /* keep last event message; danger color on moves already signals urgency */
+    }
+  }
+
+  /* ---------- overlay ---------- */
+  var sheetHandlers = {main:null, sub:null};
+  function showSheet(o){
+    $("sheetIcon").textContent = o.icon;
+    $("sheetTitle").textContent = o.title;
+    $("sheetSub").innerHTML = o.sub;
+    $("sheetBody").innerHTML = o.body || "";
+    var mainBtn = $("sheetMainBtn"), subBtn = $("sheetSubBtn");
+    mainBtn.textContent = o.main;
+    sheetHandlers.main = o.onMain;
+    if (o.subBtn){
+      subBtn.hidden = false; subBtn.textContent = o.subBtn;
+      sheetHandlers.sub = o.onSub;
+    } else { subBtn.hidden = true; sheetHandlers.sub = null; }
+    $("overlay").hidden = false;
+    mainBtn.focus({preventScroll:true});
+  }
+  function hideSheet(){ $("overlay").hidden = true; }
+  $("sheetMainBtn").addEventListener("click", function(){ ensureAudio(); if (sheetHandlers.main) sheetHandlers.main(); });
+  $("sheetSubBtn").addEventListener("click", function(){ ensureAudio(); if (sheetHandlers.sub) sheetHandlers.sub(); });
+
+  var HOW_HTML =
+    '<div class="how">'
+    + '<div><span>🌙</span><div><b>달빛 방향으로 덩굴이 뻗어요.</b> 방향은 매 수 시계 방향으로 돌아갑니다. 화살표를 보고 심으세요.</div></div>'
+    + '<div><span>🌸</span><div><b>같은 색에 닿으면 수분 폭발.</b> 연결된 무리가 한꺼번에 피고, 클수록 점수가 제곱으로 커져요.</div></div>'
+    + '<div><span>✨</span><div><b>다른 색에 닿으면 잡종.</b> 어떤 무리에도 끼고 피면 두 배 점수입니다.</div></div>'
+    + '<div><span>🌀</span><div><b>4수 뒤 메아리가 돌아와요.</b> 심은 칸이 다시 자라거나 새싹으로 되살아납니다. 미래의 나에게 맡길 자리를 만드세요.</div></div>'
+    + '<div><span>🥀</span><div><b>수명 안에 피우세요.</b> 씨앗 아래 막대가 다 줄면 시듭니다.</div></div>'
+    + '</div>';
+
+  function showStart(){
+    showSheet({
+      icon:"🌙", title:"별씨앗 정원",
+      sub:"달빛 방향을 읽고, 4수 뒤 돌아올 메아리까지<br>계획해서 심는 정원 게임입니다.",
+      body:HOW_HTML,
+      main:"정원 열기",
+      onMain:function(){ started = true; hideSheet(); ensureAudio(); sfx("clear",0); }
+    });
+  }
+
+  /* ---------- wiring ---------- */
+  boardEl.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-idx]") : null;
+    if (!btn) return;
+    plant(Number(btn.dataset.idx));
+  });
+  $("restartBtn").addEventListener("click", function(){
+    if (state.lock) return;
+    ensureAudio();
+    newStage(state.stage, state.stageStartScore);
+  });
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "🔊 소리 켬" : "🔇 소리 끔";
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if (soundOn){ ensureAudio(); sfx("plant", 0); }
+  });
+  $("helpBtn").addEventListener("click", function(){
+    showSheet({
+      icon:"🌙", title:"규칙",
+      sub:"달빛 · 수분 폭발 · 잡종 · 메아리 · 수명<br>다섯 가지가 맞물려 돌아갑니다.",
+      body:HOW_HTML,
+      main:"계속 심기",
+      onMain:function(){ hideSheet(); }
+    });
+  });
+
+  /* stars */
+  (function makeStars(){
+    var wrap = $("stars"), html = "";
+    for (var i=0;i<56;i++){
+      var sz = (Math.random()*2.2 + 1).toFixed(1);
+      html += '<i style="left:' + (Math.random()*97).toFixed(1) + '%;top:' + (Math.random()*98).toFixed(1)
+        + '%;width:' + sz + 'px;height:' + sz + 'px;animation-delay:' + (Math.random()*2.8).toFixed(2) + 's"></i>';
+    }
+    wrap.innerHTML = html;
+  })();
+
+  newStage(1, 0);
+  showStart();
+})();
+</script>
+</body>
+</html>
