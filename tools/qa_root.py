@@ -5,7 +5,7 @@
     python3 tools/qa_root.py --live   # https://monomint-lab.github.io/
     python3 tools/qa_root.py --json
 
-Checks the things this hub has to keep true: the thirteen tool cards, every card
+Checks the things this hub has to keep true: the twenty-six cards, every card
 link answering 200, no console errors, no horizontal scroll at 390/320/1280,
 44px tap targets, and the markers that must never disappear (two Naver
 ownership metas, the Google verification file, GA4, canonical, sitemap,
@@ -55,6 +55,19 @@ EXPECT_CARDS = (
     ("No.03", "/Monomint.Web-Arcade/apps/07-sequence-memory/"),
     ("No.04", "/Monomint.Web-Arcade/apps/08-dodge-rush/"),
     ("No.13", "/Monomint.Web-Arcade/apps/09-mint-runner/"),
+    ("No.14", "/Monomint.Web-Arcade/apps/10-perfect-circle/"),
+    ("No.15", "/Monomint.Web-Arcade/apps/11-chosung-speed/"),
+    ("No.16", "/Monomint.Web-Arcade/apps/12-odd-color/"),
+    ("No.17", "/Monomint.Web-Arcade/apps/13-perfect-tower/"),
+    ("No.18", "/Monomint.Web-Arcade/apps/14-perfect-moment/"),
+    ("No.19", "/Monomint.Web-Arcade/apps/15-samguk-march/"),
+    ("No.20", "/Monomint.Web-Arcade/apps/17-moonlit-parry/"),
+    ("No.21", "/Monomint.MintDungeon/"),
+    ("No.22", "/games/dalpaengi-reising-beting/"),
+    ("No.23", "/games/bbang-gubneun-taiming/"),
+    ("No.24", "/games/byeolssias-jeongweon/"),
+    ("No.25", "/games/byeolbangul-meoji/"),
+    ("No.26", "/games/mujigae-dwijibgi-jeongweon/"),
     ("No.05", "/Monomint.Services/apps/02-salary-2027/"),
     ("No.06", "/Monomint.Web-Arcade/apps/04-quick-decision/"),
     ("No.07", "/Monomint.Services/apps/05-prompt-builder/"),
@@ -66,7 +79,7 @@ EXPECT_CARDS = (
 )
 
 # The two category dividers inside the grid, with the cards each one covers.
-EXPECT_GROUPS = (("\uac8c\uc784", 5), ("\ub3c4\uad6c", 8))
+EXPECT_GROUPS = (("\uac8c\uc784", 18), ("\ub3c4\uad6c", 8))
 
 # Markers that must survive any hub edit.
 MARKERS = (
