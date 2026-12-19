@@ -273,7 +273,7 @@ def browser_checks(base, failures, warnings, detail, go_offline=None):
         page.press("#hubSearch", "Escape")
         st = page.evaluate(JS_STATE)
         if len(st["shown"]) != 13 or st["empty"]:
-            failures.append("Esc does not bring back all thirteen cards (%d)" % len(st["shown"]))
+            failures.append("Esc does not bring back all twenty-six cards (%d)" % len(st["shown"]))
         page.click('[data-hubfilter="game"]')
         n_game = len(page.evaluate(JS_STATE)["shown"])
         page.click('[data-hubfilter="tool"]')
