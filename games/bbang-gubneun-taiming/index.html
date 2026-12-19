@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>빵 굽는 타이밍</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f3e2cd;
+    --bg2:#e9cfa9;
+    --card:#fff8ec;
+    --ink:#3b2413;
+    --sub:#8a6a4d;
+    --line:#e5cdaa;
+    --accent:#e07b24;
+    --accent-dark:#b85a12;
+    --good:#3d9b4f;
+    --bad:#c93b2e;
+    --gold:#f2b01e;
+    --oven:#33200f;
+    --oven-edge:#54341a;
+    --shadow:0 10px 28px rgba(90,50,10,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#211307;
+      --bg2:#2c1a0a;
+      --card:#37220f;
+      --ink:#f7e8d2;
+      --sub:#c9a87e;
+      --line:#5a3d20;
+      --accent:#f08c2e;
+      --accent-dark:#d1701a;
+      --shadow:0 10px 28px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(560px 320px at 50% -60px, var(--bg2), transparent 70%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:430px;margin:0 auto;padding:14px 16px 22px}
+
+  /* ---------- top stats ---------- */
+  .stats{display:flex;gap:8px;align-items:stretch}
+  .stat{
+    flex:1;background:var(--card);border:1.5px solid var(--line);
+    border-radius:14px;padding:7px 4px 6px;text-align:center;box-shadow:var(--shadow);
+  }
+  .stat .label{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.04em}
+  .stat .value{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:22px;line-height:1.15}
+  .stat .value.pop{animation:pop .35s ease}
+  @keyframes pop{40%{transform:scale(1.28)}}
+  .sound-btn{
+    width:52px;border-radius:14px;border:1.5px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:20px;box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;min-height:44px;
+  }
+  .sound-btn.off{opacity:.45}
+
+  /* ---------- customer ---------- */
+  .customer{
+    margin-top:12px;background:var(--card);border:1.5px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:13px;padding:12px 14px;
+  }
+  .face{position:relative;width:58px;height:58px;flex:none}
+  .face .head{
+    position:absolute;inset:8px 4px 0;border-radius:50%;
+    background:var(--skin,#ffd9b3);
+    border:2px solid rgba(90,50,10,.25);
+  }
+  .face .hair{
+    position:absolute;left:2px;right:2px;top:0;height:26px;
+    border-radius:50% 50% 42% 42%/90% 90% 30% 30%;
+    background:var(--hair,#5b3a1e);
+  }
+  .face .eye{position:absolute;top:32px;width:5px;height:7px;border-radius:50%;background:#33200f}
+  .face .eye.l{left:19px}.face .eye.r{right:19px}
+  .face .mouth{
+    position:absolute;left:50%;top:42px;width:14px;height:8px;
+    transform:translateX(-50%);
+    border-bottom:3px solid #a35a2a;border-radius:0 0 14px 14px;
+  }
+  .face .cheek{position:absolute;top:39px;width:9px;height:6px;border-radius:50%;background:rgba(244,130,90,.55)}
+  .face .cheek.l{left:10px}.face .cheek.r{right:10px}
+  .face.happy .mouth{height:10px;background:#8a3b1d;border:none;border-radius:0 0 14px 14px}
+  .face.sad .mouth{border-bottom:none;border-top:3px solid #a35a2a;border-radius:14px 14px 0 0;top:46px}
+  .bubble{flex:1;min-width:0}
+  .bubble .who{font-size:11.5px;font-weight:700;color:var(--sub)}
+  .bubble .say{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:20px;line-height:1.3;margin-top:1px;word-break:keep-all}
+  .want{
+    flex:none;text-align:center;border-radius:12px;padding:7px 9px;
+    background:var(--want-bg,#fbe3b8);border:2px dashed var(--want-line,#e0a33e);
+  }
+  .want .w-label{font-size:10px;font-weight:700;color:var(--sub)}
+  .want .w-name{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:18px;line-height:1.2;color:var(--want-ink,#9a5b10)}
+
+  /* ---------- oven ---------- */
+  .oven{
+    margin-top:12px;border-radius:22px;padding:12px 12px 14px;
+    background:linear-gradient(180deg,#6b4423,#4c2d14);
+    border:2px solid var(--oven-edge);
+    box-shadow:var(--shadow), inset 0 2px 0 rgba(255,220,170,.25);
+    position:relative;overflow:hidden;
+  }
+  .oven-top{display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px}
+  .knobs{display:flex;gap:8px}
+  .knob{
+    width:20px;height:20px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#f4d9ae,#a97c46 70%);
+    border:2px solid #3c2410;position:relative;
+  }
+  .knob::after{content:"";position:absolute;left:50%;top:2px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#3c2410}
+  .oven.baking .knob{animation:knobspin 2.4s linear infinite}
+  @keyframes knobspin{to{transform:rotate(360deg)}}
+  .lamp{
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:13px;color:#ffd9a0;
+    background:#2a1808;border:1.5px solid #7a5226;border-radius:999px;padding:3px 12px;
+    display:flex;align-items:center;gap:7px;
+  }
+  .lamp .dot{width:9px;height:9px;border-radius:50%;background:#6b4a26}
+  .oven.baking .lamp .dot{background:#ffb02e;box-shadow:0 0 10px 3px rgba(255,176,46,.75);animation:flicker .5s ease-in-out infinite alternate}
+  @keyframes flicker{from{opacity:.65}to{opacity:1}}
+
+  .window{
+    position:relative;border-radius:16px;overflow:hidden;
+    background:
+      radial-gradient(300px 170px at 50% 88%, rgba(255,140,30,.34), transparent 65%),
+      linear-gradient(180deg,#241407,#3a2010 70%,#2a1808);
+    border:3px solid #2a1808;
+    height:196px;
+  }
+  .oven.baking .window{animation:glowflicker .45s ease-in-out infinite alternate}
+  @keyframes glowflicker{
+    from{box-shadow:inset 0 0 34px rgba(255,130,20,.30)}
+    to{box-shadow:inset 0 0 58px rgba(255,150,30,.55)}
+  }
+  .flames{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex;justify-content:space-around;align-items:flex-end;opacity:0;transition:opacity .3s}
+  .oven.baking .flames{opacity:1}
+  .flame{
+    width:16px;height:26px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+    background:radial-gradient(circle at 50% 78%,#ffe9a8,#ff9a1f 55%,#e2540a);
+    transform-origin:50% 100%;
+    animation:flame .38s ease-in-out infinite alternate;
+  }
+  .flame:nth-child(2n){animation-duration:.3s;height:20px}
+  .flame:nth-child(3n){animation-duration:.46s;height:30px}
+  @keyframes flame{from{transform:scaleY(.82) skewX(-3deg)}to{transform:scaleY(1.12) skewX(3deg)}}
+
+  .steam{position:absolute;left:50%;bottom:118px;width:0;height:0;opacity:0;transition:opacity .4s}
+  .steam.on{opacity:1}
+  .wisp{
+    position:absolute;bottom:0;width:9px;height:34px;border-radius:50%;
+    background:linear-gradient(180deg,transparent,rgba(255,246,230,.75),transparent);
+    filter:blur(2px);
+    animation:rise 1.7s ease-in-out infinite;
+  }
+  .wisp:nth-child(1){left:-34px}
+  .wisp:nth-child(2){left:-5px;animation-delay:.55s}
+  .wisp:nth-child(3){left:25px;animation-delay:1.1s}
+  @keyframes rise{
+    0%{transform:translateY(8px) scaleY(.7);opacity:0}
+    35%{opacity:1}
+    100%{transform:translateY(-30px) translateX(5px) scaleY(1.15);opacity:0}
+  }
+
+  .bread-wrap{
+    position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
+    width:190px;text-align:center;
+  }
+  .bread{
+    position:relative;margin:0 auto;width:168px;height:92px;
+    border-radius:84px 84px 26px 26px/78px 78px 22px 22px;
+    background:#f7e3b8;
+    border:2.5px solid rgba(90,50,10,.35);
+    transform-origin:50% 100%;
+    transition:transform .25s ease;
+    overflow:hidden;
+  }
+  .bread::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(120px 60px at 50% 18%,rgba(255,255,255,.5),transparent 65%);
+  }
+  .slash{
+    position:absolute;top:20px;width:34px;height:9px;border-radius:99px;
+    background:rgba(255,244,214,.85);
+    box-shadow:inset 0 -2px 3px rgba(120,70,20,.35);
+    transform:rotate(-24deg);
+  }
+  .slash:nth-child(1){left:26px}
+  .slash:nth-child(2){left:67px;top:14px}
+  .slash:nth-child(3){left:108px}
+  .bread.shake{animation:shake .16s linear infinite}
+  @keyframes shake{
+    0%{transform:translateX(-2px) rotate(-.6deg)}
+    50%{transform:translateX(2px) rotate(.6deg)}
+    100%{transform:translateX(-2px) rotate(-.6deg)}
+  }
+  .tray{
+    margin:-4px auto 0;width:196px;height:14px;border-radius:6px 6px 12px 12px;
+    background:linear-gradient(180deg,#9aa3ab,#5d666e);
+    border:2px solid #394047;
+  }
+  .smoke{
+    position:absolute;left:50%;bottom:112px;width:120px;height:60px;margin-left:-60px;
+    opacity:0;pointer-events:none;
+  }
+  .smoke.on{opacity:1}
+  .puff{
+    position:absolute;bottom:0;width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle,rgba(60,55,50,.75),transparent 70%);
+    animation:puffrise 1.5s ease-out infinite;
+  }
+  .puff:nth-child(1){left:8px}
+  .puff:nth-child(2){left:45px;animation-delay:.5s}
+  .puff:nth-child(3){left:80px;animation-delay:1s}
+  @keyframes puffrise{
+    0%{transform:translateY(6px) scale(.6);opacity:0}
+    30%{opacity:1}
+    100%{transform:translateY(-44px) scale(1.5);opacity:0}
+  }
+  .float-score{
+    position:absolute;left:50%;top:26px;transform:translateX(-50%);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:34px;color:#ffe9a8;
+    text-shadow:0 2px 0 rgba(90,40,0,.65),0 4px 14px rgba(0,0,0,.4);
+    opacity:0;pointer-events:none;white-space:nowrap;z-index:3;
+  }
+  .float-score.show{animation:floatup 1.25s ease forwards}
+  @keyframes floatup{
+    0%{opacity:0;transform:translate(-50%,14px) scale(.8)}
+    18%{opacity:1;transform:translate(-50%,0) scale(1.12)}
+    32%{transform:translate(-50%,-4px) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-38px)}
+  }
+
+  /* ---------- gauge ---------- */
+  .gauge-box{
+    margin-top:12px;background:var(--card);border:1.5px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow);padding:13px 16px 11px;
+  }
+  .gauge-head{display:flex;justify-content:space-between;align-items:baseline}
+  .gauge-head .g-title{font-size:12.5px;font-weight:700;color:var(--sub)}
+  .gauge-head .g-now{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:19px}
+  .gauge{
+    position:relative;margin-top:20px;height:34px;border-radius:11px;
+    background:linear-gradient(90deg,#f9ecc8 0%,#f4cf8a 26%,#e5a44a 46%,#c97a26 62%,#8f4d16 78%,#4a2a12 90%,#180d06 100%);
+    border:2px solid rgba(90,50,10,.4);
+  }
+  .zone{
+    position:absolute;top:-5px;bottom:-5px;border:3.5px solid #fff;border-radius:9px;
+    box-shadow:0 0 0 2px rgba(59,36,19,.55),0 3px 10px rgba(0,0,0,.25);
+    transition:left .3s ease,width .3s ease;
+  }
+  .zone .center-line{
+    position:absolute;left:50%;top:-3px;bottom:-3px;width:0;
+    border-left:3px dashed rgba(255,255,255,.95);
+    filter:drop-shadow(0 0 1.5px rgba(0,0,0,.7));
+    transform:translateX(-1.5px);
+  }
+  .zone.hit{animation:zonehit .5s ease}
+  @keyframes zonehit{40%{box-shadow:0 0 0 3px var(--gold),0 0 22px 6px rgba(242,176,30,.8)}}
+  .needle{
+    position:absolute;top:-9px;bottom:-9px;width:6px;margin-left:-3px;border-radius:4px;
+    background:#fff;border:2px solid #3b2413;left:0;z-index:2;
+    box-shadow:0 2px 7px rgba(0,0,0,.4);
+  }
+  .needle::after{
+    content:"";position:absolute;left:50%;top:-11px;transform:translateX(-50%);
+    border:6px solid transparent;border-top:8px solid #3b2413;
+  }
+  .gauge-labels{
+    position:relative;height:18px;margin-top:7px;font-size:11px;font-weight:700;color:var(--sub);
+  }
+  .gauge-labels span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .gauge-labels span:first-child{transform:none}
+  .gauge-labels span:last-child{transform:translateX(-100%)}
+
+  /* ---------- feedback + action ---------- */
+  .feedback{
+    min-height:30px;margin-top:11px;text-align:center;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:21px;line-height:1.35;word-break:keep-all;
+  }
+  .feedback.good{color:var(--good)}
+  .feedback.perfect{color:var(--accent-dark)}
+  .feedback.bad{color:var(--bad)}
+  .action{
+    display:block;width:100%;margin-top:6px;border:none;border-radius:18px;
+    padding:17px 12px;min-height:62px;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:25px;color:#fff;letter-spacing:.01em;
+    background:linear-gradient(180deg,#f59a35,var(--accent) 55%,var(--accent-dark));
+    box-shadow:0 6px 0 #8f470c,0 12px 22px rgba(160,80,10,.35);
+    transition:transform .07s ease,box-shadow .07s ease;
+  }
+  .action:active{transform:translateY(5px);box-shadow:0 1px 0 #8f470c,0 5px 12px rgba(160,80,10,.3)}
+  .action.stop{
+    background:linear-gradient(180deg,#e8543f,#cf3a26 55%,#a82a18);
+    box-shadow:0 6px 0 #6f1a0d,0 12px 22px rgba(170,50,25,.35);
+    animation:pulse .55s ease-in-out infinite alternate;
+  }
+  @keyframes pulse{from{filter:brightness(1)}to{filter:brightness(1.13)}}
+  .howto{margin-top:11px;text-align:center;font-size:12.5px;color:var(--sub);line-height:1.55;word-break:keep-all}
+  .howto b{color:var(--ink)}
+
+  /* ---------- progress dots ---------- */
+  .dots{display:flex;justify-content:center;gap:7px;margin-top:13px}
+  .dot-p{
+    width:15px;height:15px;border-radius:50%;
+    background:var(--card);border:2px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;font-weight:900;color:#fff;
+  }
+  .dot-p.now{border-color:var(--accent);box-shadow:0 0 0 3px rgba(224,123,36,.3)}
+  .dot-p.ok{background:var(--good);border-color:var(--good)}
+  .dot-p.perfect{background:var(--gold);border-color:#c98d0a}
+  .dot-p.miss{background:#b9a68f;border-color:#b9a68f}
+
+  /* ---------- ad slot ---------- */
+  .ad-slot{
+    margin-top:16px;border:2px dashed var(--line);border-radius:16px;
+    padding:12px 14px;display:flex;align-items:center;gap:11px;
+    color:var(--sub);background:transparent;
+  }
+  .ad-slot .ad-ico{
+    flex:none;width:38px;height:38px;border-radius:11px;
+    background:var(--card);border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+  }
+  .ad-slot .ad-text{flex:1;min-width:0}
+  .ad-slot .ad-title{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .ad-slot .ad-sub{font-size:12px;margin-top:1px}
+  .ad-slot button{
+    flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--sub);
+    border-radius:11px;padding:9px 12px;font-size:13px;font-weight:700;min-height:40px;
+    cursor:not-allowed;
+  }
+
+  /* ---------- result overlay ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:20;display:none;
+    align-items:center;justify-content:center;padding:20px;
+    background:rgba(30,16,5,.62);backdrop-filter:blur(3px);
+  }
+  .overlay.open{display:flex}
+  .result{
+    width:100%;max-width:360px;background:var(--card);color:var(--ink);
+    border-radius:24px;border:2px solid var(--line);box-shadow:var(--shadow);
+    padding:24px 22px 20px;text-align:center;
+    animation:resultin .4s cubic-bezier(.2,1.4,.4,1);
+    max-height:calc(100dvh - 40px);overflow:auto;
+  }
+  @keyframes resultin{from{transform:scale(.82) translateY(18px);opacity:0}}
+  .result .r-emoji{font-size:52px;line-height:1}
+  .result h2{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:29px;margin:8px 0 2px}
+  .result .r-grade{font-size:14px;color:var(--sub);word-break:keep-all}
+  .result .r-score{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:52px;line-height:1.15;margin-top:8px;color:var(--accent-dark)}
+  .result .r-score small{font-size:22px}
+  .r-grid{display:flex;gap:8px;margin-top:13px}
+  .r-cell{flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:8px 2px}
+  .r-cell .n{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:21px}
+  .r-cell .t{font-size:11px;font-weight:700;color:var(--sub)}
+  .result .again{
+    width:100%;margin-top:16px;border:none;border-radius:15px;padding:15px;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:22px;color:#fff;min-height:56px;
+    background:linear-gradient(180deg,#f59a35,var(--accent) 55%,var(--accent-dark));
+    box-shadow:0 5px 0 #8f470c;
+  }
+  .result .again:active{transform:translateY(4px);box-shadow:0 1px 0 #8f470c}
+
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+  .confetti i{position:absolute;top:-16px;border-radius:2px;will-change:transform}
+
+  @media (prefers-reduced-motion: reduce){
+    .oven.baking .knob,.oven.baking .window,.flame,.wisp,.puff,.bread.shake,.action.stop{animation:none}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <!-- 점수판 -->
+  <section class="stats" aria-label="점수판">
+    <div class="stat"><div class="label">점수</div><div class="value" id="scoreVal">0</div></div>
+    <div class="stat"><div class="label">손님</div><div class="value" id="roundVal">1 / 10</div></div>
+    <div class="stat"><div class="label">연속 성공</div><div class="value" id="streakVal">0</div></div>
+    <button class="sound-btn" id="soundBtn" type="button" aria-label="소리 켜기 끄기">🔊</button>
+  </section>
+
+  <!-- 손님 -->
+  <section class="customer" aria-label="손님 주문">
+    <div class="face" id="face">
+      <div class="head"></div>
+      <div class="hair"></div>
+      <div class="eye l"></div><div class="eye r"></div>
+      <div class="cheek l"></div><div class="cheek r"></div>
+      <div class="mouth"></div>
+    </div>
+    <div class="bubble">
+      <div class="who" id="whoText">첫 번째 손님</div>
+      <div class="say" id="sayText">빵 하나 구워주세요!</div>
+    </div>
+    <div class="want" id="wantBox">
+      <div class="w-label">원하는 굽기</div>
+      <div class="w-name" id="wantName">노릇</div>
+    </div>
+  </section>
+
+  <!-- 오븐 -->
+  <section class="oven" id="oven" aria-label="오븐">
+    <div class="oven-top">
+      <div class="knobs"><div class="knob"></div><div class="knob"></div><div class="knob"></div></div>
+      <div class="lamp"><span class="dot"></span><span id="lampText">대기 중</span></div>
+    </div>
+    <div class="window">
+      <div class="steam" id="steam"><div class="wisp"></div><div class="wisp"></div><div class="wisp"></div></div>
+      <div class="smoke" id="smoke"><div class="puff"></div><div class="puff"></div><div class="puff"></div></div>
+      <div class="bread-wrap">
+        <div class="bread" id="bread">
+          <div class="slash"></div><div class="slash"></div><div class="slash"></div>
+        </div>
+        <div class="tray"></div>
+      </div>
+      <div class="flames">
+        <div class="flame"></div><div class="flame"></div><div class="flame"></div>
+        <div class="flame"></div><div class="flame"></div><div class="flame"></div>
+      </div>
+      <div class="float-score" id="floatScore">+100</div>
+    </div>
+  </section>
+
+  <!-- 게이지 -->
+  <section class="gauge-box" aria-label="굽기 게이지">
+    <div class="gauge-head">
+      <span class="g-title">굽기 게이지 · 흰 테두리가 목표 구간</span>
+      <span class="g-now" id="nowText">반죽</span>
+    </div>
+    <div class="gauge" id="gauge">
+      <div class="zone" id="zone"><div class="center-line"></div></div>
+      <div class="needle" id="needle"></div>
+    </div>
+    <div class="gauge-labels">
+      <span style="left:0">반죽</span>
+      <span style="left:35%">살짝</span>
+      <span style="left:58%">노릇</span>
+      <span style="left:78%">바삭</span>
+      <span style="left:100%">탔어요</span>
+    </div>
+  </section>
+
+  <div class="feedback" id="feedback" aria-live="polite">손님이 원하는 굽기를 확인하고 시작하세요!</div>
+
+  <button class="action" id="actionBtn" type="button">굽기 시작!</button>
+
+  <p class="howto">
+    바늘이 <b>흰 테두리 구간</b>에 들어왔을 때 꺼내세요.<br />
+    한가운데 점선에 딱 맞추면 <b>완벽 보너스</b>! 손님이 갈수록 바늘이 빨라져요.
+  </p>
+
+  <div class="dots" id="dots" aria-label="손님 진행 상황"></div>
+
+  <!-- 광고 보상 자리 -->
+  <section class="ad-slot" aria-label="광고 보상 자리">
+    <div class="ad-ico" aria-hidden="true">🎁</div>
+    <div class="ad-text">
+      <div class="ad-title">광고 보고 기회 하나 더</div>
+      <div class="ad-sub">광고 보상 자리는 준비 중이에요</div>
+    </div>
+    <button type="button" disabled>준비 중</button>
+  </section>
+</main>
+
+<!-- 결과 -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="게임 결과">
+  <div class="result">
+    <div class="r-emoji" id="rEmoji">🍞</div>
+    <h2 id="rTitle">오늘 장사 끝!</h2>
+    <div class="r-grade" id="rGrade">손님 10명을 모두 맞이했어요</div>
+    <div class="r-score"><span id="rScore">0</span><small>점</small></div>
+    <div class="r-grid">
+      <div class="r-cell"><div class="n" id="rPerfect">0</div><div class="t">완벽</div></div>
+      <div class="r-cell"><div class="n" id="rOk">0</div><div class="t">성공</div></div>
+      <div class="r-cell"><div class="n" id="rMiss">0</div><div class="t">실패</div></div>
+      <div class="r-cell"><div class="n" id="rBest">0</div><div class="t">최고 연속</div></div>
+    </div>
+    <button class="again" id="againBtn" type="button">다시 굽기</button>
+  </div>
+</div>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TOTAL = 10;
+  var LEVELS = {
+    light: { name:"살짝", center:35, width:19, bg:"#fdf0d2", line:"#e8c268", ink:"#9a7110",
+             says:["살짝만 구워주세요, 부드럽게요!","연하게 구운 빵이 좋아요!","살짝만요, 촉촉하게!"] },
+    golden:{ name:"노릇", center:58, width:17, bg:"#fbe3b8", line:"#e0a33e", ink:"#9a5b10",
+             says:["노릇노릇하게 구워주세요!","황금빛으로 부탁해요!","노릇하게, 딱 그 색으로요!"] },
+    crispy:{ name:"바삭", center:78, width:15, bg:"#f6d3ae", line:"#c97a26", ink:"#7c4310",
+             says:["바삭하게 구워주세요!","겉은 바삭하게요, 꼭이요!","진하게 구워주세요, 바삭하게!"] }
+  };
+  var SKINS = ["#ffd9b3","#f7c491","#e8a878","#c98a5a","#ffe3c4"];
+  var HAIRS = ["#5b3a1e","#2e2118","#8a5a2b","#c9c9c9","#7a2e2e","#3e5a7a","#d98e3b"];
+  var WHO = ["첫 번째 손님","두 번째 손님","세 번째 손님","네 번째 손님","다섯 번째 손님",
+             "여섯 번째 손님","일곱 번째 손님","여덟 번째 손님","아홉 번째 손님","마지막 손님"];
+
+  // 빵 색 단계: [게이지 위치, R, G, B]
+  var COLOR_STOPS = [
+    [0,247,227,184],[26,244,207,138],[46,229,164,74],[62,201,122,38],
+    [78,143,77,22],[90,74,42,18],[100,24,13,6]
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var scoreVal=$("scoreVal"), roundVal=$("roundVal"), streakVal=$("streakVal");
+  var face=$("face"), whoText=$("whoText"), sayText=$("sayText");
+  var wantBox=$("wantBox"), wantName=$("wantName");
+  var oven=$("oven"), lampText=$("lampText"), bread=$("bread");
+  var steam=$("steam"), smoke=$("smoke"), floatScore=$("floatScore");
+  var zone=$("zone"), needle=$("needle"), nowText=$("nowText");
+  var feedback=$("feedback"), actionBtn=$("actionBtn"), dotsEl=$("dots");
+  var overlay=$("overlay"), confettiEl=$("confetti"), soundBtn=$("soundBtn");
+
+  var state = "idle"; // idle | baking | done | finished
+  var round = 1, score = 0, streak = 0, bestStreak = 0;
+  var perfectCount = 0, okCount = 0, missCount = 0;
+  var level = LEVELS.golden, zoneLeft = 0, zoneRight = 0, zoneCenter = 0;
+  var value = 0, rafId = null, startTime = 0, duration = 3200;
+  var order = [];
+  var results = [];
+
+  /* ---------- 소리 ---------- */
+  var audioCtx = null, soundOn = true;
+  function ensureAudio(){
+    if(!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) audioCtx = new AC();
+    }
+    if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  }
+  function tone(freq, at, dur, type, vol){
+    if(!soundOn || !audioCtx) return;
+    var t = audioCtx.currentTime + at;
+    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol || 0.16, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  function sfxStart(){ tone(523,0,.16,"triangle",.15); tone(784,.09,.2,"triangle",.15); }
+  function sfxTick(){ tone(1180,0,.05,"square",.035); }
+  function sfxGood(){ tone(659,0,.16,"triangle",.17); tone(880,.1,.22,"triangle",.17); }
+  function sfxPerfect(){
+    [523,659,784,1047,1319].forEach(function(f,i){ tone(f,i*.09,.3,"triangle",.18); });
+    tone(1568,.48,.42,"sine",.14);
+  }
+  function sfxFail(){
+    if(!soundOn || !audioCtx) return;
+    var t = audioCtx.currentTime;
+    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(220,t);
+    osc.frequency.exponentialRampToValueAtTime(98,t+.42);
+    gain.gain.setValueAtTime(.1,t);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.45);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t+.5);
+  }
+  soundBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? "🔊" : "🔇";
+    soundBtn.classList.toggle("off", !soundOn);
+    if(soundOn){ ensureAudio(); tone(880,0,.12,"triangle",.14); }
+  });
+
+  /* ---------- 도우미 ---------- */
+  function breadColor(v){
+    for(var i=1;i<COLOR_STOPS.length;i++){
+      if(v <= COLOR_STOPS[i][0]){
+        var a=COLOR_STOPS[i-1], b=COLOR_STOPS[i];
+        var t=(v-a[0])/(b[0]-a[0]);
+        var r=Math.round(a[1]+(b[1]-a[1])*t);
+        var g=Math.round(a[2]+(b[2]-a[2])*t);
+        var bl=Math.round(a[3]+(b[3]-a[3])*t);
+        return "rgb("+r+","+g+","+bl+")";
+      }
+    }
+    return "rgb(24,13,6)";
+  }
+  function stageName(v){
+    if(v < 18) return "반죽";
+    if(v < 46) return "살짝";
+    if(v < 68) return "노릇";
+    if(v < 88) return "바삭";
+    if(v < 97) return "위험!";
+    return "탔어요!";
+  }
+  function shuffle(arr){
+    for(var i=arr.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var tmp=arr[i]; arr[i]=arr[j]; arr[j]=tmp;
+    }
+    return arr;
+  }
+  function makeOrder(){
+    // 세 가지 굽기가 골고루 나오도록 섞기
+    var bag = ["light","golden","crispy","light","golden","crispy","light","golden","crispy"];
+    bag.push(["light","golden","crispy"][Math.floor(Math.random()*3)]);
+    return shuffle(bag);
+  }
+  function renderDots(){
+    dotsEl.innerHTML = "";
+    for(var i=0;i<TOTAL;i++){
+      var d=document.createElement("div");
+      d.className="dot-p";
+      if(results[i]==="perfect"){ d.classList.add("perfect"); d.textContent="★"; }
+      else if(results[i]==="ok"){ d.classList.add("ok"); d.textContent="✓"; }
+      else if(results[i]==="miss"){ d.classList.add("miss"); d.textContent="✕"; }
+      else if(i===round-1 && state!=="finished"){ d.classList.add("now"); }
+      dotsEl.appendChild(d);
+    }
+  }
+  function updateStats(popScore){
+    scoreVal.textContent = score;
+    roundVal.textContent = Math.min(round,TOTAL) + " / " + TOTAL;
+    streakVal.textContent = streak;
+    if(popScore){
+      scoreVal.classList.remove("pop"); void scoreVal.offsetWidth;
+      scoreVal.classList.add("pop");
+    }
+  }
+  function setFeedback(text, cls){
+    feedback.textContent = text;
+    feedback.className = "feedback" + (cls ? " "+cls : "");
+  }
+  function setValue(v){
+    value = Math.max(0, Math.min(100, v));
+    needle.style.left = value + "%";
+    bread.style.background = breadColor(value);
+    // 부풀어 오르는 빵
+    var puff = 1 + Math.min(value,70)/70 * 0.13;
+    if(!bread.classList.contains("shake")){
+      bread.style.transform = "scale("+puff.toFixed(3)+","+(1+(puff-1)*1.25).toFixed(3)+")";
+    }
+    bread.classList.toggle("shake", state==="baking" && value>=86);
+    nowText.textContent = stageName(value);
+    nowText.style.color = value>=88 ? "var(--bad)" : "";
+  }
+
+  /* ---------- 라운드 준비 ---------- */
+  function setupRound(){
+    level = LEVELS[order[round-1]];
+    // 라운드가 갈수록 목표 구간이 살짝 좁아짐
+    var width = Math.max(11, level.width - (round-1)*0.55);
+    zoneCenter = level.center;
+    zoneLeft = zoneCenter - width/2;
+    zoneRight = zoneCenter + width/2;
+    zone.style.left = zoneLeft + "%";
+    zone.style.width = width + "%";
+    zone.classList.remove("hit");
+
+    whoText.textContent = WHO[round-1];
+    sayText.textContent = level.says[Math.floor(Math.random()*level.says.length)];
+    wantName.textContent = level.name;
+    wantBox.style.setProperty("--want-bg", level.bg);
+    wantBox.style.setProperty("--want-line", level.line);
+    wantBox.style.setProperty("--want-ink", level.ink);
+
+    face.className = "face";
+    face.style.setProperty("--skin", SKINS[Math.floor(Math.random()*SKINS.length)]);
+    face.style.setProperty("--hair", HAIRS[Math.floor(Math.random()*HAIRS.length)]);
+
+    oven.classList.remove("baking");
+    lampText.textContent = "대기 중";
+    steam.classList.remove("on");
+    smoke.classList.remove("on");
+    bread.classList.remove("shake");
+    setValue(0);
+    state = "idle";
+    actionBtn.textContent = "굽기 시작!";
+    actionBtn.classList.remove("stop");
+    setFeedback(level.name + "하게 구워달래요. 준비되면 시작하세요!", "");
+    updateStats(false);
+    renderDots();
+  }
+
+  /* ---------- 굽기 ---------- */
+  var lastTickZone = -1;
+  function startBaking(){
+    ensureAudio();
+    sfxStart();
+    state = "baking";
+    // 1라운드 3.4초 → 10라운드 1.75초
+    duration = 3400 - (round-1) * (1650/(TOTAL-1));
+    startTime = performance.now();
+    lastTickZone = -1;
+    oven.classList.add("baking");
+    lampText.textContent = "굽는 중";
+    steam.classList.add("on");
+    actionBtn.textContent = "지금 꺼내기!";
+    actionBtn.classList.add("stop");
+    setFeedback("흰 테두리 구간에서 꺼내세요!", "");
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+  function tick(now){
+    if(state !== "baking") return;
+    var v = (now - startTime) / duration * 100;
+    if(v >= 100){
+      setValue(100);
+      finishRound(true);
+      return;
+    }
+    setValue(v);
+    // 목표 구간 진입/이탈 틱 소리
+    var inZone = (v >= zoneLeft && v <= zoneRight) ? 1 : 0;
+    if(lastTickZone !== -1 && inZone !== lastTickZone) sfxTick();
+    lastTickZone = inZone;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* ---------- 판정 ---------- */
+  function finishRound(burntOut){
+    cancelAnimationFrame(rafId);
+    state = "done";
+    oven.classList.remove("baking");
+    bread.classList.remove("shake");
+    actionBtn.classList.remove("stop");
+
+    var dist = Math.abs(value - zoneCenter);
+    var half = (zoneRight - zoneLeft) / 2;
+    var gained = 0, kind = "miss", msg = "", cls = "bad";
+
+    if(burntOut || value >= 97){
+      msg = "새까맣게 탔어요! 손님이 고개를 저어요.";
+      smoke.classList.add("on");
+      steam.classList.remove("on");
+      lampText.textContent = "탔어요";
+    } else if(dist <= 2.6){
+      kind = "perfect";
+      streak += 1;
+      gained = 200 + Math.min(streak-1,5) * 10;
+      msg = "완벽해요! 한가운데 딱 맞췄어요!";
+      cls = "perfect";
+      lampText.textContent = "완벽!";
+    } else if(value >= zoneLeft && value <= zoneRight){
+      kind = "ok";
+      streak += 1;
+      gained = Math.round(150 - (dist/half) * 50) + Math.min(streak-1,5) * 10;
+      msg = dist <= half*0.5 ? "아주 좋아요! 손님이 활짝 웃어요." : "좋아요! 원하는 굽기예요.";
+      cls = "good";
+      lampText.textContent = "완성!";
+    } else if(dist <= half + 6){
+      gained = 30;
+      msg = value < zoneCenter
+        ? "아쉬워요, 조금만 더 구웠으면 됐는데!"
+        : "아쉬워요, 조금만 일찍 꺼냈으면 됐는데!";
+      lampText.textContent = "아쉬워요";
+    } else {
+      msg = value < zoneCenter
+        ? "덜 익었어요! 반죽 맛이 나요."
+        : "너무 구웠어요! 딱딱해요.";
+      if(value > 88) smoke.classList.add("on");
+      lampText.textContent = value < zoneCenter ? "덜 익음" : "너무 구움";
+    }
+
+    if(kind === "miss") streak = 0;
+    bestStreak = Math.max(bestStreak, streak);
+    if(kind === "perfect") perfectCount += 1;
+    else if(kind === "ok") okCount += 1;
+    else missCount += 1;
+    results[round-1] = kind;
+    score += gained;
+
+    face.classList.add(kind === "miss" ? "sad" : "happy");
+    if(kind !== "miss"){
+      zone.classList.add("hit");
+      floatScore.textContent = "+" + gained;
+      floatScore.classList.remove("show"); void floatScore.offsetWidth;
+      floatScore.classList.add("show");
+    }
+    setFeedback(msg + (gained > 0 ? "  (+" + gained + "점)" : ""), cls);
+
+    ensureAudio();
+    if(kind === "perfect"){ sfxPerfect(); confetti(90); }
+    else if(kind === "ok"){ sfxGood(); }
+    else { sfxFail(); }
+
+    updateStats(gained > 0);
+    renderDots();
+    actionBtn.textContent = round >= TOTAL ? "결과 보기" : "다음 손님";
+  }
+
+  /* ---------- 컨페티 ---------- */
+  function confetti(count){
+    var colors = ["#f2b01e","#e07b24","#3d9b4f","#e8543f","#4a90d9","#fff3d6"];
+    var w = window.innerWidth;
+    for(var i=0;i<count;i++){
+      var p = document.createElement("i");
+      var size = 6 + Math.random()*7;
+      p.style.left = (Math.random()*w) + "px";
+      p.style.width = size + "px";
+      p.style.height = (size*0.55) + "px";
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+      confettiEl.appendChild(p);
+      var drift = (Math.random()-0.5) * 220;
+      var fall = window.innerHeight * (0.55 + Math.random()*0.5);
+      var rot = (Math.random()-0.5) * 900;
+      var anim = p.animate([
+        { transform:"translate(0,0) rotate(0deg)", opacity:1 },
+        { transform:"translate("+drift+"px,"+fall+"px) rotate("+rot+"deg)", opacity:0.9 }
+      ], { duration: 1500 + Math.random()*1300, easing:"cubic-bezier(.15,.6,.45,1)", delay: Math.random()*180 });
+      (function(el,a){ a.onfinish = function(){ el.remove(); }; })(p, anim);
+    }
+  }
+
+  /* ---------- 결과 ---------- */
+  function showResult(){
+    state = "finished";
+    renderDots();
+    var title, grade, emoji;
+    if(score >= 1500){ title="전설의 제빵사!"; grade="손님들이 줄 서는 빵집이 됐어요"; emoji="🏆"; }
+    else if(score >= 1100){ title="인기 빵집 사장님!"; grade="굽기 타이밍 감각이 훌륭해요"; emoji="🍞"; }
+    else if(score >= 750){ title="솜씨 좋은 제빵사"; grade="조금만 더 하면 완벽해요"; emoji="🥐"; }
+    else if(score >= 400){ title="연습 중인 제빵사"; grade="흰 테두리 구간을 노려보세요"; emoji="🥖"; }
+    else { title="아직 반죽 단계"; grade="천천히, 구간 한가운데를 노려보세요"; emoji="🍞"; }
+    $("rEmoji").textContent = emoji;
+    $("rTitle").textContent = title;
+    $("rGrade").textContent = grade;
+    $("rScore").textContent = score;
+    $("rPerfect").textContent = perfectCount;
+    $("rOk").textContent = okCount;
+    $("rMiss").textContent = missCount;
+    $("rBest").textContent = bestStreak;
+    overlay.classList.add("open");
+    if(score >= 750) confetti(120);
+    ensureAudio();
+    if(score >= 750) sfxPerfect(); else sfxGood();
+  }
+
+  function resetGame(){
+    round = 1; score = 0; streak = 0; bestStreak = 0;
+    perfectCount = 0; okCount = 0; missCount = 0;
+    results = [];
+    order = makeOrder();
+    overlay.classList.remove("open");
+    setupRound();
+  }
+
+  actionBtn.addEventListener("click", function(){
+    if(state === "idle") startBaking();
+    else if(state === "baking") finishRound(false);
+    else if(state === "done"){
+      if(round >= TOTAL) showResult();
+      else { round += 1; setupRound(); }
+    }
+  });
+  $("againBtn").addEventListener("click", function(){
+    ensureAudio(); sfxStart();
+    resetGame();
+  });
+
+  order = makeOrder();
+  setupRound();
+})();
+</script>
+</body>
+</html>
