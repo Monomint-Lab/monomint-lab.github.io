@@ -15,14 +15,14 @@
   var T = {
     ko: {
       add: '즐겨찾기에 추가', remove: '즐겨찾기에서 빼기',
-      total: '도구 {n}개', shown: '{n}개 중 {m}개',
+      total: '게임·도구 {n}개', shown: '{n}개 중 {m}개',
       noFav: '아직 즐겨찾기가 없어요. 카드 오른쪽 위 별을 눌러 추가하세요.',
       noHit: '맞는 도구가 없어요. 다른 말로 찾아보세요.',
       game: '게임', tool: '도구'
     },
     en: {
       add: 'Add to favourites', remove: 'Remove from favourites',
-      total: '{n} tools', shown: '{m} of {n}',
+      total: '{n} games & tools', shown: '{m} of {n}',
       noFav: 'No favourites yet. Tap the star at the top right of a card.',
       noHit: 'Nothing matches. Try another word.',
       game: 'Game', tool: 'Tool'
