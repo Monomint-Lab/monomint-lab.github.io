@@ -25,6 +25,7 @@
 - [별방울 머지](https://monomint-lab.github.io/games/byeolbangul-meoji/): 별방울을 떨어뜨려 같은 것끼리 합치는 물리 머지 게임.
 - [무지개 뒤집기 정원](https://monomint-lab.github.io/games/mujigae-dwijibgi-jeongweon/): 꽃을 놓아 상대 꽃을 연쇄로 뒤집는 보드 게임.
 - [숲속 카드 앨범](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/16-card-album/): 카드팩을 열어 숲속 친구들 앨범을 채우고, 중복 카드는 코인으로 바꿔 다음 팩을 여는 수집 게임.
+- [시그널 경매전](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/18-signal-auction/): 코인 100개로 5라운드, 봇 3명과 숨겨서 입찰해 신호 카드를 모으는 두뇌 심리전.
 
 ## 도구
 

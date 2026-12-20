@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-19.2",
+  "version": "2026-12-20.1",
   "note": "허브 카탈로그 단일 출처(PRD §3-2). 정적 카드(index.html)는 그대로 두고, 이 파일은 검색 태그·즐겨찾기·최근 사용·설치 목록에만 쓴다. 순서·slug는 index.html의 data-slug, tools/qa_root.py의 EXPECT_CARDS와 같아야 한다(tools/qa_pwa.py가 검사).",
   "apps": [
     { "slug": "01-orbit-merge", "no": "No.01", "kind": "game", "tier": "free", "order": 1,
@@ -78,6 +78,10 @@
       "name": { "ko": "숲속 카드 앨범", "en": "Forest card album" },
       "legacyUrl": "/Monomint.Web-Arcade/apps/16-card-album/",
       "tags": { "ko": ["카드", "수집", "앨범", "게임"], "en": ["cards", "collection", "album", "game"] } },
+    { "slug": "18-signal-auction", "no": "No.28", "kind": "game", "tier": "free", "order": 28,
+      "name": { "ko": "시그널 경매전", "en": "Signal Auction" },
+      "legacyUrl": "/Monomint.Web-Arcade/apps/18-signal-auction/",
+      "tags": { "ko": ["경매", "입찰", "심리전", "카드", "게임"], "en": ["auction", "bidding", "mind game", "cards", "game"] } },
     { "slug": "02-salary-2027", "no": "No.05", "kind": "tool", "tier": "free", "order": 5,
       "name": { "ko": "2026 vs 2027 월급 실수령", "en": "2026 vs 2027 take-home pay" },
       "legacyUrl": "/Monomint.Services/apps/02-salary-2027/",
