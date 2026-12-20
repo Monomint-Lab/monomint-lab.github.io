@@ -147,6 +147,7 @@ python3 tools/build_blog.py --check  # 블로그 목록·sitemap 블록이 posts
 python3 tools/build_llms.py --check  # llms.txt가 카드·posts.json과 같은지, UTF-8·링크 일치
 python3 tools/qa_blog.py           # 블로그 — head·스키마·FAQ·CTA·링크 (배포 후 --live)
 python3 tools/qa_pwa.py            # 허브 2.0 — manifest·SW·검색·즐겨찾기·오프라인 (배포 후 --live)
+python3 tools/qa_skills.py         # .claude/skills/*/SKILL.md description 60자 이내 1문장 (본문은 안 봄)
 python3 tools/qa_root.py --live    # 배포 후 라이브 확인 (셋 다 --live·--json 지원)
 ```
 
@@ -159,6 +160,7 @@ python3 tools/qa_root.py --live    # 배포 후 라이브 확인 (셋 다 --live
 - **`llms.txt`는 생성물입니다.** 카드(`apps.json`·`index.html`)나 `blog/posts.json`을 바꾸면 같은 커밋에서 `python3 tools/build_llms.py`로 다시 만듭니다. 낡으면 CI의 `--check`가 실패합니다.
 - **`robots.txt`는 오리진 루트에서만 읽힙니다.** 그래서 여섯 사이트의 `Sitemap:` 6줄이 모두 이 파일에 있어야 합니다. 새 저장소 폴더를 오리진 아래 붙이면 `Sitemap:` 한 줄을 같은 커밋에서 추가합니다.
 - **`sitemap.xml`은 이 저장소의 네 페이지**(`/`, `/privacy.html`, `/terms.html`, `/pickle-invite.html`)**와 블로그 BLOG 생성 블록**(`/blog/` + 발행된 글, `tools/build_blog.py`가 `blog/posts.json`에서 생성 — 손으로 고치지 않음)을 답니다. 다른 사이트의 페이지는 각 저장소 sitemap이 답니다 — 여기에 중복으로 넣지 않습니다.
+- **스킬 description은 60자 이내 1문장**(사실만, 꾸밈말 없이). 에이전트가 매 세션 목록 전체를 읽어서 길면 토큰이 불어납니다. `tools/qa_skills.py`가 CI에서 막습니다(이 저장소 시험 적용 · 1221-5).
 - **`sources-index.md`는 두 곳이 같은 내용**이어야 합니다: 이 저장소 루트와 `Monomint.Web-Arcade/docs/sources-index.md`. 한쪽만 고치면 P1. 값이 갈릴 때 기준은 `Monomint.Web-Arcade/assets/brand.css` > `DESIGN.md` > 이 문서 순서입니다.
 - **`tools/monomint/inbox.json`은 append only.** 새 항목 하나(`date`·`detail`·`link`·`status`·`title`·`type`)를 더하고 남의 항목은 고치지 않습니다. `muse-bridge`가 이 경로를 공개 코드 제출 채널로 안내하므로(`tools/monomint/inbox.json`) **파일을 옮기거나 이름을 바꾸지 않습니다** — `qa_muse_bridge.py`가 문자열을 검사합니다.
 - **새 도구를 허브에 걸 때 함께 고칠 것**: `index.html` 카드(번호·제목·3줄 설명·링크·`data-slug`·`data-kind`) → `apps.json` 항목 → `tools/qa_root.py`의 `EXPECT_CARDS`·`EXPECT_GROUPS` → `tools/build_muse_bridge.py`의 `SERVICES`와 `UPDATED` → `sitemap.xml`(이 저장소 페이지일 때만) → 두 언어 문구. 라이브 반영 뒤 `python3 tools/qa_root.py --live`와 `qa_muse_bridge.py --live`로 카드 링크 200을 확인합니다.
