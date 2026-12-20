@@ -47,7 +47,7 @@
       "legacyUrl": "/Monomint.Web-Arcade/apps/15-samguk-march/",
       "tags": { "ko": ["디펜스", "게임"], "en": ["defense", "game"] } },
     { "slug": "17-moonlit-parry", "no": "No.20", "kind": "game", "tier": "free", "order": 20,
-      "name": { "ko": "달빛 패링", "en": "Moonlit parry" },
+      "name": { "ko": "달빛 슬래시", "en": "Moonlit Slash" },
       "legacyUrl": "/Monomint.Web-Arcade/apps/17-moonlit-parry/",
       "tags": { "ko": ["타이밍", "게임"], "en": ["timing", "game"] } },
     { "slug": "mint-dungeon", "no": "No.21", "kind": "game", "tier": "free", "order": 21,
