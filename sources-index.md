@@ -33,6 +33,17 @@
 | --- | --- | --- |
 | 게임을 점검·조작 수리·피드백·튜토리얼 손볼 때 | [ndragun92/gamedev-craft](https://github.com/ndragun92/gamedev-craft) | 20종 중 `audit`·`controls`·`feedback`·`onboarding` 4종만 경량판으로 게임 저장소 `.claude/skills/gamedev-*`에 둔다(MIT). 화면 규격은 `frontend-design`, 버그 절차는 `debug-test-discipline`이 맡는다 |
 
+### ✍️ 글쓰기 / 홍보 / 분석
+지정 6종만 쓴다(`skills/` 원본, MIT). `skills-imported/`는 스킬마다 라이선스가 달라 쓰지 않는다. 확인일 2026-12-21.
+| 무엇을 할 때 | 저장소 | 1줄 적용법 |
+| --- | --- | --- |
+| 블로그·가이드 글을 검색에 걸리게 쓸 때 | [aicodedecode/awesome-muse-skills](https://github.com/aicodedecode/awesome-muse-skills) | `seo-content-writer`: 상위 10개로 의도·형식 먼저 확인 → 첫 문단에 답 → 제목·H1·첫 문단·H2 하나에 키워드 → 내부 링크 2~4개 → 8~12주 순위 보고 손질. 키워드 반복·남의 글 다시 쓰기 금지 |
+| AI 답변(검색 요약)에 인용되게 할 때 | [aicodedecode/awesome-muse-skills](https://github.com/aicodedecode/awesome-muse-skills) | `aeo-geo`: 질문형 소제목 + 바로 밑 1~2문장에 답, 숫자·날짜·「X는 ~다」 정의 문장, 비교는 진짜 표, 수정일 표시, FAQPage·HowTo 구조화 데이터. `llms.txt`는 싸게만 |
+| 홍보 글·버튼 문구를 쓸 때 | [aicodedecode/awesome-muse-skills](https://github.com/aicodedecode/awesome-muse-skills) | `copywriter`: 독자 1명·행동 1개·약속 1개 → 후기·댓글 말 그대로 가져오기 → 기능마다 "그래서 ~할 수 있어요" → 초안 20~30% 줄이기 → 제목·버튼부터 비교 |
+| 들어와서 안 쓰고 나갈 때(전환) | [aicodedecode/awesome-muse-skills](https://github.com/aicodedecode/awesome-muse-skills) | `conversion-optimizer`: 어디서 나가는지 데이터 먼저 → 가설 10~15개 점수 매기기 → 표본 수 계산·최소 2주·중간에 멈추지 않기·보조 지표 같이 보기. 방문 적은 페이지는 A/B 대신 직접 써 보기 |
+| PR을 검토할 때 | [aicodedecode/awesome-muse-skills](https://github.com/aicodedecode/awesome-muse-skills) | `code-review-pro`: 설명·연결 이슈 → 크기·테스트 → 정확성 → 설계 → 보안 순. 댓글 앞에 `blocking:`·`nit:` 붙이기, 스타일은 검사 도구에 맡기기, 첫 답은 하루 안 |
+| GA4 숫자를 볼 때 | [aicodedecode/awesome-muse-skills](https://github.com/aicodedecode/awesome-muse-skills) | `google-analytics`: 이벤트 이름 규칙 먼저 → 전환(주요 이벤트) 표시 → 홍보 링크마다 UTM 같은 규칙 → 내부 방문 빼기 → 조회수보다 전환. 개인정보는 처음부터 |
+
 ### 🔎 트렌드 / 리서치
 | 무엇을 할 때 | 저장소 | 1줄 적용법 |
 | --- | --- | --- |
