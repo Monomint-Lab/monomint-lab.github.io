@@ -69,6 +69,7 @@ EXPECT_CARDS = (
     ("No.25", "/games/byeolbangul-meoji/"),
     ("No.26", "/games/mujigae-dwijibgi-jeongweon/"),
     ("No.27", "/Monomint.Web-Arcade/apps/16-card-album/"),
+    ("No.28", "/Monomint.Web-Arcade/apps/18-signal-auction/"),
     ("No.05", "/Monomint.Services/apps/02-salary-2027/"),
     ("No.06", "/Monomint.Web-Arcade/apps/04-quick-decision/"),
     ("No.07", "/Monomint.Services/apps/05-prompt-builder/"),
@@ -80,7 +81,7 @@ EXPECT_CARDS = (
 )
 
 # The two category dividers inside the grid, with the cards each one covers.
-EXPECT_GROUPS = (("\uac8c\uc784", 19), ("\ub3c4\uad6c", 8))
+EXPECT_GROUPS = (("\uac8c\uc784", 20), ("\ub3c4\uad6c", 8))
 
 # Markers that must survive any hub edit.
 MARKERS = (
