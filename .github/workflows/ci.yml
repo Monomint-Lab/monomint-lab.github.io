@@ -34,6 +34,7 @@ jobs:
       - run: for f in scripts/hamzzi/*.sh; do bash -n "$f"; done
       - run: python3 tools/build_muse_bridge.py --check
       - run: python3 tools/build_blog.py --check
+      - run: python3 tools/build_llms.py --check
       - run: python3 tools/qa_root.py
       - run: python3 tools/qa_blog.py
       - run: python3 tools/qa_muse_bridge.py

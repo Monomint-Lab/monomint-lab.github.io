@@ -97,7 +97,7 @@ MARKERS = (
 
 STATIC_FILES = ("index.html", "favicon.svg", "sitemap.xml", "robots.txt",
                 "googled476ad45cfa77f72.html", "privacy.html", "terms.html",
-                "blog/index.html")
+                "blog/index.html", "llms.txt")
 
 # The hub's own legal documents. Each one has to keep the analytics and ad
 # markers (a policy page is still a page Google reads) and point at its sibling.

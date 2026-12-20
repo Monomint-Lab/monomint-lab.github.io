@@ -124,6 +124,8 @@ sources-index.md            에이전트 공용 참고 소스 색인 (목적 →
 blog/                       자체 블로그 (목록·글·posts.json 대장·blog.js·assets/blog.css) — 글 URL은 `/blog/{slug}/`, 발행 후 slug 불변
 tools/build_blog.py         블로그 목록·sitemap BLOG 블록 생성기 (`blog/posts.json`이 유일한 출처, `--check`)
 tools/qa_blog.py            블로그 검증 (head·스키마·FAQ 일치·CTA·링크, `--live`)
+llms.txt                    AI 검색용 사이트 안내(마크다운) — ⚠ 생성물, 손으로 고치지 않음
+tools/build_llms.py         llms.txt 생성기 (`apps.json`·`index.html` 카드·`blog/posts.json`이 출처, `--check`는 UTF-8·링크 일치까지)
 tools/build_muse_bridge.py  muse-bridge 생성기 — `SERVICES` 11개가 유일한 출처
 tools/qa_root.py            루트 허브 검증 (카드 11장·링크 200·언어·마커)
 tools/qa_muse_bridge.py     브리지 검증 (도구 11개 URL 200, JSON 팩트시트, 복사 버튼)
@@ -142,6 +144,7 @@ python3 tools/qa_root.py           # 로컬 — exit 0 통과 / 1 P0 위반 / 2 
 python3 tools/qa_muse_bridge.py    # 브리지 — 11개 도구 URL이 실제로 200인지까지
 python3 tools/qa_pickle_invite.py  # 초대 랜딩
 python3 tools/build_blog.py --check  # 블로그 목록·sitemap 블록이 posts.json과 같은지
+python3 tools/build_llms.py --check  # llms.txt가 카드·posts.json과 같은지, UTF-8·링크 일치
 python3 tools/qa_blog.py           # 블로그 — head·스키마·FAQ·CTA·링크 (배포 후 --live)
 python3 tools/qa_pwa.py            # 허브 2.0 — manifest·SW·검색·즐겨찾기·오프라인 (배포 후 --live)
 python3 tools/qa_root.py --live    # 배포 후 라이브 확인 (셋 다 --live·--json 지원)
@@ -153,6 +156,7 @@ python3 tools/qa_root.py --live    # 배포 후 라이브 확인 (셋 다 --live
 - **지우면 안 되는 마커** (qa_root `MARKERS`): 네이버 소유확인 메타 2개(`628981e2…`·`4683ecd7…`), GA4 `G-SLP33NQ8TS`(로드+config), canonical `https://monomint-lab.github.io/`, `ItemList` JSON-LD, `by Carpe.diem`, 언어 스위치 `data-setlang="en"`, 저장 키 `monomint.lang`. `googled476ad45cfa77f72.html`·`ads.txt`도 삭제·개명 금지.
 - **KO/EN 규칙**: URL `?lang=en|ko` > `localStorage('monomint.lang')` > `navigator.language`(ko가 아니면 en). 한국어 원문은 마크업에 그대로 두고 영어는 `data-en`·`data-en-html`·`data-en-aria`로 붙입니다. 토글 버튼 44px, 한쪽 언어만 고치면 P1. 허브·초대 페이지 모두 같은 규칙입니다.
 - **`muse-bridge.html`은 생성물입니다.** 문구·수치·도구 목록은 `tools/build_muse_bridge.py`의 `SERVICES`·`UPDATED`에서 고치고 `--check`로 최신을 유지합니다. 산출물을 직접 손으로 고치면 다음 생성에서 사라집니다. `.tpl`은 껍데기(robots Disallow), `muse-bridge.html`은 `<meta name="robots" content="noindex, follow">`를 **반드시 유지**하고 `sitemap.xml`에 넣지 않습니다(내부 홍보 브리프).
+- **`llms.txt`는 생성물입니다.** 카드(`apps.json`·`index.html`)나 `blog/posts.json`을 바꾸면 같은 커밋에서 `python3 tools/build_llms.py`로 다시 만듭니다. 낡으면 CI의 `--check`가 실패합니다.
 - **`robots.txt`는 오리진 루트에서만 읽힙니다.** 그래서 여섯 사이트의 `Sitemap:` 6줄이 모두 이 파일에 있어야 합니다. 새 저장소 폴더를 오리진 아래 붙이면 `Sitemap:` 한 줄을 같은 커밋에서 추가합니다.
 - **`sitemap.xml`은 이 저장소의 네 페이지**(`/`, `/privacy.html`, `/terms.html`, `/pickle-invite.html`)**와 블로그 BLOG 생성 블록**(`/blog/` + 발행된 글, `tools/build_blog.py`가 `blog/posts.json`에서 생성 — 손으로 고치지 않음)을 답니다. 다른 사이트의 페이지는 각 저장소 sitemap이 답니다 — 여기에 중복으로 넣지 않습니다.
 - **`sources-index.md`는 두 곳이 같은 내용**이어야 합니다: 이 저장소 루트와 `Monomint.Web-Arcade/docs/sources-index.md`. 한쪽만 고치면 P1. 값이 갈릴 때 기준은 `Monomint.Web-Arcade/assets/brand.css` > `DESIGN.md` > 이 문서 순서입니다.
