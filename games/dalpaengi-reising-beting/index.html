@@ -39,6 +39,13 @@ body{margin:0;font-family:system-ui,"Noto Sans KR",sans-serif;background:#dff3e4
 .result.show{display:block}.result.win{background:#fff3bf;border:2.5px solid #f5b921}
 .result.lose{background:#ff6b9d24;border:2.5px solid #ff6b9d73}
 .result .b{font-size:26px;font-weight:900;display:block}
+.beatwrap{display:flex;align-items:center;gap:12px;margin-top:12px}
+.beat{position:relative;width:74px;height:74px;flex:none}
+.beat .target{position:absolute;inset:22px;border:3px solid #0b8a64;border-radius:50%}
+.beat .ring{position:absolute;inset:0;border:4px solid #f04e86;border-radius:50%;transform:scale(1)}
+.beat .dot{position:absolute;inset:32px;background:#f5a623;border-radius:50%}
+.judge{font-size:24px;font-weight:900;min-height:32px}
+.judge.perfect{color:#0b8a64}.judge.good{color:#e8a100}.judge.miss{color:#c92a4a}
 .how{font-size:13px;color:#5b7a6c;line-height:1.7;padding:0 4px}
 </style></head><body><main class="wrap">
 <div class="top"><span class="pill">🪙 <span id="coins">1000</span></span><span class="pill" id="stagePill">스테이지 1</span><span class="sp"></span><span class="pill" id="tapPill">연타 0</span></div>
@@ -46,6 +53,7 @@ body{margin:0;font-family:system-ui,"Noto Sans KR",sans-serif;background:#dff3e4
 <div class="msg" id="msg">아이템을 사 두고 출발하세요. 두드릴수록 내 달팽이가 빨라져요.</div>
 <section class="panel"><h2>아이템 상점</h2><p class="hint">출발 전에는 구매, 레이스 중에는 눌러서 사용해요.</p>
 <div class="items" id="items"></div>
+<div class="beatwrap"><div class="beat"><div class="target"></div><div class="ring" id="ring"></div><div class="dot"></div></div><div><div class="judge" id="judge">리듬에 맞춰 누르세요</div><div class="hint" style="margin:0">링이 가운데 원에 겹치는 순간 눌러야 빨라져요. 무조건 연타하면 감속!</div></div></div>
 <button class="big" id="btn">출발!</button>
 <div class="energy"><i id="bar"></i></div>
 <div class="result" id="result"></div></section>
@@ -63,7 +71,7 @@ var POOL=[
 {name:"펭귄",ico:"🐧",base:9,trait:"미끄럼 가속·넘어짐",kind:"slide",rule:"미끄럼 타이밍에 눌러야 가속! 게이지가 찰 때 누르세요."},
 {name:"개구리",ico:"🐸",base:9.8,trait:"점프로 순간이동급",kind:"jump",rule:"연속 연타 콤보가 쌓이면 보너스!"}];
 var RACERS=[];
-function buildRacers(stage){RACERS=[{name:"내 달팽이",ico:"🐌",base:2.2,trait:"연타가 속도",kind:"me"}];
+function buildRacers(stage){RACERS=[{name:"내 달팽이",ico:"🐌",base:2.2,trait:"리듬이 속도",kind:"me"}];
 for(var i=0;i<3;i++)RACERS.push(POOL[(stage-1+i)%POOL.length]);
 return RACERS}
 buildRacers(1);
@@ -102,11 +110,16 @@ S.slowUntil[lead]=performance.now()+1300;S.vel[lead]*=.25;bubble(lead,"껍질에
 say(RACERS[lead].name+"이(가) 껍질을 밟았어요!")}render()}
 var last=0,raf=0;
 function start(){buildRacers(S.stage);buildLanes();S.pos=[0,0,0,0];S.vel=[0,0,0,0];S.energy=100;S.taps=0;S.combo=0;S.done=false;S.racing=true;
-$("result").className="result";var b=$("btn");b.classList.add("tap");b.textContent="연타! 달팽이 달려!";
-say("스테이지 "+S.stage+" 출발! 두드릴수록 빨라져요.");paint();render();
+$("result").className="result";var b=$("btn");b.classList.add("tap");b.textContent="박자에 맞춰 눌러!";
+S.beatMs=Math.max(560,950-(S.stage-1)*45-(RACERS[1].kind==="nap"||RACERS[1].kind==="slipstrong"?140:0)+(RACERS[1].kind==="steady"?160:0));
+S.beatStart=performance.now();S.lastBeatIdx=-1;
+say("스테이지 "+S.stage+" 출발! "+RACERS[1].rule);paint();render();
 last=performance.now();raf=requestAnimationFrame(frame)}
 function frame(ts){var dt=Math.min(.05,(ts-last)/1000);last=ts;
 S.energy=Math.min(100,S.energy+dt*10);
+var phase=((ts-S.beatStart)%S.beatMs)/S.beatMs;
+$("ring").style.transform="scale("+(1.55-phase*1.05)+")";
+$("ring").style.opacity=String(.35+phase*.65);
 var scale=1+(S.stage-1)*.08;
 RACERS.forEach(function(r,i){var target;
 if(i===0){target=r.base+(performance.now()<S.boostUntil?9:0)}
@@ -135,17 +148,18 @@ else{res.className="result show lose";res.innerHTML='<span class="b">'+RACERS[wi
 b.textContent="다시 도전!";say("아이템을 사서 다시 도전해 보세요.")}
 render()}
 $("btn").addEventListener("click",function(){if(!S.racing){start();return}
-if(S.done)return;if(S.energy<7){say("에너지 충전 중… 잠깐만요.");return}
-S.energy-=7;S.taps++;S.combo=Math.min(12,S.combo+1);
-var now=performance.now(),gap=now-S.lastTap;S.lastTap=now;
-var bonus=0,rule=RACERS[1].kind;
-if((rule==="nap"||rule==="slipstrong")&&gap>0&&gap<220)bonus=2.2;
-if(rule==="steady"&&gap>320&&gap<520)bonus=3;
-if(rule==="spurt"&&gap>900)bonus=5;
-if((rule==="burst"||rule==="jump")&&S.combo>=6)bonus=2.5;
-if(rule==="slide"&&S.energy>72)bonus=4;
-if(bonus>0)bubble(0,"규칙 보너스!");
-S.vel[0]+=3.6+S.combo*.25+bonus;if(S.combo===6)bubble(0,"힘난다!");render()});
+if(S.done)return;
+var now=performance.now(),pos=(now-S.beatStart)%S.beatMs,idx=Math.floor((now-S.beatStart)/S.beatMs);
+var dist=Math.min(pos,S.beatMs-pos);
+var j=$("judge");
+if(idx===S.lastBeatIdx){S.vel[0]*=.82;j.textContent="MISS · 연타 감속!";j.className="judge miss";render();return}
+S.lastBeatIdx=idx;S.taps++;
+if(dist<90){S.combo=Math.min(12,S.combo+1);S.vel[0]+=7+S.combo*.4;S.energy=Math.min(100,S.energy+6);
+j.textContent="PERFECT!";j.className="judge perfect";bubble(0,"PERFECT!")}
+else if(dist<190){S.combo=Math.min(12,S.combo+1);S.vel[0]+=4.2;
+j.textContent="GOOD";j.className="judge good"}
+else{S.combo=0;S.vel[0]*=.88;j.textContent="MISS · 박자 놓침";j.className="judge miss"}
+render()});
 paint();render();
 })();
 </script></body></html>
