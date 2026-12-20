@@ -74,6 +74,9 @@ var RACERS=[];
 function buildRacers(stage){RACERS=[{name:"내 달팽이",ico:"🐌",base:2.2,trait:"리듬이 속도",kind:"me"}];
 for(var i=0;i<3;i++)RACERS.push(POOL[(stage-1+i)%POOL.length]);
 return RACERS}
+var ITEMS=[{key:"lettuce",ico:"🥬",name:"상추 간식",price:30,desc:"즉시 질주"},{key:"mega",ico:"📣",name:"응원 확성기",price:50,desc:"에너지 가득"},{key:"shell",ico:"🐚",name:"미끄럼 껍질",price:40,desc:"선두 방해"}];
+var THEMES=["linear-gradient(180deg,#8fd8f2,#c9f0e2 40%,#6fbf73)","linear-gradient(180deg,#a8d8f2,#d6f0f7 40%,#4aa8c7)","linear-gradient(180deg,#f7c98b,#f9e2c0 40%,#a8824a)","linear-gradient(180deg,#c3b2f7,#e6defc 40%,#7c68b8)","linear-gradient(180deg,#2b3a67,#4a5a8a 40%,#2c4638)","linear-gradient(180deg,#ffd6e4,#ffeef4 40%,#e07ba3)","linear-gradient(180deg,#ffe3a3,#fff3d6 40%,#d9a441)","linear-gradient(180deg,#eaf6ff,#ffffff 40%,#bcd9ea)"];
+var S={coins:1000,stage:1,racing:false,done:false,taps:0,combo:0,energy:100,items:{lettuce:0,mega:0,shell:0},pos:[0,0,0,0],vel:[0,0,0,0],slowUntil:[0,0,0,0],boostUntil:0,beatMs:950,beatStart:0,lastBeatIdx:-1};
 buildRacers(1);
 function $(id){return document.getElementById(id)}
 function fmt(n){return Math.round(n).toLocaleString("ko-KR")}
