@@ -42,7 +42,7 @@ body{margin:0;font-family:system-ui,"Noto Sans KR",sans-serif;background:#dff3e4
 .how{font-size:13px;color:#5b7a6c;line-height:1.7;padding:0 4px}
 </style></head><body><main class="wrap">
 <div class="top"><span class="pill">🪙 <span id="coins">1000</span></span><span class="pill" id="stagePill">스테이지 1</span><span class="sp"></span><span class="pill" id="tapPill">연타 0</span></div>
-<section class="scene" id="scene"><h1>달팽이 레이싱</h1><p class="tag">내 달팽이 vs 토끼·고양이·거북이 — 두드려서 달리기!</p><div class="track" id="track"></div></section>
+<section class="scene" id="scene"><h1>달팽이 레이싱</h1><p class="tag" id="ruleLine">내 달팽이로 두드려서 달리기!</p><div class="track" id="track"></div></section>
 <div class="msg" id="msg">아이템을 사 두고 출발하세요. 두드릴수록 내 달팽이가 빨라져요.</div>
 <section class="panel"><h2>아이템 상점</h2><p class="hint">출발 전에는 구매, 레이스 중에는 눌러서 사용해요.</p>
 <div class="items" id="items"></div>
@@ -53,16 +53,29 @@ body{margin:0;font-family:system-ui,"Noto Sans KR",sans-serif;background:#dff3e4
 </main>
 <script>
 (function(){"use strict";
-var RACERS=[{name:"내 달팽이",ico:"🐌",base:2.2},{name:"토끼",ico:"🐰",base:10.5},{name:"고양이",ico:"🐱",base:9.5},{name:"거북이",ico:"🐢",base:8.2}];
-var ITEMS=[{key:"lettuce",ico:"🥬",name:"상추 간식",price:30,desc:"즉시 가속"},{key:"mega",ico:"📣",name:"응원 확성기",price:50,desc:"에너지 가득"},{key:"shell",ico:"🐚",name:"미끄럼 껍질",price:40,desc:"선두 방해"}];
-var THEMES=["linear-gradient(180deg,#8fd8f2,#c9f0e2 34%,#8fd694 34.2%,#6fbf73)","linear-gradient(180deg,#a8d8f2,#d6f0f7 34%,#7ec8e3 34.2%,#4aa8c7)","linear-gradient(180deg,#f7c98b,#f9e2c0 34%,#c9a86a 34.2%,#a8824a)","linear-gradient(180deg,#c3b2f7,#e6defc 34%,#9d8bd8 34.2%,#7c68b8)","linear-gradient(180deg,#2b3a67,#4a5a8a 34%,#3d5a4a 34.2%,#2c4638)","linear-gradient(180deg,#ffd6e4,#ffeef4 34%,#f2a7c3 34.2%,#e07ba3)"];
-var S={coins:1000,stage:1,racing:false,energy:100,taps:0,combo:0,items:{lettuce:0,mega:0,shell:0},pos:[0,0,0,0],vel:[0,0,0,0],boostUntil:0,slowUntil:[0,0,0,0],done:false};
+var POOL=[
+{name:"토끼",ico:"🐰",base:11,trait:"빠르지만 낮잠",kind:"nap",rule:"빠르게 연타해야 따라잡아요!"},
+{name:"고양이",ico:"🐱",base:9.5,trait:"기분파·막판 스퍼트",kind:"spurt",rule:"가끔 쉬면 보너스! 쉬었다 몰아 두드리세요."},
+{name:"거북이",ico:"🐢",base:8.2,trait:"꾸준함·안 지침",kind:"steady",rule:"일정 리듬으로 두드리면 보너스!"},
+{name:"강아지",ico:"🐶",base:10,trait:"신나면 폭주",kind:"burst",rule:"연속 연타 콤보가 쌓이면 보너스!"},
+{name:"여우",ico:"🦊",base:10.4,trait:"잔꾀·미끄럼 강함",kind:"slipstrong",rule:"빠르게 연타해야 따라잡아요!"},
+{name:"판다",ico:"🐼",base:7.8,trait:"느긋하지만 안 넘어짐",kind:"steady",rule:"일정 리듬으로 두드리면 보너스!"},
+{name:"펭귄",ico:"🐧",base:9,trait:"미끄럼 가속·넘어짐",kind:"slide",rule:"미끄럼 타이밍에 눌러야 가속! 게이지가 찰 때 누르세요."},
+{name:"개구리",ico:"🐸",base:9.8,trait:"점프로 순간이동급",kind:"jump",rule:"연속 연타 콤보가 쌓이면 보너스!"}];
+var RACERS=[];
+function buildRacers(stage){RACERS=[{name:"내 달팽이",ico:"🐌",base:2.2,trait:"연타가 속도",kind:"me"}];
+for(var i=0;i<3;i++)RACERS.push(POOL[(stage-1+i)%POOL.length]);
+return RACERS}
+buildRacers(1);
 function $(id){return document.getElementById(id)}
 function fmt(n){return Math.round(n).toLocaleString("ko-KR")}
 var track=$("track"),laneEls=[];
+function buildLanes(){track.innerHTML="";laneEls=[];
 RACERS.forEach(function(r,i){var d=document.createElement("div");d.className="lane";
-d.innerHTML='<span class="name">'+r.name+'</span><div class="finish"></div><div class="racer'+(i===0?" me":"")+'">'+r.ico+'</div><div class="bubble"></div><span class="pct">0%</span>';
+d.innerHTML='<span class="name">'+r.name+' · '+r.trait+'</span><div class="finish"></div><div class="racer'+(i===0?" me":"")+'">'+r.ico+'</div><div class="bubble"></div><span class="pct">0%</span>';
 track.appendChild(d);laneEls.push(d)});
+$("ruleLine").textContent="스테이지 "+S.stage+" 연타 규칙: "+RACERS[1].rule}
+buildLanes();
 var itemsEl=$("items");
 ITEMS.forEach(function(it){var b=document.createElement("button");b.className="item";
 b.innerHTML='<span class="ico">'+it.ico+'</span>'+it.name+'<br><span class="price">'+it.price+'코인 · '+it.desc+'</span><span class="cnt"></span>';
@@ -88,7 +101,7 @@ else{var lead=1;for(var i=2;i<4;i++)if(S.pos[i]>S.pos[lead])lead=i;
 S.slowUntil[lead]=performance.now()+1300;S.vel[lead]*=.25;bubble(lead,"껍질에 미끄덩!");
 say(RACERS[lead].name+"이(가) 껍질을 밟았어요!")}render()}
 var last=0,raf=0;
-function start(){S.pos=[0,0,0,0];S.vel=[0,0,0,0];S.energy=100;S.taps=0;S.combo=0;S.done=false;S.racing=true;
+function start(){buildRacers(S.stage);buildLanes();S.pos=[0,0,0,0];S.vel=[0,0,0,0];S.energy=100;S.taps=0;S.combo=0;S.done=false;S.racing=true;
 $("result").className="result";var b=$("btn");b.classList.add("tap");b.textContent="연타! 달팽이 달려!";
 say("스테이지 "+S.stage+" 출발! 두드릴수록 빨라져요.");paint();render();
 last=performance.now();raf=requestAnimationFrame(frame)}
@@ -97,7 +110,14 @@ S.energy=Math.min(100,S.energy+dt*10);
 var scale=1+(S.stage-1)*.08;
 RACERS.forEach(function(r,i){var target;
 if(i===0){target=r.base+(performance.now()<S.boostUntil?9:0)}
-else{target=r.base*scale*(0.85+Math.random()*.35);if(performance.now()<S.slowUntil[i])target*=.15}
+else{target=r.base*scale*(0.85+Math.random()*.35);
+if(r.kind==="nap"&&Math.random()<dt*.25){S.slowUntil[i]=performance.now()+1400;bubble(i,"낮잠… 쿨쿨")}
+if(r.kind==="spurt"&&S.pos[i]>65)target*=1.45;
+if(r.kind==="steady")target=r.base*scale;
+if(r.kind==="burst"&&Math.random()<dt*.5){target*=1.8;bubble(i,"신난다!")}
+if(r.kind==="slide"){target*=1.25;if(Math.random()<dt*.35){S.slowUntil[i]=performance.now()+900;bubble(i,"넘어졌다!")}}
+if(r.kind==="jump"&&Math.random()<dt*.4){S.pos[i]+=3;bubble(i,"폴짝!")}
+if(performance.now()<S.slowUntil[i])target*=(r.kind==="slipstrong"?.55:.15)}
 S.vel[i]+=(target-S.vel[i])*Math.min(1,dt*(i===0?1.2:2.4));
 S.pos[i]=Math.min(100,S.pos[i]+S.vel[i]*dt)});
 paint();render();
@@ -110,14 +130,22 @@ var order=[0,1,2,3].sort(function(a,c){return S.pos[c]-S.pos[a]});
 var rank=order.indexOf(0)+1,res=$("result");
 if(win===0){var reward=100+S.stage*30;S.coins+=reward;
 res.className="result show win";res.innerHTML='<span class="b">우승! +'+reward+'코인</span>연타 '+S.taps+'번 · 다음 스테이지로 가요';
-S.stage++;b.textContent="스테이지 "+S.stage+" 출발!";say("다음 스테이지는 배경도 상대도 달라요.")}
+S.stage++;buildRacers(S.stage);buildLanes();S.pos=[0,0,0,0];paint();b.textContent="스테이지 "+S.stage+" 출발!";say("다음 스테이지는 배경도 상대도 달라요.")}
 else{res.className="result show lose";res.innerHTML='<span class="b">'+RACERS[win].name+' 우승…</span>내 달팽이는 '+rank+'위 · 연타 '+S.taps+'번';
 b.textContent="다시 도전!";say("아이템을 사서 다시 도전해 보세요.")}
 render()}
 $("btn").addEventListener("click",function(){if(!S.racing){start();return}
 if(S.done)return;if(S.energy<7){say("에너지 충전 중… 잠깐만요.");return}
 S.energy-=7;S.taps++;S.combo=Math.min(12,S.combo+1);
-S.vel[0]+=3.6+S.combo*.25;if(S.combo===6)bubble(0,"힘난다!");render()});
+var now=performance.now(),gap=now-S.lastTap;S.lastTap=now;
+var bonus=0,rule=RACERS[1].kind;
+if((rule==="nap"||rule==="slipstrong")&&gap>0&&gap<220)bonus=2.2;
+if(rule==="steady"&&gap>320&&gap<520)bonus=3;
+if(rule==="spurt"&&gap>900)bonus=5;
+if((rule==="burst"||rule==="jump")&&S.combo>=6)bonus=2.5;
+if(rule==="slide"&&S.energy>72)bonus=4;
+if(bonus>0)bubble(0,"규칙 보너스!");
+S.vel[0]+=3.6+S.combo*.25+bonus;if(S.combo===6)bubble(0,"힘난다!");render()});
 paint();render();
 })();
 </script></body></html>
