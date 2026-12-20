@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 스킬 설명 60자 이내 1문장 (.claude/skills)
+        run: python3 tools/qa_skills.py
       - name: Install Playwright (Chromium) + Korean fonts
         run: |
           pip install playwright
