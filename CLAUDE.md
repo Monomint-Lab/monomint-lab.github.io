@@ -104,11 +104,11 @@ git status                         # 남의 변경이 없는지 확인
 
 ## 6. 이 저장소 — `Monomint-Lab/monomint-lab.github.io`
 
-**무엇:** MonoMint 스튜디오의 **루트 허브**. 게임 4종 + 도구 7종 = 카드 11장을 한 화면에 걸고, 같은 오리진의 다섯 저장소(`Monomint.Services`·`Monomint.Web-Arcade`·`Monomint.Tools`·`Monomint.ReviewReply`·`Monomint.ClipBrief`)로 내보냅니다. GitHub Pages `main` 브랜치 루트 배포, `https://monomint-lab.github.io/`.
+**무엇:** MonoMint 스튜디오의 **루트 허브**. 게임·도구 카드(장 수는 `tools/qa_root.py`의 `EXPECT_CARDS`·`EXPECT_GROUPS`가 기준)를 한 화면에 걸고, 같은 오리진의 다섯 저장소(`Monomint.Services`·`Monomint.Web-Arcade`·`Monomint.Tools`·`Monomint.ReviewReply`·`Monomint.ClipBrief`)로 내보냅니다. GitHub Pages `main` 브랜치 루트 배포, `https://monomint-lab.github.io/`.
 
 **파일 지도**
 ```
-index.html                  루트 허브 (카드 12장, KO/EN, GA4, AdSense, 허브 2.0 검색·즐겨찾기·최근·설치)
+index.html                  루트 허브 (카드 `EXPECT_CARDS` 전부, KO/EN, GA4, AdSense, 허브 2.0 검색·즐겨찾기·최근·설치)
 manifest.webmanifest        허브 PWA 매니페스트 (scope `/`, 아이콘은 Web-Arcade icon-192/512·favicon.svg 재사용)
 sw.js                       허브 서비스 워커 — 허브 자체 경로만 캐시(`mm-hub-*`), `/Monomint.*/`는 절대 건드리지 않음
 offline.html                오프라인 폴백 (noindex, sitemap 제외)
@@ -127,7 +127,7 @@ tools/qa_blog.py            블로그 검증 (head·스키마·FAQ 일치·CTA·
 llms.txt                    AI 검색용 사이트 안내(마크다운) — ⚠ 생성물, 손으로 고치지 않음
 tools/build_llms.py         llms.txt 생성기 (`apps.json`·`index.html` 카드·`blog/posts.json`이 출처, `--check`는 UTF-8·링크 일치까지)
 tools/build_muse_bridge.py  muse-bridge 생성기 — `SERVICES` 11개가 유일한 출처
-tools/qa_root.py            루트 허브 검증 (카드 11장·링크 200·언어·마커)
+tools/qa_root.py            루트 허브 검증 (카드 수·순서·링크 200·언어·마커)
 tools/qa_muse_bridge.py     브리지 검증 (도구 11개 URL 200, JSON 팩트시트, 복사 버튼)
 tools/qa_pickle_invite.py   초대 랜딩 검증 (초대 링크·문구·KO/EN·FAQ JSON-LD)
 tools/qa_pwa.py             허브 2.0 검증 (manifest·SW·apps.json·검색·즐겨찾기·최근·오프라인 열기, `--live`)
@@ -152,8 +152,8 @@ python3 tools/qa_root.py --live    # 배포 후 라이브 확인 (셋 다 --live
 ```
 
 **이 저장소 고유 규칙**
-- **카드 11장이 계약입니다.** 순서는 `tools/qa_root.py`의 `EXPECT_CARDS` 그대로 — 게임 4(`01-orbit-merge`·`03-five-sec`·`07-sequence-memory`·`08-dodge-rush`) → 도구 7(`02-salary-2027`·`04-quick-decision`·`05-prompt-builder`·`06-exam-maker`·Tools·ReviewReply·ClipBrief). 카드를 빼거나 순서를 바꾸면 P0입니다.
-- **허브 번호(No.01~11)와 앱 폴더 번호는 다릅니다.** 예: 허브 `No.02`는 `apps/03-five-sec`, 허브 `No.05`는 `Monomint.Services/apps/02-salary-2027`, 허브 `No.06`은 `apps/04-quick-decision`. 카드에 앱 폴더 번호를 그대로 옮겨 적지 않습니다.
+- **카드 목록이 계약입니다.** 장 수와 순서는 `tools/qa_root.py`의 `EXPECT_CARDS`(길이 = 카드 수)와 `EXPECT_GROUPS`(게임·도구 묶음별 장 수)가 기준이고, 이 문서에는 장 수를 숫자로 적지 않습니다(카드가 늘 때마다 낡기 때문). 게임 묶음이 먼저, 도구 묶음이 뒤입니다. 카드를 빼거나 순서를 바꾸면 P0입니다.
+- **허브 번호(`No.NN`, `EXPECT_CARDS` 첫 칸)와 앱 폴더 번호는 다릅니다.** 예: 허브 `No.02`는 `apps/03-five-sec`, 허브 `No.05`는 `Monomint.Services/apps/02-salary-2027`, 허브 `No.06`은 `apps/04-quick-decision`. 카드에 앱 폴더 번호를 그대로 옮겨 적지 않습니다.
 - **지우면 안 되는 마커** (qa_root `MARKERS`): 네이버 소유확인 메타 2개(`628981e2…`·`4683ecd7…`), GA4 `G-SLP33NQ8TS`(로드+config), canonical `https://monomint-lab.github.io/`, `ItemList` JSON-LD, `by Carpe.diem`, 언어 스위치 `data-setlang="en"`, 저장 키 `monomint.lang`. `googled476ad45cfa77f72.html`·`ads.txt`도 삭제·개명 금지.
 - **KO/EN 규칙**: URL `?lang=en|ko` > `localStorage('monomint.lang')` > `navigator.language`(ko가 아니면 en). 한국어 원문은 마크업에 그대로 두고 영어는 `data-en`·`data-en-html`·`data-en-aria`로 붙입니다. 토글 버튼 44px, 한쪽 언어만 고치면 P1. 허브·초대 페이지 모두 같은 규칙입니다.
 - **`muse-bridge.html`은 생성물입니다.** 문구·수치·도구 목록은 `tools/build_muse_bridge.py`의 `SERVICES`·`UPDATED`에서 고치고 `--check`로 최신을 유지합니다. 산출물을 직접 손으로 고치면 다음 생성에서 사라집니다. `.tpl`은 껍데기(robots Disallow), `muse-bridge.html`은 `<meta name="robots" content="noindex, follow">`를 **반드시 유지**하고 `sitemap.xml`에 넣지 않습니다(내부 홍보 브리프).
