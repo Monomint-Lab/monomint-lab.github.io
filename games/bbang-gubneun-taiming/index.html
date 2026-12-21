@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex, follow" />
 <link rel="icon" href="data:," />
 <title>빵 굽는 타이밍</title>
+<meta name="description" content="원하는 굽기에 맞춰 타이밍을 재는 빵 굽기 미니 게임." />
 <style>
   :root{
     color-scheme: light dark;
@@ -14,7 +15,7 @@
     --bg2:#e9cfa9;
     --card:#fff8ec;
     --ink:#3b2413;
-    --sub:#8a6a4d;
+    --sub:#755639;
     --line:#e5cdaa;
     --accent:#e07b24;
     --accent-dark:#b85a12;
@@ -299,7 +300,7 @@
     display:block;width:100%;margin-top:6px;border:none;border-radius:18px;
     padding:17px 12px;min-height:62px;
     font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:25px;color:#fff;letter-spacing:.01em;
-    background:linear-gradient(180deg,#f59a35,var(--accent) 55%,var(--accent-dark));
+    background:linear-gradient(180deg,#cf6a0c,#b85a12 55%,#8a3a05);
     box-shadow:0 6px 0 #8f470c,0 12px 22px rgba(160,80,10,.35);
     transition:transform .07s ease,box-shadow .07s ease;
   }
@@ -373,7 +374,7 @@
   .result .again{
     width:100%;margin-top:16px;border:none;border-radius:15px;padding:15px;
     font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:900;font-size:22px;color:#fff;min-height:56px;
-    background:linear-gradient(180deg,#f59a35,var(--accent) 55%,var(--accent-dark));
+    background:linear-gradient(180deg,#cf6a0c,#b85a12 55%,#8a3a05);
     box-shadow:0 5px 0 #8f470c;
   }
   .result .again:active{transform:translateY(4px);box-shadow:0 1px 0 #8f470c}
@@ -384,6 +385,9 @@
   @media (prefers-reduced-motion: reduce){
     .oven.baking .knob,.oven.baking .window,.flame,.wisp,.puff,.bread.shake,.action.stop{animation:none}
   }
+</style>
+<style>
+:where(a,button,summary,[tabindex]):focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -504,11 +508,11 @@
 
   var TOTAL = 10;
   var LEVELS = {
-    light: { name:"살짝", center:35, width:19, bg:"#fdf0d2", line:"#e8c268", ink:"#9a7110",
+    light: { name:"살짝", center:35, width:19, bg:"#fdf0d2", line:"#e8c268", ink:"#7a5208",
              says:["살짝만 구워주세요, 부드럽게요!","연하게 구운 빵이 좋아요!","살짝만요, 촉촉하게!"] },
-    golden:{ name:"노릇", center:58, width:17, bg:"#fbe3b8", line:"#e0a33e", ink:"#9a5b10",
+    golden:{ name:"노릇", center:58, width:17, bg:"#fbe3b8", line:"#e0a33e", ink:"#744408",
              says:["노릇노릇하게 구워주세요!","황금빛으로 부탁해요!","노릇하게, 딱 그 색으로요!"] },
-    crispy:{ name:"바삭", center:78, width:15, bg:"#f6d3ae", line:"#c97a26", ink:"#7c4310",
+    crispy:{ name:"바삭", center:78, width:15, bg:"#f6d3ae", line:"#c97a26", ink:"#63330a",
              says:["바삭하게 구워주세요!","겉은 바삭하게요, 꼭이요!","진하게 구워주세요, 바삭하게!"] }
   };
   var SKINS = ["#ffd9b3","#f7c491","#e8a878","#c98a5a","#ffe3c4"];

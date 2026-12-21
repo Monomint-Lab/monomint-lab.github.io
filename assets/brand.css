@@ -292,6 +292,7 @@ body { overflow-x: clip; }
   align-items: center;
   justify-content: center;
   min-height: var(--mm-tap);
+  min-width: var(--mm-tap);
   padding: 0 9px;
   color: #8b9693;
   text-decoration: none;

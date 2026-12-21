@@ -11,7 +11,7 @@
 <meta name="naver-site-verification" content="4683ecd79e83a1b01deae0e4875dd8f4b74ab3bb" />
 
 <title>MonoMint — Orbit Merge·킹받는 퀸·밀당, 1분 게임과 무료 웹 도구함</title>
-<meta name="description" content="MonoMint는 설치·회원가입 없이 바로 쓰는 무료 웹 도구함입니다. 세 가지 주력 게임 Orbit Merge(같은 등급 코어 합치기), 킹받는 퀸 Queenraged(왕관 논리 퍼즐), 밀당 Pushover(1턴 전술 퍼즐)과 월급 실수령 비교기, AI 프롬프트 조립기, 계약서 독소조항 체크기, 회의 비용 타이머 등 도구 8종을 브라우저에서 씁니다.">
+<meta name="description" content="MonoMint는 설치·회원가입 없이 바로 쓰는 무료 웹 도구함입니다. 주력 게임 Orbit Merge·킹받는 퀸·밀당과 게임 19종, 월급 실수령 비교기·AI 프롬프트 조립기·계약서 독소조항 체크기 등 도구 8종을 브라우저에서 씁니다.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/">
 
@@ -257,7 +257,7 @@
   .foot-line b{color:var(--ink)}
   .foot-note{margin:0 0 14px;font-size:12.5px;color:var(--dim)}
   .foot-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:13px}
-  .foot-links a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--soft);text-decoration:none;border-bottom:1px solid transparent}
+  .foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);color:var(--soft);text-decoration:none;border-bottom:1px solid transparent}
   .foot-links a:hover{color:var(--mint);border-bottom-color:rgba(56,242,199,.5)}
   .copy{margin:12px 0 0;font-size:11.5px;color:#77827e}
   /* Partner badge (검은망고): one 200x52 image inside a 44px-high link. It keeps
@@ -408,13 +408,13 @@
   <div class="shell hero">
     <p class="eyebrow">MONOMINT · FREE WEB TOOLBOX</p>
     <h1><span data-en="A toolbox for every day,">한 손으로 여는,</span><br><em data-en="opened with one hand.">매일의 도구함.</em></h1>
-    <p class="lede" data-en="No install, no account. Open the link and it works. Twenty-eight games and tools are open right now, and a new one lands here every other day.">
-      설치도 회원가입도 없이 링크만 열면 바로 씁니다. 지금 스물여덟 가지가 무료로 열려 있고,
+    <p class="lede" data-en="No install, no account. Open the link and it works. Twenty-seven games and tools are open right now, and a new one lands here every other day.">
+      설치도 회원가입도 없이 링크만 열면 바로 씁니다. 지금 스물일곱 가지가 무료로 열려 있고,
       이틀에 하나씩 새 도구가 이 자리에 더해집니다.
     </p>
     <div class="cta-row">
       <a class="btn btn--solid" href="/Monomint.Services/"><span data-en="Open the toolbox">도구함 열기</span> <span aria-hidden="true">→</span></a>
-      <a class="btn btn--ghost" href="#tools" data-en="See all twenty-eight">게임·도구 스물여덟 가지 보기</a>
+      <a class="btn btn--ghost" href="#tools" data-en="See all twenty-seven">게임·도구 스물일곱 가지 보기</a>
       <button class="btn btn--ghost" type="button" id="installBtn" aria-controls="iosHint" aria-expanded="false" hidden data-en="Add to home screen">홈 화면에 추가</button>
     </div>
     <p class="ios-hint" id="iosHint" hidden data-en="On iPhone and iPad: tap Safari's Share button, then &lsquo;Add to Home Screen&rsquo;. MonoMint then opens full screen, and the hub opens even offline.">아이폰·아이패드는 Safari 아래쪽 공유 버튼을 누른 뒤 &lsquo;홈 화면에 추가&rsquo;를 고르세요. 주소창 없는 전체 화면으로 열리고, 허브는 인터넷이 끊겨도 열립니다.</p>
@@ -442,8 +442,8 @@
 
   <!-- ── 지금 열려 있는 도구 ───────────────────────────── -->
   <section class="block shell" id="tools" aria-labelledby="tools-h">
-    <h2 id="tools-h" data-en="Twenty-eight games and tools, open right now">지금 열려 있는 게임·도구 스물여덟 가지</h2>
-    <p class="sub" data-en="Twenty games and eight tools. All of them work today, and those with a guide link to it from their card.">게임 스물, 도구 여덟. 모두 오늘 바로 쓸 수 있고, 가이드가 있는 것은 카드 안 &lsquo;가이드&rsquo;에서 더 볼 수 있습니다.</p>
+    <h2 id="tools-h" data-en="Twenty-seven games and tools, open right now">지금 열려 있는 게임·도구 스물일곱 가지</h2>
+    <p class="sub" data-en="Nineteen games and eight tools. All of them work today, and those with a guide link to it from their card.">게임 열아홉, 도구 여덟. 모두 오늘 바로 쓸 수 있고, 가이드가 있는 것은 카드 안 &lsquo;가이드&rsquo;에서 더 볼 수 있습니다.</p>
 
     <div class="finder" role="search">
       <div class="search">
@@ -459,7 +459,7 @@
         <button class="fchip" type="button" data-hubfilter="game" aria-pressed="false" data-en="Games">게임</button>
         <button class="fchip" type="button" data-hubfilter="tool" aria-pressed="false" data-en="Tools">도구</button>
         <button class="fchip" type="button" data-hubfilter="fav" aria-pressed="false" data-en="★ Favourites">★ 즐겨찾기</button>
-        <p class="hub-count" id="hubCount" aria-live="polite">게임·도구 28개</p>
+        <p class="hub-count" id="hubCount" aria-live="polite">게임·도구 27개</p>
       </div>
     </div>
 
@@ -608,6 +608,7 @@
         <p class="desc" data-en="Explore the mint dungeon and fight monsters. Opens instantly.">민트 던전을 탐험하며 몬스터와 싸우는 웹 게임. 링크를 열면 바로 시작합니다.</p>
         <div class="card-links">
           <a class="chip chip--open" href="/Monomint.MintDungeon/" data-en="Play">플레이</a>
+          <a class="chip" href="/Monomint.MintDungeon/guide.html" data-en="Guide">가이드</a>
         </div>
       </article>
 
@@ -838,7 +839,7 @@
     <div class="faq">
       <details>
         <summary data-en="Is it really free?">정말 무료인가요?</summary>
-        <div class="ans"><p data-en="Yes. All twenty-eight are free, with no feature limits and nothing to pay for. Ads may appear on some pages later; when that happens, this page and the privacy policy say what changes first.">네. 지금 공개된 스물여덟 가지는 모두 무료이고 기능 제한이나 유료 결제가 없습니다. 앞으로 사이트 일부에 광고가 붙을 수 있고, 그때는 무엇이 어떻게 달라지는지 이 페이지와 개인정보처리방침에 먼저 적습니다.</p></div>
+        <div class="ans"><p data-en="Yes. All twenty-seven are free, with no feature limits and nothing to pay for. Ads may appear on some pages later; when that happens, this page and the privacy policy say what changes first.">네. 지금 공개된 스물일곱 가지는 모두 무료이고 기능 제한이나 유료 결제가 없습니다. 앞으로 사이트 일부에 광고가 붙을 수 있고, 그때는 무엇이 어떻게 달라지는지 이 페이지와 개인정보처리방침에 먼저 적습니다.</p></div>
       </details>
       <details>
         <summary data-en="Do I need an account or an install?">회원가입이나 앱 설치가 필요한가요?</summary>
@@ -909,7 +910,7 @@
       "url": "https://monomint-lab.github.io/",
       "name": "MonoMint",
       "inLanguage": "ko-KR",
-      "description": "설치도 회원가입도 없이 링크만 열면 바로 쓰는 무료 웹 도구함. 합성 퍼즐, 5초 감각 챌린지, 순서 기억, 닷지 러시 네 게임과 월급 실수령 비교기, 1초 결정기, AI 프롬프트 조립기, 시험지 생성기, 고정비·구독 누수 진단기, 계약서 독소조항 체크기, 회의 비용 타이머, 퇴직금·연차수당 계산기.",
+      "description": "설치도 회원가입도 없이 링크만 열면 바로 쓰는 무료 웹 도구함. 주력 게임 Orbit Merge·킹받는 퀸·밀당과 게임 19종, 월급 실수령 비교기, 1초 결정기, AI 프롬프트 조립기, 시험지 생성기, 고정비·구독 누수 진단기, 계약서 독소조항 체크기, 회의 비용 타이머, 퇴직금·연차수당 계산기 등 도구 8종.",
       "publisher": { "@id": "https://monomint-lab.github.io/#studio" }
     },
     {
@@ -925,20 +926,48 @@
     {
       "@type": "ItemList",
       "name": "MonoMint 도구 목록",
+      "numberOfItems": 27,
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Orbit Merge — 합성 퍼즐", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/01-orbit-merge/" },
+        { "@type": "ListItem", "position": 1, "name": "Orbit Merge", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/01-orbit-merge/" },
         { "@type": "ListItem", "position": 2, "name": "5초 감각 챌린지", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/03-five-sec/" },
-        { "@type": "ListItem", "position": 3, "name": "순서 기억 — 3×3 타일 기억 게임", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/07-sequence-memory/" },
-        { "@type": "ListItem", "position": 4, "name": "닷지 러시 — 세 차선 회피 게임", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/08-dodge-rush/" },
-        { "@type": "ListItem", "position": 5, "name": "2026 vs 2027 월급 실수령 비교기", "url": "https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/" },
-        { "@type": "ListItem", "position": 6, "name": "1초 결정기", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/04-quick-decision/" },
-        { "@type": "ListItem", "position": 7, "name": "AI 프롬프트 조립기", "url": "https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/" },
-        { "@type": "ListItem", "position": 8, "name": "빈칸·객관식 시험지 만들기", "url": "https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/" },
-        { "@type": "ListItem", "position": 9, "name": "고정비·구독 누수 진단기", "url": "https://monomint-lab.github.io/Monomint.Tools/" },
-        { "@type": "ListItem", "position": 10, "name": "계약서 독소조항 체크기", "url": "https://monomint-lab.github.io/Monomint.ReviewReply/" },
-        { "@type": "ListItem", "position": 11, "name": "회의 비용 타이머 · 내 진짜 시급", "url": "https://monomint-lab.github.io/Monomint.ClipBrief/" },
-        { "@type": "ListItem", "position": 12, "name": "퇴직금·연차수당 계산기", "url": "https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/" },
-        { "@type": "ListItem", "position": 13, "name": "민트 러너", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/09-mint-runner/" }
+        { "@type": "ListItem", "position": 3, "name": "순서 기억", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/07-sequence-memory/" },
+        { "@type": "ListItem", "position": 4, "name": "닷지 러시", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/08-dodge-rush/" },
+        { "@type": "ListItem", "position": 5, "name": "민트 러너", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/09-mint-runner/" },
+        { "@type": "ListItem", "position": 6, "name": "완벽한 원 그리기", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/10-perfect-circle/" },
+        { "@type": "ListItem", "position": 7, "name": "초성 스피드 60초", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/11-chosung-speed/" },
+        { "@type": "ListItem", "position": 8, "name": "다른 색 찾기", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/12-odd-color/" },
+        { "@type": "ListItem", "position": 9, "name": "퍼펙트 타워", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/13-perfect-tower/" },
+        { "@type": "ListItem", "position": 10, "name": "딱 맞는 순간", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/14-perfect-moment/" },
+        { "@type": "ListItem", "position": 11, "name": "삼국 대행진", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/15-samguk-march/" },
+        { "@type": "ListItem", "position": 12, "name": "달빛 슬래시", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/17-moonlit-parry/" },
+        { "@type": "ListItem", "position": 13, "name": "Mint Dungeon", "url": "https://monomint-lab.github.io/Monomint.MintDungeon/" },
+        { "@type": "ListItem", "position": 14, "name": "달팽이 레이싱 베팅", "url": "https://monomint-lab.github.io/games/dalpaengi-reising-beting/" },
+        { "@type": "ListItem", "position": 15, "name": "별씨앗 정원", "url": "https://monomint-lab.github.io/games/byeolssias-jeongweon/" },
+        { "@type": "ListItem", "position": 16, "name": "별방울 머지", "url": "https://monomint-lab.github.io/games/byeolbangul-meoji/" },
+        { "@type": "ListItem", "position": 17, "name": "무지개 뒤집기 정원", "url": "https://monomint-lab.github.io/games/mujigae-dwijibgi-jeongweon/" },
+        { "@type": "ListItem", "position": 18, "name": "숲속 카드 앨범", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/16-card-album/" },
+        { "@type": "ListItem", "position": 19, "name": "시그널 경매전", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/18-signal-auction/" },
+        { "@type": "ListItem", "position": 20, "name": "2026 vs 2027 월급 실수령", "url": "https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/" },
+        { "@type": "ListItem", "position": 21, "name": "1초 결정기", "url": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/04-quick-decision/" },
+        { "@type": "ListItem", "position": 22, "name": "AI 프롬프트 조립기", "url": "https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/" },
+        { "@type": "ListItem", "position": 23, "name": "빈칸·객관식 시험지", "url": "https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/" },
+        { "@type": "ListItem", "position": 24, "name": "고정비·구독 누수 진단기", "url": "https://monomint-lab.github.io/Monomint.Tools/" },
+        { "@type": "ListItem", "position": 25, "name": "계약서 독소조항 체크기", "url": "https://monomint-lab.github.io/Monomint.ReviewReply/" },
+        { "@type": "ListItem", "position": 26, "name": "회의 비용 타이머 · 내 진짜 시급", "url": "https://monomint-lab.github.io/Monomint.ClipBrief/" },
+        { "@type": "ListItem", "position": 27, "name": "퇴직금·연차수당 계산기", "url": "https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://monomint-lab.github.io/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "정말 무료인가요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 지금 공개된 스물일곱 가지는 모두 무료이고 기능 제한이나 유료 결제가 없습니다. 앞으로 사이트 일부에 광고가 붙을 수 있고, 그때는 무엇이 어떻게 달라지는지 이 페이지와 개인정보처리방침에 먼저 적습니다." } },
+        { "@type": "Question", "name": "회원가입이나 앱 설치가 필요한가요?", "acceptedAnswer": { "@type": "Answer", "text": "필요 없습니다. 링크를 열면 바로 실행됩니다. 자주 쓴다면 브라우저 메뉴의 ‘홈 화면에 추가’로 아이콘만 만들어 두면 앱처럼 전체 화면으로 열립니다. 앱스토어를 거치지 않습니다." } },
+        { "@type": "Question", "name": "입력한 값과 기록은 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 기기의 브라우저 저장소에만 남습니다. 서버로 보내지 않고 계정과 연결하지도 않습니다. 그래서 다른 기기에서는 이어지지 않고, 브라우저 기록을 지우면 함께 사라집니다." } },
+        { "@type": "Question", "name": "인터넷이 끊겨도 쓸 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "허브는 한 번 방문하면 인터넷이 끊겨도 즐겨찾기·최근 사용과 함께 열리고, 홈 화면에 추가하면 앱처럼 뜹니다. 한 번 연 도구도 대부분 브라우저에 남아 그대로 동작합니다. 처음 여는 도구는 연결이 필요합니다." } },
+        { "@type": "Question", "name": "월급 계산 결과를 그대로 믿어도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "2027년 요율은 공개된 정부안을 기준으로 계산합니다. 국회에서 법이 확정되면 숫자가 달라질 수 있으니, 급여 이체나 계약처럼 중요한 판단에는 회사 급여 담당자나 공단 안내를 함께 확인해 주세요. 계산 과정과 항목은 결과 화면에서 항목별로 보여 줍니다." } },
+        { "@type": "Question", "name": "새 도구는 언제 추가되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이틀에 하나씩, 주로 새벽에 배포합니다. 새로 나온 도구는 도구함 포털 맨 위에 먼저 올라옵니다." } },
+        { "@type": "Question", "name": "쓰고 싶은 도구가 있는데 요청할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "환영합니다. 아래 문의 메일로 어떤 상황에서 무엇이 불편한지 적어 보내 주시면 제작 목록에 올려 둡니다. 모든 제안을 만들 수는 없지만 전부 읽습니다." } }
       ]
     }
   ]

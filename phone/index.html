@@ -38,7 +38,7 @@
         --surface:#fbfcfa;
         --surface2:#eef3ec;
         --ink:#1d2a21;
-        --muted:#66746a;
+        --muted:#5b6a60;
         --line:#d8e0d5;
         --accent:#2e6b4f;
         --accent-ink:#ffffff;
@@ -71,6 +71,7 @@
         padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
       }
       a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+      :where(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       .wrap{max-width:640px;margin:0 auto;padding:22px 18px 34px}
       .intro{padding:6px 2px 20px}
       .intro p{margin:0 0 6px;color:var(--accent);font-weight:700;font-size:15px}
