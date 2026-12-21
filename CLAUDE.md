@@ -97,7 +97,7 @@ git status                         # 남의 변경이 없는지 확인
 - **① 탐색은 `Explore`(Haiku)로.** `.claude/agents/Explore.md`가 내장 Explore를 덮어써서 `model: haiku`로 돕니다. 여러 폴더를 넓게 찾고 결론만 필요할 때만 맡기고, 대상 파일을 이미 알면 직접 봅니다. 이 에이전트는 읽기만 합니다.
 - **② 1작업 1세션.** 한 세션에서는 배정된 일 1건만 끝까지 하고, 다음 일은 새 세션에서 시작합니다. 앞 일의 긴 대화를 끌고 가지 않습니다.
 - **③ 좁혀 읽기, 테스트는 1회.** 파일은 `rg`·`grep`으로 줄 번호를 찾은 뒤 필요한 부분만 읽습니다(`index.html`·`muse-bridge.html`·`blog/`를 통째로 읽지 않음). §6 검증 명령은 고친 뒤 한 번에 돌리고, 실패한 것만 고쳐 다시 돌립니다.
-- **리뷰·QA 에이전트를 새로 만들면 `memory: project`.** 이 저장소의 반복 실수(카드 11장 순서, 지우면 안 되는 마커, `muse-bridge.html` 손으로 고치기, `sw.js` `VERSION`·`hub.js?v=` 안 올리기)를 세션 사이에 기억하게 합니다. 지금은 리뷰·QA 에이전트 파일이 없어 만들지 않았습니다.
+- **리뷰·QA 에이전트를 새로 만들면 `memory: project`.** 이 저장소의 반복 실수(카드 순서·장 수(`EXPECT_CARDS`), 지우면 안 되는 마커, `muse-bridge.html` 손으로 고치기, `sw.js` `VERSION`·`hub.js?v=` 안 올리기)를 세션 사이에 기억하게 합니다. 지금은 리뷰·QA 에이전트 파일이 없어 만들지 않았습니다.
 - **같은 저장소에서 에이전트 둘 이상을 동시에 돌릴 때만 `isolation: worktree`.** 그 전까지는 저장소당 진행 1건·열린 PR 1개 규칙 그대로입니다.
 - 맥미니 햄찌 루프(`scripts/hamzzi/`)는 `--bare` 없이 돌므로 `.claude/agents/`를 읽습니다. `--bare`로 바꾸면 Explore(Haiku)를 읽지 않으니 `--agents`로 넘겨야 합니다.
 - 새 에이전트 파일도 이 저장소 규칙 그대로: 새 라이브러리·서버·키 없음, `main` 직접 푸시 금지.
@@ -126,9 +126,9 @@ tools/build_blog.py         블로그 목록·sitemap BLOG 블록 생성기 (`bl
 tools/qa_blog.py            블로그 검증 (head·스키마·FAQ 일치·CTA·링크, `--live`)
 llms.txt                    AI 검색용 사이트 안내(마크다운) — ⚠ 생성물, 손으로 고치지 않음
 tools/build_llms.py         llms.txt 생성기 (`apps.json`·`index.html` 카드·`blog/posts.json`이 출처, `--check`는 UTF-8·링크 일치까지)
-tools/build_muse_bridge.py  muse-bridge 생성기 — `SERVICES` 11개가 유일한 출처
+tools/build_muse_bridge.py  muse-bridge 생성기 — `SERVICES`가 유일한 출처(개수는 `qa_muse_bridge.py`의 `EXPECT_URLS`와 같아야 함)
 tools/qa_root.py            루트 허브 검증 (카드 수·순서·링크 200·언어·마커)
-tools/qa_muse_bridge.py     브리지 검증 (도구 11개 URL 200, JSON 팩트시트, 복사 버튼)
+tools/qa_muse_bridge.py     브리지 검증 (`EXPECT_URLS` 도구 URL 200, JSON 팩트시트, 복사 버튼)
 tools/qa_pickle_invite.py   초대 랜딩 검증 (초대 링크·문구·KO/EN·FAQ JSON-LD)
 tools/qa_pwa.py             허브 2.0 검증 (manifest·SW·apps.json·검색·즐겨찾기·최근·오프라인 열기, `--live`)
 tools/monomint/inbox.json   에이전트 공용 작업 기록 (append only, `entries[]`)
@@ -141,7 +141,7 @@ ads.txt · robots.txt · sitemap.xml · favicon.svg · googled476ad45cfa77f72.ht
 ```bash
 python3 tools/build_muse_bridge.py --check   # 브리지가 낡았으면 exit 1 → 먼저 재생성
 python3 tools/qa_root.py           # 로컬 — exit 0 통과 / 1 P0 위반 / 2 관찰 실패
-python3 tools/qa_muse_bridge.py    # 브리지 — 11개 도구 URL이 실제로 200인지까지
+python3 tools/qa_muse_bridge.py    # 브리지 — `EXPECT_URLS` 도구 URL이 실제로 200인지까지
 python3 tools/qa_pickle_invite.py  # 초대 랜딩
 python3 tools/build_blog.py --check  # 블로그 목록·sitemap 블록이 posts.json과 같은지
 python3 tools/build_llms.py --check  # llms.txt가 카드·posts.json과 같은지, UTF-8·링크 일치
