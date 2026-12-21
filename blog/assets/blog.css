@@ -38,7 +38,7 @@ main:focus{outline:none}
 .brand b span{color:var(--mint)}
 .brand i{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .top-right{display:flex;align-items:center;gap:8px}
-.top-link{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 10px;border-radius:10px;text-decoration:none;font-size:13px;color:var(--soft)}
+.top-link{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:0 10px;border-radius:10px;text-decoration:none;font-size:13px;color:var(--soft)}
 .top-link:hover{background:rgba(255,255,255,.06);color:var(--ink)}
 .lang{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
 .lang button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:0 8px;border:0;border-radius:9px;background:transparent;color:var(--dim);cursor:pointer;font:inherit;font-size:12px;font-weight:800;letter-spacing:.06em}
@@ -47,7 +47,7 @@ main:focus{outline:none}
 
 /* ---------- article ---------- */
 .crumbs{font-size:12.5px;color:var(--dim);padding:18px 0 0}
-.crumbs a{text-decoration:none;color:var(--soft)}
+.crumbs a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);text-decoration:none;color:var(--soft)}
 .crumbs a:hover{color:var(--mint)}
 .crumbs span{margin:0 6px;color:var(--dim)}
 .post-head{padding:14px 0 8px}
@@ -140,7 +140,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.42em;width:15px;hei
 
 /* ---------- footer ---------- */
 .foot{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;font-size:12.5px;color:var(--dim)}
-.foot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:var(--tap)}
+.foot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap)}
 .foot a:hover{color:var(--mint)}
 .foot .row{display:flex;flex-wrap:wrap;gap:4px 16px}
 

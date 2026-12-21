@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- The studio root (monomint-lab.github.io). This file carries only the pages
-       that belong to this repository — the hub, its two legal documents, and the
-       invite page. Each tool site under the same origin keeps its own sitemap, and
-       robots.txt lists all of them:
+       that belong to this repository — the hub, its two legal documents, the
+       invite page, the phone shortcut, and the four hub-linked local games. Each
+       tool site under the same origin keeps its own sitemap, and robots.txt lists
+       all of them:
          /Monomint.Services/sitemap.xml     toolbox portal, salary, prompt builder, exam maker, severance
          /Monomint.Web-Arcade/sitemap.xml   games and the arcade apps + privacy/terms
          /Monomint.Tools/sitemap.xml        leak finder + guide
          /Monomint.ReviewReply/sitemap.xml  contract checker
          /Monomint.ClipBrief/sitemap.xml    meeting cost timer
+         /Monomint.MintDungeon/sitemap.xml  mint dungeon + guide
        muse-bridge.html is deliberately absent: it is the internal promotion brief and
        carries <meta name="robots" content="noindex, follow">. -->
   <url>
@@ -32,6 +34,37 @@
   <url>
     <loc>https://monomint-lab.github.io/pickle-invite.html</loc>
     <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/phone/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <!-- Hub-linked local games (cards No.22, No.24, No.25, No.26) -->
+  <url>
+    <loc>https://monomint-lab.github.io/games/dalpaengi-reising-beting/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/games/byeolssias-jeongweon/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/games/byeolbangul-meoji/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/games/mujigae-dwijibgi-jeongweon/</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060809">
 <meta name="robots" content="noindex, follow">
+<meta name="description" content="인터넷 연결이 끊겼을 때 MonoMint 허브와 저장된 페이지로 돌아가는 안내 화면입니다.">
 <title>오프라인 — MonoMint</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -39,6 +40,7 @@
   .lang button{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--dim);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
   .lang button[aria-pressed="true"]{background:var(--mint);color:var(--mint-ink);border-color:var(--mint)}
   :where(a,button):focus-visible{outline:2px solid rgba(56,242,199,.62);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
