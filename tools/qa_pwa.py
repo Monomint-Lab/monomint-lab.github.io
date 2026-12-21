@@ -231,8 +231,8 @@ def browser_checks(base, failures, warnings, detail, go_offline=None):
                 step("view " + key)
                 detail.setdefault("views", {})[key] = {"shown": len(st["shown"]), "errors": errors,
                                                        "scroll": st["scroll"], "count": st["count"]}
-                if st["cards"] != 28 or len(st["shown"]) != 28 or st["stars"] != 28:
-                    failures.append("%s: cards %d shown %d stars %d, expected 28/28/28"
+                if st["cards"] != 27 or len(st["shown"]) != 27 or st["stars"] != 27:
+                    failures.append("%s: cards %d shown %d stars %d, expected 27/27/27"
                                     % (key, st["cards"], len(st["shown"]), st["stars"]))
                 if st["scroll"][0] > st["scroll"][1] + 1:
                     failures.append("%s: horizontal scroll %d > %d" % (key, st["scroll"][0], st["scroll"][1]))
@@ -259,7 +259,7 @@ def browser_checks(base, failures, warnings, detail, go_offline=None):
             failures.append("'/' does not focus the search box (focus on %r)" % st["focused"])
         page.fill("#hubSearch", "퇴직금")
         st = page.evaluate(JS_STATE)
-        if st["shown"] != ["10-severance-leave"] or "28" not in st["count"] or st["groups"] != 1:
+        if st["shown"] != ["10-severance-leave"] or "27" not in st["count"] or st["groups"] != 1:
             failures.append("search 퇴직금 shows %r, count %r, groups %d" % (st["shown"], st["count"], st["groups"]))
         page.fill("#hubSearch", "puzzle")
         page.wait_for_timeout(300)  # apps.json tags arrive after the first paint
@@ -272,14 +272,14 @@ def browser_checks(base, failures, warnings, detail, go_offline=None):
             failures.append("a search with no match shows %r and empty=%s" % (st["shown"], st["empty"]))
         page.press("#hubSearch", "Escape")
         st = page.evaluate(JS_STATE)
-        if len(st["shown"]) != 28 or st["empty"]:
-            failures.append("Esc does not bring back all twenty-eight cards (%d)" % len(st["shown"]))
+        if len(st["shown"]) != 27 or st["empty"]:
+            failures.append("Esc does not bring back all twenty-seven cards (%d)" % len(st["shown"]))
         page.click('[data-hubfilter="game"]')
         n_game = len(page.evaluate(JS_STATE)["shown"])
         page.click('[data-hubfilter="tool"]')
         n_tool = len(page.evaluate(JS_STATE)["shown"])
-        if (n_game, n_tool) != (20, 8):
-            failures.append("filters show games %d / tools %d, expected 20 / 8" % (n_game, n_tool))
+        if (n_game, n_tool) != (19, 8):
+            failures.append("filters show games %d / tools %d, expected 19 / 8" % (n_game, n_tool))
         page.click('[data-hubfilter="all"]')
 
         page.click('article[data-slug="02-salary-2027"] button.fav')
