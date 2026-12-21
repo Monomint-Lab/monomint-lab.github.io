@@ -10,21 +10,21 @@
 <meta name="naver-site-verification" content="628981e24836f898d98d4b511ec83180d8bb5c34" />
 <meta name="naver-site-verification" content="4683ecd79e83a1b01deae0e4875dd8f4b74ab3bb" />
 
-<title>MonoMint — 설치 없이 바로 쓰는 무료 웹 도구함</title>
-<meta name="description" content="MonoMint는 설치·회원가입 없이 바로 쓰는 무료 웹 도구함입니다. 합성 퍼즐·러너 등 게임 19종과 2026·2027 월급 실수령 비교기, AI 프롬프트 조립기, 퇴직금·연차수당 계산기, 계약서 독소조항 체크기, 회의 비용 타이머 등 도구 8종을 브라우저에서 씁니다.">
+<title>MonoMint — Orbit Merge·킹받는 퀸·밀당, 1분 게임과 무료 웹 도구함</title>
+<meta name="description" content="MonoMint는 설치·회원가입 없이 바로 쓰는 무료 웹 도구함입니다. 세 가지 주력 게임 Orbit Merge(같은 등급 코어 합치기), 킹받는 퀸 Queenraged(왕관 논리 퍼즐), 밀당 Pushover(1턴 전술 퍼즐)과 월급 실수령 비교기, AI 프롬프트 조립기, 계약서 독소조항 체크기, 회의 비용 타이머 등 도구 8종을 브라우저에서 씁니다.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="MonoMint — 설치 없이 바로 쓰는 무료 웹 도구함">
-<meta property="og:description" content="계정도 설치도 없이 링크만 열면 바로 쓰는 무료 게임·도구 스물여덟 가지. 이틀에 하나씩 새 도구가 더해집니다.">
+<meta property="og:title" content="MonoMint — Orbit Merge·킹받는 퀸·밀당, 1분 게임과 무료 웹 도구함">
+<meta property="og:description" content="설치도 계정도 없이 링크만 열면 바로. Orbit Merge·킹받는 퀸·밀당 세 가지 주력 게임과 매일 쓰는 무료 도구들을 한곳에 모았습니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="MonoMint — 설치 없이 바로 쓰는 무료 웹 도구함">
-<meta name="twitter:description" content="계정도 설치도 없이 링크만 열면 바로 쓰는 무료 게임·도구 스물여덟 가지.">
+<meta name="twitter:title" content="MonoMint — Orbit Merge·킹받는 퀸·밀당, 1분 게임과 무료 웹 도구함">
+<meta name="twitter:description" content="Orbit Merge·킹받는 퀸·밀당 세 가지 주력 게임과 매일 쓰는 무료 도구를 한곳에.">
 <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -35,7 +35,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MonoMint">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="/assets/hub.js?v=2.0.4" defer></script>
+<script src="/assets/hub.js?v=2.0.5" defer></script>
+<script src="/assets/flagship.js?v=1.0.0" defer></script>
 
 <!-- Google Analytics 4 — the same anonymous property the tool pages use.
      Page views only: no user id, no personal data, nothing typed into a tool. -->
@@ -324,6 +325,37 @@
   }
   .toast button{min-height:var(--tap);padding:0 14px;border:0;border-radius:10px;background:var(--mint);color:var(--mint-ink);font:inherit;font-weight:800;cursor:pointer}
 
+  /* ---------- flagship 3 (flagship-games.json → assets/flagship.js) ---------- */
+  .flagship-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .flagship-head .sub{margin-bottom:0}
+  .share-btn{flex:0 0 auto;font-family:inherit;cursor:pointer}
+  .flagship-grid{display:grid;gap:12px;margin:16px 0 0;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+  .flagship-card{
+    min-width:0;position:relative;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;
+    border:1px solid var(--line-2);text-decoration:none;color:var(--ink);
+    background:linear-gradient(170deg,rgba(56,242,199,.09),rgba(255,255,255,.012) 58%);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  a.flagship-card:hover{border-color:rgba(56,242,199,.55);background:linear-gradient(170deg,rgba(56,242,199,.14),rgba(255,255,255,.02) 58%)}
+  a.flagship-card:active{transform:scale(.99)}
+  .flagship-card.is-soon{border-style:dashed;border-color:var(--line-2);background:rgba(255,255,255,.02)}
+  .fs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .fs-rank{font-size:11px;letter-spacing:.16em;color:var(--dim);font-weight:800}
+  .fs-badge{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+  .fs-badge svg{width:12px;height:12px;flex:0 0 auto}
+  .fs-badge--live{background:var(--mint);color:var(--mint-ink)}
+  .fs-badge--soon{border:1px solid rgba(255,210,122,.55);background:rgba(255,210,122,.12);color:#ffd98a}
+  .fs-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(56,242,199,.12);color:var(--mint)}
+  .flagship-card.is-soon .fs-icon{background:rgba(255,255,255,.05);color:var(--soft)}
+  .fs-icon svg{width:25px;height:25px}
+  .fs-name{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.01em;font-weight:800}
+  .fs-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
+  .fs-tagline{margin:0;font-size:13.5px;line-height:1.6;color:var(--soft);flex:1 1 auto}
+  .fs-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  .fs-tags li{padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim);font-size:11px}
+  .fs-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:var(--tap);padding:0 14px;border-radius:10px;border:1px solid var(--mint);background:var(--mint);color:var(--mint-ink);font:inherit;font-size:13.5px;font-weight:800;text-align:center}
+  .fs-cta--soon{border-style:dashed;border-color:var(--line-2);background:rgba(255,255,255,.03);color:var(--soft);cursor:not-allowed}
+  .fs-msg{margin:12px 0 0;font-size:13px;color:var(--dim)}
   @media (max-width:560px){
     /* the language toggle takes the right side of the bar; the four section
        links step aside (the sections are one scroll away) */
@@ -388,6 +420,25 @@
     <p class="ios-hint" id="iosHint" hidden data-en="On iPhone and iPad: tap Safari's Share button, then &lsquo;Add to Home Screen&rsquo;. MonoMint then opens full screen, and the hub opens even offline.">아이폰·아이패드는 Safari 아래쪽 공유 버튼을 누른 뒤 &lsquo;홈 화면에 추가&rsquo;를 고르세요. 주소창 없는 전체 화면으로 열리고, 허브는 인터넷이 끊겨도 열립니다.</p>
     <p class="hero-note" data-en="No account · No install · Records stay on this device">계정 없음 · 설치 없음 · 기록은 이 기기에만</p>
   </div>
+
+  <!-- ── 주력 게임 3종 — flagship-games.json → assets/flagship.js ── -->
+  <section class="block shell" id="flagship" aria-labelledby="flagship-h">
+    <div class="flagship-head">
+      <div>
+        <h2 id="flagship-h" data-en="Three flagship games">주력 게임 셋</h2>
+        <p class="sub" data-en="From a merge puzzle to crown logic and one-turn tactics — what is open now and what opens next.">같은 등급 코어를 합치는 퍼즐부터 왕관 논리, 1턴 전술까지. 지금 열 수 있는 게임과 곧 열릴 게임을 한눈에 보여 드립니다.</p>
+      </div>
+      <button class="btn btn--ghost share-btn" type="button" data-share-page="hub" aria-label="이 페이지 공유" data-en-aria="Share this page">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+        <span data-en="Share">공유</span>
+      </button>
+    </div>
+    <div class="flagship-grid" id="flagshipGrid" aria-busy="true">
+      <p class="fs-msg">주력 게임을 불러오는 중…</p>
+    </div>
+    <noscript><p class="fs-msg">주력 게임을 보려면 JavaScript를 켜 주세요.</p></noscript>
+    <p class="fs-msg" id="flagshipShareMsg" role="status" aria-live="polite" hidden></p>
+  </section>
 
   <!-- ── 지금 열려 있는 도구 ───────────────────────────── -->
   <section class="block shell" id="tools" aria-labelledby="tools-h">
@@ -901,8 +952,8 @@
    exactly as written. English is the fallback for any browser that is not Korean. */
 (function () {
   var KEY = 'monomint.lang';
-  var EN_TITLE = 'MonoMint — free browser tools, no install and no sign-up';
-  var EN_DESC = 'MonoMint \u2014 no install, no sign-up: five quick browser games and eight free tools, from a pay comparison and severance calculator to an AI prompt builder.';
+  var EN_TITLE = 'MonoMint — Orbit Merge, Queenraged & Pushover · free web toolbox';
+  var EN_DESC = 'MonoMint \u2014 no install, no sign-up: three flagship one-minute games (Orbit Merge, Queenraged, Pushover) plus free browser tools, from a pay comparison and severance calculator to an AI prompt builder.';
   var metaDesc = document.querySelector('meta[name="description"]');
   var koTitle = document.title;
   var koDesc = metaDesc ? metaDesc.getAttribute('content') : '';

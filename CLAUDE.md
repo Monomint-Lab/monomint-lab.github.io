@@ -114,6 +114,9 @@ sw.js                       허브 서비스 워커 — 허브 자체 경로만 
 offline.html                오프라인 폴백 (noindex, sitemap 제외)
 apps.json                   허브 카탈로그(slug·이름·검색 태그) — 카드 순서·`data-slug`와 같아야 함
 assets/hub.js               허브 2.0 스크립트 (`monomint.favs.v1`·`monomint.recent.v1`, ≤25KB gzip)
+flagship-games.json         동시완주 3대 주력 게임 단일 출처 (`id`·`rank`·`status` live|coming_soon·`nameKo`·`nameEn`·`tagline`·`url`·`tags`) — 허브·폰이 이 파일만 읽는다
+assets/flagship.js          주력 3종 렌더러 (허브 `#flagshipGrid`, 폰 `#flagshipList`, 준비중 비활성, 공유, GA4 `select_app`·`share_result`)
+phone/index.html            폰 바로가기 페이지 (주력 3종 버튼은 flagship-games.json에서 그림, 홈 화면 추가 안내·기존 목록 유지)
 privacy.html · terms.html  루트 허브 전용 법적 문서 (v1.0, 2026-12-13) — GA4·AdSense 포함
 assets/legal.css            법적 문서 레이아웃 (Monomint.Tools 사본)
 assets/brand.css            공용 디자인 시스템 사본 (문서형 페이지용)
@@ -131,6 +134,7 @@ tools/qa_root.py            루트 허브 검증 (카드 수·순서·링크 200
 tools/qa_muse_bridge.py     브리지 검증 (`EXPECT_URLS` 도구 URL 200, JSON 팩트시트, 복사 버튼)
 tools/qa_pickle_invite.py   초대 랜딩 검증 (초대 링크·문구·KO/EN·FAQ JSON-LD)
 tools/qa_pwa.py             허브 2.0 검증 (manifest·SW·apps.json·검색·즐겨찾기·최근·오프라인 열기, `--live`)
+tools/qa_flagship.py        주력 3종 검증 (데이터 스키마·준비중 링크 0·390/320/1280·44px·대비·reduced-motion·GA4·데이터만 바꿨을 때 자동 반영, `--live`)
 tools/monomint/inbox.json   에이전트 공용 작업 기록 (append only, `entries[]`)
 scripts/hamzzi/            🐹 무인 햄찌 1시간 자동 루프(매시 20분)(launchd 데몬, 사용량 가드는 5시간 창 기준) — 등록·정지·해제는 `scripts/hamzzi/README.md`
 .claude/agents/Explore.md   읽기 전용 탐색 서브에이전트(model: haiku) — §5.8
@@ -147,6 +151,7 @@ python3 tools/build_blog.py --check  # 블로그 목록·sitemap 블록이 posts
 python3 tools/build_llms.py --check  # llms.txt가 카드·posts.json과 같은지, UTF-8·링크 일치
 python3 tools/qa_blog.py           # 블로그 — head·스키마·FAQ·CTA·링크 (배포 후 --live)
 python3 tools/qa_pwa.py            # 허브 2.0 — manifest·SW·검색·즐겨찾기·오프라인 (배포 후 --live)
+python3 tools/qa_flagship.py       # 주력 3종 — flagship-games.json·허브 카드·폰 버튼·메타·GA4·접근성 (배포 후 --live)
 python3 tools/qa_skills.py         # .claude/skills/*/SKILL.md description 60자 이내 1문장 (본문은 안 봄)
 python3 tools/qa_root.py --live    # 배포 후 라이브 확인 (셋 다 --live·--json 지원)
 ```

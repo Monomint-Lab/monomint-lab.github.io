@@ -5,8 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>MonoMint Phone</title>
+    <title>MonoMint Phone — Orbit Merge·킹받는 퀸·밀당 주력 게임 바로 열기</title>
+    <meta name="description" content="MonoMint 폰 바로가기. 1분 합성 퍼즐 Orbit Merge, 왕관 논리 퍼즐 킹받는 퀸(Queenraged), 1턴 전술 퍼즐 밀당(Pushover) 세 가지 주력 게임을 큰 버튼으로 바로 열고, 홈 화면에 추가해 앱처럼 쓰는 방법을 안내합니다.">
+    <meta name="author" content="MonoMint by Carpe.diem" />
+    <link rel="canonical" href="https://monomint-lab.github.io/phone/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MonoMint" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="MonoMint Phone — Orbit Merge·킹받는 퀸·밀당 주력 게임 바로 열기" />
+    <meta property="og:description" content="Orbit Merge·킹받는 퀸·밀당 세 가지 주력 게임을 폰에서 큰 버튼으로 바로 열기. 홈 화면에 추가하는 방법도 함께." />
+    <meta property="og:url" content="https://monomint-lab.github.io/phone/" />
+    <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MonoMint Phone — Orbit Merge·킹받는 퀸·밀당 주력 게임 바로 열기" />
+    <meta name="twitter:description" content="Orbit Merge·킹받는 퀸·밀당 세 가지 주력 게임을 폰에서 바로 열기." />
+    <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <!-- Google Analytics 4 — the same anonymous property the hub uses. Page views and
+         app-select clicks only: no user id, no personal data. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SLP33NQ8TS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-SLP33NQ8TS');
+    </script>
+    <script src="/assets/flagship.js?v=1.0.0" defer></script>
     <style>
       :root{
         color-scheme: light dark;
@@ -112,13 +136,50 @@
       }
       .steps b{font-weight:750}
       .foot{margin:22px 4px 0;color:var(--muted);font-size:13.5px;line-height:1.55;text-align:center}
+      /* ---------- flagship 3 (flagship-games.json → assets/flagship.js) ---------- */
+      .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 2px 12px}
+      .sec-head h2{margin:0}
+      .share-btn{
+        flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:12px;
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);
+        font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+      }
+      .share-btn:active{transform:scale(.985)}
+      .games{display:flex;flex-direction:column;gap:12px}
+      .game{
+        display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:16px 18px;
+        border:1px solid var(--line);border-radius:22px;background:var(--surface);
+        color:var(--ink);font:inherit;text-align:left;text-decoration:none;
+        box-shadow:0 4px 16px rgba(35,58,44,.05);transition:transform .12s ease;
+      }
+      a.game:active{transform:scale(.985)}
+      .game.is-soon{border-style:dashed;border-color:var(--muted);background:var(--surface);cursor:not-allowed}
+      .game .icon{
+        flex:0 0 50px;width:50px;height:50px;border-radius:15px;
+        display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);
+      }
+      .game.is-soon .icon{background:var(--surface2);color:var(--ink)}
+      .game .icon svg{width:25px;height:25px}
+      .game .body{flex:1;min-width:0}
+      .game .name{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+      .game .name .fs-sub{margin-left:6px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+      .game .tagline{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+      .game .state{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:800}
+      .game .state--live{background:var(--accent);color:var(--accent-ink)}
+      .game .state--soon{border:1px solid var(--muted);background:var(--surface);color:var(--ink)}
+      .game .state svg{width:12px;height:12px;flex:0 0 auto}
+      .game .arrow{flex:0 0 auto;font-size:24px;line-height:1;opacity:.75}
+      .game .arrow svg{width:18px;height:18px;display:block}
+      .game.is-soon .arrow{opacity:.7}
+      .game-msg{margin:0;padding:16px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);font-size:14.5px;line-height:1.5}
+      .share-note{margin:8px 2px 0;font-size:13px;color:var(--accent);font-weight:600}
       @media (max-width:380px){
         .wrap{padding-left:14px;padding-right:14px}
         .intro h1{font-size:30px}
         .btn{padding:16px;min-height:140px}
         .featured{padding:19px}
       }
-      @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+      @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
       .featured,.btn,.row{transition:transform .12s ease}
     </style>
   </head>
@@ -129,6 +190,18 @@
         <h1>폰에서 바로 열기</h1>
         <span>자주 보는 곳을 큰 버튼으로 모았습니다. 눌러서 바로 이동하세요.</span>
       </header>
+
+      <section aria-labelledby="flagship-h">
+        <div class="sec-head">
+          <h2 id="flagship-h">주력 게임</h2>
+          <button class="share-btn" type="button" data-share-page="phone" aria-label="이 페이지 공유">공유</button>
+        </div>
+        <div class="games" id="flagshipList" aria-busy="true">
+          <p class="game-msg">주력 게임을 불러오는 중…</p>
+        </div>
+        <noscript><p class="game-msg">주력 게임을 보려면 JavaScript를 켜 주세요.</p></noscript>
+        <p class="share-note" id="flagshipShareMsg" role="status" aria-live="polite" hidden></p>
+      </section>
 
       <a class="featured" href="https://monomint-lab.github.io/Monomint.CommandCenter/">
         <span class="icon" aria-hidden="true">
