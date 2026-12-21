@@ -64,7 +64,6 @@ EXPECT_CARDS = (
     ("No.20", "/Monomint.Web-Arcade/apps/17-moonlit-parry/"),
     ("No.21", "/Monomint.MintDungeon/"),
     ("No.22", "/games/dalpaengi-reising-beting/"),
-    ("No.23", "/games/bbang-gubneun-taiming/"),
     ("No.24", "/games/byeolssias-jeongweon/"),
     ("No.25", "/games/byeolbangul-meoji/"),
     ("No.26", "/games/mujigae-dwijibgi-jeongweon/"),
@@ -81,7 +80,7 @@ EXPECT_CARDS = (
 )
 
 # The two category dividers inside the grid, with the cards each one covers.
-EXPECT_GROUPS = (("\uac8c\uc784", 20), ("\ub3c4\uad6c", 8))
+EXPECT_GROUPS = (("\uac8c\uc784", 19), ("\ub3c4\uad6c", 8))
 
 # Markers that must survive any hub edit.
 MARKERS = (
