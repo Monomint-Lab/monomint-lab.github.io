@@ -66,7 +66,7 @@ def static_checks(failures, detail):
         failures.append("manifest.webmanifest is not JSON: %s" % e)
         man = {}
     for k, v in (("start_url", "/"), ("scope", "/"), ("display", "standalone"),
-                 ("theme_color", "#e9ebee"), ("background_color", "#e9ebee"), ("short_name", "MonoMint")):
+                 ("theme_color", "#060809"), ("background_color", "#060809"), ("short_name", "MonoMint")):
         if man.get(k) != v:
             failures.append("manifest %s is %r, expected %r" % (k, man.get(k), v))
     sizes = dict((i.get("sizes"), i.get("src")) for i in man.get("icons", []))
