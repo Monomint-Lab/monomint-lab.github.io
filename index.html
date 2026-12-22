@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#060809">
+<meta name="theme-color" content="#e9ebee">
 
 <!-- Naver Search Advisor ownership — DO NOT REMOVE. Removing either tag drops the
      verified site and Naver stops collecting the sitemap. -->
@@ -35,7 +35,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MonoMint">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="/assets/hub.js?v=2.0.5" defer></script>
+<script src="/assets/hub.js?v=2.0.6" defer></script>
 <script src="/assets/flagship.js?v=1.0.0" defer></script>
 
 <!-- Google Analytics 4 — the same anonymous property the tool pages use.
@@ -49,12 +49,19 @@
 </script>
 
 <style>
-  /* MonoMint tokens — same one-charcoal/one-mint system as the tool pages. */
+  /* Soft cards (1222-51): light grey ground, raised white-grey cards, pressed-in icon
+     tiles, and ONE black card for the main action. The accent colour lives only there;
+     the three flagship tiles carry their own game's colours. */
   :root{
-    --bg:#060809; --bg-2:#0b0f10;
-    --ink:#f0f4f2; --soft:#c2ccc9; --dim:#8d9995;
-    --mint:#38f2c7; --mint-ink:#04120e;
-    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+    color-scheme:light;
+    --bg:#e9ebee; --surface:#f6f7f8; --well:#e3e6e9;
+    --ink:#15181b; --soft:#41484e; --dim:#565e65;
+    --line:rgba(21,24,27,.08); --line-2:rgba(21,24,27,.16);
+    --accent:#ffc24b;
+    --up:0 -1px 0 #fff,0 1px 2px rgba(21,24,27,.08),0 8px 20px -10px rgba(21,24,27,.22);
+    --down:0 -1px 0 #fff,0 1px 1px rgba(21,24,27,.10);
+    --in:inset 0 2px 4px rgba(21,24,27,.13),inset 0 -1px 0 #fff;
+    --r:22px;
     --shell:880px; --pad:18px; --tap:44px;
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -64,25 +71,21 @@
     background:var(--bg);
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-    font-size:15.5px;
-    line-height:1.72;
+    font-size:16px;
+    line-height:1.7;
     word-break:keep-all;
     overflow-wrap:break-word;
     overflow-x:clip;
     -webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
-  .glow{
-    position:fixed; inset:-20% -10% auto -10%; height:min(70vh,560px); z-index:0; pointer-events:none;
-    background:
-      radial-gradient(46% 60% at 22% 24%,rgba(56,242,199,.16),transparent 70%),
-      radial-gradient(40% 52% at 82% 8%,rgba(56,242,199,.08),transparent 72%);
-  }
+  [hidden]{display:none!important}
   .shell{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--pad)}
-  :where(a,button,summary):focus-visible{outline:2px solid rgba(56,242,199,.62);outline-offset:3px}
+  :where(a,button,summary):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .sprite{position:absolute;width:0;height:0;overflow:hidden}
 
   /* ---------- top bar ---------- */
-  .top{position:sticky;top:0;z-index:20;background:rgba(6,8,9,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top{position:sticky;top:0;z-index:20;background:rgba(233,235,238,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .top-in{
     max-width:var(--shell);margin:0 auto;padding:0 var(--pad);
     min-height:60px;display:flex;align-items:center;gap:14px;justify-content:space-between;
@@ -90,284 +93,287 @@
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:7px 0}
   .brand svg{width:30px;height:30px;flex:0 0 auto;display:block}
   .brand-txt{display:flex;flex-direction:column;line-height:1.15}
-  .brand-txt b{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
-  .brand-txt b span{color:var(--mint)}
-  .brand-txt i{font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .brand-txt b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .brand-txt i{font-style:normal;font-size:11px;letter-spacing:.04em;color:var(--dim)}
   .nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
   .nav a{
     display:inline-flex;align-items:center;min-height:var(--tap);
-    padding:0 10px;border-radius:10px;text-decoration:none;
-    font-size:13px;color:var(--soft);letter-spacing:.01em;
+    padding:0 10px;border-radius:12px;text-decoration:none;font-size:14px;color:var(--soft);
   }
-  .nav a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+  .nav a:hover{background:rgba(21,24,27,.06);color:var(--ink)}
   .top-right{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 
-  /* language switch — same shell as the nav, 44px targets */
-  .lang{
-    display:inline-flex;align-items:center;gap:2px;padding:2px;
-    border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);
-  }
+  /* language switch: a pressed-in track with a raised current side, 44px targets */
+  .lang{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:15px;background:var(--well);box-shadow:var(--in)}
   .lang button{
     display:inline-flex;align-items:center;justify-content:center;
     min-height:var(--tap);min-width:var(--tap);padding:0 8px;
-    border:0;border-radius:9px;background:transparent;color:var(--dim);cursor:pointer;
-    font:inherit;font-size:12px;font-weight:800;letter-spacing:.06em;
+    border:0;border-radius:13px;background:transparent;color:var(--dim);cursor:pointer;
+    font:inherit;font-size:13px;font-weight:800;
   }
-  .lang button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-  .lang button.is-on{background:var(--mint);color:var(--mint-ink)}
-  .lang button.is-on:hover{background:#4df7d0;color:var(--mint-ink)}
+  .lang button:hover{color:var(--ink)}
+  .lang button.is-on{background:var(--surface);color:var(--ink);box-shadow:var(--down)}
 
   /* Korean-only tools carry a small badge, in both languages */
   .only{
-    display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;vertical-align:1px;
-    border:1px solid rgba(56,242,199,.34);color:var(--mint);
-    font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;
+    border:1px solid var(--line-2);color:var(--soft);font-size:11px;font-weight:700;
   }
 
   /* English needs normal word breaking; the Korean copy keeps keep-all */
   html[lang="en"] body{word-break:normal;hyphens:none}
-  html[lang="en"] h1{letter-spacing:-.022em;text-wrap:balance}
-  @media (max-width:360px){html[lang="en"] h1{font-size:25.5px}}
+  html[lang="en"] h1{text-wrap:balance}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;z-index:1;padding-top:52px;padding-bottom:6px}
-  .eyebrow{
-    margin:0 0 14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--mint);font-weight:700;
+  /* ---------- hero: one line, three facts, one black card ---------- */
+  .hero{padding-top:22px}
+  h1{margin:0;font-size:clamp(22px,6.2vw,34px);line-height:1.25;letter-spacing:-.03em;font-weight:800}
+  h1 em{font-style:normal}
+  .lede{margin:8px 0 0;max-width:40em;color:var(--soft);font-size:15px;line-height:1.6}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+  .pills li{padding:3px 11px;border-radius:999px;background:var(--surface);box-shadow:var(--down);color:var(--soft);font-size:13px;font-weight:700}
+  .main-act{
+    display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:16px 18px;min-height:88px;
+    border-radius:var(--r);background:#15181b;color:#fff;text-decoration:none;
+    box-shadow:0 1px 0 rgba(255,255,255,.5),0 14px 26px -14px rgba(21,24,27,.7);
+    transition:transform .15s ease,box-shadow .15s ease;
   }
-  h1{
-    margin:0;font-size:clamp(30px,7.6vw,46px);line-height:1.14;letter-spacing:-.03em;font-weight:800;
-  }
-  h1 em{font-style:normal;color:var(--mint)}
-  .lede{margin:16px 0 0;max-width:34em;color:var(--soft);font-size:clamp(14.5px,3.7vw,16px)}
-  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+  .main-act:hover{background:#22272b}
+  .main-act:active{transform:translateY(2px);box-shadow:0 2px 5px rgba(21,24,27,.4)}
+  .main-act .go{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#15181b}
+  .main-act .go svg{width:26px;height:26px}
+  .main-act .txt{flex:1;min-width:0}
+  .main-act b{display:block;font-size:20px;line-height:1.3;letter-spacing:-.02em;font-weight:800}
+  .main-act small{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:#c9ced3}
+  .chev{flex:0 0 auto;width:20px;height:20px;color:inherit;opacity:.75}
+  .cta-row{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    min-height:var(--tap);padding:0 20px;border-radius:12px;
+    min-height:var(--tap);padding:0 18px;border-radius:999px;border:0;
+    background:var(--surface);color:var(--ink);box-shadow:var(--up);
     text-decoration:none;font-weight:700;font-size:14.5px;
-    border:1px solid transparent;transition:transform .12s ease,background .12s ease,border-color .12s ease;
+    transition:transform .15s ease,box-shadow .15s ease;
   }
-  .btn--solid{background:var(--mint);color:var(--mint-ink)}
-  .btn--solid:hover{background:#4df7d0}
-  .btn--ghost{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,.03)}
-  .btn--ghost:hover{background:rgba(255,255,255,.07)}
-  .hero-note{margin:14px 0 0;font-size:12.5px;color:var(--dim)}
+  .btn:hover{background:#fff}
+  .btn:active{transform:translateY(1px);box-shadow:var(--down)}
+  button.btn{font-family:inherit;cursor:pointer}
+  .ios-hint{margin:12px 0 0;max-width:36em;padding:12px 16px;border-radius:16px;background:var(--surface);box-shadow:var(--down);color:var(--soft);font-size:14px}
 
   /* ---------- sections ---------- */
-  section.block{position:relative;z-index:1;padding-top:44px;scroll-margin-top:72px}
-  h2{
-    margin:0 0 6px;font-size:clamp(19px,4.6vw,24px);line-height:1.32;letter-spacing:-.02em;font-weight:800;
-  }
-  .sub{margin:0 0 18px;color:var(--dim);font-size:13.5px}
+  section.block{position:relative;padding-top:44px;scroll-margin-top:72px}
+  #flagship{padding-top:22px}
+  h2{margin:0 0 6px;font-size:clamp(20px,4.6vw,24px);line-height:1.32;letter-spacing:-.02em;font-weight:800}
+  .sub{margin:0 0 18px;color:var(--dim);font-size:14.5px;line-height:1.6}
   .prose p{margin:0 0 14px;color:var(--soft)}
   .prose p:last-child{margin-bottom:0}
   .prose strong{color:var(--ink);font-weight:700}
 
-  /* ---------- tool cards ---------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}
-  .card{
-    display:flex;flex-direction:column;gap:10px;
-    padding:18px 18px 14px;border-radius:16px;
-    border:1px solid var(--line);
-    background:linear-gradient(172deg,rgba(255,255,255,.05),rgba(255,255,255,.008));
+  /* ---------- the soft card row, shared by tools, portals and flagship ---------- */
+  .grid,.portals,.flagship-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+  .card,.portal,.flagship-card{
+    position:relative;min-width:0;border-radius:var(--r);
+    background-color:var(--surface);box-shadow:var(--up);color:var(--ink);text-decoration:none;
+    transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;
   }
-  .card .no{margin:0;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700}
+  .card:hover,.portal:hover,a.flagship-card:hover{background-color:#fff}
+  .card:has(.chip--open:active),.portal:active,a.flagship-card:active{transform:translateY(2px);box-shadow:var(--down)}
+  .tile{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    background-color:var(--well);box-shadow:var(--in);color:var(--ink);
+  }
+  .tile svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  .card{
+    display:grid;grid-template-columns:52px minmax(0,1fr) 20px;column-gap:14px;align-items:center;
+    padding:14px 16px 10px;
+  }
+  .card .tile{grid-column:1;grid-row:1/4;align-self:start;margin-top:4px}
+  .card .no{grid-column:2;margin:0;padding-right:16px;font-size:12px;line-height:1.5;color:var(--dim);font-weight:700}
+  .card h3{
+    grid-column:2;margin:0;padding-right:16px;font-size:17px;line-height:1.35;letter-spacing:-.02em;font-weight:800;
+  }
+  .card p.desc{
+    grid-column:2/4;margin:0;font-size:14.5px;line-height:1.5;color:var(--dim);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .card-links{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:2px}
+  /* The whole card opens the tool: the open link's ::after covers it. The guide pill and
+     the star sit above that cover, so they stay separate small actions. */
+  .chip{
+    position:relative;z-index:2;display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap);
+    text-decoration:none;font-size:13.5px;font-weight:700;color:var(--soft);
+  }
+  .chip:not(.chip--open){z-index:3;padding:0 13px;isolation:isolate}
+  .chip:not(.chip--open)::before{content:"";position:absolute;inset:6px 0;z-index:-1;border-radius:999px;background:var(--well)}
+  .chip:not(.chip--open):hover::before{background:#d6dade}
+  .chip--open{position:static;color:var(--ink);padding-right:8px}
+  .chip--open::after{content:"";position:absolute;inset:0;border-radius:var(--r);z-index:1}
+  .chip--open:focus-visible{outline:0}
+  .chip--open:focus-visible::after{outline:3px solid var(--ink);outline-offset:3px}
+  .card::after,.portal::after,.flagship-card.is-live::after{
+    content:"";width:9px;height:9px;border:solid var(--dim);border-width:2.2px 2.2px 0 0;transform:rotate(45deg);justify-self:center;
+  }
+  .card::after{grid-column:3;grid-row:4}
+  .card .card-links{grid-row:4}
+  .fav{
+    position:absolute;top:4px;right:4px;z-index:3;width:var(--tap);height:var(--tap);display:grid;place-items:center;
+    border:0;border-radius:16px;background:transparent;color:var(--dim);cursor:pointer;padding:0;
+  }
+  .fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+  .fav:hover{color:var(--ink);background:rgba(21,24,27,.06)}
+  .fav[aria-pressed="true"]{color:var(--ink)}
+  .fav[aria-pressed="true"] svg{fill:currentColor}
 
   /* category divider inside the card grid: 게임 / 도구 */
-  .group-head{
-    grid-column:1/-1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
-    margin:16px 0 0;padding-top:24px;border-top:1px solid var(--line);
-  }
-  .group-head:first-child{margin-top:0;padding-top:0;border-top:0}
-  .group-head h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+  .group-head{grid-column:1/-1;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin:22px 4px 0}
+  .group-head:first-child{margin-top:0}
+  .group-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
   .group-head .count{
-    display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;
-    border-radius:999px;background:rgba(56,242,199,.14);color:var(--mint);
-    font-size:11px;font-weight:800;vertical-align:1px;
+    display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 7px;border-radius:999px;
+    background:var(--well);box-shadow:var(--in);color:var(--soft);font-size:12.5px;font-weight:800;vertical-align:1px;
   }
-  .group-head p{margin:0;font-size:12.5px;color:var(--dim)}
-  .card h3{margin:0;font-size:17.5px;line-height:1.3;letter-spacing:-.01em;font-weight:800}
-  .card p.desc{margin:0;font-size:13.5px;line-height:1.66;color:var(--soft);flex:1 1 auto}
-  .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-  .chip{
-    display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);
-    padding:0 14px;border-radius:10px;text-decoration:none;
-    border:1px solid var(--line-2);font-size:13px;font-weight:600;color:var(--ink);
-  }
-  .chip--open{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
-  .chip:hover{background:rgba(255,255,255,.07)}
-  .chip--open:hover{background:#4df7d0}
-  .portal{
-    margin-top:12px;display:flex;flex-direction:column;gap:12px;
-    padding:20px;border-radius:16px;text-decoration:none;
-    border:1px solid rgba(56,242,199,.34);
-    background:linear-gradient(120deg,rgba(56,242,199,.11),rgba(56,242,199,.02) 62%,transparent);
-  }
-  .portals{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
-  .portals .portal{margin-top:0}
-  .portal:hover{background:linear-gradient(120deg,rgba(56,242,199,.16),rgba(56,242,199,.04) 62%,transparent)}
-  .portal b{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
-  .portal span{font-size:13.5px;color:var(--soft)}
-  .portal .go{display:inline-flex;align-items:center;gap:7px;color:var(--mint);font-size:13.5px;font-weight:700}
+  .group-head p{margin:0;font-size:14px;color:var(--dim)}
 
-  /* ---------- principles / steps ---------- */
+  .portals{margin-top:12px}
+  .portal{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;gap:2px 14px;align-items:center;padding:16px}
+  .portal .tile{grid-row:1/4;align-self:start}
+  .portal b{grid-column:2;font-size:17px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
+  .portal .txt{grid-column:2;font-size:14.5px;line-height:1.5;color:var(--dim)}
+  .portal .go{grid-column:2;font-size:13.5px;color:var(--soft);font-weight:700}
+  .portal::after{grid-column:3;grid-row:1/4}
+
+  /* ---------- principles / steps / faq / contact ---------- */
   .rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px}
-  .rules li{
-    padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.022);
-  }
-  .rules b{display:block;font-size:14.5px;margin-bottom:4px;color:var(--ink)}
-  .rules span{font-size:13px;color:var(--dim);line-height:1.62;display:block}
+  .rules li,.steps li,.faq details,.contact{border-radius:18px;background:var(--surface);box-shadow:var(--down)}
+  .rules li{padding:16px 18px}
+  .rules b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+  .rules span{font-size:14.5px;color:var(--soft);line-height:1.62;display:block}
   .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .steps li{
-    counter-increment:s;position:relative;padding:14px 16px 14px 52px;border-radius:14px;
-    border:1px solid var(--line);background:rgba(255,255,255,.022);color:var(--soft);font-size:13.5px;
-  }
+  .steps li{counter-increment:s;position:relative;padding:14px 16px 14px 56px;color:var(--soft);font-size:15px}
   .steps li::before{
-    content:counter(s);position:absolute;left:14px;top:13px;
-    width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(56,242,199,.14);color:var(--mint);font-size:12px;font-weight:800;
+    content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+    background:var(--well);box-shadow:var(--in);color:var(--ink);font-size:14px;font-weight:800;
   }
   .steps b{color:var(--ink)}
-
-  /* ---------- faq ---------- */
-  .faq{display:grid;gap:8px;margin:0}
-  .faq details{
-    border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.022);overflow:hidden;
-  }
+  .faq{display:grid;gap:10px;margin:0}
   .faq summary{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    min-height:var(--tap);padding:12px 16px;cursor:pointer;
-    font-size:14px;font-weight:700;color:var(--ink);list-style:none;
+    min-height:var(--tap);padding:12px 18px;cursor:pointer;border-radius:18px;
+    font-size:15.5px;font-weight:700;color:var(--ink);list-style:none;
   }
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{
-    content:"+";flex:0 0 auto;font-size:18px;line-height:1;color:var(--mint);font-weight:400;
-  }
+  .faq summary::after{content:"+";flex:0 0 auto;font-size:20px;line-height:1;color:var(--dim);font-weight:400}
   .faq details[open] summary::after{content:"–"}
-  .faq .ans{padding:0 16px 16px;font-size:13.5px;color:var(--soft)}
+  .faq .ans{padding:0 18px 16px;font-size:15px;color:var(--soft)}
   .faq .ans p{margin:0}
-
-  /* ---------- contact + footer ---------- */
-  .contact{margin-top:8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.022)}
+  .contact{margin-top:8px;padding:20px}
   .contact h2{margin-bottom:8px}
-  .contact p{margin:0 0 14px;color:var(--soft);font-size:13.5px}
-  .contact .btn{word-break:break-all}
-  footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 40px;position:relative;z-index:1}
-  .foot-line{margin:0 0 6px;font-size:13px;color:var(--soft)}
+  .contact p{margin:0 0 14px;color:var(--soft);font-size:15px}
+  .contact .btn{word-break:break-all;background:var(--well)}
+
+  footer{margin-top:44px;border-top:1px solid var(--line-2);padding-top:26px;padding-bottom:40px}
+  .foot-line{margin:0 0 6px;font-size:14px;color:var(--soft)}
   .foot-line b{color:var(--ink)}
-  .foot-note{margin:0 0 14px;font-size:12.5px;color:var(--dim)}
-  .foot-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:13px}
-  .foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);color:var(--soft);text-decoration:none;border-bottom:1px solid transparent}
-  .foot-links a:hover{color:var(--mint);border-bottom-color:rgba(56,242,199,.5)}
-  .copy{margin:12px 0 0;font-size:11.5px;color:#77827e}
-  /* Partner badge (검은망고): one 200x52 image inside a 44px-high link. It keeps
-     its own light frame, so it sits on the dark footer as a single chip — no
-     invert, no shadow — and shrinks instead of ever causing a sideways scroll. */
+  .foot-note{margin:0 0 14px;font-size:13px;color:var(--dim)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:14px}
+  .foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);color:var(--soft);text-decoration:none}
+  .foot-links a:hover{color:var(--ink);text-decoration:underline}
+  .copy{margin:12px 0 0;font-size:12.5px;color:var(--dim)}
+  /* Partner badge (검은망고): one 200x52 image inside a 44px-high link, kept as is. */
   .foot-badge{display:inline-block;margin:18px 0 0;line-height:0;border-radius:13px;vertical-align:top}
   .foot-badge a{display:block;line-height:0}
   .foot-badge img{display:block;width:200px;max-width:100%;height:auto;border:0}
 
   /* ---------- hub 2.0: search · favourites · recent · install (assets/hub.js) ---------- */
-  [hidden]{display:none!important}
-  .finder{display:grid;gap:10px;margin:0 0 16px}
+  .finder{display:grid;gap:10px;margin:0 0 18px}
   .search{position:relative}
-  .search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;stroke:var(--dim);fill:none;stroke-width:2;pointer-events:none}
+  .search svg{position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;stroke:var(--dim);fill:none;stroke-width:2;pointer-events:none}
   .search input{
-    width:100%;min-height:48px;padding:0 54px 0 42px;border-radius:12px;
-    border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);
+    width:100%;min-height:50px;padding:0 54px 0 44px;border-radius:18px;border:1px solid transparent;
+    background:var(--well);box-shadow:var(--in);color:var(--ink);
     font:inherit;font-size:16px;-webkit-appearance:none;appearance:none;
   }
-  .search input::placeholder{color:var(--dim)}
-  .search input:focus{outline:2px solid rgba(56,242,199,.62);outline-offset:1px;border-color:transparent}
+  .search input::placeholder{color:var(--dim);opacity:1}
+  .search input:focus{outline:3px solid var(--ink);outline-offset:1px}
   .search input::-webkit-search-cancel-button{display:none}
   .search kbd{
-    position:absolute;right:12px;top:50%;transform:translateY(-50%);
-    padding:1px 8px;border-radius:6px;border:1px solid var(--line-2);color:var(--dim);font:inherit;font-size:12px;
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    padding:1px 8px;border-radius:7px;background:var(--surface);color:var(--dim);font:inherit;font-size:12px;
   }
   .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .fchip{
-    display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 14px;border-radius:999px;
-    border:1px solid var(--line-2);background:transparent;color:var(--soft);font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 15px;border-radius:999px;border:0;
+    background:var(--surface);box-shadow:var(--down);color:var(--soft);font:inherit;font-size:14px;font-weight:700;cursor:pointer;
   }
-  .fchip:hover{background:rgba(255,255,255,.06);color:var(--ink)}
-  .fchip[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
-  .hub-count{margin:0 0 0 auto;font-size:12.5px;color:var(--dim)}
-  .hub-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0;padding:18px;border-radius:14px;border:1px dashed var(--line-2);color:var(--soft);font-size:13.5px}
-  .hub-empty .fchip{color:var(--ink)}
-  .card{position:relative}
-  .card .no{padding-right:40px}
-  .fav{
-    position:absolute;top:6px;right:6px;width:var(--tap);height:var(--tap);display:grid;place-items:center;
-    border:0;border-radius:12px;background:transparent;color:var(--dim);cursor:pointer;padding:0;
-  }
-  .fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-  .fav:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-  .fav[aria-pressed="true"]{color:var(--mint)}
-  .fav[aria-pressed="true"] svg{fill:currentColor}
-  .mine{display:grid;gap:14px;margin:0 0 18px;padding:16px;border-radius:16px;border:1px solid rgba(56,242,199,.28);background:rgba(56,242,199,.04)}
+  .fchip:hover{background:#fff;color:var(--ink)}
+  .fchip[aria-pressed="true"]{background:#d3d8dc;box-shadow:inset 0 2px 4px rgba(21,24,27,.22);color:var(--ink)}
+  .hub-count{margin:0 0 0 auto;font-size:13.5px;color:var(--dim)}
+  .hub-empty{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0;padding:18px;border-radius:18px;background:var(--well);box-shadow:var(--in);color:var(--soft);font-size:15px}
+  .mine{display:grid;gap:14px;margin:0 0 18px;padding:16px;border-radius:var(--r);background:var(--well);box-shadow:var(--in)}
   .mine-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
-  .mine h3{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:800}
+  .mine h3{margin:0;font-size:14px;color:var(--ink);font-weight:800}
   .mine-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
   .mine-link{
-    display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);max-width:100%;padding:0 14px;border-radius:10px;
-    border:1px solid var(--line-2);background:rgba(255,255,255,.03);text-decoration:none;font-size:13.5px;font-weight:700;
+    display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);max-width:100%;padding:0 14px;border-radius:14px;
+    background:var(--surface);box-shadow:var(--down);text-decoration:none;font-size:14.5px;font-weight:700;
   }
-  .mine-link:hover{background:rgba(255,255,255,.08)}
-  .mine-kind{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
-  .mine-clear{min-height:var(--tap);padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--dim);font:inherit;font-size:12.5px;cursor:pointer}
-  .mine-clear:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-  .ios-hint{margin:12px 0 0;max-width:34em;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--soft);font-size:13px}
-  button.btn{font-family:inherit;cursor:pointer}
+  .mine-link:hover{background:#fff}
+  .mine-kind{font-size:12px;color:var(--dim);font-weight:700}
+  .mine-clear{min-height:var(--tap);min-width:var(--tap);padding:0 10px;border:0;border-radius:12px;background:transparent;color:var(--soft);font:inherit;font-size:13.5px;cursor:pointer}
+  .mine-clear:hover{color:var(--ink);background:rgba(21,24,27,.06)}
   .toast{
     position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;
-    display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:8px 8px 8px 16px;border-radius:14px;
-    background:#121a19;border:1px solid rgba(56,242,199,.4);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:13.5px;
+    display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:8px 8px 8px 18px;border-radius:18px;
+    background:var(--surface);box-shadow:0 10px 30px rgba(21,24,27,.3);font-size:14.5px;
   }
-  .toast button{min-height:var(--tap);padding:0 14px;border:0;border-radius:10px;background:var(--mint);color:var(--mint-ink);font:inherit;font-weight:800;cursor:pointer}
+  .toast button{min-height:var(--tap);padding:0 16px;border:0;border-radius:13px;background:var(--well);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
 
   /* ---------- flagship 3 (flagship-games.json → assets/flagship.js) ---------- */
-  .flagship-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .flagship-head .sub{margin-bottom:0}
-  .share-btn{flex:0 0 auto;font-family:inherit;cursor:pointer}
-  .flagship-grid{display:grid;gap:12px;margin:16px 0 0;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+  .flagship-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .flagship-head h2{margin:0}
+  .flagship-head .sub{display:none}
+  .share-btn{flex:0 0 auto}
   .flagship-card{
-    min-width:0;position:relative;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;
-    border:1px solid var(--line-2);text-decoration:none;color:var(--ink);
-    background:linear-gradient(170deg,rgba(56,242,199,.09),rgba(255,255,255,.012) 58%);
-    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+    display:grid;grid-template-columns:52px minmax(0,1fr) 20px;column-gap:14px;align-items:center;
+    padding:14px 16px;min-height:84px;
   }
-  a.flagship-card:hover{border-color:rgba(56,242,199,.55);background:linear-gradient(170deg,rgba(56,242,199,.14),rgba(255,255,255,.02) 58%)}
-  a.flagship-card:active{transform:scale(.99)}
-  .flagship-card.is-soon{border-style:dashed;border-color:var(--line-2);background:rgba(255,255,255,.02)}
-  .fs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .fs-rank{font-size:11px;letter-spacing:.16em;color:var(--dim);font-weight:800}
-  .fs-badge{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+  .flagship-card.is-soon{background-color:#eff1f3;box-shadow:var(--down)}
+  .flagship-grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+  .fs-icon{
+    grid-column:1;grid-row:1/4;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    background-color:var(--well);color:var(--ink);box-shadow:inset 0 3px 6px rgba(0,0,0,.35),0 1px 0 #fff;
+  }
+  .fs-icon svg{width:28px;height:28px}
+  [data-game="orbit-merge"] .fs-icon{background-color:#14163a;color:#7deaff}
+  [data-game="queenraged"] .fs-icon{background-color:#5e1229;color:#f2cf86}
+  [data-game="pushover"] .fs-icon{background-color:#17365f;color:#ffa65c}
+  .fs-name{grid-column:2;grid-row:1;margin:0;font-size:18px;line-height:1.35;letter-spacing:-.02em;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fs-sub{margin-left:6px;font-size:13px;font-weight:700;letter-spacing:0;color:var(--dim)}
+  .fs-tagline{
+    grid-column:2;grid-row:2;margin:0;font-size:14.5px;line-height:1.45;color:var(--dim);
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;
+  }
+  .is-soon .fs-tagline,.is-soon .fs-name{grid-column:2/4}
+  @media (min-width:820px){.fs-tagline{-webkit-line-clamp:2}.flagship-card{align-items:start}.flagship-card::after{align-self:center}.fs-sub{display:block;margin-left:0}}
+  .fs-top{grid-column:2;grid-row:3;margin-top:4px;line-height:1}
+  .fs-badge{display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;background-color:var(--well);color:var(--ink)}
   .fs-badge svg{width:12px;height:12px;flex:0 0 auto}
-  .fs-badge--live{background:var(--mint);color:var(--mint-ink)}
-  .fs-badge--soon{border:1px solid rgba(255,210,122,.55);background:rgba(255,210,122,.12);color:#ffd98a}
-  .fs-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(56,242,199,.12);color:var(--mint)}
-  .flagship-card.is-soon .fs-icon{background:rgba(255,255,255,.05);color:var(--soft)}
-  .fs-icon svg{width:25px;height:25px}
-  .fs-name{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.01em;font-weight:800}
-  .fs-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
-  .fs-tagline{margin:0;font-size:13.5px;line-height:1.6;color:var(--soft);flex:1 1 auto}
-  .fs-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-  .fs-tags li{padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim);font-size:11px}
-  .fs-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:var(--tap);padding:0 14px;border-radius:10px;border:1px solid var(--mint);background:var(--mint);color:var(--mint-ink);font:inherit;font-size:13.5px;font-weight:800;text-align:center}
-  .fs-cta--soon{border-style:dashed;border-color:var(--line-2);background:rgba(255,255,255,.03);color:var(--soft);cursor:not-allowed}
-  .fs-msg{margin:12px 0 0;font-size:13px;color:var(--dim)}
+  .fs-badge--soon{color:var(--soft)}
+  /* the row itself is the button; rank, tags and the full-width bar would only repeat it */
+  .fs-rank,.fs-tags,.fs-cta{display:none}
+  .flagship-card.is-live::after{grid-column:3;grid-row:1/4}
+  .fs-msg{grid-column:1/-1;margin:12px 0 0;font-size:14px;color:var(--dim)}
+  .flagship-grid .fs-msg{margin:0;min-height:84px}
   @media (max-width:560px){
-    /* the language toggle takes the right side of the bar; the four section
-       links step aside (the sections are one scroll away) */
+    /* the language toggle takes the right side of the bar; the section links step
+       aside (the sections are one scroll away) */
     .nav{display:none}
   }
-  @media (max-width:420px){
-    .nav a{padding:0 8px;font-size:12.5px}
-    .hero{padding-top:40px}
-    .brand-txt i{display:none}
+  @media (max-width:340px){
+    :root{--pad:14px}
+    .card,.flagship-card,.portal{column-gap:12px;padding-left:14px;padding-right:12px}
   }
   @media (prefers-reduced-motion:reduce){
-    *{transition:none!important;animation:none!important}
+    *,*::before,*::after{transition:none!important;animation:none!important}
   }
 </style>
 <meta name="google-adsense-account" content="ca-pub-4329093663684341">
@@ -375,15 +381,45 @@
 </head>
 <body>
 
-<div class="glow" aria-hidden="true"></div>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-01-orbit-merge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-20 12 12)"/></symbol>
+  <symbol id="i-03-five-sec" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5M12 3v3"/></symbol>
+  <symbol id="i-07-sequence-memory" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/><path d="M14 7.5h4.5V10M10 16.5H5.5V14"/></symbol>
+  <symbol id="i-08-dodge-rush" viewBox="0 0 24 24"><path d="M12 14.5 16 21l-4-1.8L8 21z"/><path d="M5 3v5M12 3v6M19 3v5"/></symbol>
+  <symbol id="i-09-mint-runner" viewBox="0 0 24 24"><circle cx="14.5" cy="5" r="2"/><path d="m13 9-3.5 5 4 2v5M9.5 14 7 19H4M13 9l3 3h3.5M13 9 8.5 9.5 6.5 12"/></symbol>
+  <symbol id="i-10-perfect-circle" viewBox="0 0 24 24"><path d="M17.5 6.2A8 8 0 1 0 20 12"/><path d="m16 9 5-5 1.2 1.2-5 5-1.7.5z"/></symbol>
+  <symbol id="i-11-chosung-speed" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M9 8.5h5.5v4"/></symbol>
+  <symbol id="i-12-odd-color" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-13-perfect-tower" viewBox="0 0 24 24"><path d="M5 20h14v-4.5H5zM7 15.5h10V11H7zM9.5 11h7V6.5h-7z"/></symbol>
+  <symbol id="i-14-perfect-moment" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="m9.5 12 2 2 3.5-3.5"/></symbol>
+  <symbol id="i-15-samguk-march" viewBox="0 0 24 24"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></symbol>
+  <symbol id="i-17-moonlit-parry" viewBox="0 0 24 24"><path d="m5 19 12-12V4h3v3L8 19M5 14l5 5M4 20l2-2"/></symbol>
+  <symbol id="i-mint-dungeon" viewBox="0 0 24 24"><path d="M5 21V9l7-5 7 5v12zM10 21v-5a2 2 0 0 1 4 0v5"/></symbol>
+  <symbol id="i-dalpaengi-reising-beting" viewBox="0 0 24 24"><circle cx="10" cy="12" r="5.5"/><path d="M10 12a2 2 0 1 1 2 2M3 19h13c3 0 4-2 4-5V9M20 9l-1.5-3M20 9l1.5-3"/></symbol>
+  <symbol id="i-byeolssias-jeongweon" viewBox="0 0 24 24"><path d="M12 21v-9M12 15c-4 0-6-2-6-5 4 0 6 2 6 5zM12 12c0-4 2-6 6-6 0 4-2 6-6 6z"/></symbol>
+  <symbol id="i-byeolbangul-meoji" viewBox="0 0 24 24"><circle cx="9" cy="14" r="6"/><circle cx="17.5" cy="7" r="3.5"/></symbol>
+  <symbol id="i-mujigae-dwijibgi-jeongweon" viewBox="0 0 24 24"><path d="M3 18a9 9 0 0 1 18 0M7 18a5 5 0 0 1 10 0M11 18a1 1 0 0 1 2 0"/></symbol>
+  <symbol id="i-16-card-album" viewBox="0 0 24 24"><rect x="8" y="4" width="11" height="15" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9M11 11.5l2.5-3 2.5 3-2.5 3z"/></symbol>
+  <symbol id="i-18-signal-auction" viewBox="0 0 24 24"><path d="m13 4 6 6M10.5 6.5l6 6M14.5 5.5l-5.5 5.5 4 4 5.5-5.5M11 13l-7 7M13 20h7"/></symbol>
+  <symbol id="i-02-salary-2027" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 15h2.5"/></symbol>
+  <symbol id="i-04-quick-decision" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M12 12h.01M15.5 15.5h.01" stroke-width="2.8"/></symbol>
+  <symbol id="i-05-prompt-builder" viewBox="0 0 24 24"><path d="M4 6h10M4 11h7M4 16h5M17 9l1.2 3.3L21.5 13.5l-3.3 1.2L17 18l-1.2-3.3-3.3-1.2 3.3-1.2z"/></symbol>
+  <symbol id="i-06-exam-maker" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8l1 1 2-2M9 14l1 1 2-2M14 8h1.5M14 14h1.5"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M12 3.5c4 4.5 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 2-6 6-10.5z"/><path d="M12 17a3 3 0 0 0 3-3"/></symbol>
+  <symbol id="i-review-reply" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-clip-brief" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.5 2.5-5.5 6-5.5 1.5 0 2.8.4 3.8 1"/><circle cx="17.5" cy="16.5" r="4"/><path d="M17.5 14.5v2l1.3 1"/></symbol>
+  <symbol id="i-10-severance-leave" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h3.5"/></symbol>
+  <symbol id="i-p-toolbox" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18M12 12v2.5"/></symbol>
+  <symbol id="i-p-arcade" viewBox="0 0 24 24"><path d="M7.5 8h9a5 5 0 0 1 4.9 6l-.6 3a2.3 2.3 0 0 1-4.1.9L15 16H9l-1.7 1.9A2.3 2.3 0 0 1 3.2 17l-.6-3a5 5 0 0 1 4.9-6zM8 10.5v3M6.5 12h3M16 12h.01"/></symbol>
+</svg>
 
 <header class="top">
   <div class="top-in">
     <a class="brand" href="./" aria-label="MonoMint 홈" data-en-aria="MonoMint home">
       <svg viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
-        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#15181b" stroke-width="3.4"/>
+        <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#15181b" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#15181b"/>
       </svg>
       <span class="brand-txt"><b>Mono<span>Mint</span></b><i>by Carpe.diem</i></span>
     </a>
@@ -406,19 +442,21 @@
 <main>
 
   <div class="shell hero">
-    <p class="eyebrow">MONOMINT · FREE WEB TOOLBOX</p>
-    <h1><span data-en="A toolbox for every day,">한 손으로 여는,</span><br><em data-en="opened with one hand.">매일의 도구함.</em></h1>
+    <h1><span data-en="A toolbox for every day,">한 손으로 여는,</span> <em data-en="opened with one hand.">매일의 도구함.</em></h1>
     <p class="lede" data-en="No install, no account. Open the link and it works. Twenty-seven games and tools are open right now, and a new one lands here every other day.">
       설치도 회원가입도 없이 링크만 열면 바로 씁니다. 지금 스물일곱 가지가 무료로 열려 있고,
       이틀에 하나씩 새 도구가 이 자리에 더해집니다.
     </p>
-    <div class="cta-row">
-      <a class="btn btn--solid" href="/Monomint.Services/"><span data-en="Open the toolbox">도구함 열기</span> <span aria-hidden="true">→</span></a>
-      <a class="btn btn--ghost" href="#tools" data-en="See all twenty-seven">게임·도구 스물일곱 가지 보기</a>
-      <button class="btn btn--ghost" type="button" id="installBtn" aria-controls="iosHint" aria-expanded="false" hidden data-en="Add to home screen">홈 화면에 추가</button>
-    </div>
-    <p class="ios-hint" id="iosHint" hidden data-en="On iPhone and iPad: tap Safari's Share button, then &lsquo;Add to Home Screen&rsquo;. MonoMint then opens full screen, and the hub opens even offline.">아이폰·아이패드는 Safari 아래쪽 공유 버튼을 누른 뒤 &lsquo;홈 화면에 추가&rsquo;를 고르세요. 주소창 없는 전체 화면으로 열리고, 허브는 인터넷이 끊겨도 열립니다.</p>
-    <p class="hero-note" data-en="No account · No install · Records stay on this device">계정 없음 · 설치 없음 · 기록은 이 기기에만</p>
+    <ul class="pills">
+      <li data-en="No account">계정 없음</li>
+      <li data-en="No install">설치 없음</li>
+      <li data-en="Records stay on this device">기록은 이 기기에만</li>
+    </ul>
+    <a class="main-act" href="/Monomint.Web-Arcade/apps/01-orbit-merge/">
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.5v13l10-6.5z"/></svg></span>
+      <span class="txt"><b data-en="Play a round now">지금 바로 한 판</b><small data-en="One-minute merge puzzle">1분 합성 퍼즐, 누르면 바로 시작</small></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
   </div>
 
   <!-- ── 주력 게임 3종 — flagship-games.json → assets/flagship.js ── -->
@@ -428,7 +466,7 @@
         <h2 id="flagship-h" data-en="Three flagship games">주력 게임 셋</h2>
         <p class="sub" data-en="From a merge puzzle to crown logic and one-turn tactics — what is open now and what opens next.">같은 등급 코어를 합치는 퍼즐부터 왕관 논리, 1턴 전술까지. 지금 열 수 있는 게임과 곧 열릴 게임을 한눈에 보여 드립니다.</p>
       </div>
-      <button class="btn btn--ghost share-btn" type="button" data-share-page="hub" aria-label="이 페이지 공유" data-en-aria="Share this page">
+      <button class="btn share-btn" type="button" data-share-page="hub" aria-label="이 페이지 공유" data-en-aria="Share this page">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
         <span data-en="Share">공유</span>
       </button>
@@ -439,6 +477,13 @@
     <noscript><p class="fs-msg">주력 게임을 보려면 JavaScript를 켜 주세요.</p></noscript>
     <p class="fs-msg" id="flagshipShareMsg" role="status" aria-live="polite" hidden></p>
   </section>
+
+  <div class="shell cta-row">
+    <a class="btn" href="/Monomint.Services/"><span data-en="Open the toolbox">도구함 열기</span> <span aria-hidden="true">→</span></a>
+    <a class="btn" href="#tools" data-en="See all twenty-seven">게임·도구 스물일곱 가지 보기</a>
+    <button class="btn" type="button" id="installBtn" aria-controls="iosHint" aria-expanded="false" hidden data-en="Add to home screen">홈 화면에 추가</button>
+  </div>
+  <div class="shell"><p class="ios-hint" id="iosHint" hidden data-en="On iPhone and iPad: tap Safari's Share button, then &lsquo;Add to Home Screen&rsquo;. MonoMint then opens full screen, and the hub opens even offline.">아이폰·아이패드는 Safari 아래쪽 공유 버튼을 누른 뒤 &lsquo;홈 화면에 추가&rsquo;를 고르세요. 주소창 없는 전체 화면으로 열리고, 허브는 인터넷이 끊겨도 열립니다.</p></div>
 
   <!-- ── 지금 열려 있는 도구 ───────────────────────────── -->
   <section class="block shell" id="tools" aria-labelledby="tools-h">
@@ -482,6 +527,7 @@
       </div>
 
       <article class="card" data-slug="01-orbit-merge" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-01-orbit-merge"/></svg></span>
         <p class="no"><span data-en="No.01 · Puzzle">No.01 · 퍼즐</span></p>
         <h3>Orbit Merge</h3>
         <p class="desc" data-en="A 5×8 merge puzzle: drop a core, let equal ones touch, and it rises one tier. Gravity fall and slam landing, a double-sided merge that clears several at once, a hold slot and a two-core preview, plus a daily challenge that changes every day.">같은 등급 코어를 붙여 한 단계 위로 올리는 5×8 합성 퍼즐. 중력 낙하와 슬램 착지, 양쪽에 끼워 한 번에 합치는 동시 합체, 코어 보류와 두 수 미리보기, 매일 바뀌는 일일 챌린지까지 들어 있습니다.</p>
@@ -492,6 +538,7 @@
       </article>
 
       <article class="card" data-slug="03-five-sec" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-03-five-sec"/></svg></span>
         <p class="no"><span data-en="No.02 · Timing">No.02 · 타이밍</span></p>
         <h3 data-en="5-second sense challenge">5초 감각 챌린지</h3>
         <p class="desc" data-en="One round lasts five seconds, and the number hides itself after two. From there it is feel alone: stop it at exactly 5.000. Starts instantly with no waiting room, and the result copies as a single line. A daily challenge sets a new target margin each day (±80 to 150 ms), and your daily streak is counted.">한 판 5초, 2.0초 뒤에 숫자가 가려집니다. 그다음은 오직 감각만으로 정확히 5.000초에 멈추는 초단기 타이밍 게임. 대기 시간 없이 바로 시작하고, 기록은 한 줄로 공유할 수 있습니다. 날마다 목표 오차(±80~150ms)가 바뀌는 오늘의 챌린지와 일일 연속 기록도 있습니다.</p>
@@ -502,6 +549,7 @@
       </article>
 
       <article class="card" data-slug="07-sequence-memory" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-07-sequence-memory"/></svg></span>
         <p class="no"><span data-en="No.03 · Memory">No.03 · 기억</span></p>
         <h3 data-en="Sequence memory">순서 기억</h3>
         <p class="desc" data-en="A memory game: press the tiles in the order they lit up. The board grows from 3×3 to 4×4 and then 5×5 as steps rise, and two misses in the same step end the run. The guide covers how to hold the pattern as a shape instead of counting tiles.">타일이 켜진 순서를 그대로 누르는 기억 게임. 단계가 오르면 판이 3×3에서 4×4, 5×5로 넓어지고, 한 단계에 두 번 틀리면 끝납니다. 켜진 칸을 숫자로 세기보다 모양으로 묶어 외우는 요령을 가이드에 적어 두었습니다.</p>
@@ -512,6 +560,7 @@
       </article>
 
       <article class="card" data-slug="08-dodge-rush" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-08-dodge-rush"/></svg></span>
         <p class="no"><span data-en="No.04 · Dodging">No.04 · 회피</span></p>
         <h3 data-en="Dodge Rush">닷지 러시</h3>
         <p class="desc" data-en="A one-hand dodger: tap between lanes — three at first, growing to four and five — and stay clear of the barriers falling from above. Score is time survived plus orbs, and a shield item smashes one barrier. Die and you restart instantly; twenty seconds is worth around 200 points.">차선 사이를 탭으로 오가며 위에서 떨어지는 장벽을 피하는 한 손 회피 게임. 차선은 세 개에서 시작해 네 개, 다섯 개로 늘어납니다. 버틴 시간과 구슬이 점수가 되고, 실드 아이템을 먹으면 장벽 하나를 부숩니다. 죽으면 바로 다시 시작하고, 20초를 버티면 200점 안팎입니다.</p>
@@ -522,6 +571,7 @@
       </article>
 
       <article class="card" data-slug="09-mint-runner" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-09-mint-runner"/></svg></span>
         <p class="no"><span data-en="No.13 · Runner">No.13 · 러너</span></p>
         <h3 data-en="Mint Runner">민트 러너</h3>
         <p class="desc" data-en="A side-scrolling runner: a mint jelly character dashes down a neon street at night. Tap to jump, tap again in the air for a double jump, hold to slide under signs. Collect 30 coins and FEVER switches on for six seconds.">민트 젤리 캐릭터가 네온 밤거리를 달리는 횡스크롤 러너. 탭하면 점프, 공중에서 한 번 더 탭하면 2단 점프, 꾹 누르면 간판 밑으로 슬라이드합니다. 코인 30개를 모으면 6초 동안 FEVER가 켜집니다.</p>
@@ -533,6 +583,7 @@
 
 
       <article class="card" data-slug="10-perfect-circle" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-10-perfect-circle"/></svg></span>
         <p class="no"><span data-en="No.14 · Drawing">No.14 · 그리기</span></p>
         <h3 data-en="Perfect circle">완벽한 원 그리기</h3>
         <p class="desc" data-en="Draw a circle around the center dot in one stroke and get scored to 0.1%. Live score while drawing, challenge link to share.">가운데 점을 중심으로 한 번에 원을 그리면 얼마나 동그란지 0.1% 단위로 채점합니다. 그리는 동안 실시간 점수가 보이고, 결과는 도전장 링크로 보낼 수 있습니다.</p>
@@ -543,6 +594,7 @@
       </article>
 
       <article class="card" data-slug="11-chosung-speed" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-11-chosung-speed"/></svg></span>
         <p class="no"><span data-en="No.15 · Quiz">No.15 · 퀴즈</span></p>
         <h3 data-en="Initials speed 60s">초성 스피드 60초</h3>
         <p class="desc" data-en="Guess words from topic and initials in 60 seconds. 13 topics, 400+ words, streaks add time and FEVER bonus.">주제와 초성만 보고 60초 동안 단어를 맞히는 초성 퀴즈. 13개 주제 400여 단어, 5연속 정답마다 +3초와 FEVER 보너스가 붙습니다.</p>
@@ -553,6 +605,7 @@
       </article>
 
       <article class="card" data-slug="12-odd-color" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-12-odd-color"/></svg></span>
         <p class="no"><span data-en="No.16 · Color">No.16 · 색감</span></p>
         <h3 data-en="Find the odd color">다른 색 찾기</h3>
         <p class="desc" data-en="Spot the one different tile in 60 seconds. Boards grow from 2x2 to 8x8 as color gaps shrink.">같은 색 칸들 사이에서 딱 하나 다른 색을 60초 동안 찾는 색감 게임. 칸은 2×2에서 8×8까지 늘고 색 차이는 점점 줄어듭니다.</p>
@@ -563,6 +616,7 @@
       </article>
 
       <article class="card" data-slug="13-perfect-tower" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-13-perfect-tower"/></svg></span>
         <p class="no"><span data-en="No.17 · Timing">No.17 · 타이밍</span></p>
         <h3 data-en="Perfect tower">퍼펙트 타워</h3>
         <p class="desc" data-en="Tap to drop moving blocks and stack a tower. Overhang is cut off; exact drops are PERFECT.">좌우로 움직이는 블록을 탭 한 번으로 떨어뜨려 탑을 쌓습니다. 삐져나온 부분은 잘려 나가고, 딱 맞추면 PERFECT입니다.</p>
@@ -573,6 +627,7 @@
       </article>
 
       <article class="card" data-slug="14-perfect-moment" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-14-perfect-moment"/></svg></span>
         <p class="no"><span data-en="No.18 · Timing">No.18 · 타이밍</span></p>
         <h3 data-en="Perfect moment">딱 맞는 순간</h3>
         <p class="desc" data-en="Tap when the orbiting dot enters the green zone. The white center is PERFECT.">원을 도는 점이 초록 칸에 들어온 순간 탭하는 60초 원터치 타이밍 게임. 가운데 흰 칸이면 PERFECT입니다.</p>
@@ -583,6 +638,7 @@
       </article>
 
       <article class="card" data-slug="15-samguk-march" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-15-samguk-march"/></svg></span>
         <p class="no"><span data-en="No.19 · Defense">No.19 · 디펜스</span></p>
         <h3 data-en="Three Kingdoms march">삼국 대행진</h3>
         <p class="desc" data-en="Field Three Kingdoms generals on a vertical battlefield and bring down the enemy castle.">촉·위·오 장수를 편성해 세로 전장에서 적의 성을 무너뜨리는 도트 디펜스. 군량을 모아 장수를 내보내고 화포로 막으세요.</p>
@@ -593,6 +649,7 @@
       </article>
 
       <article class="card" data-slug="17-moonlit-parry" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-17-moonlit-parry"/></svg></span>
         <p class="no"><span data-en="No.20 · Timing">No.20 · 타이밍</span></p>
         <h3 data-en="Moonlit Slash">달빛 슬래시</h3>
         <p class="desc" data-en="Tap when the attack rings overlap to parry. PERFECT parries charge FEVER.">공격 링이 겹치는 순간 탭해 받아치는 한 손 타이밍 게임. PERFECT 패링으로 게이지를 채우면 FEVER가 켜집니다.</p>
@@ -603,6 +660,7 @@
       </article>
 
       <article class="card" data-slug="mint-dungeon" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-mint-dungeon"/></svg></span>
         <p class="no"><span data-en="No.21 · Dungeon">No.21 · 던전</span></p>
         <h3 data-en="Mint Dungeon">Mint Dungeon</h3>
         <p class="desc" data-en="Explore the mint dungeon and fight monsters. Opens instantly.">민트 던전을 탐험하며 몬스터와 싸우는 웹 게임. 링크를 열면 바로 시작합니다.</p>
@@ -613,6 +671,7 @@
       </article>
 
       <article class="card" data-slug="dalpaengi-reising-beting" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-dalpaengi-reising-beting"/></svg></span>
         <p class="no"><span data-en="No.22 · Racing">No.22 · 레이싱</span></p>
         <h3 data-en="Snail racing bet">달팽이 레이싱 베팅</h3>
         <p class="desc" data-en="Bet coins on four snails and cheer them on as odds and events shift.">달팽이 네 마리에 코인을 걸고 응원하는 레이싱 게임. 컨디션과 배당이 바뀌고 돌발 이벤트가 터집니다.</p>
@@ -622,6 +681,7 @@
       </article>
 
       <article class="card" data-slug="byeolssias-jeongweon" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-byeolssias-jeongweon"/></svg></span>
         <p class="no"><span data-en="No.24 · Puzzle">No.24 · 퍼즐</span></p>
         <h3 data-en="Star-seed garden">별씨앗 정원</h3>
         <p class="desc" data-en="Rotate moonlight in a 5x5 garden, pop matching colors and mix hybrids.">5×5 정원에서 달빛 방향을 돌리며 같은 색을 터뜨리고 다른 색을 섞는 퍼즐 게임입니다.</p>
@@ -631,6 +691,7 @@
       </article>
 
       <article class="card" data-slug="byeolbangul-meoji" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-byeolbangul-meoji"/></svg></span>
         <p class="no"><span data-en="No.25 · Merge">No.25 · 머지</span></p>
         <h3 data-en="Star droplet merge">별방울 머지</h3>
         <p class="desc" data-en="Drop star droplets and merge matching ones through ten evolutions.">별방울을 떨어뜨려 같은 것끼리 합치는 물리 머지 게임. 열 단계 진화를 노려보세요.</p>
@@ -640,6 +701,7 @@
       </article>
 
       <article class="card" data-slug="mujigae-dwijibgi-jeongweon" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-mujigae-dwijibgi-jeongweon"/></svg></span>
         <p class="no"><span data-en="No.26 · Board">No.26 · 보드</span></p>
         <h3 data-en="Rainbow flip garden">무지개 뒤집기 정원</h3>
         <p class="desc" data-en="Place flowers to flip chains, with bomb and rainbow flowers turning the board.">꽃을 놓아 상대 꽃을 연쇄로 뒤집는 보드 게임. 폭탄꽃과 무지개꽃이 판을 뒤집습니다.</p>
@@ -649,6 +711,7 @@
       </article>
 
       <article class="card" data-slug="16-card-album" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-16-card-album"/></svg></span>
         <p class="no"><span data-en="No.27 · Collection">No.27 · 컬렉션</span></p>
         <h3 data-en="Forest card album">숲속 카드 앨범</h3>
         <p class="desc" data-en="Open card packs, fill your forest friends album, and sell duplicates for coins.">카드팩을 열어 숲속 친구들 앨범을 채우고, 중복 카드는 코인으로 바꿔 다음 팩을 여는 수집 게임.</p>
@@ -659,6 +722,7 @@
       </article>
 
       <article class="card" data-slug="18-signal-auction" data-kind="game">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-18-signal-auction"/></svg></span>
         <p class="no"><span data-en="No.28 · Mind game">No.28 · 심리전</span></p>
         <h3 data-en="Signal Auction">시그널 경매전</h3>
         <p class="desc" data-en="Bid in secret against three bots with 100 coins over five rounds to collect signal cards. The top bid pays in full, second pays half.">코인 100개로 5라운드, 봇 3명과 숨겨서 입찰해 신호 카드를 모으는 두뇌 심리전. 1등은 낸 만큼, 2등은 절반만 냅니다.</p>
@@ -674,6 +738,7 @@
       </div>
 
       <article class="card" data-slug="02-salary-2027" data-kind="tool">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-02-salary-2027"/></svg></span>
         <p class="no"><span data-en="No.05 · Pay">No.05 · 급여</span> <span class="only" data-en="KR only">한국 전용</span></p>
         <h3 data-en="2026 vs 2027 take-home pay">2026 vs 2027 월급 실수령</h3>
         <p class="desc" data-en="Applies the 2027 rises for national pension (5.0%) and long-term care (13.90%); employment insurance stays at the current 0.9%, and the 1.0% government proposal is a separate toggle. It then shows the 2027 monthly take-home beside 2026, item by item. Enter salary, dependants and tax-free meal allowance. Korean payroll rules only.">국민연금 5.0%, 장기요양 요율 13.90%를 반영해 4대보험과 근로소득세를 계산합니다. 고용보험은 현행 0.9%가 기본이고, 1.0% 정부안은 토글을 켜면 따로 비교됩니다. 연봉·부양가족·비과세 식대만 넣으면 2027년 월 실수령액을 2026년과 항목별로 나란히 볼 수 있습니다.</p>
@@ -684,6 +749,7 @@
       </article>
 
       <article class="card" data-slug="04-quick-decision" data-kind="tool">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-04-quick-decision"/></svg></span>
         <p class="no"><span data-en="No.06 · Pick">No.06 · 선택</span></p>
         <h3 data-en="One-second decider">1초 결정기</h3>
         <p class="desc" data-en="For when lunch, a weekend plan or the presentation order will not settle. Add the options and let the wheel, coin, die or lots decide, then copy the result as one line into the group chat.">점심 메뉴, 주말 계획, 발표 순서처럼 고르지 못할 때 씁니다. 항목을 넣고 룰렛·동전·주사위·제비뽑기 중 하나로 바로 정하고, 결과는 한 줄로 복사해 단체 채팅방에 붙일 수 있습니다.</p>
@@ -694,6 +760,7 @@
       </article>
 
       <article class="card" data-slug="05-prompt-builder" data-kind="tool">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-05-prompt-builder"/></svg></span>
         <p class="no"><span data-en="No.07 · Prompts">No.07 · 프롬프트</span></p>
         <h3 data-en="AI prompt builder">AI 프롬프트 조립기</h3>
         <p class="desc" data-en="Pick one of seven presets — long-text summary, polite email, code review, blog post, translation, ideas, work brief — add your content, and the prompt is ready to paste into ChatGPT, Claude or Gemini. Tone, length and format chips fine-tune it; the finished prompt copies in one tap. No login, no server, 30 seconds.">긴 글 요약·정중한 메일·코드 리뷰·블로그 글·영문 번역·기획 아이디어·업무 지시서, 프리셋 7종 중 하나를 고르고 내 내용을 넣으면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다. 톤·길이·형식 칩으로 다듬고, 완성본은 1탭으로 복사합니다. 로그인도 서버도 없이 30초.</p>
@@ -704,6 +771,7 @@
       </article>
 
       <article class="card" data-slug="06-exam-maker" data-kind="tool">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-06-exam-maker"/></svg></span>
         <p class="no"><span data-en="No.08 · Exam papers">No.08 · 시험지</span></p>
         <h3 data-en="Exam paper maker">빈칸·객관식 시험지</h3>
         <p class="desc" data-en="Paste a concept list or a vocabulary list and ten seconds later you have a fill-in-the-blank, four-choice or true/false paper. Mark it right away, retry only the misses, and print to A4 or save a PDF. The text stays in this browser; no login, no server.">개념 정리나 단어장을 붙여넣으면 10초 만에 빈칸 뚫기·4지선다·OX 시험지가 됩니다. 풀고 바로 채점하고 오답만 다시 풀 수 있으며, A4 인쇄와 PDF 저장까지. 자료는 이 브라우저에만 남고 로그인도 서버도 없습니다.</p>
@@ -714,6 +782,7 @@
       </article>
 
       <article class="card" data-slug="tools" data-kind="tool">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-tools"/></svg></span>
         <p class="no"><span data-en="No.09 · Subscriptions">No.09 · 고정비</span></p>
         <h3 data-en="Subscription leak finder">고정비·구독 누수 진단기</h3>
         <p class="desc" data-en="Tick the subscriptions, phone bill, delivery and café habits, card fees and memberships you pay for, and it returns a leak grade (S–D), a score out of 100 and where you stand against your age group. Monthly, yearly, 5-year and 10-year compound cost, official cancellation links, a billing calendar and CSV export on one screen.">넷플릭스·유튜브·티빙 같은 구독과 통신비, 배달·카페 습관 지출, 카드 연회비·보험·멤버십을 체크하면 누수 건강 등급(S~D)과 100점 스코어, 또래 대비 위치가 바로 나옵니다. 월·1년·5년·10년 복리 기회비용과 공식 해지 링크, 결제일 캘린더 리마인더, CSV 내보내기까지 한 화면에서 정리합니다.</p>
@@ -724,6 +793,7 @@
       </article>
 
       <article class="card" data-slug="review-reply" data-kind="tool">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-review-reply"/></svg></span>
         <p class="no"><span data-en="No.10 · Contracts">No.10 · 계약</span> <span class="only" data-en="KR only">한국 전용</span></p>
         <h3 data-en="Contract red-flag checker">계약서 독소조항 체크기</h3>
         <p class="desc" data-en="Paste a lease, freelance or part-time contract and it finds risky clauses in the browser: a safety score out of 100, a risk breakdown and the legal basis. Each flagged clause comes with safer wording to swap in, and the report saves as a PDF. Built on Korean contract practice.">전월세 특약, 프리랜서 외주 계약, 알바 근로계약서 문구를 붙여넣으면 브라우저 안에서 위험한 조항을 찾아 100점 만점 안전 점수와 리스크 분포, 법적 근거를 정리합니다. 위험하다고 짚은 조항은 바꿔 쓸 안전 문구까지 제안하고, 결과는 PDF 리포트로 저장할 수 있습니다.</p>
@@ -733,6 +803,7 @@
       </article>
 
       <article class="card" data-slug="clip-brief" data-kind="tool">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-clip-brief"/></svg></span>
         <p class="no"><span data-en="No.11 · Meetings">No.11 · 회의</span></p>
         <h3 data-en="Meeting cost timer · real hourly wage">회의 비용 타이머 · 내 진짜 시급</h3>
         <p class="desc" data-en="A timer that counts what a meeting costs, second by second, plus a calculator for the hour you actually spend, overtime and commute included. Enter attendee count and salaries and the meeting turns into coffees and fried chicken; the gap between the hourly rate on your contract and the real one shows up as a number.">회의 비용을 1초마다 세는 타이머와, 야근·출퇴근·준비 시간까지 넣은 내 진짜 시급 계산기입니다. 참석자 수와 연봉만 넣으면 회의 값이 커피·치킨으로 환산되고, 계약서에 적힌 시급과 실제로 쓰는 시간당 시급의 차이를 숫자로 보여 줍니다.</p>
@@ -742,6 +813,7 @@
       </article>
 
       <article class="card" data-slug="10-severance-leave" data-kind="tool">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-10-severance-leave"/></svg></span>
         <p class="no"><span data-en="No.12 · Severance">No.12 · 퇴직</span> <span class="only" data-en="KR only">한국 전용</span></p>
         <h3 data-en="Severance &amp; unused leave pay">퇴직금·연차수당 계산기</h3>
         <p class="desc" data-en="Enter the first day, the last day and your pay, and your severance and unused leave pay come out on one screen. It compares the three-month average wage with the ordinary-wage conversion and uses the larger one, then counts leave days from your hire date and subtracts what you used. Pre-tax, estimated severance income tax, local income tax and take-home, with every step of the arithmetic shown. Korean labour rules only.">입사일·퇴사일·월급만 넣으면 퇴직금과 남은 연차수당이 한 화면에 나옵니다. 최근 3개월 평균임금과 통상임금 환산액을 비교해 큰 쪽을 기준으로 계산하고, 연차는 입사일 기준 발생일수에서 사용일수를 빼 잔여일수를 냅니다. 세전·퇴직소득세·지방소득세·실수령 추정과 계산 근거를 단계별로 보여 줍니다.</p>
@@ -760,14 +832,16 @@
 
     <div class="portals">
       <a class="portal" href="/Monomint.Services/">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-p-toolbox"/></svg></span>
         <b data-en="The toolbox portal">도구함 포털</b>
-        <span data-en="Calculators, prompts and checkers on one screen. New tools land at the top the day they ship; nothing to install.">계산기·프롬프트·점검 도구를 한 화면에서 고르는 자리입니다. 새 도구는 나온 날 맨 위에 올라오고, 설치할 것은 없습니다.</span>
-        <span class="go"><span data-en="Open Monomint.Services">Monomint.Services 열기</span> <span aria-hidden="true">→</span></span>
+        <span class="txt" data-en="Calculators, prompts and checkers on one screen. New tools land at the top the day they ship; nothing to install.">계산기·프롬프트·점검 도구를 한 화면에서 고르는 자리입니다. 새 도구는 나온 날 맨 위에 올라오고, 설치할 것은 없습니다.</span>
+        <span class="go"><span data-en="Open Monomint.Services">Monomint.Services 열기</span></span>
       </a>
       <a class="portal" href="/Monomint.Web-Arcade/">
+        <span class="tile" aria-hidden="true"><svg><use href="#i-p-arcade"/></svg></span>
         <b data-en="The arcade portal">게임 아케이드</b>
-        <span data-en="The games and the arcade apps, on one screen, with today's daily challenge status.">게임과 아케이드 앱을 한 화면에서. 오늘의 일일 챌린지 상태도 함께 보입니다.</span>
-        <span class="go"><span data-en="Open Monomint.Web-Arcade">Monomint.Web-Arcade 열기</span> <span aria-hidden="true">→</span></span>
+        <span class="txt" data-en="The games and the arcade apps, on one screen, with today's daily challenge status.">게임과 아케이드 앱을 한 화면에서. 오늘의 일일 챌린지 상태도 함께 보입니다.</span>
+        <span class="go"><span data-en="Open Monomint.Web-Arcade">Monomint.Web-Arcade 열기</span></span>
       </a>
     </div>
   </section>
@@ -788,13 +862,13 @@
         계약서 독소조항 체크기, 회의 비용 타이머, AI 프롬프트 조립기, 빈칸·객관식 시험지 만들기와
         순서 기억·닷지 러시 두 게임, 퇴직금·연차수당 계산기까지 붙였습니다. 모두 무료입니다.
       </p>
-      <p data-en-html="One rule covers everything: <strong>a tool for one hand</strong>. If it needs a manual, or a pause on the first screen to work out what to press, it is not finished yet. So every tool starts with one action on one screen and shows its result within seconds. Code, graphics and sound are made here, with no server and no database. No account means nothing personal to lose, and what you type stays in this browser's storage, on your device. The background is dark with a single mint accent, and tap areas are sized for a finger. If ads appear on a page, this page and the privacy policy say so first.">
+      <p data-en-html="One rule covers everything: <strong>a tool for one hand</strong>. If it needs a manual, or a pause on the first screen to work out what to press, it is not finished yet. So every tool starts with one action on one screen and shows its result within seconds. Code, graphics and sound are made here, with no server and no database. No account means nothing personal to lose, and what you type stays in this browser's storage, on your device. The list is large cards on a light grey ground with one black card for the first thing to press, and tap areas are sized for a finger. If ads appear on a page, this page and the privacy policy say so first.">
         만들 때 지키는 원칙은 하나로 요약됩니다. <strong>한 손으로 쓰는 도구</strong>. 설명서를 읽어야
         쓸 수 있거나, 첫 화면에서 무엇을 눌러야 할지 한 번 망설여야 한다면 그건 아직 덜 만든 것입니다.
         그래서 모든 도구는 한 화면에서 한 동작으로 시작하고, 결과는 몇 초 안에 눈에 보입니다. 코드와
         그래픽, 사운드는 직접 만든 것만 쓰고, 서버와 데이터베이스를 두지 않습니다. 계정을 만들지 않으니
         잃어버릴 개인정보가 없고, 입력한 값과 기록은 브라우저 저장소에만 남아 기기 밖으로 나가지 않습니다.
-        밤에 눈이 편하도록 어두운 바탕에 민트색 하나만 강조색으로 쓰고, 누르는 자리는 손가락에 맞게
+        목록은 밝은 회색 바탕에 큰 카드로 놓고, 가장 먼저 누를 것 하나만 검은 카드로 두며, 누르는 자리는 손가락에 맞게
         넉넉히 잡습니다. 광고를 붙이게 되면 그 사실을 이 페이지와 개인정보처리방침에 먼저 적습니다.
       </p>
       <p data-en-html="A new tool is added <strong>every other day</strong>, in the order of writing that repeats at work, everyday arithmetic, and short games. Using them is simple: open the link and go, and add the ones you use often to your home screen so they open like an app. Send ideas for a tool to the address below; they go on the build list, and a new one is announced here on the day it ships.">
@@ -873,7 +947,7 @@
     <div class="contact">
       <h2 id="contact-h" data-en="Contact">문의</h2>
       <p data-en="Problems with a tool, a wrong number, an idea for a new tool, or a partnership question — all to the same address. Usually answered within a day.">도구 사용 중 생긴 문제, 계산 결과의 오류, 새 도구 제안, 제휴 문의 모두 같은 메일로 받습니다. 보통 하루 안에 답장합니다.</p>
-      <a class="btn btn--ghost" href="mailto:monomint.lab@gmail.com">monomint.lab@gmail.com</a>
+      <a class="btn" href="mailto:monomint.lab@gmail.com">monomint.lab@gmail.com</a>
     </div>
   </section>
 
