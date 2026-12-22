@@ -35,7 +35,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MonoMint">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="/assets/hub.js?v=2.0.5" defer></script>
+<script src="/assets/hub.js?v=2.0.6" defer></script>
 <script src="/assets/flagship.js?v=1.0.0" defer></script>
 
 <!-- Google Analytics 4 — the same anonymous property the tool pages use.
@@ -49,12 +49,14 @@
 </script>
 
 <style>
-  /* MonoMint tokens — same one-charcoal/one-mint system as the tool pages. */
+  /* MonoMint tokens — same one-charcoal/one-mint system as the tool pages.
+     Flat surfaces, few lines; solid mint is kept for the main action (1222-51). */
   :root{
     --bg:#060809; --bg-2:#0b0f10;
     --ink:#f0f4f2; --soft:#c2ccc9; --dim:#8d9995;
     --mint:#38f2c7; --mint-ink:#04120e;
-    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+    --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
+    --card:#0f1415; --card-2:#161d1e;
     --shell:880px; --pad:18px; --tap:44px;
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -64,25 +66,19 @@
     background:var(--bg);
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-    font-size:15.5px;
-    line-height:1.72;
+    font-size:16px;
+    line-height:1.7;
     word-break:keep-all;
     overflow-wrap:break-word;
     overflow-x:clip;
     -webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
-  .glow{
-    position:fixed; inset:-20% -10% auto -10%; height:min(70vh,560px); z-index:0; pointer-events:none;
-    background:
-      radial-gradient(46% 60% at 22% 24%,rgba(56,242,199,.16),transparent 70%),
-      radial-gradient(40% 52% at 82% 8%,rgba(56,242,199,.08),transparent 72%);
-  }
   .shell{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--pad)}
   :where(a,button,summary):focus-visible{outline:2px solid rgba(56,242,199,.62);outline-offset:3px}
 
   /* ---------- top bar ---------- */
-  .top{position:sticky;top:0;z-index:20;background:rgba(6,8,9,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top{position:sticky;top:0;z-index:20;background:rgba(6,8,9,.86);backdrop-filter:blur(14px)}
   .top-in{
     max-width:var(--shell);margin:0 auto;padding:0 var(--pad);
     min-height:60px;display:flex;align-items:center;gap:14px;justify-content:space-between;
@@ -92,12 +88,12 @@
   .brand-txt{display:flex;flex-direction:column;line-height:1.15}
   .brand-txt b{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
   .brand-txt b span{color:var(--mint)}
-  .brand-txt i{font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .brand-txt i{font-style:normal;font-size:11.5px;color:var(--dim)}
   .nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
   .nav a{
     display:inline-flex;align-items:center;min-height:var(--tap);
     padding:0 10px;border-radius:10px;text-decoration:none;
-    font-size:13px;color:var(--soft);letter-spacing:.01em;
+    font-size:14px;color:var(--soft);
   }
   .nav a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
   .top-right{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap}
@@ -105,7 +101,7 @@
   /* language switch — same shell as the nav, 44px targets */
   .lang{
     display:inline-flex;align-items:center;gap:2px;padding:2px;
-    border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);
+    border-radius:12px;background:var(--card);
   }
   .lang button{
     display:inline-flex;align-items:center;justify-content:center;
@@ -114,8 +110,8 @@
     font:inherit;font-size:12px;font-weight:800;letter-spacing:.06em;
   }
   .lang button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-  .lang button.is-on{background:var(--mint);color:var(--mint-ink)}
-  .lang button.is-on:hover{background:#4df7d0;color:var(--mint-ink)}
+  .lang button.is-on{background:var(--card-2);color:var(--mint)}
+  .lang button.is-on:hover{background:var(--card-2);color:var(--mint)}
 
   /* Korean-only tools carry a small badge, in both languages */
   .only{
@@ -130,13 +126,9 @@
   @media (max-width:360px){html[lang="en"] h1{font-size:25.5px}}
 
   /* ---------- hero ---------- */
-  .hero{position:relative;z-index:1;padding-top:52px;padding-bottom:6px}
-  .eyebrow{
-    margin:0 0 14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--mint);font-weight:700;
-  }
+  .hero{position:relative;z-index:1;padding-top:56px;padding-bottom:6px}
   h1{
-    margin:0;font-size:clamp(30px,7.6vw,46px);line-height:1.14;letter-spacing:-.03em;font-weight:800;
+    margin:0;font-size:clamp(32px,8.6vw,54px);line-height:1.12;letter-spacing:-.035em;font-weight:800;
   }
   h1 em{font-style:normal;color:var(--mint)}
   .lede{margin:16px 0 0;max-width:34em;color:var(--soft);font-size:clamp(14.5px,3.7vw,16px)}
@@ -149,16 +141,16 @@
   }
   .btn--solid{background:var(--mint);color:var(--mint-ink)}
   .btn--solid:hover{background:#4df7d0}
-  .btn--ghost{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,.03)}
-  .btn--ghost:hover{background:rgba(255,255,255,.07)}
-  .hero-note{margin:14px 0 0;font-size:12.5px;color:var(--dim)}
+  .btn--ghost{background:var(--card-2);color:var(--ink)}
+  .btn--ghost:hover{background:#1e2728}
+  .hero-note{margin:16px 0 0;font-size:13.5px;color:var(--dim)}
 
   /* ---------- sections ---------- */
-  section.block{position:relative;z-index:1;padding-top:44px;scroll-margin-top:72px}
+  section.block{position:relative;z-index:1;padding-top:64px;scroll-margin-top:72px}
   h2{
-    margin:0 0 6px;font-size:clamp(19px,4.6vw,24px);line-height:1.32;letter-spacing:-.02em;font-weight:800;
+    margin:0 0 6px;font-size:clamp(20px,5vw,27px);line-height:1.32;letter-spacing:-.02em;font-weight:800;
   }
-  .sub{margin:0 0 18px;color:var(--dim);font-size:13.5px}
+  .sub{margin:0 0 20px;color:var(--dim);font-size:14.5px;line-height:1.6}
   .prose p{margin:0 0 14px;color:var(--soft)}
   .prose p:last-child{margin-bottom:0}
   .prose strong{color:var(--ink);font-weight:700}
@@ -166,91 +158,84 @@
   /* ---------- tool cards ---------- */
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}
   .card{
-    display:flex;flex-direction:column;gap:10px;
-    padding:18px 18px 14px;border-radius:16px;
-    border:1px solid var(--line);
-    background:linear-gradient(172deg,rgba(255,255,255,.05),rgba(255,255,255,.008));
+    display:flex;flex-direction:column;gap:6px;
+    padding:18px 18px 12px;border-radius:18px;background:var(--card);
+    transition:background .15s ease;
   }
-  .card .no{margin:0;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700}
+  .card .no{margin:0;font-size:12.5px;color:var(--dim);font-weight:600}
 
   /* category divider inside the card grid: 게임 / 도구 */
   .group-head{
     grid-column:1/-1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
-    margin:16px 0 0;padding-top:24px;border-top:1px solid var(--line);
+    margin:28px 0 0;
   }
-  .group-head:first-child{margin-top:0;padding-top:0;border-top:0}
-  .group-head h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
-  .group-head .count{
-    display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;
-    border-radius:999px;background:rgba(56,242,199,.14);color:var(--mint);
-    font-size:11px;font-weight:800;vertical-align:1px;
-  }
-  .group-head p{margin:0;font-size:12.5px;color:var(--dim)}
-  .card h3{margin:0;font-size:17.5px;line-height:1.3;letter-spacing:-.01em;font-weight:800}
-  .card p.desc{margin:0;font-size:13.5px;line-height:1.66;color:var(--soft);flex:1 1 auto}
-  .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .group-head:first-child{margin-top:0}
+  .group-head h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .group-head .count{color:var(--mint);font-size:15px;font-weight:800}
+  .group-head p{margin:0;font-size:14px;color:var(--dim)}
+  .card h3{margin:0;font-size:18px;line-height:1.3;letter-spacing:-.01em;font-weight:800}
+  .card p.desc{margin:0;font-size:14.5px;line-height:1.6;color:var(--soft);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .card-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:auto}
+  .card:hover{background:var(--card-2)}
   .chip{
-    display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);
-    padding:0 14px;border-radius:10px;text-decoration:none;
-    border:1px solid var(--line-2);font-size:13px;font-weight:600;color:var(--ink);
+    display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap);
+    text-decoration:none;font-size:14px;font-weight:600;color:var(--dim);
   }
-  .chip--open{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
-  .chip:hover{background:rgba(255,255,255,.07)}
-  .chip--open:hover{background:#4df7d0}
+  .chip--open{color:var(--mint);font-weight:700}
+  .chip:hover{color:var(--ink)}
+  .chip--open:hover{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
   .portal{
-    margin-top:12px;display:flex;flex-direction:column;gap:12px;
-    padding:20px;border-radius:16px;text-decoration:none;
-    border:1px solid rgba(56,242,199,.34);
-    background:linear-gradient(120deg,rgba(56,242,199,.11),rgba(56,242,199,.02) 62%,transparent);
+    margin-top:12px;display:flex;flex-direction:column;gap:8px;
+    padding:20px;border-radius:18px;text-decoration:none;background:var(--card);
   }
   .portals{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
   .portals .portal{margin-top:0}
-  .portal:hover{background:linear-gradient(120deg,rgba(56,242,199,.16),rgba(56,242,199,.04) 62%,transparent)}
-  .portal b{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
-  .portal span{font-size:13.5px;color:var(--soft)}
-  .portal .go{display:inline-flex;align-items:center;gap:7px;color:var(--mint);font-size:13.5px;font-weight:700}
+  .portal:hover{background:var(--card-2)}
+  .portal b{font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .portal span{font-size:14.5px;color:var(--soft)}
+  .portal .go{display:inline-flex;align-items:center;gap:7px;color:var(--mint);font-size:14px;font-weight:700}
+  .portal .go span{color:inherit;font-size:inherit}
 
   /* ---------- principles / steps ---------- */
-  .rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px}
+  .rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:0 28px}
   .rules li{
-    padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.022);
+    padding:18px 0;border-top:1px solid var(--line);
   }
-  .rules b{display:block;font-size:14.5px;margin-bottom:4px;color:var(--ink)}
-  .rules span{font-size:13px;color:var(--dim);line-height:1.62;display:block}
-  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .rules b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+  .rules span{font-size:14.5px;color:var(--dim);line-height:1.62;display:block}
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid}
   .steps li{
-    counter-increment:s;position:relative;padding:14px 16px 14px 52px;border-radius:14px;
-    border:1px solid var(--line);background:rgba(255,255,255,.022);color:var(--soft);font-size:13.5px;
+    counter-increment:s;position:relative;padding:16px 0 16px 40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;
   }
   .steps li::before{
-    content:counter(s);position:absolute;left:14px;top:13px;
+    content:counter(s);position:absolute;left:0;top:17px;
     width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
     background:rgba(56,242,199,.14);color:var(--mint);font-size:12px;font-weight:800;
   }
   .steps b{color:var(--ink)}
 
   /* ---------- faq ---------- */
-  .faq{display:grid;gap:8px;margin:0}
+  .faq{display:grid;margin:0}
   .faq details{
-    border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.022);overflow:hidden;
+    border-top:1px solid var(--line);
   }
   .faq summary{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    min-height:var(--tap);padding:12px 16px;cursor:pointer;
-    font-size:14px;font-weight:700;color:var(--ink);list-style:none;
+    min-height:56px;padding:12px 0;cursor:pointer;
+    font-size:16px;font-weight:700;color:var(--ink);list-style:none;
   }
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::after{
     content:"+";flex:0 0 auto;font-size:18px;line-height:1;color:var(--mint);font-weight:400;
   }
   .faq details[open] summary::after{content:"–"}
-  .faq .ans{padding:0 16px 16px;font-size:13.5px;color:var(--soft)}
+  .faq .ans{padding:0 0 18px;font-size:15px;color:var(--soft)}
   .faq .ans p{margin:0}
 
   /* ---------- contact + footer ---------- */
-  .contact{margin-top:8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.022)}
+  .contact{padding:24px 20px;border-radius:18px;background:var(--card)}
   .contact h2{margin-bottom:8px}
-  .contact p{margin:0 0 14px;color:var(--soft);font-size:13.5px}
+  .contact p{margin:0 0 14px;color:var(--soft);font-size:15px}
   .contact .btn{word-break:break-all}
   footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 40px;position:relative;z-index:1}
   .foot-line{margin:0 0 6px;font-size:13px;color:var(--soft)}
@@ -259,7 +244,7 @@
   .foot-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:13px}
   .foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);color:var(--soft);text-decoration:none;border-bottom:1px solid transparent}
   .foot-links a:hover{color:var(--mint);border-bottom-color:rgba(56,242,199,.5)}
-  .copy{margin:12px 0 0;font-size:11.5px;color:#77827e}
+  .copy{margin:12px 0 0;font-size:12.5px;color:var(--dim)}
   /* Partner badge (검은망고): one 200x52 image inside a 44px-high link. It keeps
      its own light frame, so it sits on the dark footer as a single chip — no
      invert, no shadow — and shrinks instead of ever causing a sideways scroll. */
@@ -273,8 +258,8 @@
   .search{position:relative}
   .search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;stroke:var(--dim);fill:none;stroke-width:2;pointer-events:none}
   .search input{
-    width:100%;min-height:48px;padding:0 54px 0 42px;border-radius:12px;
-    border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);
+    width:100%;min-height:48px;padding:0 54px 0 42px;border-radius:14px;
+    border:1px solid transparent;background:var(--card);color:var(--ink);
     font:inherit;font-size:16px;-webkit-appearance:none;appearance:none;
   }
   .search input::placeholder{color:var(--dim)}
@@ -287,11 +272,11 @@
   .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .fchip{
     display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 14px;border-radius:999px;
-    border:1px solid var(--line-2);background:transparent;color:var(--soft);font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    border:0;background:var(--card);color:var(--soft);font:inherit;font-size:14px;font-weight:700;cursor:pointer;
   }
-  .fchip:hover{background:rgba(255,255,255,.06);color:var(--ink)}
-  .fchip[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
-  .hub-count{margin:0 0 0 auto;font-size:12.5px;color:var(--dim)}
+  .fchip:hover{background:var(--card-2);color:var(--ink)}
+  .fchip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .hub-count{margin:0 0 0 auto;font-size:13.5px;color:var(--dim)}
   .hub-empty{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0;padding:18px;border-radius:14px;border:1px dashed var(--line-2);color:var(--soft);font-size:13.5px}
   .hub-empty .fchip{color:var(--ink)}
   .card{position:relative}
@@ -304,16 +289,16 @@
   .fav:hover{color:var(--ink);background:rgba(255,255,255,.06)}
   .fav[aria-pressed="true"]{color:var(--mint)}
   .fav[aria-pressed="true"] svg{fill:currentColor}
-  .mine{display:grid;gap:14px;margin:0 0 18px;padding:16px;border-radius:16px;border:1px solid rgba(56,242,199,.28);background:rgba(56,242,199,.04)}
+  .mine{display:grid;gap:14px;margin:0 0 18px;padding:16px;border-radius:18px;background:var(--card)}
   .mine-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
-  .mine h3{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:800}
+  .mine h3{margin:0;font-size:14.5px;color:var(--ink);font-weight:800}
   .mine-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
   .mine-link{
-    display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);max-width:100%;padding:0 14px;border-radius:10px;
-    border:1px solid var(--line-2);background:rgba(255,255,255,.03);text-decoration:none;font-size:13.5px;font-weight:700;
+    display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);max-width:100%;padding:0 14px;border-radius:12px;
+    background:var(--card-2);text-decoration:none;font-size:14.5px;font-weight:700;
   }
   .mine-link:hover{background:rgba(255,255,255,.08)}
-  .mine-kind{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
+  .mine-kind{font-size:12px;color:var(--dim);font-weight:700}
   .mine-clear{min-height:var(--tap);padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--dim);font:inherit;font-size:12.5px;cursor:pointer}
   .mine-clear:hover{color:var(--ink);background:rgba(255,255,255,.06)}
   .ios-hint{margin:12px 0 0;max-width:34em;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--soft);font-size:13px}
@@ -326,35 +311,36 @@
   .toast button{min-height:var(--tap);padding:0 14px;border:0;border-radius:10px;background:var(--mint);color:var(--mint-ink);font:inherit;font-weight:800;cursor:pointer}
 
   /* ---------- flagship 3 (flagship-games.json → assets/flagship.js) ---------- */
-  .flagship-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .flagship-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .flagship-head>div{min-width:0}
   .flagship-head .sub{margin-bottom:0}
   .share-btn{flex:0 0 auto;font-family:inherit;cursor:pointer}
   .flagship-grid{display:grid;gap:12px;margin:16px 0 0;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
   .flagship-card{
-    min-width:0;position:relative;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;
-    border:1px solid var(--line-2);text-decoration:none;color:var(--ink);
-    background:linear-gradient(170deg,rgba(56,242,199,.09),rgba(255,255,255,.012) 58%);
-    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+    min-width:0;position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:20px;
+    text-decoration:none;color:var(--ink);background-color:var(--card-2);
+    transition:transform .12s ease,background-color .12s ease;
   }
-  a.flagship-card:hover{border-color:rgba(56,242,199,.55);background:linear-gradient(170deg,rgba(56,242,199,.14),rgba(255,255,255,.02) 58%)}
+  a.flagship-card:hover{background-color:#1b2425}
   a.flagship-card:active{transform:scale(.99)}
-  .flagship-card.is-soon{border-style:dashed;border-color:var(--line-2);background:rgba(255,255,255,.02)}
+  .flagship-card.is-soon{background-color:var(--card)}
   .fs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .fs-rank{font-size:11px;letter-spacing:.16em;color:var(--dim);font-weight:800}
+  /* the button already says it: rank, tags and the live badge stay out of sight */
+  .fs-rank,.fs-tags,.is-live .fs-top{display:none}
   .fs-badge{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
   .fs-badge svg{width:12px;height:12px;flex:0 0 auto}
   .fs-badge--live{background:var(--mint);color:var(--mint-ink)}
-  .fs-badge--soon{border:1px solid rgba(255,210,122,.55);background:rgba(255,210,122,.12);color:#ffd98a}
+  .fs-badge--soon{background-color:var(--card-2);color:var(--soft)}
+  .is-soon .fs-top{position:absolute;top:20px;right:20px}
+  .is-soon .fs-cta{display:none}
   .fs-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(56,242,199,.12);color:var(--mint)}
-  .flagship-card.is-soon .fs-icon{background:rgba(255,255,255,.05);color:var(--soft)}
+  .flagship-card.is-soon .fs-icon{background:var(--card-2);color:var(--soft)}
   .fs-icon svg{width:25px;height:25px}
-  .fs-name{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.01em;font-weight:800}
-  .fs-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--dim)}
-  .fs-tagline{margin:0;font-size:13.5px;line-height:1.6;color:var(--soft);flex:1 1 auto}
-  .fs-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-  .fs-tags li{padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim);font-size:11px}
+  .fs-name{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:800}
+  .fs-sub{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--dim)}
+  .fs-tagline{margin:0;font-size:14.5px;line-height:1.6;color:var(--soft);flex:1 1 auto}
   .fs-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:var(--tap);padding:0 14px;border-radius:10px;border:1px solid var(--mint);background:var(--mint);color:var(--mint-ink);font:inherit;font-size:13.5px;font-weight:800;text-align:center}
-  .fs-cta--soon{border-style:dashed;border-color:var(--line-2);background:rgba(255,255,255,.03);color:var(--soft);cursor:not-allowed}
+
   .fs-msg{margin:12px 0 0;font-size:13px;color:var(--dim)}
   @media (max-width:560px){
     /* the language toggle takes the right side of the bar; the four section
@@ -374,8 +360,6 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
 </head>
 <body>
-
-<div class="glow" aria-hidden="true"></div>
 
 <header class="top">
   <div class="top-in">
@@ -406,7 +390,6 @@
 <main>
 
   <div class="shell hero">
-    <p class="eyebrow">MONOMINT · FREE WEB TOOLBOX</p>
     <h1><span data-en="A toolbox for every day,">한 손으로 여는,</span><br><em data-en="opened with one hand.">매일의 도구함.</em></h1>
     <p class="lede" data-en="No install, no account. Open the link and it works. Twenty-seven games and tools are open right now, and a new one lands here every other day.">
       설치도 회원가입도 없이 링크만 열면 바로 씁니다. 지금 스물일곱 가지가 무료로 열려 있고,
