@@ -3,7 +3,8 @@
    status 'live' + url -> a real link. Anything else -> a disabled card with a visible
    "준비중" badge, an icon and text; no <a href> is ever created for it.
    GA4 (existing property G-SLP33NQ8TS): select_app { app, source },
-   share_result { app: 'flagship', source }. No personal data, no new storage. */
+   share_result { app: 'flagship', source }, load_error { app: 'flagship' } when the
+   data file fails (with one retry button). No personal data, no new storage. */
 (function () {
   'use strict';
   var DATA_URL = '/flagship-games.json';
@@ -26,19 +27,20 @@
       live: '지금 플레이', soon: '준비중', soonNote: '곧 열립니다',
       play: '플레이', copied: '링크를 복사했습니다.',
       shareFail: '공유를 열지 못했어요. 주소창의 주소를 복사해 주세요.',
-      loadFail: '주력 게임 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.',
+      loadFail: '주력 게임 목록을 불러오지 못했어요.', retry: '다시 불러오기',
       tagsLabel: '태그'
     },
     en: {
       live: 'Play now', soon: 'Coming soon', soonNote: 'Opens after launch',
       play: 'Play', copied: 'Link copied.',
       shareFail: 'Could not share. Copy the address from the bar.',
-      loadFail: 'Could not load the flagship games. Please refresh in a moment.',
+      loadFail: 'Could not load the flagship games.', retry: 'Try again',
       tagsLabel: 'Tags'
     }
   };
 
   var games = null;
+  var painted = false;
 
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ko'; }
   function t(key) { return T[lang()][key]; }
@@ -76,6 +78,7 @@
     if (!hubGrid) return;
     hubGrid.setAttribute('aria-busy', 'false');
     hubGrid.textContent = '';
+    var primaryDone = false;
     list.forEach(function (g, i) {
       var live = isLive(g);
       var rank = ('0' + (Number(g.rank) || i + 1)).slice(-2);
@@ -94,6 +97,8 @@
       }
       el.setAttribute('data-game', g.id);
       el.setAttribute('data-status', live ? 'live' : 'coming_soon');
+      if (live && !primaryDone) { el.className += ' is-primary'; primaryDone = true; }
+      if (!painted) { el.className += ' fs-in'; el.style.setProperty('--i', String(i)); }
 
       var badge = live
         ? '<span class="fs-badge fs-badge--live">' + ICON_PLAY + esc(t('live')) + '</span>'
@@ -113,6 +118,7 @@
         cta;
       hubGrid.appendChild(el);
     });
+    painted = true;
   }
 
   /* ---------- phone: three big buttons in #flagshipList ---------- */
@@ -156,6 +162,16 @@
     });
   }
 
+  /* 1223-4: a failed load always offers one next step */
+  function retryButton(cls) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls;
+    b.textContent = t('retry');
+    b.addEventListener('click', function () { load(); });
+    return b;
+  }
+
   function showMessage(text) {
     if (hubGrid) {
       hubGrid.setAttribute('aria-busy', 'false');
@@ -165,6 +181,7 @@
       p1.setAttribute('role', 'status');
       p1.textContent = text;
       hubGrid.appendChild(p1);
+      hubGrid.appendChild(retryButton('btn btn--ghost fs-retry'));
     }
     if (phoneList) {
       phoneList.setAttribute('aria-busy', 'false');
@@ -174,6 +191,7 @@
       p2.setAttribute('role', 'status');
       p2.textContent = text;
       phoneList.appendChild(p2);
+      phoneList.appendChild(retryButton('game-retry'));
     }
   }
 
@@ -243,7 +261,8 @@
   }
 
   /* ---------- load the one data file ---------- */
-  if (window.fetch) {
+  function load() {
+    if (!window.fetch) { showMessage(t('loadFail')); return; }
     window.fetch(DATA_URL, { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
@@ -251,8 +270,7 @@
         games = data.games;
         render();
       })
-      .catch(function () { showMessage(t('loadFail')); });
-  } else {
-    showMessage(t('loadFail'));
+      .catch(function () { track('load_error', { app: 'flagship' }); showMessage(t('loadFail')); });
   }
+  load();
 })();
