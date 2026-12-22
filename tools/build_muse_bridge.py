@@ -19,7 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "muse-bridge.html")
 BASE = "https://monomint-lab.github.io"
-UPDATED = "2026-12-17"
+UPDATED = "2026-12-23"
 
 # Facts below are the studio's own published copy (hub cards + each page).
 # Nothing here should be a number we cannot point at on the live page.
@@ -27,7 +27,7 @@ SERVICES = [
     {
         "no": "01",
         "key": "01-orbit-merge",
-        "name": "Orbit Merge",
+        "name": "별수없다",
         "kind": "합성 퍼즐 게임",
         "url": BASE + "/Monomint.Web-Arcade/apps/01-orbit-merge/",
         "hook": "같은 코어를 붙여 한 단계 위로. 5×8 판에서 3분이면 손이 먼저 배우는 합성 퍼즐.",

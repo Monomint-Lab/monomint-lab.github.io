@@ -529,14 +529,19 @@ def browser_checks(base, games, failures, warnings, detail):
             ctx.close()
 
         # 6. Single-source proof: feed a changed JSON through a route and watch both pages follow
+        #    All three are live now, so the flip goes the other way: a renamed name
+        #    must follow and two live games must drop back to coming_soon without a
+        #    link (test data only — the real flagship-games.json is untouched).
         changed = json.loads(json.dumps(load_games()))
         for g in changed["games"]:
             if g["id"] == "orbit-merge":
-                g["nameKo"], g["nameEn"] = "별수없다", "Starstuck"
+                g["nameKo"], g["nameEn"] = "별수없다 테스트", "Starstuck test"
             if g["id"] == "queenraged":
-                g["status"] = "live"
-                g["url"] = "/Monomint.Web-Arcade/apps/19-queenraged/"
-        new_url = "/Monomint.Web-Arcade/apps/19-queenraged/"
+                g["status"] = "coming_soon"
+                g["url"] = ""
+            if g["id"] == "pushover":
+                g["status"] = "coming_soon"
+                g["url"] = ""
         for path, sel in (("/", "#flagshipGrid"), ("/phone/", "#flagshipList")):
             ctx, page, errors = open_ctx(browser, base, path, 390, 844)
             ctx.route("**/flagship-games.json",
@@ -546,14 +551,16 @@ def browser_checks(base, games, failures, warnings, detail):
             wait_items(page, sel)
             st = page.evaluate(JS_ITEMS, sel)
             by = dict((it["game"], it) for it in st["items"])
-            if (by.get("orbit-merge") or {}).get("name", "").find("별수없다") < 0:
+            if (by.get("orbit-merge") or {}).get("name", "").find("별수없다 테스트") < 0:
                 failures.append("data-flip %s: renamed game did not follow the JSON" % path)
             q = by.get("queenraged") or {}
-            if q.get("tag") != "A" or q.get("href") != new_url:
-                failures.append("data-flip %s: queenraged did not become a live link (%r %r)" % (path, q.get("tag"), q.get("href")))
+            if q.get("status") != "coming_soon" or q.get("anchorCount") != 0:
+                failures.append("data-flip %s: queenraged should become coming_soon (status=%r anchors=%r)"
+                                % (path, q.get("status"), q.get("anchorCount")))
             p = by.get("pushover") or {}
             if p.get("status") != "coming_soon" or p.get("anchorCount") != 0:
-                failures.append("data-flip %s: pushover should stay coming_soon" % path)
+                failures.append("data-flip %s: pushover should become coming_soon (status=%r anchors=%r)"
+                                % (path, p.get("status"), p.get("anchorCount")))
             ctx.close()
 
         browser.close()
