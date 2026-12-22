@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#060809">
+<meta name="theme-color" content="#f2f3f5">
 
 <!-- Naver Search Advisor ownership — DO NOT REMOVE. Removing either tag drops the
      verified site and Naver stops collecting the sitemap. -->
@@ -35,8 +35,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MonoMint">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="/assets/hub.js?v=2.0.8" defer></script>
-<script src="/assets/flagship.js?v=1.1.0" defer></script>
+<script src="/assets/hub.js?v=2.0.9" defer></script>
+<script src="/assets/flagship.js?v=1.2.0" defer></script>
 
 <!-- Google Analytics 4 — the same anonymous property the tool pages use.
      Page views only: no user id, no personal data, nothing typed into a tool. -->
@@ -366,6 +366,84 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
+
+  /* ---------- 1223-4 soft card (대표님 12-23 07:25 「소프트 카드로 바꿔」) ----------
+     Light grey page, big rounded white cards that float a little, inset icon
+     tiles, one black card for the one main action. Only game icon tiles carry
+     each game's own colour; no shared mint look. Overrides the tokens above. */
+  :root{
+    --bg:#f2f3f5; --bg-2:#e9ebee;
+    --ink:#111318; --soft:#3f4551; --dim:#5a606c;
+    --mint:#111318; --mint-ink:#ffffff;
+    --line:rgba(17,19,24,.08); --line-2:rgba(17,19,24,.16);
+    --card:#ffffff; --card-2:#f7f8fa;
+    --lift:0 1px 0 rgba(255,255,255,.9) inset,0 6px 18px rgba(20,24,40,.08);
+    --lift-press:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(20,24,40,.08);
+  }
+  :where(a,button,summary):focus-visible{outline:2px solid rgba(17,19,24,.7)}
+  .top{background:rgba(242,243,245,.88)}
+  .nav a:hover,.lang button:hover,.fav:hover,.mine-clear:hover{background:rgba(17,19,24,.05)}
+  .lang{background:#e4e6ea}
+  .lang button.is-on,.lang button.is-on:hover{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,24,40,.12)}
+  .only{border-color:rgba(17,19,24,.25)}
+  h1 em{color:var(--ink)}
+  .btn--solid:hover{background:#2a2d34}
+  .btn--ghost{background:#fff;box-shadow:var(--lift)}
+  .btn--ghost:hover{background:#fff}
+  .card,.portal,.contact,.mine{background:#fff;box-shadow:var(--lift);border-radius:24px}
+  .card:hover,.portal:hover{background:#fff}
+  .mine-link{background:var(--bg)}
+  .mine-link:hover{background:#e7e9ec}
+  .fchip{background:#fff;box-shadow:var(--lift)}
+  .fchip:hover{background:#fff}
+  .search input{background:#fff;box-shadow:var(--lift)}
+  .search input:focus{outline-color:rgba(17,19,24,.55)}
+  .steps li::before{background:#e4e6ea}
+  .foot-links a:hover{border-bottom-color:rgba(17,19,24,.4)}
+  .ios-hint{background:#fff}
+  .toast{background:#fff;border-color:var(--line-2);box-shadow:0 10px 30px rgba(20,24,40,.18);color:var(--ink)}
+  .hero h1{font-size:clamp(30px,8vw,50px)}
+  .hero-note{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .hero-note span{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid #dfe1e6;color:var(--dim);font-size:13px;font-weight:600}
+
+  /* flagship: one row per game */
+  .flagship-head{align-items:center}
+  .flagship-head .sub{margin-top:2px}
+  .flagship-grid{grid-template-columns:1fr;gap:12px}
+  .flagship-card{
+    display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"icon name cta" "icon tag cta";
+    column-gap:16px;row-gap:2px;align-items:center;padding:16px;border-radius:24px;background:#fff;box-shadow:var(--lift);
+  }
+  a.flagship-card:hover{background-color:#fff}
+  a.flagship-card:active{transform:translateY(1px);box-shadow:var(--lift-press)}
+  .flagship-card .fs-top{grid-area:cta}
+  .fs-icon{grid-area:icon;width:56px;height:56px;border-radius:18px;background:#eceef1;color:var(--ink);box-shadow:inset 0 2px 5px rgba(17,19,24,.10)}
+  .fs-icon svg{width:28px;height:28px}
+  .flagship-card[data-game="orbit-merge"] .fs-icon{background:#1a1f3d;color:#ffcf5a}
+  .flagship-card[data-game="queenraged"] .fs-icon{background:#f6ecd9;color:#b3262f}
+  .flagship-card[data-game="pushover"] .fs-icon{background:#ffe3ec;color:#c8336e}
+  .fs-name{grid-area:name;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fs-sub{display:inline;margin:0 0 0 6px;font-size:13px;color:var(--dim)}
+  .fs-tagline{grid-area:tag;font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .flagship-card .fs-cta{grid-area:cta;width:auto;min-height:var(--tap);min-width:var(--tap);padding:0;border:0;background:transparent;color:var(--dim)}
+  .flagship-card .fs-cta > span[aria-hidden]{display:none}
+  .flagship-card:not(.is-primary) .fs-cta-txt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .flagship-card .fs-cta::after{content:"";width:10px;height:10px;border-right:2.4px solid #7b818c;border-top:2.4px solid #7b818c;transform:rotate(45deg);margin-right:6px}
+  .flagship-card.is-primary{background:#111318;color:#fff}
+  .flagship-card.is-primary .fs-sub,.flagship-card.is-primary .fs-tagline{color:#c9cdd5}
+  .flagship-card.is-primary .fs-cta{padding:0 16px;border-radius:999px;background:#fff;color:#111318;font-size:14px;font-weight:800}
+  .flagship-card.is-primary .fs-cta::after{content:none}
+  .fs-badge--live{background:#111318;color:#fff}
+  @media (max-width:420px){
+    .flagship-card.is-primary{grid-template-areas:"icon name" "icon tag" "cta cta";grid-template-columns:56px minmax(0,1fr)}
+    .flagship-card.is-primary .fs-cta{width:100%;margin-top:12px}
+  }
+
+  /* the toolbox links under the three games are soft rows too */
+  .hero-more .cta-row{flex-direction:column;gap:12px}
+  .hero-more .cta-row .btn{width:100%;justify-content:space-between;min-height:56px;padding:0 18px;border-radius:20px;font-size:16px;font-weight:600}
+  .hero-more .cta-row .btn > span[aria-hidden]{display:none}
+  .hero-more .cta-row a.btn::after{content:"";width:9px;height:9px;border-right:2.4px solid #7b818c;border-top:2.4px solid #7b818c;transform:rotate(45deg);margin-right:4px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-4329093663684341">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>
@@ -376,9 +454,9 @@
   <div class="top-in">
     <a class="brand" href="./" aria-label="MonoMint 홈" data-en-aria="MonoMint home">
       <svg viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="4" y="4" width="40" height="40" rx="6" fill="none" stroke="#38f2c7" stroke-width="3.4"/>
+        <rect x="4" y="4" width="40" height="40" rx="10" fill="#111318"/>
         <path d="M12.6 33.4V15L24 27.1 35.4 15v18.4" fill="none" stroke="#f1f5f9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="36.2" cy="10.6" r="1.9" fill="#38f2c7"/>
+        <circle cx="36.2" cy="10.6" r="1.9" fill="#f1f5f9"/>
       </svg>
       <span class="brand-txt"><b>Mono<span>Mint</span></b><i>by Carpe.diem</i></span>
     </a>
@@ -403,6 +481,7 @@
   <div class="shell hero">
     <h1><span data-en="A toolbox for every day,">한 손으로 여는,</span><br><em data-en="opened with one hand.">매일의 도구함.</em></h1>
     <p class="lede" data-en="Three free puzzle games. Open the link and play one round now, no install and no account.">무료 퍼즐 게임 셋, 링크를 열면 바로 한 판. 설치도 회원가입도 없어요.</p>
+    <p class="hero-note"><span data-en="No account">계정 없음</span><span data-en="No install">설치 없음</span><span data-en="Records stay on this device">기록은 이 기기에만</span></p>
   </div>
 
   <!-- ── 주력 게임 3종 — flagship-games.json → assets/flagship.js ── -->
@@ -429,7 +508,6 @@
         <button class="btn btn--ghost" type="button" id="installBtn" aria-controls="iosHint" aria-expanded="false" hidden data-en="Add to home screen">홈 화면에 추가</button>
       </div>
       <p class="ios-hint" id="iosHint" hidden data-en="On iPhone and iPad: tap Safari's Share button, then &lsquo;Add to Home Screen&rsquo;. MonoMint then opens full screen, and the hub opens even offline.">아이폰·아이패드는 Safari 아래쪽 공유 버튼을 누른 뒤 &lsquo;홈 화면에 추가&rsquo;를 고르세요. 주소창 없는 전체 화면으로 열리고, 허브는 인터넷이 끊겨도 열립니다.</p>
-      <p class="hero-note" data-en="No account · No install · Records stay on this device">계정 없음 · 설치 없음 · 기록은 이 기기에만</p>
     </div>
   </section>
 
