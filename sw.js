@@ -8,7 +8,7 @@
      files         cached copy at once, refreshed in the background
    Caches are named "mm-hub-*" so the other sites' caches are never deleted. */
 'use strict';
-var VERSION = '2.0.7';
+var VERSION = '2.0.8';
 var SHELL_CACHE = 'mm-hub-shell-v' + VERSION;
 var PAGE_CACHE = 'mm-hub-pages-v1';
 var PAGE_MAX = 30;
@@ -17,8 +17,8 @@ var SHELL = [
   '/offline.html',
   '/apps.json',
   '/flagship-games.json',
-  '/assets/hub.js?v=2.0.7',
-  '/assets/flagship.js?v=1.0.0',
+  '/assets/hub.js?v=2.0.8',
+  '/assets/flagship.js?v=1.1.0',
   '/favicon.svg',
   '/manifest.webmanifest'
 ];
