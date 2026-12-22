@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f3f5">
+<meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 
 <!-- Naver Search Advisor ownership — DO NOT REMOVE. Removing either tag drops the
      verified site and Naver stops collecting the sitemap. -->
@@ -367,44 +368,71 @@
     *{transition:none!important;animation:none!important}
   }
 
-  /* ---------- 1223-4 soft card (대표님 12-23 07:25 「소프트 카드로 바꿔」) ----------
-     Light grey page, big rounded white cards that float a little, inset icon
-     tiles, one black card for the one main action. Only game icon tiles carry
-     each game's own colour; no shared mint look. Overrides the tokens above. */
+  /* ---------- 1223-4 soft card (대표님 12-23 07:25 「소프트 카드로 바꿔」, 07:28 「다크모드까지도 고려해」) ----------
+     Light grey page, big rounded cards that float a little, inset icon tiles,
+     one card in the opposite colour for the one main action. A dark device gets
+     the same structure in a dark board (prefers-color-scheme). Only game icon
+     tiles carry each game's own colour; no shared mint look. */
   :root{
+    color-scheme:light;
     --bg:#f2f3f5; --bg-2:#e9ebee;
     --ink:#111318; --soft:#3f4551; --dim:#5a606c;
     --mint:#111318; --mint-ink:#ffffff;
     --line:rgba(17,19,24,.08); --line-2:rgba(17,19,24,.16);
     --card:#ffffff; --card-2:#f7f8fa;
+    --top-bg:rgba(242,243,245,.88); --hover:rgba(17,19,24,.05);
+    --seg:#e4e6ea; --seg-on:#ffffff; --pill-line:#dfe1e6; --chev:#7b818c; --tile:#eceef1;
+    --focus:rgba(17,19,24,.7);
+    --pri-bg:#111318; --pri-ink:#ffffff; --pri-soft:#c9cdd5; --pri-btn:#ffffff; --pri-btn-ink:#111318;
     --lift:0 1px 0 rgba(255,255,255,.9) inset,0 6px 18px rgba(20,24,40,.08);
     --lift-press:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(20,24,40,.08);
+    --tile-inset:inset 0 2px 5px rgba(17,19,24,.10);
+    --g1-bg:#1a1f3d; --g1:#ffcf5a; --g2-bg:#f6ecd9; --g2:#b3262f; --g3-bg:#ffe3ec; --g3:#c8336e;
   }
-  :where(a,button,summary):focus-visible{outline:2px solid rgba(17,19,24,.7)}
-  .top{background:rgba(242,243,245,.88)}
-  .nav a:hover,.lang button:hover,.fav:hover,.mine-clear:hover{background:rgba(17,19,24,.05)}
-  .lang{background:#e4e6ea}
-  .lang button.is-on,.lang button.is-on:hover{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,24,40,.12)}
-  .only{border-color:rgba(17,19,24,.25)}
+  @media (prefers-color-scheme:dark){
+    :root{
+      color-scheme:dark;
+      --bg:#0f1115; --bg-2:#15181d;
+      --ink:#f2f4f7; --soft:#c4c9d2; --dim:#a1a8b4;
+      --mint:#f2f4f7; --mint-ink:#111318;
+      --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
+      --card:#1b1e24; --card-2:#22262d;
+      --top-bg:rgba(15,17,21,.88); --hover:rgba(255,255,255,.06);
+      --seg:#23272e; --seg-on:#343943; --pill-line:#2c3038; --chev:#8b919c; --tile:#262a32;
+      --focus:rgba(242,244,247,.75);
+      --pri-bg:#f2f4f7; --pri-ink:#111318; --pri-soft:#474d59; --pri-btn:#111318; --pri-btn-ink:#ffffff;
+      --lift:0 1px 0 rgba(255,255,255,.05) inset,0 8px 22px rgba(0,0,0,.42);
+      --lift-press:0 1px 0 rgba(255,255,255,.05) inset,0 2px 8px rgba(0,0,0,.42);
+      --tile-inset:inset 0 2px 5px rgba(0,0,0,.35);
+      --g1-bg:#232a52; --g1:#ffd36b; --g2-bg:#3a3124; --g2:#ff8a8f; --g3-bg:#3d2230; --g3:#ff8fb8;
+    }
+  }
+  :where(a,button,summary):focus-visible{outline:2px solid var(--focus)}
+  .top{background:var(--top-bg)}
+  .brand svg rect{fill:var(--ink)}
+  .brand svg path{stroke:var(--bg)}
+  .brand svg circle{fill:var(--bg)}
+  .nav a:hover,.lang button:hover,.fav:hover,.mine-clear:hover{background:var(--hover)}
+  .lang{background:var(--seg)}
+  .lang button.is-on,.lang button.is-on:hover{background:var(--seg-on);color:var(--ink);box-shadow:0 1px 3px rgba(20,24,40,.12)}
+  .only{border-color:var(--line-2)}
   h1 em{color:var(--ink)}
-  .btn--solid:hover{background:#2a2d34}
-  .btn--ghost{background:#fff;box-shadow:var(--lift)}
-  .btn--ghost:hover{background:#fff}
-  .card,.portal,.contact,.mine{background:#fff;box-shadow:var(--lift);border-radius:24px}
-  .card:hover,.portal:hover{background:#fff}
+  .btn--solid:hover{background:var(--mint);opacity:.9}
+  .btn--ghost,.btn--ghost:hover{background:var(--card);box-shadow:var(--lift)}
+  .card,.portal,.contact,.mine{background:var(--card);box-shadow:var(--lift);border-radius:24px}
+  .card:hover,.portal:hover{background:var(--card)}
   .mine-link{background:var(--bg)}
-  .mine-link:hover{background:#e7e9ec}
-  .fchip{background:#fff;box-shadow:var(--lift)}
-  .fchip:hover{background:#fff}
-  .search input{background:#fff;box-shadow:var(--lift)}
-  .search input:focus{outline-color:rgba(17,19,24,.55)}
-  .steps li::before{background:#e4e6ea}
-  .foot-links a:hover{border-bottom-color:rgba(17,19,24,.4)}
-  .ios-hint{background:#fff}
-  .toast{background:#fff;border-color:var(--line-2);box-shadow:0 10px 30px rgba(20,24,40,.18);color:var(--ink)}
+  .mine-link:hover{background:var(--card-2)}
+  .fchip,.fchip:hover{background:var(--card);box-shadow:var(--lift)}
+  .search input{background:var(--card);box-shadow:var(--lift)}
+  .search input:focus{outline-color:var(--focus)}
+  .steps li::before{background:var(--seg)}
+  .foot-links a:hover{border-bottom-color:var(--line-2)}
+  .ios-hint{background:var(--card)}
+  .toast{background:var(--card);border-color:var(--line-2);box-shadow:0 10px 30px rgba(0,0,0,.25);color:var(--ink)}
   .hero h1{font-size:clamp(30px,8vw,50px)}
   .hero-note{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-  .hero-note span{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid #dfe1e6;color:var(--dim);font-size:13px;font-weight:600}
+  .hero-note span{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--pill-line);color:var(--dim);font-size:13px;font-weight:600}
 
   /* flagship: one row per game */
   .flagship-head{align-items:center}
@@ -412,28 +440,29 @@
   .flagship-grid{grid-template-columns:1fr;gap:12px}
   .flagship-card{
     display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"icon name cta" "icon tag cta";
-    column-gap:16px;row-gap:2px;align-items:center;padding:16px;border-radius:24px;background:#fff;box-shadow:var(--lift);
+    column-gap:16px;row-gap:2px;align-items:center;padding:16px;border-radius:24px;background:var(--card);box-shadow:var(--lift);
   }
-  a.flagship-card:hover{background-color:#fff}
+  a.flagship-card:hover,.flagship-card.is-soon{background-color:var(--card)}
   a.flagship-card:active{transform:translateY(1px);box-shadow:var(--lift-press)}
   .flagship-card .fs-top{grid-area:cta}
-  .fs-icon{grid-area:icon;width:56px;height:56px;border-radius:18px;background:#eceef1;color:var(--ink);box-shadow:inset 0 2px 5px rgba(17,19,24,.10)}
+  .fs-icon,.flagship-card.is-soon .fs-icon{grid-area:icon;width:56px;height:56px;border-radius:18px;background:var(--tile);color:var(--ink);box-shadow:var(--tile-inset)}
   .fs-icon svg{width:28px;height:28px}
-  .flagship-card[data-game="orbit-merge"] .fs-icon{background:#1a1f3d;color:#ffcf5a}
-  .flagship-card[data-game="queenraged"] .fs-icon{background:#f6ecd9;color:#b3262f}
-  .flagship-card[data-game="pushover"] .fs-icon{background:#ffe3ec;color:#c8336e}
+  .flagship-card[data-game="orbit-merge"] .fs-icon{background:var(--g1-bg);color:var(--g1)}
+  .flagship-card[data-game="queenraged"] .fs-icon{background:var(--g2-bg);color:var(--g2)}
+  .flagship-card[data-game="pushover"] .fs-icon{background:var(--g3-bg);color:var(--g3)}
   .fs-name{grid-area:name;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fs-sub{display:inline;margin:0 0 0 6px;font-size:13px;color:var(--dim)}
   .fs-tagline{grid-area:tag;font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .flagship-card .fs-cta{grid-area:cta;width:auto;min-height:var(--tap);min-width:var(--tap);padding:0;border:0;background:transparent;color:var(--dim)}
   .flagship-card .fs-cta > span[aria-hidden]{display:none}
   .flagship-card:not(.is-primary) .fs-cta-txt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .flagship-card .fs-cta::after{content:"";width:10px;height:10px;border-right:2.4px solid #7b818c;border-top:2.4px solid #7b818c;transform:rotate(45deg);margin-right:6px}
-  .flagship-card.is-primary{background:#111318;color:#fff}
-  .flagship-card.is-primary .fs-sub,.flagship-card.is-primary .fs-tagline{color:#c9cdd5}
-  .flagship-card.is-primary .fs-cta{padding:0 16px;border-radius:999px;background:#fff;color:#111318;font-size:14px;font-weight:800}
+  .flagship-card .fs-cta::after{content:"";width:10px;height:10px;border-right:2.4px solid var(--chev);border-top:2.4px solid var(--chev);transform:rotate(45deg);margin-right:6px}
+  .flagship-card.is-primary{background:var(--pri-bg);color:var(--pri-ink)}
+  .flagship-card.is-primary .fs-sub,.flagship-card.is-primary .fs-tagline{color:var(--pri-soft)}
+  .flagship-card.is-primary .fs-cta{padding:0 16px;border-radius:999px;background:var(--pri-btn);color:var(--pri-btn-ink);font-size:14px;font-weight:800}
   .flagship-card.is-primary .fs-cta::after{content:none}
-  .fs-badge--live{background:#111318;color:#fff}
+  .fs-badge--live{background:var(--pri-bg);color:var(--pri-ink)}
+  .fs-badge--soon{background:var(--card-2);color:var(--soft)}
   @media (max-width:420px){
     .flagship-card.is-primary{grid-template-areas:"icon name" "icon tag" "cta cta";grid-template-columns:56px minmax(0,1fr)}
     .flagship-card.is-primary .fs-cta{width:100%;margin-top:12px}
@@ -443,7 +472,7 @@
   .hero-more .cta-row{flex-direction:column;gap:12px}
   .hero-more .cta-row .btn{width:100%;justify-content:space-between;min-height:56px;padding:0 18px;border-radius:20px;font-size:16px;font-weight:600}
   .hero-more .cta-row .btn > span[aria-hidden]{display:none}
-  .hero-more .cta-row a.btn::after{content:"";width:9px;height:9px;border-right:2.4px solid #7b818c;border-top:2.4px solid #7b818c;transform:rotate(45deg);margin-right:4px}
+  .hero-more .cta-row a.btn::after{content:"";width:9px;height:9px;border-right:2.4px solid var(--chev);border-top:2.4px solid var(--chev);transform:rotate(45deg);margin-right:4px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-4329093663684341">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329093663684341" crossorigin="anonymous"></script>

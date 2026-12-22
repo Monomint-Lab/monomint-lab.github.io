@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>MonoMint Phone — 별수없다·킹받는 퀸·썸 밀당 주력 게임 바로 열기</title>
     <meta name="description" content="MonoMint 폰 바로가기. 1분 합성 퍼즐 별수없다(Starstuck), 왕관 논리 퍼즐 킹받는 퀸(Queenraged), 1턴 전술 퍼즐 썸 밀당(Crush Pushover) 세 가지 주력 게임을 큰 버튼으로 바로 열고, 홈 화면에 추가해 앱처럼 쓰는 방법을 안내합니다.">
@@ -35,7 +35,7 @@
       /* 1223-4 soft card (대표님 12-23 07:25): light grey page, white cards that
          float a little, one black card for the main action, no sage/mint look. */
       :root{
-        color-scheme: light;
+        color-scheme: light dark;
         --bg:#f2f3f5;
         --surface:#ffffff;
         --surface2:#f7f8fa;
@@ -163,6 +163,26 @@
       .game[data-game="orbit-merge"] .icon{background:#1a1f3d;color:#ffcf5a}
       .game[data-game="queenraged"] .icon{background:#f6ecd9;color:#b3262f}
       .game[data-game="pushover"] .icon{background:#ffe3ec;color:#c8336e}
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1115;
+          --surface:#1b1e24;
+          --surface2:#22262d;
+          --ink:#f2f4f7;
+          --muted:#a1a8b4;
+          --line:#2c3038;
+          --accent:#f2f4f7;
+          --accent-ink:#111318;
+          --accent-soft:#262a32;
+          --sand:#262a32;
+          --shadow:0 1px 0 rgba(255,255,255,.05) inset,0 8px 22px rgba(0,0,0,.42);
+        }
+        .icon{box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+        .featured .icon{background:rgba(0,0,0,.08)}
+        .game[data-game="orbit-merge"] .icon{background:#232a52;color:#ffd36b}
+        .game[data-game="queenraged"] .icon{background:#3a3124;color:#ff8a8f}
+        .game[data-game="pushover"] .icon{background:#3d2230;color:#ff8fb8}
+      }
       .game-msg{margin:0;padding:16px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);font-size:14.5px;line-height:1.5}
       .game-retry{min-height:48px;margin:10px 0 0;padding:0 20px;border:1px solid var(--line);border-radius:14px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
       .share-note{margin:8px 2px 0;font-size:13px;color:var(--accent);font-weight:600}
