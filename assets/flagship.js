@@ -25,14 +25,14 @@
   var T = {
     ko: {
       live: '지금 플레이', soon: '준비중', soonNote: '곧 열립니다',
-      play: '플레이', copied: '링크를 복사했습니다.',
+      play: '바로 한 판', copied: '링크를 복사했습니다.',
       shareFail: '공유를 열지 못했어요. 주소창의 주소를 복사해 주세요.',
       loadFail: '주력 게임 목록을 불러오지 못했어요.', retry: '다시 불러오기',
       tagsLabel: '태그'
     },
     en: {
       live: 'Play now', soon: 'Coming soon', soonNote: 'Opens after launch',
-      play: 'Play', copied: 'Link copied.',
+      play: 'Play now', copied: 'Link copied.',
       shareFail: 'Could not share. Copy the address from the bar.',
       loadFail: 'Could not load the flagship games.', retry: 'Try again',
       tagsLabel: 'Tags'
@@ -105,7 +105,7 @@
         : '<span class="fs-badge fs-badge--soon">' + ICON_CLOCK + esc(t('soon')) + '</span>';
       var tags = tagsOf(g).map(function (x) { return '<li>#' + esc(x) + '</li>'; }).join('');
       var cta = live
-        ? '<span class="fs-cta">' + esc(t('play')) + ' <span aria-hidden="true">→</span></span>'
+        ? '<span class="fs-cta"><span class="fs-cta-txt">' + esc(t('play')) + '</span> <span aria-hidden="true">→</span></span>'
         : '<button type="button" class="fs-cta fs-cta--soon" disabled aria-disabled="true" aria-label="' +
           esc(mainName(g) + ' — ' + t('soon')) + '">' + esc(t('soon') + ' · ' + t('soonNote')) + '</button>';
 

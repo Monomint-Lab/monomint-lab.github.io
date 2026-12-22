@@ -30,36 +30,23 @@
       gtag('js', new Date());
       gtag('config', 'G-SLP33NQ8TS');
     </script>
-    <script src="/assets/flagship.js?v=1.1.0" defer></script>
+    <script src="/assets/flagship.js?v=1.2.0" defer></script>
     <style>
+      /* 1223-4 soft card (대표님 12-23 07:25): light grey page, white cards that
+         float a little, one black card for the main action, no sage/mint look. */
       :root{
         color-scheme: light dark;
-        --bg:#e9ede6;
-        --surface:#fbfcfa;
-        --surface2:#eef3ec;
-        --ink:#1d2a21;
-        --muted:#5b6a60;
-        --line:#d8e0d5;
-        --accent:#2e6b4f;
+        --bg:#f2f3f5;
+        --surface:#ffffff;
+        --surface2:#f7f8fa;
+        --ink:#111318;
+        --muted:#5a606c;
+        --line:#e3e5e9;
+        --accent:#111318;
         --accent-ink:#ffffff;
-        --accent-soft:#dcebe0;
-        --sand:#e8dfcf;
-        --shadow:0 10px 28px rgba(35,58,44,.10);
-      }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#121713;
-          --surface:#1b221d;
-          --surface2:#222b24;
-          --ink:#edf3ed;
-          --muted:#a7b5a9;
-          --line:#2e3a30;
-          --accent:#8fc7a6;
-          --accent-ink:#122018;
-          --accent-soft:#263a2d;
-          --sand:#3a3528;
-          --shadow:0 10px 28px rgba(0,0,0,.35);
-        }
+        --accent-soft:#eceef1;
+        --sand:#eceef1;
+        --shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 18px rgba(20,24,40,.08);
       }
       *{box-sizing:border-box}
       html{-webkit-text-size-adjust:100%}
@@ -86,7 +73,6 @@
       }
       .featured:active,.btn:active{transform:scale(.985)}
       .featured .icon{background:rgba(255,255,255,.18);color:inherit}
-      @media (prefers-color-scheme: dark){.featured .icon{background:rgba(0,0,0,.16)}}
       .icon{
         flex:0 0 54px;width:54px;height:54px;border-radius:17px;
         display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);
@@ -101,7 +87,7 @@
         display:flex;flex-direction:column;gap:14px;
         background:var(--surface);border:1px solid var(--line);
         border-radius:22px;padding:18px;min-height:148px;
-        box-shadow:0 4px 16px rgba(35,58,44,.05);
+        box-shadow:var(--shadow);
       }
       .btn .label strong{font-size:18px}
       .btn .label small{color:var(--muted);opacity:1}
@@ -151,7 +137,7 @@
         display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:16px 18px;
         border:1px solid var(--line);border-radius:22px;background:var(--surface);
         color:var(--ink);font:inherit;text-align:left;text-decoration:none;
-        box-shadow:0 4px 16px rgba(35,58,44,.05);transition:transform .12s ease;
+        box-shadow:var(--shadow);transition:transform .12s ease;
       }
       a.game:active{transform:scale(.985)}
       .game.is-soon{border-style:dashed;border-color:var(--muted);background:var(--surface);cursor:not-allowed}
@@ -172,6 +158,31 @@
       .game .arrow{flex:0 0 auto;font-size:24px;line-height:1;opacity:.75}
       .game .arrow svg{width:18px;height:18px;display:block}
       .game.is-soon .arrow{opacity:.7}
+      .btn,.row,.game{border-color:transparent;box-shadow:var(--shadow)}
+      .icon{box-shadow:inset 0 2px 5px rgba(17,19,24,.10)}
+      .game[data-game="orbit-merge"] .icon{background:#1a1f3d;color:#ffcf5a}
+      .game[data-game="queenraged"] .icon{background:#f6ecd9;color:#b3262f}
+      .game[data-game="pushover"] .icon{background:#ffe3ec;color:#c8336e}
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1115;
+          --surface:#1b1e24;
+          --surface2:#22262d;
+          --ink:#f2f4f7;
+          --muted:#a1a8b4;
+          --line:#2c3038;
+          --accent:#f2f4f7;
+          --accent-ink:#111318;
+          --accent-soft:#262a32;
+          --sand:#262a32;
+          --shadow:0 1px 0 rgba(255,255,255,.05) inset,0 8px 22px rgba(0,0,0,.42);
+        }
+        .icon{box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+        .featured .icon{background:rgba(0,0,0,.08)}
+        .game[data-game="orbit-merge"] .icon{background:#232a52;color:#ffd36b}
+        .game[data-game="queenraged"] .icon{background:#3a3124;color:#ff8a8f}
+        .game[data-game="pushover"] .icon{background:#3d2230;color:#ff8fb8}
+      }
       .game-msg{margin:0;padding:16px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);font-size:14.5px;line-height:1.5}
       .game-retry{min-height:48px;margin:10px 0 0;padding:0 20px;border:1px solid var(--line);border-radius:14px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
       .share-note{margin:8px 2px 0;font-size:13px;color:var(--accent);font-weight:600}
