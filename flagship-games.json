@@ -1,17 +1,17 @@
 {
-  "version": "2026-12-21.1",
-  "updated": "2026-12-21",
+  "version": "2026-12-23.1",
+  "updated": "2026-12-23",
   "note": "동시완주 3대 주력 게임의 유일한 출처. 루트 허브(index.html)와 폰 페이지(phone/index.html)가 /assets/flagship.js로 이 파일만 읽어 카드와 버튼을 그린다. 게임이 라이브로 머지되면 그 항목의 status를 'live'로 바꾸고 url에 실제 플레이 주소를 넣으면 두 화면에 바로 반영된다. coming_soon 항목의 url은 비워 두며 화면은 링크를 만들지 않는다.",
   "games": [
     {
       "id": "orbit-merge",
       "rank": 1,
       "status": "live",
-      "nameKo": "Orbit Merge",
-      "nameEn": "Orbit Merge",
+      "nameKo": "별수없다",
+      "nameEn": "Starstuck",
       "tagline": {
-        "ko": "같은 등급 코어를 붙여 한 단계 위로 올리는 1분 합성 퍼즐",
-        "en": "A one-minute merge puzzle: drop a core and let matching ones touch to rise a tier"
+        "ko": "같은 코어 붙여 키우기",
+        "en": "Merge matching cores"
       },
       "url": "/Monomint.Web-Arcade/apps/01-orbit-merge/",
       "tags": {
@@ -22,14 +22,14 @@
     {
       "id": "queenraged",
       "rank": 2,
-      "status": "coming_soon",
+      "status": "live",
       "nameKo": "킹받는 퀸",
       "nameEn": "Queenraged",
       "tagline": {
-        "ko": "가로·세로·색 구역마다 왕관 하나씩 채우는 1분 논리 퍼즐",
-        "en": "Fill every row, column and color region with one crown in a one-minute logic puzzle"
+        "ko": "줄마다 왕관 하나씩",
+        "en": "One crown per row"
       },
-      "url": "",
+      "url": "/Monomint.Web-Arcade/apps/19-queenraged/",
       "tags": {
         "ko": ["논리", "퍼즐", "두뇌", "데일리"],
         "en": ["logic", "puzzle", "brain", "daily"]
@@ -38,14 +38,14 @@
     {
       "id": "pushover",
       "rank": 3,
-      "status": "coming_soon",
-      "nameKo": "밀당",
-      "nameEn": "Pushover",
+      "status": "live",
+      "nameKo": "썸 밀당",
+      "nameEn": "Crush Pushover",
       "tagline": {
-        "ko": "적의 다음 수를 보고 밀어내 버티는 1턴 전술 퍼즐",
-        "en": "Read the enemy's next move, shove and outlast in a one-turn tactics puzzle"
+        "ko": "친구 피해 썸 지키기",
+        "en": "Dodge the third wheel"
       },
-      "url": "",
+      "url": "/Monomint.Web-Arcade/apps/20-pushover/",
       "tags": {
         "ko": ["전술", "퍼즐", "턴제", "전략"],
         "en": ["tactics", "puzzle", "turn-based", "strategy"]

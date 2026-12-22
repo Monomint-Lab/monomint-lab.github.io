@@ -3,7 +3,7 @@
   "note": "허브 카탈로그 단일 출처(PRD §3-2). 정적 카드(index.html)는 그대로 두고, 이 파일은 검색 태그·즐겨찾기·최근 사용·설치 목록에만 쓴다. 순서·slug는 index.html의 data-slug, tools/qa_root.py의 EXPECT_CARDS와 같아야 한다(tools/qa_pwa.py가 검사).",
   "apps": [
     { "slug": "01-orbit-merge", "no": "No.01", "kind": "game", "tier": "free", "order": 1,
-      "name": { "ko": "Orbit Merge", "en": "Orbit Merge" },
+      "name": { "ko": "별수없다", "en": "Starstuck" },
       "legacyUrl": "/Monomint.Web-Arcade/apps/01-orbit-merge/",
       "tags": { "ko": ["합성", "퍼즐", "머지", "일일 챌린지", "게임"], "en": ["merge", "puzzle", "daily", "game"] } },
     { "slug": "03-five-sec", "no": "No.02", "kind": "game", "tier": "free", "order": 2,
