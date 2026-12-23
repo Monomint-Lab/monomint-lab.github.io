@@ -12,13 +12,14 @@ three live flagship links matching flagship-games.json, no old names or
 contrast >= 4.5:1 inside the header, hero and flagship section, and the page
 really is light or dark as the device asks.
 
-Game entry (WARN only): each flagship link opened on the live arcade at 390px,
-with load time, console errors, sideways scroll and a 44px control on screen.
-
-Challenge links (WARN only, the games live in another repository): opening
-each game with ?t= (and ?d=today for the two daily games) loads without console
-errors, and 별수없다 / 킹받는 퀸 show the friend's number. 썸 밀당 sends a first
-visitor through its tutorial first by design, so only its errors are checked.
+Round trip (1223-15): at 320 and 390px, one tap on each flagship card of the hub
+and of /phone/ must land on that game (FAIL); the game's first screen is then
+measured (reach time, console errors, sideways scroll, main control fully on
+screen). The share link each game builds (01 ?mode=daily&t=, 19 and 20 ?d=&t=)
+is opened by a first-time friend at the same width, in Korean and at 390px also
+in English: the friend's number must show, with the main control on screen.
+Everything after the tap is WARN only, because the games live in another
+repository.
 """
 import argparse
 import datetime
@@ -140,71 +141,119 @@ def main():
                     fails += ["%s: %s" % (tag, b) for b in bad]
                     ctx.close()
 
-        # hub card -> live game first screen (390px, light, Korean): load time,
-        # errors, sideways scroll and one visible control to press. WARN only.
-        JS_ENTRY = r"""
-() => {
+        # 1223-15 round trip: hub or phone card (one tap) -> live game first screen ->
+        # the share link that game builds -> a first-time friend opening it at the
+        # same width. Hub/phone side FAILs (a card must reach its game); the games
+        # live in another repository, so everything after the tap is WARN only.
+        JS_GAME = r"""
+(sel) => {
   const n = performance.getEntriesByType('navigation')[0] || {};
-  const btns = Array.from(document.querySelectorAll('button, a.btn, [role=button]')).filter(b => {
-    const r = b.getBoundingClientRect(); const cs = getComputedStyle(b);
-    return r.width >= 44 && r.height >= 44 && r.top < innerHeight && r.bottom > 0 && cs.visibility !== 'hidden' && cs.display !== 'none';
-  });
-  return {dcl: Math.round(n.domContentLoadedEventEnd || 0), load: Math.round(n.loadEventEnd || 0),
-          scroll: [document.documentElement.scrollWidth, innerWidth], press: btns.length};
+  const el = sel ? document.querySelector(sel) : null;
+  const r = el ? el.getBoundingClientRect() : null;
+  return {load: Math.round(n.loadEventEnd || 0), scroll: [document.documentElement.scrollWidth, innerWidth],
+          main: r ? [Math.round(r.top), Math.round(r.bottom), innerHeight, r.width > 0 && r.height > 0] : null};
 }
 """
-        for url in want:
-            ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR")
-            page = ctx.new_page()
-            errs = []
-            page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-            page.on("pageerror", lambda e: errs.append(str(e)))
-            label = url.rstrip("/").split("/")[-1]
-            try:
-                page.goto(LIVE_BASE.rstrip("/") + url, wait_until="load", timeout=45000)
-                page.wait_for_timeout(1200)
-                e = page.evaluate(JS_ENTRY)
-                rows.append("  entry %-16s dcl=%dms load=%dms press44=%d scroll=%s errors=%d"
-                            % (label, e["dcl"], e["load"], e["press"], e["scroll"], len(errs)))
-                if errs:
-                    warns.append("entry %s: console %s" % (label, short(errs[0])))
-                if e["scroll"][0] > e["scroll"][1] + 1:
-                    warns.append("entry %s: scroll %d in %d" % ((label,) + tuple(e["scroll"])))
-                if not e["press"]:
-                    warns.append("entry %s: no 44px control on the first screen" % label)
-            except Exception as ex:
-                warns.append("entry %s: could not observe (%s)" % (label, short(ex)))
-            ctx.close()
-
-        # challenge links on the live arcade
         today = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
         game = LIVE_BASE + "Monomint.Web-Arcade/apps/"
-        checks = (
-            ("별수없다 ?t=1234", game + "01-orbit-merge/?t=1234", "#dareLine", ("1,234", "1234")),
-            ("킹받는 퀸 ?d&t=75", game + "19-queenraged/?d=%s&t=75" % today, "#bannerMsg", ("1:15", "75", "1분 15초", "15")),
-            ("썸 밀당 ?d&t=5", game + "20-pushover/?d=%s&t=5" % today, None, None),
+        # (label, hub link, first-screen control, share link the game builds, friend line, needles, receiver control)
+        trips = (
+            ("별수없다", "/Monomint.Web-Arcade/apps/01-orbit-merge/", "#startBtn",
+             game + "01-orbit-merge/?mode=daily&t=1234", "#dareLine", ("1,234", "1234"), "#startBtn"),
+            ("킹받는 퀸", "/Monomint.Web-Arcade/apps/19-queenraged/", "#board",
+             game + "19-queenraged/?d=%s&t=75" % today, "#bannerMsg", ("1:15", "75", "1분 15초"), "#board"),
+            ("썸 밀당", "/Monomint.Web-Arcade/apps/20-pushover/", "#board",
+             game + "20-pushover/?d=%s&t=5" % today, "#bannerMsg", ("5",), "#goBtn"),
         )
-        for label, url, sel, needles in checks:
-            ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR")
-            page = ctx.new_page()
+        live_games = LIVE_BASE.rstrip("/") + "/Monomint.Web-Arcade/"
+
+        def proxy(route):
+            # the local hub links to /Monomint.Web-Arcade/...; fetch those from production
+            u = route.request.url
+            try:
+                route.fulfill(response=route.fetch(url=live_games + u.split("/Monomint.Web-Arcade/", 1)[1]))
+            except Exception:
+                route.abort()
+
+        def watch(page):
             errs = []
             page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             page.on("pageerror", lambda e: errs.append(str(e)))
-            note = ""
-            try:
-                page.goto(url, wait_until="load", timeout=45000)
-                page.wait_for_timeout(2000)
-                if sel:
-                    txt = page.locator(sel).first.inner_text(timeout=3000).strip()
-                    note = repr(txt[:50])
-                    if not any(n in txt for n in needles):
-                        warns.append("challenge %s: %s shows %r" % (label, sel, txt[:60]))
-            except Exception as e:
-                warns.append("challenge %s: could not observe (%s)" % (label, short(e)))
-            if errs:
-                warns.append("challenge %s: console %s" % (label, short(errs[0])))
-            rows.append("  challenge %-18s errors=%d %s" % (label, len(errs), note))
-            ctx.close()
+            return errs
+
+        def above(m):
+            return m and m[3] and m[0] >= 0 and m[1] <= m[2] + 1
+
+        for start in ("", "phone/"):
+            for w, h in ((320, 640), (390, 844)):
+                for label, href, ctl, share, line, needles, rctl in trips:
+                    tag = "%s %s %d" % (start or "hub", label, w)
+                    ctx = browser.new_context(viewport={"width": w, "height": h}, locale="ko-KR")
+                    page = ctx.new_page()
+                    if not args.live:
+                        page.route("**/Monomint.Web-Arcade/**", proxy)
+                    errs = watch(page)
+                    clicks = 0
+                    try:
+                        page.goto(base + start, wait_until="load", timeout=45000)
+                        page.wait_for_timeout(700)
+                        hub_errs = len(errs)
+                        card = page.locator('#flagshipGrid a[href="{0}"], #flagshipList a[href="{0}"]'.format(href)).first
+                        t0 = datetime.datetime.now()
+                        with page.expect_navigation(wait_until="load", timeout=45000):
+                            card.click(timeout=8000)
+                        clicks = 1
+                        page.wait_for_timeout(900)
+                        ms = int((datetime.datetime.now() - t0).total_seconds() * 1000)
+                        g = page.evaluate(JS_GAME, ctl)
+                        if "/Monomint.Web-Arcade/" not in page.url or not page.url.rstrip("/").endswith(href.rstrip("/")):
+                            fails.append("trip %s: card went to %s" % (tag, page.url))
+                        if hub_errs:
+                            fails.append("trip %s: console on %s %s" % (tag, start or "hub", short(errs[0])))
+                        if len(errs) > hub_errs:
+                            warns.append("trip %s: game console %s" % (tag, short(errs[hub_errs])))
+                        if g["scroll"][0] > g["scroll"][1] + 1:
+                            warns.append("trip %s: game scroll %d in %d" % ((tag,) + tuple(g["scroll"])))
+                        if not above(g["main"]):
+                            warns.append("trip %s: %s not fully on the first screen %r" % (tag, ctl, g["main"]))
+                        rows.append("  trip %-22s taps=%d reach=%dms load=%dms main=%s scroll=%s errors=%d"
+                                    % (tag, clicks, ms, g["load"], "on" if above(g["main"]) else "off", g["scroll"], len(errs)))
+                    except Exception as ex:
+                        fails.append("trip %s: could not reach the game (%s)" % (tag, short(ex)))
+                    ctx.close()
+
+                    # the friend who gets the share link: fresh storage, same width
+                    if start:
+                        continue
+                    for lang in (("ko", "en") if w == 390 else ("ko",)):
+                        rtag = "friend %s %d %s" % (label, w, lang)
+                        ctx = browser.new_context(viewport={"width": w, "height": h}, locale="ko-KR" if lang == "ko" else "en-US")
+                        page = ctx.new_page()
+                        errs = watch(page)
+                        note = ""
+                        try:
+                            t0 = datetime.datetime.now()
+                            page.goto(share + ("&lang=en" if lang == "en" else ""), wait_until="load", timeout=45000)
+                            txt = page.locator(line).first
+                            txt.wait_for(state="visible", timeout=5000)
+                            seen = int((datetime.datetime.now() - t0).total_seconds() * 1000)
+                            page.wait_for_timeout(600)
+                            s_txt = txt.inner_text(timeout=3000).strip()
+                            g = page.evaluate(JS_GAME, rctl)
+                            note = repr(s_txt[:48])
+                            if not any(n in s_txt for n in needles):
+                                warns.append("%s: %s shows %r" % (rtag, line, s_txt[:60]))
+                            if not above(g["main"]):
+                                warns.append("%s: %s below the first screen %r" % (rtag, rctl, g["main"]))
+                            if g["scroll"][0] > g["scroll"][1] + 1:
+                                warns.append("%s: scroll %d in %d" % ((rtag,) + tuple(g["scroll"])))
+                            rows.append("  %-26s line=%dms main=%s errors=%d %s"
+                                        % (rtag, seen, "on" if above(g["main"]) else "off", len(errs), note))
+                        except Exception as ex:
+                            warns.append("%s: could not observe (%s)" % (rtag, short(ex)))
+                        if errs:
+                            warns.append("%s: console %s" % (rtag, short(errs[0])))
+                        ctx.close()
         browser.close()
     if srv:
         srv.shutdown()
