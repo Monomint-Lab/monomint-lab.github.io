@@ -17,7 +17,8 @@ and of /phone/ must land on that game (FAIL); the game's first screen is then
 measured (reach time, console errors, sideways scroll, main control fully on
 screen). The share link each game builds (01 ?mode=daily&t=, 19 and 20 ?d=&t=)
 is opened by a first-time friend at the same width, in Korean and at 390px also
-in English: the friend's number must show, with the main control on screen.
+in English: the friend's number must show (별수없다's daily link draws it on the
+board and says it in its live region), with the main control on screen.
 Everything after the tap is WARN only, because the games live in another
 repository.
 """
@@ -159,7 +160,7 @@ def main():
         # (label, hub link, first-screen control, share link the game builds, friend line, needles, receiver control)
         trips = (
             ("별수없다", "/Monomint.Web-Arcade/apps/01-orbit-merge/", "#startBtn",
-             game + "01-orbit-merge/?mode=daily&t=1234", "#dareLine", ("1,234", "1234"), "#startBtn"),
+             game + "01-orbit-merge/?mode=daily&t=1234", "#liveLine", ("1,234", "1234"), "#board"),
             ("킹받는 퀸", "/Monomint.Web-Arcade/apps/19-queenraged/", "#board",
              game + "19-queenraged/?d=%s&t=75" % today, "#bannerMsg", ("1:15", "75", "1분 15초"), "#board"),
             ("썸 밀당", "/Monomint.Web-Arcade/apps/20-pushover/", "#board",
@@ -234,11 +235,17 @@ def main():
                         try:
                             t0 = datetime.datetime.now()
                             page.goto(share + ("&lang=en" if lang == "en" else ""), wait_until="load", timeout=45000)
+                            # 별수없다's daily link skips the start screen and draws the friend's
+                            # score on the board (canvas); its live region says the same words
                             txt = page.locator(line).first
-                            txt.wait_for(state="visible", timeout=5000)
+                            txt.wait_for(state="attached", timeout=5000)
+                            for _ in range(25):
+                                if any(n in (txt.text_content() or "") for n in needles):
+                                    break
+                                page.wait_for_timeout(200)
                             seen = int((datetime.datetime.now() - t0).total_seconds() * 1000)
                             page.wait_for_timeout(600)
-                            s_txt = txt.inner_text(timeout=3000).strip()
+                            s_txt = (txt.text_content() or "").strip()
                             g = page.evaluate(JS_GAME, rctl)
                             note = repr(s_txt[:48])
                             if not any(n in s_txt for n in needles):
