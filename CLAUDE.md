@@ -134,6 +134,7 @@ tools/qa_root.py            루트 허브 검증 (카드 수·순서·링크 200
 tools/qa_muse_bridge.py     브리지 검증 (`EXPECT_URLS` 도구 URL 200, JSON 팩트시트, 복사 버튼)
 tools/qa_pickle_invite.py   초대 랜딩 검증 (초대 링크·문구·KO/EN·FAQ JSON-LD)
 tools/qa_pwa.py             허브 2.0 검증 (manifest·SW·apps.json·검색·즐겨찾기·최근·오프라인 열기, `--live`)
+tools/qa_hub_flow.py        허브 첫 화면 흐름 (밝은·다크×한·영×320/390/1280: 주 행동 1개·3종 링크·44px·대비, 3종 도전 링크 왕복은 경고, `--live`)
 tools/qa_flagship.py        주력 3종 검증 (데이터 스키마·준비중 링크 0·390/320/1280·44px·대비·reduced-motion·GA4·데이터만 바꿨을 때 자동 반영, `--live`)
 tools/monomint/inbox.json   에이전트 공용 작업 기록 (append only, `entries[]`)
 scripts/hamzzi/            🐹 무인 햄찌 1시간 자동 루프(매시 20분)(launchd 데몬, 사용량 가드는 5시간 창 기준) — 등록·정지·해제는 `scripts/hamzzi/README.md`
