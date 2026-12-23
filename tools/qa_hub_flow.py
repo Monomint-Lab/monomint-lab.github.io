@@ -12,6 +12,9 @@ three live flagship links matching flagship-games.json, no old names or
 contrast >= 4.5:1 inside the header, hero and flagship section, and the page
 really is light or dark as the device asks.
 
+Game entry (WARN only): each flagship link opened on the live arcade at 390px,
+with load time, console errors, sideways scroll and a 44px control on screen.
+
 Challenge links (WARN only, the games live in another repository): opening
 each game with ?t= (and ?d=today for the two daily games) loads without console
 errors, and 별수없다 / 킹받는 퀸 show the friend's number. 썸 밀당 sends a first
@@ -136,6 +139,42 @@ def main():
                                    r["scroll"], len(errs), "ok" if not bad else "FAIL"))
                     fails += ["%s: %s" % (tag, b) for b in bad]
                     ctx.close()
+
+        # hub card -> live game first screen (390px, light, Korean): load time,
+        # errors, sideways scroll and one visible control to press. WARN only.
+        JS_ENTRY = r"""
+() => {
+  const n = performance.getEntriesByType('navigation')[0] || {};
+  const btns = Array.from(document.querySelectorAll('button, a.btn, [role=button]')).filter(b => {
+    const r = b.getBoundingClientRect(); const cs = getComputedStyle(b);
+    return r.width >= 44 && r.height >= 44 && r.top < innerHeight && r.bottom > 0 && cs.visibility !== 'hidden' && cs.display !== 'none';
+  });
+  return {dcl: Math.round(n.domContentLoadedEventEnd || 0), load: Math.round(n.loadEventEnd || 0),
+          scroll: [document.documentElement.scrollWidth, innerWidth], press: btns.length};
+}
+"""
+        for url in want:
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="ko-KR")
+            page = ctx.new_page()
+            errs = []
+            page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: errs.append(str(e)))
+            label = url.rstrip("/").split("/")[-1]
+            try:
+                page.goto(LIVE_BASE.rstrip("/") + url, wait_until="load", timeout=45000)
+                page.wait_for_timeout(1200)
+                e = page.evaluate(JS_ENTRY)
+                rows.append("  entry %-16s dcl=%dms load=%dms press44=%d scroll=%s errors=%d"
+                            % (label, e["dcl"], e["load"], e["press"], e["scroll"], len(errs)))
+                if errs:
+                    warns.append("entry %s: console %s" % (label, short(errs[0])))
+                if e["scroll"][0] > e["scroll"][1] + 1:
+                    warns.append("entry %s: scroll %d in %d" % ((label,) + tuple(e["scroll"])))
+                if not e["press"]:
+                    warns.append("entry %s: no 44px control on the first screen" % label)
+            except Exception as ex:
+                warns.append("entry %s: could not observe (%s)" % (label, short(ex)))
+            ctx.close()
 
         # challenge links on the live arcade
         today = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
