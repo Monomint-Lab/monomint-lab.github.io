@@ -137,6 +137,21 @@ ul.check li::before{content:"";position:absolute;left:0;top:.42em;width:15px;hei
 .post-title{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.38;margin:5px 0 4px}
 .post-desc{display:block;font-size:13px;color:var(--soft);line-height:1.55}
 .empty{border:1px dashed var(--line-2);border-radius:14px;padding:22px;text-align:center;color:var(--dim);font-size:14px}
+.guides-jump{margin:-12px 0 18px}
+.guides-jump a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--mint);font-size:13.5px;font-weight:800;text-decoration:none}
+.guides-jump a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- guide collection (links out to the guide.html pages on this host) ---------- */
+.guides{margin:46px 0 6px;border-top:1px solid var(--line);padding-top:26px}
+.guides h2{font-size:clamp(20px,5vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:0 0 8px}
+.guides-lede{color:var(--soft);font-size:14px;margin:0 0 20px}
+.guide-group{margin:0 0 24px}
+.guide-group h3{font-size:12.5px;letter-spacing:.09em;color:var(--mint);margin:0 0 9px;font-weight:800}
+.guide-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.guide-link{display:flex;flex-direction:column;justify-content:center;min-height:var(--tap);padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:linear-gradient(172deg,rgba(255,255,255,.045),rgba(255,255,255,.008))}
+.guide-link:hover{border-color:rgba(56,242,199,.42)}
+.guide-t{font-size:14.5px;font-weight:800;line-height:1.42;letter-spacing:-.01em;color:var(--ink)}
+.guide-d{font-size:12.5px;color:var(--dim);line-height:1.5;margin-top:2px}
 
 /* ---------- footer ---------- */
 .foot{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;font-size:12.5px;color:var(--dim)}
@@ -147,5 +162,6 @@ ul.check li::before{content:"";position:absolute;left:0;top:.42em;width:15px;hei
 @media (min-width:720px){
   .list{grid-template-columns:1fr 1fr}
   .post-title{font-size:16px}
+  .guide-list{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

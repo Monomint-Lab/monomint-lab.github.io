@@ -15,6 +15,7 @@ What it holds down, post by post:
   assets    no external image, font, stylesheet or script; nothing but CSS/SVG drawn
   copy      no superlatives and no \"no ads\" promise while AdSense is under review
   sitemap   the BLOG block equals what tools/build_blog.py generates; lastmod = dateModified
+  guides    every .guide-link on the listing is a same-host URL listed in sitemap.xml
 
 Exit codes: 0 = pass, 1 = a P0 violation (blocking), 2 = the observation itself failed.
 Standard library only; --live needs nothing beyond urllib.
@@ -484,6 +485,22 @@ def run(live=False):
             failures.append("sitemap.xml: %s is not listed" % short(page_url(p["slug"])))
     if posts and BASE + "/blog/" not in locs:
         failures.append("sitemap.xml: /blog/ index is not listed")
+
+    # --- guide collection: every guide-link on blog/index.html is a same-host URL
+    #     listed in sitemap.xml (the GUIDE block), so the listing and the sitemap
+    #     never drift apart.
+    all_locs = set(re.findall(r"<loc>(.*?)</loc>", text))
+    guide_links = [a for a in idx.anchors if "guide-link" in (a["attrs"].get("class") or "").split()]
+    detail["guides"] = len(guide_links)
+    if not guide_links:
+        failures.append("blog/index.html: the guide collection (#guides) has no guide-link entries")
+    for a in guide_links:
+        href = a["href"].strip()
+        full = href if href.startswith("http") else BASE + href
+        if not full.startswith(BASE + "/"):
+            failures.append("blog/index.html: guide link %s is not on %s" % (short(href), BASE))
+        elif full not in all_locs:
+            failures.append("blog/index.html: guide link %s is not listed in sitemap.xml" % short(href))
 
     # --- robots ---
     robots = open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read()
