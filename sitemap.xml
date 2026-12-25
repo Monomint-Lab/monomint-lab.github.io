@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- The studio root (monomint-lab.github.io). This file carries only the pages
-       that belong to this repository — the hub, its four trust pages (about,
-       contact, privacy, terms), the phone shortcut, and the four hub-linked local
-       games. Each tool site under the same origin keeps its own sitemap, and
-       robots.txt lists all of them:
+  <!-- The studio root (monomint-lab.github.io) sitemap. Every URL in this file is on
+       this one host (https://monomint-lab.github.io/) — the XML sitemap host rule — and
+       answered HTTP 200 when checked on 2026-12-26.
+       Sections: the hub and its four trust pages (about, contact, privacy, terms), the
+       phone shortcut, the GUIDE block (indexable guide.html pages under this host:
+       Monomint.Services, Monomint.Web-Arcade, Monomint.Tools), and the BLOG block
+       generated from blog/posts.json. The tool sites also keep their own sitemaps under
+       the same origin, and robots.txt lists all of them:
          /Monomint.Services/sitemap.xml     toolbox portal, salary, prompt builder, exam maker, severance, meeting cost timer
          /Monomint.Web-Arcade/sitemap.xml   games and the arcade apps + privacy/terms
          /Monomint.Tools/sitemap.xml        leak finder + guide
@@ -13,7 +16,11 @@
        Monomint.Web-Arcade-2 (former MintDungeon) is private while MintDungeon moves into
        Monomint.Web-Arcade: its Pages site is off, the hub card No.21 is held, and it comes
        back here after the migration.
-       pickle-invite.html and muse-bridge.html are deliberately absent: both carry
+       Left out on purpose (2026-12-26 AdSense batch 2): the four thin root /games/ pages
+       (dalpaengi-reising-beting, byeolssias-jeongweon, byeolbangul-meoji,
+       mujigae-dwijibgi-jeongweon) carry <meta name="robots" content="noindex,follow"> until
+       they get real rule text, and the hub still links and plays them; quick-decision's
+       guide.html is noindex,follow too. pickle-invite.html and muse-bridge.html carry
        <meta name="robots" content="noindex..."> (invite page: noindex,nofollow; internal
        promotion brief: noindex, follow). -->
   <url>
@@ -52,31 +59,116 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <!-- Hub-linked local games (cards No.22, No.24, No.25, No.26) -->
+  <!-- GUIDES:START — live indexable guide pages on this host (monomint-lab.github.io).
+       Every URL below answered HTTP 200 with no noindex meta on 2026-12-26; the list is
+       hand-checked (no lastmod). Same host as this sitemap, so it is valid here.
+       /Monomint.Web-Arcade/apps/04-quick-decision/guide.html is noindex,follow and left out. -->
   <url>
-    <loc>https://monomint-lab.github.io/games/dalpaengi-reising-beting/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/guide.html</loc>
   </url>
   <url>
-    <loc>https://monomint-lab.github.io/games/byeolssias-jeongweon/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/guide.html</loc>
   </url>
   <url>
-    <loc>https://monomint-lab.github.io/games/byeolbangul-meoji/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/pension-tax-refund/guide.html</loc>
   </url>
   <url>
-    <loc>https://monomint-lab.github.io/games/mujigae-dwijibgi-jeongweon/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/cheongyak-score/guide.html</loc>
   </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/gift-money/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/18-yearend-docs/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/12-before-too-late/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/14-demo-recorder/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/15-ai-tool-router/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/invisible-work/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/16-post-precheck/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Services/apps/17-mind-tests/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Tools/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Tools/split-bill/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/01-orbit-merge/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/03-five-sec/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/07-sequence-memory/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/08-dodge-rush/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/09-mint-runner/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/10-perfect-circle/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/11-chosung-speed/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/12-odd-color/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/13-perfect-tower/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/14-perfect-moment/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/15-samguk-march/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/17-moonlit-parry/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/16-card-album/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/18-signal-auction/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/19-queenraged/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/20-pushover/guide.html</loc>
+  </url>
+  <url>
+    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/21-cat-box/guide.html</loc>
+  </url>
+  <!-- GUIDES:END -->
   <!-- BLOG:START — generated by tools/build_blog.py from blog/posts.json; do not hand-edit -->
   <url>
     <loc>https://monomint-lab.github.io/blog/</loc>
