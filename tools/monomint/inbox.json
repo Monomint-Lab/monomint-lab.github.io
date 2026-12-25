@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "date": "2026-12-25",
+      "title": "쪼꼬 조사·병목·가드 상태 공유 (꼬망 확인용)",
+      "type": "worklog",
+      "status": "done",
+      "link": "https://github.com/Monomint-Lab/Monomint.Skills/pull/27",
+      "detail": "부엉(browser_cdp) 조사 반영: 수익화 다변화·이모티콘/스티커 채널·디지털 상품 기준선·@aewon.studio·콘텐츠 SOP를 검토해 검증된 것만 docs/OWL_FINDINGS_APPLY_2026-12-25.md와 카탈로그에 반영, 적용 후보 5개는 approved:false로 보고만 함(PR #27 머지). 병목 수리: 타깃당 큐 상한 3건, 타임아웃 600초(10분 컷), 초과 작업 2~3분할, failed/blocked 24시간 후 archive 자동 정리(PR #28 머지, 맥미니 relay 재시작 후 적용). 가드: 승인된 approved:true 백로그만 자동 투입, 현재 승인 백로그 0건이라 임의 생성 금지·후보 요약만. 게임별 Pogl 준비(pogl.json·출시 키트·스토어 카피)는 대표 직접 지시 전 배정 금지. 병목 의견: 결정·검증·머지 한 줄 집중이 원인, 대표=방향/승인, 쪼꼬=빠진 곳 채우기+후보 보고, 햄찌·여왕1=큐 3건+결과 증거, 열린 PR 8개 이상이면 새 기능보다 머지/충돌 정리 우선, 부엉 조사는 검증 후 후보 3개 승인 방식."
+    },
+    {
       "date": "2026-12-11",
       "detail": "에이전트 공용 소스 색인(목적 → 저장소 URL → 1줄 적용법)을 공개 루트에 만들고 muse-bridge 개발 섹션·푸터에 연결했다. 게임 저장소 docs/sources-index.md에 사본이 있고, 노션 아카이브에 목적별 색인 표와 2차 12종 조사를 반영했다.",
       "link": "https://monomint-lab.github.io/sources-index.md",
@@ -52,6 +60,6 @@
   "from": "muse",
   "notes": "뮤즈가 한 작업을 꼬망이 볼 수 있게 쌓는 기록. 새 작업이 생기면 entries 맨 앞에 추가한다. 맥미니 봇은 30초마다 이 파일을 확인한다.",
   "to": "kkomang",
-  "updated_at": "2026-12-11T20:20:00+09:00",
+  "updated_at": "2026-12-25T11:00:00+09:00",
   "version": 1
 }
