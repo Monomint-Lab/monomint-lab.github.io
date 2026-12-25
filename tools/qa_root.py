@@ -62,7 +62,7 @@ EXPECT_CARDS = (
     ("No.18", "/Monomint.Web-Arcade/apps/14-perfect-moment/"),
     ("No.19", "/Monomint.Web-Arcade/apps/15-samguk-march/"),
     ("No.20", "/Monomint.Web-Arcade/apps/17-moonlit-parry/"),
-    ("No.21", "/Monomint.MintDungeon/"),
+    ("No.21", "/Monomint.Web-Arcade-2/"),
     ("No.22", "/games/dalpaengi-reising-beting/"),
     ("No.24", "/games/byeolssias-jeongweon/"),
     ("No.25", "/games/byeolbangul-meoji/"),
@@ -74,8 +74,8 @@ EXPECT_CARDS = (
     ("No.07", "/Monomint.Services/apps/05-prompt-builder/"),
     ("No.08", "/Monomint.Services/apps/06-exam-maker/"),
     ("No.09", "/Monomint.Tools/"),
-    ("No.10", "/Monomint.ReviewReply/"),
-    ("No.11", "/Monomint.ClipBrief/"),
+    ("No.10", "/Monomint.Tools-1/"),
+    ("No.11", "/Monomint.Services/apps/meeting-cost/"),
     ("No.12", "/Monomint.Services/apps/10-severance-leave/"),
 )
 
@@ -96,12 +96,15 @@ MARKERS = (
 )
 
 STATIC_FILES = ("index.html", "favicon.svg", "sitemap.xml", "robots.txt",
-                "googled476ad45cfa77f72.html", "privacy.html", "terms.html",
-                "blog/index.html", "llms.txt")
+                "googled476ad45cfa77f72.html", "about.html", "contact.html",
+                "privacy.html", "terms.html", "blog/index.html", "llms.txt")
 
-# The hub's own legal documents. Each one has to keep the analytics and ad
-# markers (a policy page is still a page Google reads) and point at its sibling.
-LEGAL_PAGES = (("privacy.html", ("terms.html", "privacy.html")),
+# The hub's own trust pages (about, contact) and legal documents (privacy, terms).
+# Each one has to keep the analytics and ad markers (a policy page is still a
+# page Google reads) and point at its sibling.
+LEGAL_PAGES = (("about.html", ("contact.html", "about.html")),
+               ("contact.html", ("about.html", "contact.html")),
+               ("privacy.html", ("terms.html", "privacy.html")),
                ("terms.html", ("privacy.html", "terms.html")))
 LEGAL_MARKERS = (
     ("googletagmanager.com/gtag/js?id=G-SLP33NQ8TS", "GA4 tag"),
@@ -112,11 +115,15 @@ LEGAL_MARKERS = (
     ("by Carpe.diem", "by Carpe.diem credit"),
 )
 
-# Pages this repository owns; each must appear in sitemap.xml.
+# Pages this repository owns that belong in sitemap.xml.
+# pickle-invite.html is noindex,nofollow and deliberately kept out of the sitemap.
 SITEMAP_PAGES = ("https://monomint-lab.github.io/",
+                 "https://monomint-lab.github.io/about.html",
+                 "https://monomint-lab.github.io/contact.html",
                  "https://monomint-lab.github.io/privacy.html",
-                 "https://monomint-lab.github.io/terms.html",
-                 "https://monomint-lab.github.io/pickle-invite.html")
+                 "https://monomint-lab.github.io/terms.html")
+# noindex pages that must NOT be listed in sitemap.xml.
+SITEMAP_ABSENT = ("https://monomint-lab.github.io/pickle-invite.html",)
 
 JS_CARDS = r"""
 () => Array.from(document.querySelectorAll('#tools article.card')).map(c => ({
@@ -267,6 +274,9 @@ def run(live=False):
         detail["markers"].append({"marker": "sitemap: %s" % loc, "ok": ok})
         if not ok:
             failures.append("sitemap.xml is missing %s" % loc)
+    for loc in SITEMAP_ABSENT:
+        if "<loc>%s</loc>" % loc in sitemap:
+            failures.append("sitemap.xml lists noindex page %s" % loc)
 
     try:
         if not live:

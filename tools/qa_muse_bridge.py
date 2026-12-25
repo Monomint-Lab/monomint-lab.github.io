@@ -54,8 +54,8 @@ EXPECT_URLS = (
     "/Monomint.Services/apps/05-prompt-builder/",
     "/Monomint.Services/apps/06-exam-maker/",
     "/Monomint.Tools/",
-    "/Monomint.ReviewReply/",
-    "/Monomint.ClipBrief/",
+    "/Monomint.Tools-1/",
+    "/Monomint.Services/apps/meeting-cost/",
     "/Monomint.Services/apps/10-severance-leave/",
 )
 
