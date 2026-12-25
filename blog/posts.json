@@ -33,7 +33,7 @@
       "tool": {
         "key": "ReviewReply",
         "name": "계약서 독소조항 체크기",
-        "url": "https://monomint-lab.github.io/Monomint.ReviewReply/"
+        "url": "https://monomint-lab.github.io/Monomint.Tools-1/"
       }
     },
     {
@@ -84,7 +84,7 @@
       "tool": {
         "key": "ClipBrief",
         "name": "회의 비용 타이머 · 내 진짜 시급",
-        "url": "https://monomint-lab.github.io/Monomint.ClipBrief/"
+        "url": "https://monomint-lab.github.io/Monomint.Services/apps/meeting-cost/"
       },
       "related": [
         "subscription-leak-30s"
@@ -264,7 +264,7 @@
       "tool": {
         "key": "ReviewReply",
         "name": "계약서 독소조항 체크기",
-        "url": "https://monomint-lab.github.io/Monomint.ReviewReply/"
+        "url": "https://monomint-lab.github.io/Monomint.Tools-1/"
       },
       "related": [
         "contract-red-flags"

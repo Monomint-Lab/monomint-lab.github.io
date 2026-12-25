@@ -66,8 +66,11 @@ MARKERS = (
     ("#38f2c7", "mint token"),
     ('target="_blank"', "new-tab CTA"),
     ('rel="noopener noreferrer"', "noopener on CTA"),
-    ("/Monomint.Web-Arcade/privacy.html", "privacy footer link"),
-    ("/Monomint.Web-Arcade/terms.html", "terms footer link"),
+    ('name="robots" content="noindex,nofollow"', "noindex meta (referral page stays de-indexed)"),
+    ("./about.html", "about footer link"),
+    ("./contact.html", "contact footer link"),
+    ("./privacy.html", "privacy footer link (hub policy)"),
+    ("./terms.html", "terms footer link (hub terms)"),
     ('href="./"', "link back to the hub"),
 )
 
@@ -266,8 +269,8 @@ def run(live=False):
             failures.append("JSON-LD does not parse: %s" % short_err(str(e)))
 
     # Navigation wiring: sitemap, hub link, bridge campaigns.
-    if (BASE + "/" + PAGE) not in sitemap:
-        failures.append("sitemap.xml does not list the page")
+    if (BASE + "/" + PAGE) in sitemap:
+        failures.append("sitemap.xml lists the page, but it is noindex,nofollow and must stay out")
     if sitemap.count("<url>") != sitemap.count("</url>"):
         failures.append("sitemap.xml url tags unbalanced")
     detail["sitemap_urls"] = len(re.findall(r"<loc>", sitemap))

@@ -35,7 +35,8 @@ INDEX_HTML = os.path.join(ROOT, "index.html")
 POSTS_JSON = os.path.join(ROOT, "blog", "posts.json")
 
 SECTIONS = (("game", "게임"), ("tool", "도구"))
-HUB_PAGES = (("개인정보처리방침", "/privacy.html"), ("이용약관", "/terms.html"))
+HUB_PAGES = (("소개", "/about.html"), ("문의", "/contact.html"),
+             ("개인정보처리방침", "/privacy.html"), ("이용약관", "/terms.html"))
 
 CARD_RE = re.compile(r'<article class="card" data-slug="([^"]+)"[^>]*>(.*?)</article>', re.S)
 DESC_RE = re.compile(r'<p class="desc"[^>]*>(.*?)</p>', re.S)

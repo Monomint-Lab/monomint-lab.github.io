@@ -1,6 +1,6 @@
 # MonoMint
 
-> MonoMint는 설치·회원가입 없이 바로 쓰는 무료 웹 도구함입니다. 주력 게임 별수없다·킹받는 퀸·썸 밀당과 게임 19종, 월급 실수령 비교기·AI 프롬프트 조립기·계약서 독소조항 체크기 등 도구 8종을 브라우저에서 씁니다.
+> MonoMint는 설치·회원가입 없이 바로 쓰는 무료 웹 도구함입니다. 주력 게임 별수없다·킹받는 퀸·썸 밀당과 게임 18종, 월급 실수령 비교기·AI 프롬프트 조립기·계약서 독소조항 체크기 등 도구 8종을 브라우저에서 씁니다.
 
 설치·회원가입 없이 브라우저에서 바로 쓰는 무료 게임과 도구를 모은 허브입니다.
 
@@ -17,13 +17,12 @@
 - [퍼펙트 타워](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/13-perfect-tower/): 좌우로 움직이는 블록을 탭 한 번으로 떨어뜨려 탑을 쌓습니다.
 - [딱 맞는 순간](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/14-perfect-moment/): 원을 도는 점이 초록 칸에 들어온 순간 탭하는 60초 원터치 타이밍 게임.
 - [삼국 대행진](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/15-samguk-march/): 촉·위·오 장수를 편성해 세로 전장에서 적의 성을 무너뜨리는 도트 디펜스.
-- [달빛 슬래시](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/17-moonlit-parry/): 공격 링이 겹치는 순간 탭해 받아치는 한 손 타이밍 게임.
-- [Mint Dungeon](https://monomint-lab.github.io/Monomint.MintDungeon/): 민트 던전을 탐험하며 몬스터와 싸우는 웹 게임.
+- [달빛 슬래시](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/17-moonlit-parry/): 뒤로 당겼다 놓으면 돌진해 벽·적에 튕기며 연쇄 콤보로 베어내는 한 손 액션 퍼즐입니다.
 - [달팽이 레이싱 베팅](https://monomint-lab.github.io/games/dalpaengi-reising-beting/): 달팽이 네 마리에 코인을 걸고 응원하는 레이싱 게임.
 - [별씨앗 정원](https://monomint-lab.github.io/games/byeolssias-jeongweon/): 5×5 정원에서 달빛 방향을 돌리며 같은 색을 터뜨리고 다른 색을 섞는 퍼즐 게임입니다.
 - [별방울 머지](https://monomint-lab.github.io/games/byeolbangul-meoji/): 별방울을 떨어뜨려 같은 것끼리 합치는 물리 머지 게임.
 - [무지개 뒤집기 정원](https://monomint-lab.github.io/games/mujigae-dwijibgi-jeongweon/): 꽃을 놓아 상대 꽃을 연쇄로 뒤집는 보드 게임.
-- [숲속 카드 앨범](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/16-card-album/): 카드팩을 열어 숲속 친구들 앨범을 채우고, 중복 카드는 코인으로 바꿔 다음 팩을 여는 수집 게임.
+- [세계 신화 카드](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/16-card-album/): 10개 지역 신화와 설화 속 존재 400장을 카드팩으로 모으고, 모음집을 채워 카드로 대결하는 수집 게임.
 - [시그널 경매전](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/18-signal-auction/): 코인 100개로 5라운드, 봇 3명과 숨겨서 입찰해 신호 카드를 모으는 두뇌 심리전.
 
 ## 도구
@@ -33,8 +32,8 @@
 - [AI 프롬프트 조립기](https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/): 긴 글 요약·정중한 메일·코드 리뷰·블로그 글·영문 번역·기획 아이디어·업무 지시서, 프리셋 7종 중 하나를 고르고 내 내용을 넣으면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다.
 - [빈칸·객관식 시험지](https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/): 개념 정리나 단어장을 붙여넣으면 10초 만에 빈칸 뚫기·4지선다·OX 시험지가 됩니다.
 - [고정비·구독 누수 진단기](https://monomint-lab.github.io/Monomint.Tools/): 넷플릭스·유튜브·티빙 같은 구독과 통신비, 배달·카페 습관 지출, 카드 연회비·보험·멤버십을 체크하면 누수 건강 등급(S~D)과 100점 스코어, 또래 대비 위치가 바로 나옵니다.
-- [계약서 독소조항 체크기](https://monomint-lab.github.io/Monomint.ReviewReply/): 전월세 특약, 프리랜서 외주 계약, 알바 근로계약서 문구를 붙여넣으면 브라우저 안에서 위험한 조항을 찾아 100점 만점 안전 점수와 리스크 분포, 법적 근거를 정리합니다.
-- [회의 비용 타이머 · 내 진짜 시급](https://monomint-lab.github.io/Monomint.ClipBrief/): 회의 비용을 1초마다 세는 타이머와, 야근·출퇴근·준비 시간까지 넣은 내 진짜 시급 계산기입니다.
+- [계약서 독소조항 체크기](https://monomint-lab.github.io/Monomint.Tools-1/): 전월세 특약, 프리랜서 외주 계약, 알바 근로계약서 문구를 붙여넣으면 브라우저 안에서 위험한 조항을 찾아 100점 만점 안전 점수와 리스크 분포, 법적 근거를 정리합니다.
+- [이 회의 얼마짜리? · 내 진짜 시급](https://monomint-lab.github.io/Monomint.Services/apps/meeting-cost/): 회의 비용을 1초마다 세는 타이머와, 야근·출퇴근·준비 시간까지 넣은 내 진짜 시급 계산기입니다.
 - [퇴직금·연차수당 계산기](https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/): 입사일·퇴사일·월급만 넣으면 퇴직금과 남은 연차수당이 한 화면에 나옵니다.
 
 ## 블로그
@@ -58,5 +57,7 @@
 ## Optional
 
 - [MonoMint 블로그 목록](https://monomint-lab.github.io/blog/)
+- [소개](https://monomint-lab.github.io/about.html)
+- [문의](https://monomint-lab.github.io/contact.html)
 - [개인정보처리방침](https://monomint-lab.github.io/privacy.html)
 - [이용약관](https://monomint-lab.github.io/terms.html)
