@@ -49,6 +49,8 @@ MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
 
 # Cards the hub must publish, in order: the five games, then the eight tools.
 # (No.13 Mint Runner was added later and sits with the games, so its number is out of sequence.)
+# No.21 Mint Dungeon is held off the hub: its repo (Monomint.Web-Arcade-2) is private while it
+# moves into Monomint.Web-Arcade, so the card and its link return after the migration.
 EXPECT_CARDS = (
     ("No.01", "/Monomint.Web-Arcade/apps/01-orbit-merge/"),
     ("No.02", "/Monomint.Web-Arcade/apps/03-five-sec/"),
@@ -62,7 +64,6 @@ EXPECT_CARDS = (
     ("No.18", "/Monomint.Web-Arcade/apps/14-perfect-moment/"),
     ("No.19", "/Monomint.Web-Arcade/apps/15-samguk-march/"),
     ("No.20", "/Monomint.Web-Arcade/apps/17-moonlit-parry/"),
-    ("No.21", "/Monomint.Web-Arcade-2/"),
     ("No.22", "/games/dalpaengi-reising-beting/"),
     ("No.24", "/games/byeolssias-jeongweon/"),
     ("No.25", "/games/byeolbangul-meoji/"),
@@ -80,7 +81,7 @@ EXPECT_CARDS = (
 )
 
 # The two category dividers inside the grid, with the cards each one covers.
-EXPECT_GROUPS = (("\uac8c\uc784", 19), ("\ub3c4\uad6c", 8))
+EXPECT_GROUPS = (("\uac8c\uc784", 18), ("\ub3c4\uad6c", 8))
 
 # Markers that must survive any hub edit.
 MARKERS = (

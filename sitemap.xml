@@ -7,10 +7,12 @@
        robots.txt lists all of them:
          /Monomint.Services/sitemap.xml     toolbox portal, salary, prompt builder, exam maker, severance, meeting cost timer
          /Monomint.Web-Arcade/sitemap.xml   games and the arcade apps + privacy/terms
-         /Monomint.Web-Arcade-2/sitemap.xml mint dungeon + guide (renamed from Monomint.MintDungeon, 2026-12-26)
          /Monomint.Tools/sitemap.xml        leak finder + guide
          /Monomint.Tools-1/sitemap.xml      contract checker (renamed from Monomint.ReviewReply, 2026-12-26)
          /Monomint.Tools-2/sitemap.xml      meeting cost timer old-address stub (renamed from Monomint.ClipBrief, 2026-12-26)
+       Monomint.Web-Arcade-2 (former MintDungeon) is private while MintDungeon moves into
+       Monomint.Web-Arcade: its Pages site is off, the hub card No.21 is held, and it comes
+       back here after the migration.
        pickle-invite.html and muse-bridge.html are deliberately absent: both carry
        <meta name="robots" content="noindex..."> (invite page: noindex,nofollow; internal
        promotion brief: noindex, follow). -->

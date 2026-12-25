@@ -7,11 +7,12 @@ Disallow: /muse-bridge.html.tpl
 # robots.txt at the origin root, so all of them are listed here (monomint-root's own
 # pages are in /sitemap.xml, the tool sites in their folders). Games moved to the
 # arcade and the calculators/checkers to the toolbox in the 2026-12-11 split.
-# 2026-12-26 repo renames: MintDungeon -> Web-Arcade-2, ReviewReply -> Tools-1, ClipBrief -> Tools-2.
+# 2026-12-26 repo renames: ReviewReply -> Tools-1, ClipBrief -> Tools-2.
+# Monomint.Web-Arcade-2 (former MintDungeon) is private while MintDungeon moves into Monomint.Web-Arcade,
+# so its Pages site and sitemap are off and it is left out here until the migration is done.
 Sitemap: https://monomint-lab.github.io/sitemap.xml
 Sitemap: https://monomint-lab.github.io/Monomint.Services/sitemap.xml
 Sitemap: https://monomint-lab.github.io/Monomint.Web-Arcade/sitemap.xml
-Sitemap: https://monomint-lab.github.io/Monomint.Web-Arcade-2/sitemap.xml
 Sitemap: https://monomint-lab.github.io/Monomint.Tools/sitemap.xml
 Sitemap: https://monomint-lab.github.io/Monomint.Tools-1/sitemap.xml
 Sitemap: https://monomint-lab.github.io/Monomint.Tools-2/sitemap.xml
