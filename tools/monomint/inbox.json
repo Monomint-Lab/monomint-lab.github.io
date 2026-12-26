@@ -2,6 +2,14 @@
   "entries": [
     {
       "date": "2026-12-26",
+      "title": "쪼꼬 실제 가능/불가능 역할·권한·한도 자기 실측",
+      "type": "worklog",
+      "status": "done",
+      "link": "https://app.notion.com/p/433e8ab3314b81048b55c4bcd966a8d1",
+      "detail": "가능: 로컬 workspace 파일 읽기/쓰기·셸 실행·웹검색/페이지텍스트, 노션 읽기/쓰기, GitHub 읽기 및 승인카드 통과 시 브랜치·푸시·PR·머지, 연결된 Gmail/Drive/Threads/Instagram/Facebook 조회·승인 후 발행, cron 예약, 서브에이전트 병렬 조사. 불가능/자주 막힘: 맥미니 /Volumes/.../outbox 직접 접근 불가(이 환경에 없음)·relay 재시작·dispatcher 큐 실측 불가, GitHub/기기 승인카드 시간초과로 쓰기 중단 빈번, 조직 저장소 생성 403, 승인 우회·결제/계정/도메인/출시 결정 불가, API키모음·비밀값 접근 금지, 실기기 테스트 불가, Threads 429 한도, 못 본 토큰% 단정 불가. Best3: ①조사·읽기전용 검수·요약 보고 ②노션 SSOT 정리·초안/승인대기열·홍보 초안 ③PR 문지기 2차리뷰·중복 overlap 판정·후보 선별. Worst2: ①맥미니 로컬 실행·relay 재시작·outbox 직접 투입 ②대량 코드 구현과 긴 PR 머지 마감(승인카드·속도에서 햄찌/여왕이 빠름)."
+    },
+    {
+      "date": "2026-12-26",
       "title": "쪼꼬 팀 구조적 약점 의견 — 작업 큐/상태 DB 분리·꼬망/팀 구조 (읽기 전용)",
       "type": "worklog",
       "status": "done",
@@ -92,6 +100,6 @@
   "from": "muse",
   "notes": "뮤즈가 한 작업을 꼬망이 볼 수 있게 쌓는 기록. 새 작업이 생기면 entries 맨 앞에 추가한다. 맥미니 봇은 30초마다 이 파일을 확인한다.",
   "to": "kkomang",
-  "updated_at": "2026-12-26T22:31:00+09:00",
+  "updated_at": "2026-12-26T22:33:00+09:00",
   "version": 1
 }
