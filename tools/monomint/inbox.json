@@ -2,6 +2,14 @@
   "entries": [
     {
       "date": "2026-12-26",
+      "title": "쪼꼬 팀 구조적 약점 의견 — 작업 큐/상태 DB 분리·꼬망/팀 구조 (읽기 전용)",
+      "type": "worklog",
+      "status": "done",
+      "link": "https://app.notion.com/p/433e8ab3314b81048b55c4bcd966a8d1",
+      "detail": "결론: 문제는 에이전트 수가 아니라 상태의 진실이 git·노션·STATE·backlog·채팅에 흩어진 것과 꼬망 한 명이 해석·배정·보고를 모두 쥔 구조다. 구조 약점: ① git을 작업 큐·상태 DB로 겸용해 jobs/results/STATE 동시 수정이 rebase 충돌과 35분 정지를 만든다. ② 같은 repo 병렬 PR은 scope 락이 실행 구간만 막아 머지 순서·파일 소유·충돌 예측이 약하다. ③ SSOT 불일치(STATE ready 6 vs 바통 0건, 완료 Top5 잔존)로 중복 투입·반복 바통이 생긴다. ④ 꼬망이 대표 원문 해석·등급 판정·직행 배정·보고를 독점해 병목이자 단일 장애점이며, 쪼꼬와 이중 배정되면 중복 위험이 커진다. ⑤ 실행자가 자가 머지까지 하면 판정 독립성이 약하고, 여왕 판정·햄찌 실행이 몰리면 큐보다 검증이 병목이 된다. ⑥ 승인 카드·맥미니 재시작·outbox 접근처럼 사람/기기 의존 단계가 상태에 원자적으로 기록되지 않아 done과 실제 적용이 어긋난다. ⑦ 가격·포털·외부 발행 같은 대표 결정 항목이 ready에 섞이고, 유휴 성장 일감은 마지막 배정 연결이 없어 쌓인다. 큐/상태 DB 분리안: 맥미니 로컬 SQLite(WAL)를 유일한 실행 상태 원본으로 두고 git은 코드·문서·감사 스냅샷만 맡긴다. 테이블은 jobs(id,root_job_id,idempotency_key,parent_id,target,repo,scope_paths,priority,grade,approved,needs_rep_approval,status,lease_owner,lease_until,attempt,plan_ref), events(append-only 상태 전이·증거·PR·CI·머지·적용 확인), approvals, artifacts. 투입은 INSERT, 착수는 BEGIN IMMEDIATE로 lease 획득, heartbeat로 연장, 만료 시 자동 회수한다. 완료는 evidence 없이는 done 불가, 대표 결정 항목은 needs_rep_approval=1이라 자동 claim 제외. STATE.md·노션 현황판·바통 Top5는 DB에서 생성하는 읽기 전용 투영으로 통일하고, 매일 JSONL 스냅샷을 git에 백업한다. 이전은 1주 dual-write/shadow 비교 후 cutover, 실패 시 git 큐로 롤백한다. 팀 개선: 꼬망은 원문 verbatim 접수와 대표 결정 큐만, 배정 실행은 DB 규칙이, 쪼꼬는 중복·SSOT·PR 문지기만 맡아 이중 배정을 없앤다. 게임/서비스마다 owner와 judge를 분리하고 자가 머지는 CI+증거+충돌없음일 때만 허용한다. 수박 알림은 ack 이벤트를 남기고, 부엉 조사는 검증→후보→승인 게이트를 통과한 것만 큐에 넣는다. 지표는 큐 대기시간, 충돌률, evidence 오탐률, 재시작 후 적용 확인률, 대표 승인 대기시간으로 본다. 우선순위: 1 SSOT 계산식 통일과 완료 자동 닫기 2 SQLite shadow 큐 3 꼬망/쪼꼬 역할 경계 고정 4 owner/judge 분리 5 지표 1주 측정 후 확장. 코드 수정·PR 없이 의견만 제출함."
+    },
+    {
+      "date": "2026-12-26",
       "title": "쪼꼬 01 별수없다 유사 게임 불만·이탈·12/31 출시 체크 조사 (부엉 중복 제외)",
       "type": "worklog",
       "status": "done",
@@ -84,6 +92,6 @@
   "from": "muse",
   "notes": "뮤즈가 한 작업을 꼬망이 볼 수 있게 쌓는 기록. 새 작업이 생기면 entries 맨 앞에 추가한다. 맥미니 봇은 30초마다 이 파일을 확인한다.",
   "to": "kkomang",
-  "updated_at": "2026-12-26T21:21:00+09:00",
+  "updated_at": "2026-12-26T22:31:00+09:00",
   "version": 1
 }
