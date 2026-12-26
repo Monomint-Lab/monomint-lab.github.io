@@ -74,6 +74,8 @@
     },
     {
       "slug": "meeting-cost-timer",
+      "noindex": true,
+      "pillar": "https://monomint-lab.github.io/Monomint.Services/apps/meeting-cost/",
       "lang": "ko",
       "category": "life",
       "title": "회의 비용 타이머, 우리 회의 1시간 값은 얼마",
@@ -92,6 +94,8 @@
     },
     {
       "slug": "quick-decision",
+      "noindex": true,
+      "pillar": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/04-quick-decision/",
       "lang": "ko",
       "category": "life",
       "title": "1초 결정기, 점심 메뉴 못 고를 때 룰렛으로",
@@ -110,6 +114,8 @@
     },
     {
       "slug": "prompt-builder",
+      "noindex": true,
+      "pillar": "https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/guide.html",
       "lang": "ko",
       "category": "life",
       "title": "AI 프롬프트 조립기, 다섯 칸 채우면 복사 끝",
@@ -128,6 +134,8 @@
     },
     {
       "slug": "exam-maker",
+      "noindex": true,
+      "pillar": "https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/guide.html",
       "lang": "ko",
       "category": "life",
       "title": "시험지 메이커, 붙여넣으면 빈칸·4지선다·OX",
@@ -146,6 +154,8 @@
     },
     {
       "slug": "orbit-merge",
+      "noindex": true,
+      "pillar": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/01-orbit-merge/guide.html",
       "lang": "ko",
       "category": "life",
       "title": "Orbit Merge, 같은 코어 붙여 올리는 합성 퍼즐",
@@ -164,6 +174,8 @@
     },
     {
       "slug": "five-sec-challenge",
+      "noindex": true,
+      "pillar": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/03-five-sec/guide.html",
       "lang": "ko",
       "category": "life",
       "title": "5초 감각 챌린지, 5.000초에 멈출 수 있나",
@@ -182,6 +194,8 @@
     },
     {
       "slug": "sequence-memory",
+      "noindex": true,
+      "pillar": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/07-sequence-memory/guide.html",
       "lang": "ko",
       "category": "life",
       "title": "순서 기억 게임, 켜진 순서 그대로 누르기",
@@ -200,6 +214,8 @@
     },
     {
       "slug": "dodge-rush",
+      "noindex": true,
+      "pillar": "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/08-dodge-rush/guide.html",
       "lang": "ko",
       "category": "life",
       "title": "닷지 러시, 한 손으로 장벽 피하기",
@@ -218,6 +234,8 @@
     },
     {
       "slug": "salary-negotiation-check",
+      "noindex": true,
+      "pillar": "https://monomint-lab.github.io/blog/2027-salary-take-home/",
       "lang": "ko",
       "category": "finance",
       "title": "연봉협상 전 실수령액부터 확인하는 법",
@@ -236,6 +254,8 @@
     },
     {
       "slug": "subscription-cancel-checklist",
+      "noindex": true,
+      "pillar": "https://monomint-lab.github.io/blog/subscription-leak-30s/",
       "lang": "ko",
       "category": "life",
       "title": "구독 해지 체크리스트, 결제일 전에 정리하기",

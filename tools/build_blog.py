@@ -121,6 +121,11 @@ def load(path=POSTS_JSON):
     return posts
 
 
+def indexed(posts):
+    """Listed and indexed posts. "noindex": true keeps a page at its URL only."""
+    return [p for p in posts if not p.get("noindex")]
+
+
 def ordered(posts):
     # Newest first; posts sharing a date keep the order they have in posts.json,
     # which is the editorial order (the launch five are all 2026-12-13).
@@ -157,11 +162,11 @@ def card(p):
 
 
 def render_list(posts):
-    return "\n".join(card(p) for p in ordered(posts))
+    return "\n".join(card(p) for p in ordered(indexed(posts)))
 
 
 def render_sitemap(posts):
-    rows = ordered(posts)
+    rows = ordered(indexed(posts))
     if not rows:
         # Skeleton only: nothing is published, so the sitemap names nothing yet.
         return ""
@@ -243,7 +248,7 @@ def main():
             print("wrote %s" % label)
 
     if args.check:
-        print("OK: %d post(s); listing and sitemap match blog/posts.json" % len(posts))
+        print("OK: %d post(s); listing and sitemap match blog/posts.json" % len(indexed(posts)))
     return 0
 
 
