@@ -68,7 +68,7 @@ def build():
     problems = []
     index = open(INDEX_HTML, encoding="utf-8").read()
     apps = json.load(open(APPS_JSON, encoding="utf-8"))["apps"]
-    posts = json.load(open(POSTS_JSON, encoding="utf-8"))["posts"]
+    posts = [p for p in json.load(open(POSTS_JSON, encoding="utf-8"))["posts"] if not p.get("noindex")]
     cards = load_cards(index)
 
     meta = META_RE.search(index)
@@ -128,7 +128,7 @@ def verify(raw):
         if not url.startswith(BASE + "/"):
             problems.append("link is not an absolute %s URL: %s" % (BASE, url))
     apps = json.load(open(APPS_JSON, encoding="utf-8"))["apps"]
-    posts = json.load(open(POSTS_JSON, encoding="utf-8"))["posts"]
+    posts = [p for p in json.load(open(POSTS_JSON, encoding="utf-8"))["posts"] if not p.get("noindex")]
     want = [BASE + a["legacyUrl"] for a in apps] + ["%s/blog/%s/" % (BASE, p["slug"]) for p in posts]
     for url in want:
         n = links.count(url)

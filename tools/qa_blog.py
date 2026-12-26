@@ -220,7 +220,7 @@ def resolve_blog_href(href, from_dir):
     return full
 
 
-def check_common(label, doc, fail, warn, need_canonical=None, need_blog_jsonld=False):
+def check_common(label, doc, fail, warn, need_canonical=None, need_blog_jsonld=False, noindex=False):
     if GA4 not in " ".join(s["src"] for s in doc.scripts):
         fail.append("%s: GA4 loader script missing" % label)
     if not any("gtag('config', '%s')" % GA4 in s["text"].replace('"', "'") for s in doc.scripts):
@@ -241,7 +241,10 @@ def check_common(label, doc, fail, warn, need_canonical=None, need_blog_jsonld=F
     if not doc.meta("description").strip():
         fail.append("%s: meta description is empty" % label)
     robots = doc.meta("robots").lower()
-    if "noindex" in robots or "index" not in robots:
+    if noindex:
+        if robots.replace(" ", "") != "noindex,follow":
+            fail.append("%s: meta robots is %r — a consolidated post must be noindex,follow" % (label, robots))
+    elif "noindex" in robots or "index" not in robots:
         fail.append("%s: meta robots is %r — a blog page must be index,follow" % (label, robots))
     for s in doc.scripts:
         src = s["src"]
@@ -267,7 +270,16 @@ def check_post(post, fail, warn, live):
         return
     doc = parse(path)
 
-    check_common(label, doc, fail, warn, need_canonical=page_url(slug))
+    check_common(label, doc, fail, warn, need_canonical=page_url(slug), noindex=bool(post.get("noindex")))
+
+    hrefs = {short(a["href"]) for a in doc.anchors}
+    if post.get("noindex"):
+        pillar = post.get("pillar") or ""
+        if not pillar.startswith(BASE + "/") or short(pillar) not in hrefs:
+            fail.append("%s: consolidated post must link to its pillar page %r" % (label, pillar))
+    for trust in ("/about.html", "/contact.html", "/privacy.html", "/terms.html"):
+        if not {trust, BASE + trust} & {a["href"] for a in doc.anchors}:
+            fail.append("%s: footer trust link %s is missing" % (label, trust))
 
     if doc.html_lang.lower()[:2] != post["lang"]:
         fail.append("%s: <html lang=%r> but posts.json says %s" % (label, doc.html_lang, post["lang"]))
@@ -451,9 +463,10 @@ def run(live=False):
     hrefs = [a["href"] for a in idx.anchors]
     for p in posts:
         target = "/blog/%s/" % p["slug"]
-        if hrefs.count(target) != 1:
-            failures.append("blog/index.html: %s appears %d time(s) in the list (expected 1)"
-                            % (target, hrefs.count(target)))
+        want = 0 if p.get("noindex") else 1
+        if hrefs.count(target) != want:
+            failures.append("blog/index.html: %s appears %d time(s) in the list (expected %d)"
+                            % (target, hrefs.count(target), want))
     detail["posts"] = len(posts)
     if not posts:
         warnings.append("blog/posts.json has no posts yet — the listing would be empty; do not merge like this")
@@ -481,7 +494,11 @@ def run(live=False):
     if len(locs) != len(set(locs)):
         failures.append("sitemap.xml: duplicate <loc> inside the BLOG block")
     for p in posts:
-        if page_url(p["slug"]) not in locs:
+        anywhere = "<loc>%s</loc>" % page_url(p["slug"]) in text
+        if p.get("noindex"):
+            if anywhere:
+                failures.append("sitemap.xml: noindex post %s must not be listed" % p["slug"])
+        elif page_url(p["slug"]) not in locs:
             failures.append("sitemap.xml: %s is not listed" % short(page_url(p["slug"])))
     if posts and BASE + "/blog/" not in locs:
         failures.append("sitemap.xml: /blog/ index is not listed")

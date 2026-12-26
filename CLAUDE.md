@@ -124,7 +124,7 @@ muse-bridge.html            쪼꼬(메타 뮤즈)가 읽는 공개 브리프 —
 muse-bridge.html.tpl        그 템플릿 (robots Disallow, 페이지 아님)
 pickle-invite.html          Pickle 초대 랜딩 (초대코드 Z26ILC, KO/EN)
 sources-index.md            에이전트 공용 참고 소스 색인 (목적 → 저장소 → 1줄 적용법)
-blog/                       자체 블로그 (목록·글·posts.json 대장·blog.js·assets/blog.css) — 글 URL은 `/blog/{slug}/`, 발행 후 slug 불변
+blog/                       자체 블로그 (목록·글·posts.json 대장·blog.js·assets/blog.css) — 글 URL은 `/blog/{slug}/`, 발행 후 slug 불변. 통합한 글은 지우지 않고 `posts.json`에 `noindex: true`·`pillar` + 페이지 `noindex,follow`(목록·sitemap·llms 제외)
 tools/build_blog.py         블로그 목록·sitemap BLOG 블록 생성기 (`blog/posts.json`이 유일한 출처, `--check`)
 tools/qa_blog.py            블로그 검증 (head·스키마·FAQ 일치·CTA·링크, `--live`)
 llms.txt                    AI 검색용 사이트 안내(마크다운) — ⚠ 생성물, 손으로 고치지 않음
