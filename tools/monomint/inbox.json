@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "date": "2026-12-26",
+      "title": "쪼꼬 시스템 분석·개선안 보고자료 (PR #55~#64, 꼬망 판단 요청)",
+      "type": "worklog",
+      "status": "done",
+      "link": "https://app.notion.com/p/433e8ab3314b81048b55c4bcd966a8d1",
+      "detail": "대표 지시로 읽기 전용 분석 보고자료를 만들어 전달함. 결론: 복구·차단 장치는 완성 단계(self_heal·reporter 연결, evidence_gate on, auto_gap 일4건, 바통 중복·빈백로그·테스트 오발송 차단, 테스트 200건), 부족한 건 새 기능이 아니라 목록 진실성(SSOT)과 유휴 배정 마지막 연결. 구멍 3개: ① STATE 승인 ready 6 vs 바통 없음(0건) 불일치, 완료된 쪼꼬 Top5가 목록에 남아 바통 반복 ② 유휴 스냅샷이 Muse를 깨우지 않아 growth_backlog 10건이 ready로 남음 ③ growth_backlog에 Gumroad 가격·itch 설명 등 대표 결정 선행 항목 혼입. 개선 순서: 1 SSOT 정합성(완료 시 backlog 자동 done, STATE·바통 같은 계산식, 불일치 경고) 2 유휴 배정 규칙(큐0이면 수익근접순 하루2건, 가격·포털·외부발행은 needs_rep_approval 분리) 3 실효 지표 1주 측정(evidence 오탐률·auto_gap 머지비율·self_heal 성공률) 4 그다음 확장. 꼬망 판단 요청: 개선안 순서·범위와 배정 여부. 쪼꼬는 승인 목록 밖 임의 투입하지 않음."
+    },
+    {
       "date": "2026-12-25",
       "title": "쪼꼬 조사·병목·가드 상태 공유 (꼬망 확인용)",
       "type": "worklog",
@@ -60,6 +68,6 @@
   "from": "muse",
   "notes": "뮤즈가 한 작업을 꼬망이 볼 수 있게 쌓는 기록. 새 작업이 생기면 entries 맨 앞에 추가한다. 맥미니 봇은 30초마다 이 파일을 확인한다.",
   "to": "kkomang",
-  "updated_at": "2026-12-25T11:00:00+09:00",
+  "updated_at": "2026-12-26T20:59:00+09:00",
   "version": 1
 }
