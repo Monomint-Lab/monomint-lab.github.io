@@ -43,6 +43,11 @@
 - [구독료·고정비 누수 30초 진단, 10년 865만 원](https://monomint-lab.github.io/blog/subscription-leak-30s/): 월 5만 원 새는 돈은 10년이면 865만 원입니다.
 - [퇴직금·연차수당 계산기, 입사일·월급만 넣으면 끝](https://monomint-lab.github.io/blog/severance-leave-calculator/): 퇴사 앞두고 퇴직금이 얼마인지, 남은 연차가 수당으로 얼마인지 궁금한 분들을 위해 입사일·퇴사일·월급만으로 세전·세금·실수령까지 한 화면에서 계산하는 법을 정리했습니다.
 - [전월세 특약 체크, 사인 전 봐야 할 문구](https://monomint-lab.github.io/blog/lease-contract-check/): 전월세 계약서 특약 문구가 무슨 뜻인지 몰라 그냥 사인하는 분들을 위해, 계약 문구를 붙여넣으면 브라우저 안에서 위험한 조항을 찾아 안전 점수와 법적 근거, 바꿔 쓸 안전 문구까지 정리해 주는 체커 사용법을 정리했습니다.
+- [연말정산 공제 누락 체크리스트, 10단계 확인](https://monomint-lab.github.io/blog/year-end-tax-settlement-checklist/): 연말정산 때 빠뜨리기 쉬운 카드 사용액, 의료비, 교육비, 기부금, 월세 공제를 공제율과 확인 순서로 정리했습니다.
+- [월세 세액공제 조건·신청·서류 총정리](https://monomint-lab.github.io/blog/monthly-rent-tax-deduction/): 무주택 세대주가 받을 수 있는 월세 세액공제의 소득 기준, 공제율, 연 1,000만 원 한도, 신청 방법과 필요 서류를 한 번에 정리했습니다.
+- [실업급여 수급 조건·계산·신청 절차 총정리](https://monomint-lab.github.io/blog/unemployment-benefit-guide/): 실업급여(구직급여)를 받을 수 있는 요건, 2026년 1일 상한·하한액, 나이와 가입 기간별 소정급여일수, 고용24 신청 순서를 정리했습니다.
+- [전세 보증금 반환 지연 시 대응 순서 5단계](https://monomint-lab.github.io/blog/jeonse-deposit-return-steps/): 이사 날 전세 보증금을 못 받을 때 쓰는 순서입니다.
+- [직장가입자 피부양자 자격 기준과 탈락 시 대응](https://monomint-lab.github.io/blog/health-insurance-dependent-rules/): 직장가입자 가족이 피부양자로 남기 위한 소득 2,000만 원 기준, 재산세 과세표준 기준, 탈락 후 지역가입자 전환 절차와 이의신청 순서를 정리했습니다.
 
 ## Optional
 
