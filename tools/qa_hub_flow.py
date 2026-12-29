@@ -9,8 +9,9 @@ live arcade.
 Hub (FAIL): one main action only (exactly one .is-primary card, no solid button),
 three live flagship links matching flagship-games.json, no old names or
 "coming soon" text, no sideways scroll, no console errors, taps >= 44px and text
-contrast >= 4.5:1 inside the header, hero and flagship section, and the page
-really is light or dark as the device asks.
+contrast >= 4.5:1 inside the header, hero, flagship section and the hero CTA row
+(.hero-more, which sits outside #flagship so that section holds only game links),
+and the page really is light or dark as the device asks.
 
 Round trip (1223-15): at 320 and 390px, one tap on each flagship card of the hub
 and of /phone/ must land on that game (FAIL); the game's first screen is then
@@ -46,7 +47,7 @@ JS_HUB = r"""
   const bgOf = el => { for (let e = el; e; e = e.parentElement) { const b = lum(getComputedStyle(e).backgroundColor);
       if (b && b.a > .5) return b.L; } return lum(getComputedStyle(document.body).backgroundColor).L; };
   const ratio = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
-  const scope = Array.from(document.querySelectorAll('header.top, .hero, #flagship'));
+  const scope = Array.from(document.querySelectorAll('header.top, .hero, #flagship, .hero-more'));
   const taps = [], low = [];
   scope.forEach(root => root.querySelectorAll('a, button').forEach(el => {
     if (!vis(el)) return; const r = el.getBoundingClientRect();
