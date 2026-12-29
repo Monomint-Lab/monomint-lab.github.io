@@ -389,6 +389,66 @@
         "subscription-leak-30s",
         "unemployment-benefit-guide"
       ]
+    },
+    {
+      "slug": "pension-savings-irp-tax-credit",
+      "lang": "ko",
+      "category": "finance",
+      "title": "연금저축·IRP 세액공제 900만 원, 환급액 계산과 납입 순서",
+      "description": "2026년 귀속 연금저축·IRP 세액공제의 납입 한도 900만 원, 공제율 16.5%·13.2%, 최대 148만 5,000원 환급액과 ISA 전환·중도해지 세금, 12월 31일 전 납입 순서를 정리했습니다.",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "readMin": 8,
+      "tool": {
+        "key": "pension-tax-refund",
+        "name": "연금저축·IRP 세액공제 환급 계산기",
+        "url": "https://monomint-lab.github.io/Monomint.Services/apps/pension-tax-refund/"
+      },
+      "related": [
+        "year-end-tax-settlement-checklist",
+        "severance-leave-calculator",
+        "2027-salary-take-home"
+      ]
+    },
+    {
+      "slug": "freelancer-comprehensive-income-tax",
+      "lang": "ko",
+      "category": "finance",
+      "title": "프리랜서 종합소득세 신고, 3.3% 원천징수와 5월 신고 절차",
+      "description": "3.3% 원천징수된 프리랜서도 다음 해 5월 1~31일 종합소득세를 신고합니다. 신고 대상, 원천징수영수증 확인법, 경비율·세율 계산, 2027년부터 2%로 낮아지는 원천징수세율까지 정리했습니다.",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "readMin": 8,
+      "tool": {
+        "key": "ReviewReply",
+        "name": "계약서 독소조항 체크기",
+        "url": "https://monomint-lab.github.io/Monomint.Tools-1/"
+      },
+      "related": [
+        "contract-red-flags",
+        "year-end-tax-settlement-checklist",
+        "pension-savings-irp-tax-credit"
+      ]
+    },
+    {
+      "slug": "electricity-progressive-bill-guide",
+      "lang": "ko",
+      "category": "life",
+      "title": "주택용 전기요금 누진제 계산법과 절약 체크리스트",
+      "description": "주택용 전기요금 3단계 누진 구간(200·400kWh)과 2026년 저압·고압 요금표, 350kWh 계산 예시, 겨울 슈퍼유저요금, 복지할인·절약 체크리스트를 한 번에 정리했습니다.",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "readMin": 8,
+      "tool": {
+        "key": "leakfinder",
+        "name": "고정비·구독 누수 진단기",
+        "url": "https://monomint-lab.github.io/Monomint.Tools/"
+      },
+      "related": [
+        "subscription-leak-30s",
+        "health-insurance-dependent-rules",
+        "monthly-rent-tax-deduction"
+      ]
     }
   ]
 }
