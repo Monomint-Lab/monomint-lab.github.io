@@ -270,7 +270,7 @@
       <article class="camp">
         <div class="camp-top"><span class="no">Push 1 · MonoMint</span><span class="kind">홍보의 중심</span></div>
         <h3>MonoMint — 게임은 아케이드, 도구는 도구함</h3>
-        <p class="hook">회원가입도 설치도 없이 링크만 열면 바로. 이틀에 하나씩 새 도구가 더해집니다.</p>
+        <p class="hook">회원가입도 설치도 없이 링크만 열면 바로. 새 도구는 허브에 카드 한 장씩 더해집니다.</p>
         <div class="url-row">
           <code id="push-games">https://monomint-lab.github.io/Monomint.Web-Arcade/</code>
           <button class="copy" type="button" data-copy="push-games" aria-label="게임 아케이드 주소 복사">게임 복사</button>
@@ -332,7 +332,7 @@
       <b>한 줄 소개 (그대로 써도 되는 문장)</b><br>
       MonoMint는 Carpe.diem이 혼자 만들고 운영하는 무료 웹 도구함입니다. 회원가입도 설치도 없이 링크만 열면
       합성 퍼즐부터 월급 계산기, 구독 누수 진단, 계약서 검토, 회의 비용 타이머까지 바로 씁니다. 입력한 값은
-      기기 안에만 남고 서버로 가지 않습니다. 이틀에 하나씩 새 도구가 더해집니다.
+      기기 안에만 남고 서버로 가지 않습니다. 새 도구는 허브에 카드 한 장씩 더해집니다.
     </div>
   </section>
 
