@@ -449,6 +449,46 @@
         "health-insurance-dependent-rules",
         "monthly-rent-tax-deduction"
       ]
+    },
+    {
+      "slug": "retirement-pension-db-dc-irp",
+      "lang": "ko",
+      "category": "finance",
+      "title": "퇴직연금 DB형·DC형 차이와 이직·퇴직 시 IRP 수령 전략",
+      "description": "퇴직연금 DB형과 DC형의 계산 방식·운용 주체 차이, 퇴직·이직 때 IRP로 받는 방법과 300만 원 이하 예외, 2026년부터 넓어진 퇴직소득세 연금수령 감면(30·40·50%)까지 2026년 12월 기준으로 정리했습니다.",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "readMin": 8,
+      "tool": {
+        "key": "10-severance-leave",
+        "name": "퇴직금·연차수당 계산기",
+        "url": "https://monomint-lab.github.io/Monomint.Services/apps/10-severance-leave/"
+      },
+      "related": [
+        "pension-savings-irp-tax-credit",
+        "severance-leave-calculator",
+        "unemployment-benefit-guide"
+      ]
+    },
+    {
+      "slug": "car-insurance-renewal-discounts",
+      "lang": "ko",
+      "category": "life",
+      "title": "자동차보험 갱신 전 놓치기 쉬운 할인 특약 체크리스트",
+      "description": "자동차보험 갱신 전에 챙길 할인 특약을 2026년 12월 공식 안내 기준으로 정리했습니다. 주행거리(마일리지)·안전운전·자녀·블랙박스·첨단안전장치·생활 습관 할인의 조건과 할인율 예시, 중복 규칙, 2027년 요율 전망까지 담았습니다.",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "readMin": 8,
+      "tool": {
+        "key": "leakfinder",
+        "name": "고정비·구독 누수 진단기",
+        "url": "https://monomint-lab.github.io/Monomint.Tools/"
+      },
+      "related": [
+        "subscription-leak-30s",
+        "electricity-progressive-bill-guide",
+        "health-insurance-dependent-rules"
+      ]
     }
   ]
 }
