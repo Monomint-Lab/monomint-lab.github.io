@@ -449,6 +449,9 @@ def browser_checks(base, games, failures, warnings, detail):
                 for s in st["small"]:
                     failures.append("%s: touch target below 44px: %s %dx%d %r" % (key, s["tag"], s["w"], s["h"], s["text"]))
                 live_urls = set(g["url"] for g in games if g["status"] == "live" and g.get("url"))
+                # #flagship is the flagship cards only. The hub's toolbox / all-tools CTA
+                # row (.hero-more) is a sibling right below the section, so any anchor
+                # other than a live flagship game here is a stray link.
                 for href in st["anchors"]:
                     if href not in live_urls:
                         failures.append("%s: unexpected anchor href %r in flagship section" % (key, href))

@@ -36,7 +36,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MonoMint">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="/assets/hub.js?v=2.0.12" defer></script>
+<script src="/assets/hub.js?v=2.0.13" defer></script>
 <script src="/assets/flagship.js?v=1.2.0" defer></script>
 
 <!-- Google Analytics 4 — the same anonymous property the tool pages use.
@@ -351,7 +351,7 @@
   .flagship-card.fs-in{animation:fsIn .28s ease both;animation-delay:calc(var(--i,0) * 45ms)}
   @keyframes fsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   #flagship{padding-top:24px}
-  .hero-more{margin:20px 0 0}
+  .hero-more{margin:20px auto 0}
   .hero-more .cta-row{margin:0}
   .fs-retry{margin:12px 0 0;font-family:inherit;cursor:pointer}
   @media (max-width:560px){
@@ -530,15 +530,17 @@
     </div>
     <noscript><p class="fs-msg">주력 게임을 보려면 JavaScript를 켜 주세요.</p></noscript>
     <p class="fs-msg" id="flagshipShareMsg" role="status" aria-live="polite" hidden></p>
-    <div class="hero-more">
-      <div class="cta-row">
-        <a class="btn btn--ghost" href="/Monomint.Services/"><span data-en="Open the toolbox">도구함 열기</span> <span aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="#tools" data-en="See all twenty-two">게임·도구 스물두 가지 보기</a>
-        <button class="btn btn--ghost" type="button" id="installBtn" aria-controls="iosHint" aria-expanded="false" hidden data-en="Add to home screen">홈 화면에 추가</button>
-      </div>
-      <p class="ios-hint" id="iosHint" hidden data-en="On iPhone and iPad: tap Safari's Share button, then &lsquo;Add to Home Screen&rsquo;. MonoMint then opens full screen, and the hub opens even offline.">아이폰·아이패드는 Safari 아래쪽 공유 버튼을 누른 뒤 &lsquo;홈 화면에 추가&rsquo;를 고르세요. 주소창 없는 전체 화면으로 열리고, 허브는 인터넷이 끊겨도 열립니다.</p>
-    </div>
   </section>
+
+  <!-- ── 도구함·전체 목록 바로가기 — 주력 게임 섹션(#flagship) 밖에 둔다: qa_flagship.py는 #flagship 안에 라이브 게임 링크만 허용 ── -->
+  <div class="shell hero-more">
+    <div class="cta-row">
+      <a class="btn btn--ghost" href="/Monomint.Services/"><span data-en="Open the toolbox">도구함 열기</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#tools" data-en="See all twenty-two">게임·도구 스물두 가지 보기</a>
+      <button class="btn btn--ghost" type="button" id="installBtn" aria-controls="iosHint" aria-expanded="false" hidden data-en="Add to home screen">홈 화면에 추가</button>
+    </div>
+    <p class="ios-hint" id="iosHint" hidden data-en="On iPhone and iPad: tap Safari's Share button, then &lsquo;Add to Home Screen&rsquo;. MonoMint then opens full screen, and the hub opens even offline.">아이폰·아이패드는 Safari 아래쪽 공유 버튼을 누른 뒤 &lsquo;홈 화면에 추가&rsquo;를 고르세요. 주소창 없는 전체 화면으로 열리고, 허브는 인터넷이 끊겨도 열립니다.</p>
+  </div>
 
   <!-- ── 지금 열려 있는 도구 ───────────────────────────── -->
   <section class="block shell" id="tools" aria-labelledby="tools-h">
