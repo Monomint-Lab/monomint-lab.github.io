@@ -233,26 +233,6 @@
       ]
     },
     {
-      "slug": "salary-negotiation-check",
-      "noindex": true,
-      "pillar": "https://monomint-lab.github.io/blog/2027-salary-take-home/",
-      "lang": "ko",
-      "category": "finance",
-      "title": "연봉협상 전 실수령액부터 확인하는 법",
-      "description": "연봉협상에서 제시받은 숫자가 실제로 통장에 얼마인지 모르는 분들을 위해, 연봉·부양가족·비과세 식대만 넣으면 2026년과 2027년 월 실수령액을 항목별로 나란히 비교하는 법을 정리했습니다.",
-      "datePublished": "2026-12-13",
-      "dateModified": "2026-12-13",
-      "readMin": 5,
-      "tool": {
-        "key": "02-salary-2027",
-        "name": "2026 vs 2027 월급 실수령 비교기",
-        "url": "https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/"
-      },
-      "related": [
-        "2027-salary-take-home"
-      ]
-    },
-    {
       "slug": "subscription-cancel-checklist",
       "noindex": true,
       "pillar": "https://monomint-lab.github.io/blog/subscription-leak-30s/",
