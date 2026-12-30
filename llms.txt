@@ -1,6 +1,6 @@
 # MonoMint
 
-> MonoMint는 설치·회원가입 없이 바로 쓰는 무료 웹 도구함입니다. 주력 게임 별수없다·킹받는 퀸·썸 밀당과 게임 18종, 월급 실수령 비교기·AI 프롬프트 조립기·계약서 독소조항 체크기 등 도구 8종을 브라우저에서 씁니다.
+> MonoMint는 설치·회원가입 없이 바로 쓰는 무료 웹 도구함입니다. 주력 게임 별수없다·킹받는 퀸·썸 밀당과 게임 14종, 월급 실수령 비교기·AI 프롬프트 조립기·계약서 독소조항 체크기 등 도구 8종을 브라우저에서 씁니다.
 
 설치·회원가입 없이 브라우저에서 바로 쓰는 무료 게임과 도구를 모은 허브입니다.
 
@@ -18,10 +18,6 @@
 - [딱 맞는 순간](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/14-perfect-moment/): 원을 도는 점이 초록 칸에 들어온 순간 탭하는 60초 원터치 타이밍 게임.
 - [삼국 대행진](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/15-samguk-march/): 촉·위·오 장수를 편성해 세로 전장에서 적의 성을 무너뜨리는 도트 디펜스.
 - [달빛 슬래시](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/17-moonlit-parry/): 뒤로 당겼다 놓으면 돌진해 벽·적에 튕기며 연쇄 콤보로 베어내는 한 손 액션 퍼즐입니다.
-- [달팽이 레이싱 베팅](https://monomint-lab.github.io/games/dalpaengi-reising-beting/): 달팽이 네 마리에 코인을 걸고 응원하는 레이싱 게임.
-- [별씨앗 정원](https://monomint-lab.github.io/games/byeolssias-jeongweon/): 5×5 정원에서 달빛 방향을 돌리며 같은 색을 터뜨리고 다른 색을 섞는 퍼즐 게임입니다.
-- [별방울 머지](https://monomint-lab.github.io/games/byeolbangul-meoji/): 별방울을 떨어뜨려 같은 것끼리 합치는 물리 머지 게임.
-- [무지개 뒤집기 정원](https://monomint-lab.github.io/games/mujigae-dwijibgi-jeongweon/): 꽃을 놓아 상대 꽃을 연쇄로 뒤집는 보드 게임.
 - [세계 신화 카드](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/16-card-album/): 10개 지역 신화와 설화 속 존재 400장을 카드팩으로 모으고, 모음집을 채워 카드로 대결하는 수집 게임.
 - [시그널 경매전](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/18-signal-auction/): 코인 100개로 5라운드, 봇 3명과 숨겨서 입찰해 신호 카드를 모으는 두뇌 심리전.
 
@@ -48,6 +44,11 @@
 - [실업급여 수급 조건·계산·신청 절차 총정리](https://monomint-lab.github.io/blog/unemployment-benefit-guide/): 실업급여(구직급여)를 받을 수 있는 요건, 2026년 1일 상한·하한액, 나이와 가입 기간별 소정급여일수, 고용24 신청 순서를 정리했습니다.
 - [전세 보증금 반환 지연 시 대응 순서 5단계](https://monomint-lab.github.io/blog/jeonse-deposit-return-steps/): 이사 날 전세 보증금을 못 받을 때 쓰는 순서입니다.
 - [직장가입자 피부양자 자격 기준과 탈락 시 대응](https://monomint-lab.github.io/blog/health-insurance-dependent-rules/): 직장가입자 가족이 피부양자로 남기 위한 소득 2,000만 원 기준, 재산세 과세표준 기준, 탈락 후 지역가입자 전환 절차와 이의신청 순서를 정리했습니다.
+- [연금저축·IRP 세액공제 900만 원, 환급액 계산과 납입 순서](https://monomint-lab.github.io/blog/pension-savings-irp-tax-credit/): 2026년 귀속 연금저축·IRP 세액공제의 납입 한도 900만 원, 공제율 16.5%·13.2%, 최대 148만 5,000원 환급액과 ISA 전환·중도해지 세금, 12월 31일 전 납입 순서를 정리했습니다.
+- [프리랜서 종합소득세 신고, 3.3% 원천징수와 5월 신고 절차](https://monomint-lab.github.io/blog/freelancer-comprehensive-income-tax/): 3.3% 원천징수된 프리랜서도 다음 해 5월 1~31일 종합소득세를 신고합니다.
+- [주택용 전기요금 누진제 계산법과 절약 체크리스트](https://monomint-lab.github.io/blog/electricity-progressive-bill-guide/): 주택용 전기요금 3단계 누진 구간(200·400kWh)과 2026년 저압·고압 요금표, 350kWh 계산 예시, 겨울 슈퍼유저요금, 복지할인·절약 체크리스트를 한 번에 정리했습니다.
+- [퇴직연금 DB형·DC형 차이와 이직·퇴직 시 IRP 수령 전략](https://monomint-lab.github.io/blog/retirement-pension-db-dc-irp/): 퇴직연금 DB형과 DC형의 계산 방식·운용 주체 차이, 퇴직·이직 때 IRP로 받는 방법과 300만 원 이하 예외, 2026년부터 넓어진 퇴직소득세 연금수령 감면(30·40·50%)까지 2026년 12월 기준으로 정리했습니다.
+- [자동차보험 갱신 전 놓치기 쉬운 할인 특약 체크리스트](https://monomint-lab.github.io/blog/car-insurance-renewal-discounts/): 자동차보험 갱신 전에 챙길 할인 특약을 2026년 12월 공식 안내 기준으로 정리했습니다.
 
 ## Optional
 

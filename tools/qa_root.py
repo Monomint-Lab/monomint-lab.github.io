@@ -5,7 +5,7 @@
     python3 tools/qa_root.py --live   # https://monomint-lab.github.io/
     python3 tools/qa_root.py --json
 
-Checks the things this hub has to keep true: the twenty-six cards, every card
+Checks the things this hub has to keep true: the twenty-two cards, every card
 link answering 200, no console errors, no horizontal scroll at 390/320/1280,
 44px tap targets, and the markers that must never disappear (two Naver
 ownership metas, the Google verification file, GA4, canonical, sitemap,
@@ -47,10 +47,12 @@ MOBILE = (390, 320)
 MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
              "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 
-# Cards the hub must publish, in order: the five games, then the eight tools.
+# Cards the hub must publish, in order: the fourteen games, then the eight tools.
 # (No.13 Mint Runner was added later and sits with the games, so its number is out of sequence.)
 # No.21 Mint Dungeon is held off the hub: its repo (Monomint.Web-Arcade-2) is private while it
 # moves into Monomint.Web-Arcade, so the card and its link return after the migration.
+# No.22, No.24, No.25 and No.26 (thin /games/ pages, noindex,follow) are held off the hub too
+# until they get real rule text — see HIDDEN_GAMES below.
 EXPECT_CARDS = (
     ("No.01", "/Monomint.Web-Arcade/apps/01-orbit-merge/"),
     ("No.02", "/Monomint.Web-Arcade/apps/03-five-sec/"),
@@ -64,10 +66,6 @@ EXPECT_CARDS = (
     ("No.18", "/Monomint.Web-Arcade/apps/14-perfect-moment/"),
     ("No.19", "/Monomint.Web-Arcade/apps/15-samguk-march/"),
     ("No.20", "/Monomint.Web-Arcade/apps/17-moonlit-parry/"),
-    ("No.22", "/games/dalpaengi-reising-beting/"),
-    ("No.24", "/games/byeolssias-jeongweon/"),
-    ("No.25", "/games/byeolbangul-meoji/"),
-    ("No.26", "/games/mujigae-dwijibgi-jeongweon/"),
     ("No.27", "/Monomint.Web-Arcade/apps/16-card-album/"),
     ("No.28", "/Monomint.Web-Arcade/apps/18-signal-auction/"),
     ("No.05", "/Monomint.Services/apps/02-salary-2027/"),
@@ -81,7 +79,11 @@ EXPECT_CARDS = (
 )
 
 # The two category dividers inside the grid, with the cards each one covers.
-EXPECT_GROUPS = (("\uac8c\uc784", 18), ("\ub3c4\uad6c", 8))
+EXPECT_GROUPS = (("\uac8c\uc784", 14), ("\ub3c4\uad6c", 8))
+
+# Thin, noindex game pages under /games/ the hub must NOT link or card while they are hidden.
+HIDDEN_GAMES = ("/games/dalpaengi-reising-beting/", "/games/byeolssias-jeongweon/",
+                "/games/byeolbangul-meoji/", "/games/mujigae-dwijibgi-jeongweon/")
 
 # Markers that must survive any hub edit.
 MARKERS = (
@@ -254,6 +256,9 @@ def run(live=False):
     for no, href in EXPECT_CARDS:
         if 'href="%s"' % href not in html:
             failures.append("card %s does not link %s" % (no, href))
+    for hidden in HIDDEN_GAMES:
+        if hidden in html:
+            failures.append("index.html still links hidden noindex game %s" % hidden)
 
     # The hub's legal pages: markers, sibling links, and the footer links in
     # index.html that have to reach them (the hub used to borrow the arcade's).
@@ -268,6 +273,16 @@ def run(live=False):
             failures.append("%s does not link %s" % (page, sibling))
         if page not in html:
             failures.append("index.html footer does not link ./%s" % page)
+
+    # The phone shortcut page carries the same four trust links in its <footer class="legal">
+    # (added 2026-12-30) and, like the hub, must not link the hidden noindex games.
+    phone = open(os.path.join(ROOT, "phone", "index.html"), encoding="utf-8").read()
+    for page in ("about.html", "contact.html", "privacy.html", "terms.html"):
+        if 'href="/%s"' % page not in phone:
+            failures.append("phone/index.html does not link /%s" % page)
+    for hidden in HIDDEN_GAMES:
+        if hidden in phone:
+            failures.append("phone/index.html still links hidden noindex game %s" % hidden)
 
     sitemap = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     for loc in SITEMAP_PAGES:

@@ -194,6 +194,10 @@
       }
       @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
       .featured,.btn,.row{transition:transform .12s ease}
+      .legal{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
+      .legal p{margin:0 0 6px;color:var(--muted);font-size:13.5px;line-height:1.5}
+      .legal nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px}
+      .legal a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
     </style>
   </head>
   <body>
@@ -237,26 +241,6 @@
             <strong>루트 허브</strong>
             <small>게임·도구 전체 목록</small>
           </span>
-        </a>
-      </div>
-
-      <h2>만든 게임</h2>
-      <div class="list">
-        <a class="row" href="https://monomint-lab.github.io/games/dalpaengi-reising-beting/">
-          <span class="label"><strong>달팽이 레이싱 베팅</strong><small>달팽이 4마리, 코인 베팅·응원</small></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
-        <a class="row" href="https://monomint-lab.github.io/games/byeolssias-jeongweon/">
-          <span class="label"><strong>별씨앗 정원</strong><small>달빛 방향으로 꽃 피우기</small></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
-        <a class="row" href="https://monomint-lab.github.io/games/byeolbangul-meoji/">
-          <span class="label"><strong>별방울 머지</strong><small>방울 합쳐 10단계 진화</small></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
-        <a class="row" href="https://monomint-lab.github.io/games/mujigae-dwijibgi-jeongweon/">
-          <span class="label"><strong>무지개 뒤집기 정원</strong><small>연쇄 뒤집기·폭탄 꽃</small></span>
-          <span class="arrow" aria-hidden="true">›</span>
         </a>
       </div>
 
@@ -310,6 +294,17 @@
       </section>
 
       <p class="foot">홈 화면 아이콘을 누르면 이 바로가기 페이지가 열리고,<br />여기서 원하는 곳으로 한 번 더 눌러 이동합니다.</p>
+
+      <footer class="legal">
+        <p>MonoMint by Carpe.diem · 무료 웹 도구함</p>
+        <nav aria-label="안내 및 정책">
+          <a href="/about.html">소개</a>
+          <a href="/contact.html">문의</a>
+          <a href="/privacy.html">개인정보처리방침</a>
+          <a href="/terms.html">이용약관</a>
+          <a href="/blog/">블로그</a>
+        </nav>
+      </footer>
     </main>
   </body>
 </html>
