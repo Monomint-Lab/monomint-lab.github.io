@@ -55,6 +55,20 @@
     var chips = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
     var count = document.getElementById('post-count');
 
+    // A chip with no listed post behind it (an empty category or language) is hidden,
+    // and a saved filter pointing at one falls back to 전체. Counted from the rendered
+    // cards, so a new post brings its chip back on the next load with no other edit.
+    var posts = Array.prototype.slice.call(list.querySelectorAll('.post'));
+    chips.forEach(function (c) {
+      var k = c.getAttribute('data-filter');
+      var v = c.getAttribute('data-value');
+      var matched = posts.filter(function (p) {
+        return v === 'all' || p.getAttribute('data-' + k) === v;
+      }).length;
+      c.hidden = matched === 0;
+      if (!matched && state[k] === v) { state[k] = 'all'; }
+    });
+
     function apply() {
       var shown = 0;
       list.querySelectorAll('.post').forEach(function (p) {
