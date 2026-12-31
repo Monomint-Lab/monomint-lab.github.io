@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- The studio root (monomint-lab.github.io) sitemap. Every URL in this file is on
        this one host (https://monomint-lab.github.io/) — the XML sitemap host rule — and
-       answered HTTP 200 when checked on 2026-12-26.
+       answered HTTP 200 when checked on 2027-01-01.
        Sections: the hub and its four trust pages (about, contact, privacy, terms),
        the GUIDE block (indexable guide.html pages under this host:
        Monomint.Services, Monomint.Web-Arcade, Monomint.Tools), and the BLOG block
@@ -22,7 +22,10 @@
        feat/adsense-readiness-polish; re-confirmed 2027-01-01 value audit) — carry
        <meta name="robots" content="noindex,follow"> until they get real rule text, so none of
        them is listed here or linked from the hub and the phone page; their files stay at the
-       same URLs. quick-decision's guide.html is noindex,follow too. pickle-invite.html and muse-bridge.html carry
+       same URLs. The guides of the apps hidden on 2027-01-01 (Monomint.Services
+       11-life-leak-quiz · 13-card-video-maker · 14-demo-recorder · 15-ai-tool-router ·
+       17-mind-tests, Monomint.Web-Arcade 04-quick-decision · 12-odd-color · 14-perfect-moment)
+       are noindex,follow too and left out of this sitemap. pickle-invite.html and muse-bridge.html carry
        <meta name="robots" content="noindex..."> (invite page: noindex,nofollow; internal
        promotion brief: noindex, follow). The phone shortcut page (phone/) is
        noindex,follow too (2026-12-31). -->
@@ -34,7 +37,7 @@
   </url>
   <url>
     <loc>https://monomint-lab.github.io/about.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -52,14 +55,17 @@
   </url>
   <url>
     <loc>https://monomint-lab.github.io/terms.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <!-- GUIDES:START — live indexable guide pages on this host (monomint-lab.github.io).
-       Every URL below answered HTTP 200 with no noindex meta on 2026-12-26; the list is
+       Every URL below answered HTTP 200 with no noindex meta on 2027-01-01; the list is
        hand-checked (no lastmod). Same host as this sitemap, so it is valid here.
-       /Monomint.Web-Arcade/apps/04-quick-decision/guide.html is noindex,follow and left out. -->
+       Guides of the apps hidden on 2027-01-01 are noindex,follow and left out:
+       Monomint.Services 11-life-leak-quiz · 13-card-video-maker · 14-demo-recorder ·
+       15-ai-tool-router · 17-mind-tests; Monomint.Web-Arcade 04-quick-decision ·
+       12-odd-color · 14-perfect-moment. -->
   <url>
     <loc>https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/guide.html</loc>
   </url>
@@ -85,28 +91,13 @@
     <loc>https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/guide.html</loc>
   </url>
   <url>
-    <loc>https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/guide.html</loc>
-  </url>
-  <url>
     <loc>https://monomint-lab.github.io/Monomint.Services/apps/12-before-too-late/guide.html</loc>
-  </url>
-  <url>
-    <loc>https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/guide.html</loc>
-  </url>
-  <url>
-    <loc>https://monomint-lab.github.io/Monomint.Services/apps/14-demo-recorder/guide.html</loc>
-  </url>
-  <url>
-    <loc>https://monomint-lab.github.io/Monomint.Services/apps/15-ai-tool-router/guide.html</loc>
   </url>
   <url>
     <loc>https://monomint-lab.github.io/Monomint.Services/apps/invisible-work/guide.html</loc>
   </url>
   <url>
     <loc>https://monomint-lab.github.io/Monomint.Services/apps/16-post-precheck/guide.html</loc>
-  </url>
-  <url>
-    <loc>https://monomint-lab.github.io/Monomint.Services/apps/17-mind-tests/guide.html</loc>
   </url>
   <url>
     <loc>https://monomint-lab.github.io/Monomint.Tools/guide.html</loc>
@@ -136,13 +127,7 @@
     <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/11-chosung-speed/guide.html</loc>
   </url>
   <url>
-    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/12-odd-color/guide.html</loc>
-  </url>
-  <url>
     <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/13-perfect-tower/guide.html</loc>
-  </url>
-  <url>
-    <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/14-perfect-moment/guide.html</loc>
   </url>
   <url>
     <loc>https://monomint-lab.github.io/Monomint.Web-Arcade/apps/15-samguk-march/guide.html</loc>
