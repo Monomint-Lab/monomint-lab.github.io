@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <title>1초 결정기, 점심 메뉴 못 고를 때 룰렛으로</title>
-<meta name="description" content="점심 메뉴 하나 고르는 데 10분씩 쓰는 분들을 위해, 항목만 넣으면 룰렛·동전·주사위·제비뽑기로 1초 만에 정해 주고 결과를 한 줄로 복사해 단체 채팅방에 붙일 수 있는 결정기 사용법을 정리했습니다.">
+<meta name="description" content="점심 메뉴 하나 고르는 데 10분을 쓰지 않도록, 항목만 넣으면 룰렛·동전·주사위·제비뽑기로 1초 만에 정해 주는 1초 결정기의 사용법과 네 가지 방식 차이, 결과가 정해지는 원리, 저장 방식을 정리했습니다.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/blog/quick-decision/">
 
@@ -16,15 +16,15 @@
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="1초 결정기, 점심 메뉴 못 고를 때 룰렛으로">
-<meta property="og:description" content="항목만 넣으면 룰렛·동전·주사위·제비뽑기로 1초 만에 정합니다. 결과는 한 줄로 복사됩니다.">
+<meta property="og:description" content="점심 메뉴 하나 고르는 데 10분을 쓰지 않도록, 항목만 넣으면 룰렛·동전·주사위·제비뽑기로 1초 만에 정해 주는 1초 결정기의 사용법과 네 가지 방식 차이, 결과가 정해지는 원리, 저장 방식을 정리했습니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/blog/quick-decision/">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 <meta property="article:published_time" content="2026-12-13">
-<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-31">
 <meta property="article:section" content="생활">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="1초 결정기, 점심 메뉴 못 고를 때 룰렛으로">
-<meta name="twitter:description" content="항목만 넣으면 룰렛·동전·주사위·제비뽑기로 1초 만에 정합니다. 결과는 한 줄로 복사됩니다.">
+<meta name="twitter:description" content="점심 메뉴 하나 고르는 데 10분을 쓰지 않도록, 항목만 넣으면 룰렛·동전·주사위·제비뽑기로 1초 만에 정해 주는 1초 결정기의 사용법과 네 가지 방식 차이, 결과가 정해지는 원리, 저장 방식을 정리했습니다.">
 <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 
 <link rel="icon" type="image/svg+xml" href="https://monomint-lab.github.io/favicon.svg">
@@ -51,10 +51,10 @@
       "@type": "BlogPosting",
       "@id": "https://monomint-lab.github.io/blog/quick-decision/#article",
       "headline": "1초 결정기, 점심 메뉴 못 고를 때 룰렛으로",
-      "description": "점심 메뉴 하나 고르는 데 10분씩 쓰는 분들을 위해, 항목만 넣으면 룰렛·동전·주사위·제비뽑기로 1초 만에 정해 주고 결과를 한 줄로 복사해 단체 채팅방에 붙일 수 있는 결정기 사용법을 정리했습니다.",
+      "description": "점심 메뉴 하나 고르는 데 10분을 쓰지 않도록, 항목만 넣으면 룰렛·동전·주사위·제비뽑기로 1초 만에 정해 주는 1초 결정기의 사용법과 네 가지 방식 차이, 결과가 정해지는 원리, 저장 방식을 정리했습니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-13",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-31",
       "articleSection": "생활",
       "keywords": "점심 메뉴 룰렛, 결정기, 동전 던지기, 제비뽑기, 랜덤 선택",
       "image": "https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png",
@@ -79,9 +79,10 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "결과는 어떻게 정해지나요?", "acceptedAnswer": {"@type": "Answer", "text": "브라우저 안에서 무작위로 추첨합니다. 룰렛·동전·주사위·제비뽑기 모두 같은 방식이라, 특정 항목이 유리하게 나오지 않습니다."}},
-        {"@type": "Question", "name": "결과를 공유할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 결과를 한 줄로 복사해 단체 채팅방에 붙일 수 있습니다. 링크 자체를 공유해 같이 돌려 보는 것도 됩니다."}},
-        {"@type": "Question", "name": "가입이나 설치가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "필요 없습니다. 링크를 열면 바로 쓸 수 있고, 입력한 항목은 이 브라우저에만 남습니다."}}
+        {"@type": "Question", "name": "룰렛 항목은 몇 개까지 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2개부터 12개까지입니다. 12개를 넘기면 추가되지 않고 안내 문구가 뜹니다. 항목이 많아지면 조각의 글자가 짧아지지만 결과 판정에는 영향이 없습니다."}},
+        {"@type": "Question", "name": "결과가 정말 무작위인가요?", "acceptedAnswer": {"@type": "Answer", "text": "룰렛·동전·주사위·제비뽑기 모두 브라우저의 암호학적 난수로 결과를 먼저 정하고, 그 결과에 맞춰 화면 애니메이션을 재생합니다. 중간에 화면을 끊어도 결과는 바뀌지 않으며 서버로 보내는 값은 없습니다."}},
+        {"@type": "Question", "name": "넣은 항목은 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "항목 목록, 마지막에 쓰던 방식, 주사위 면 수와 개수, 동전 선택지, 제비 개수와 이름만 이 브라우저에 저장됩니다. 시크릿 창이나 저장소를 지운 브라우저에서는 기본 예시로 돌아가고, 다른 기기와 동기화되지 않습니다."}},
+        {"@type": "Question", "name": "가입이나 설치가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "필요 없습니다. 링크만 열면 바로 쓸 수 있고, 자주 쓴다면 브라우저 메뉴의 '홈 화면에 추가'로 앱처럼 열 수 있습니다."}}
       ]
     }
   ]
@@ -116,8 +117,8 @@
     <header class="post-head">
       <p class="post-kicker">
         <span class="tag cat">생활</span>
-        <time datetime="2026-12-13">2026-12-13</time>
-        <span>·</span><span>4분</span>
+        <time datetime="2026-12-31">2026-12-31</time>
+        <span>·</span><span>6분</span>
       </p>
       <h1>1초 결정기, 점심 메뉴 못 고를 때 룰렛으로</h1>
       <p class="lede">항목만 넣으면 룰렛·동전·주사위·제비뽑기로 1초 만에 정합니다.</p>
@@ -128,7 +129,7 @@
 
     <div class="post-body">
 
-      <p>점심 메뉴 하나 고르는 데 <strong>단체 채팅방에서 10분씩</strong> 쓰는 분들 많죠. 아무도 정하지 못하고 "아무거나"만 오가는 그 시간, 사실 제일 아까운 시간입니다. 그래서 항목만 넣으면 룰렛·동전·주사위·제비뽑기 중 하나로 1초 만에 정해 주는 페이지를 만들었습니다.</p>
+      <p>점심 메뉴 하나 고르는 데 단체 채팅방에서 10분을 쓰는 일이 흔합니다. 아무도 정하지 못하고 "아무거나"만 오가다 시간이 다 갑니다. 1초 결정기는 항목만 넣으면 룰렛·동전·주사위·제비뽑기 중 하나로 바로 정해 주는 도구입니다. 가입도 설치도 없고 링크만 열면 쓸 수 있습니다.</p>
 
       <a class="cta cta-top" href="https://monomint-lab.github.io/Monomint.Web-Arcade/apps/04-quick-decision/" data-cta="tool" data-tool="04-quick-decision" data-slug="quick-decision" data-pos="top">
         <span class="cta-txt">
@@ -139,43 +140,50 @@
         <span class="cta-go">열기 →</span>
       </a>
 
-      <h2>이렇게 쓰면 끝, 3단계</h2>
+      <h2>사용 순서 3단계</h2>
       <ol>
-        <li><strong>항목을 넣는다.</strong> 점심 메뉴 후보든 주말 계획이든, 고민 중인 것들을 적습니다.</li>
-        <li><strong>방식을 고른다.</strong> 룰렛·동전·주사위·제비뽑기 중 상황에 맞는 것으로요.</li>
-        <li><strong>돌리고 복사한다.</strong> 결과가 나오면 한 줄로 복사해 단체 채팅방에 붙입니다. 끝입니다.</li>
+        <li><strong>방식을 고른다.</strong> 위쪽 탭에서 룰렛·동전·주사위·제비뽑기 중 하나를 고릅니다. 점심 메뉴·주말 계획·업무 우선순위처럼 자주 쓰는 항목은 예시로 미리 채워져 있습니다.</li>
+        <li><strong>항목을 넣는다.</strong> 룰렛은 2개 이상 12개까지, 제비뽑기는 1~10개 중 뽑을 개수를 정합니다. 비워 두면 기본 예시나 번호가 들어갑니다.</li>
+        <li><strong>돌리고 결과를 복사한다.</strong> 결과는 카드에 크게 남고, '결과 복사'를 누르면 "1초 결정기 — 룰렛: 김치찌개"처럼 한 줄로 복사됩니다. 단체 채팅방에 붙이면 끝입니다.</li>
       </ol>
       <p>결정 자체보다 "누가 정했는지"가 문제인 경우가 많습니다. 기계가 정하면 아무도 원망받지 않습니다.</p>
 
-      <h2>아직 사람들이 모르는 기능 3가지</h2>
-      <ul class="check">
-        <li><strong>방식이 네 가지다.</strong> 메뉴는 룰렛, 찬반은 동전, 순서 정하기는 제비뽑기처럼 상황에 맞게 골라 쓸 수 있습니다.</li>
-        <li><strong>결과가 한 줄로 복사된다.</strong> "오늘 점심은 ○○" 같은 한 줄을 그대로 채팅방에 붙이면 논의가 끝납니다.</li>
-        <li><strong>가입도 설치도 없다.</strong> 링크만 열면 바로 돌릴 수 있어서, 채팅방에 링크를 던져 같이 보는 것도 됩니다.</li>
-      </ul>
-
-      <h2>이럴 때 쓰면 좋습니다</h2>
+      <h2>네 가지 방식과 쓰는 때</h2>
       <div class="tbl-scroll">
         <table>
-          <thead><tr><th>상황</th><th>방식</th></tr></thead>
+          <thead><tr><th>방식</th><th>쓰는 때</th><th>범위·특징</th></tr></thead>
           <tbody>
-            <tr><td>점심·저녁 메뉴</td><td>룰렛에 후보를 넣고 돌리기</td></tr>
-            <tr><td>할까 말까 찬반</td><td>동전 던지기</td></tr>
-            <tr><td>발표·당번 순서</td><td>제비뽑기로 한 번에 정하기</td></tr>
-            <tr><td>주말 계획 후보가 많을 때</td><td>룰렛으로 하나만 뽑아 일단 출발하기</td></tr>
+            <tr><td>룰렛</td><td>메뉴·장소·할 일처럼 이름이 있는 후보 중 하나</td><td>항목 2~12개</td></tr>
+            <tr><td>동전</td><td>찬성/반대처럼 둘 중 하나. 앞면·뒷면에 넣을 선택지를 직접 적을 수 있음</td><td>두 선택지</td></tr>
+            <tr><td>주사위</td><td>숫자로 정할 때. 6·12·20면 중 고르고 1~2개를 굴림(두 개면 합계 표시)</td><td>6·12·20면</td></tr>
+            <tr><td>제비뽑기</td><td>여러 명 중 순서·당첨자를 정할 때. 항목 이름을 한 줄에 하나씩 적음</td><td>제비 1~10개, 1~5개 뽑기</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>결과는 어떻게 정해지나</h2>
+      <p>네 방식 모두 <strong>결과를 먼저 무작위로 정하고, 그 결과에 맞춰 화면 애니메이션을 재생</strong>합니다. 룰렛이 도는 중간에 화면을 닫아도 이미 정해진 결과는 바뀌지 않습니다. 난수는 브라우저의 암호학적 난수(<code>crypto.getRandomValues</code>)를 쓰고, 룰렛 조각·동전 앞뒤·주사위 눈이 같은 확률이 되도록 치우친 구간은 버리고 다시 뽑습니다. 서버도 계정도 거치지 않습니다.</p>
+      <p>항목 목록과 마지막에 쓰던 방식, 주사위 면 수와 개수, 동전 선택지, 제비 개수와 이름만 이 브라우저에 저장됩니다. 다른 기기와 동기화되지 않고, 브라우저 저장소를 지우면 기본 예시로 돌아갑니다.</p>
+
+      <h2>이럴 때 쓰면 좋습니다</h2>
+      <ul class="check">
+        <li><strong>점심 메뉴</strong> — 룰렛에 후보를 넣고 한 번만 돌립니다. 결과가 나온 뒤 다시 돌리지 않는 것이 규칙입니다.</li>
+        <li><strong>할까 말까</strong> — 동전 앞뒤에 "한다 / 안 한다"를 직접 넣어 던집니다.</li>
+        <li><strong>발표·당번 순서</strong> — 제비뽑기에 이름을 넣고 뽑을 개수를 정하면 순서가 한 번에 정해집니다.</li>
+        <li><strong>업무 우선순위</strong> — 오늘 할 일을 룰렛에 넣어 하나를 뽑고, 그 일부터 시작합니다.</li>
+      </ul>
+      <p>룰렛 결과가 마음에 걸린다면 그것 자체가 답입니다. 원하지 않는 쪽이 나왔을 때 아쉬운 마음이 실제 취향을 알려 줍니다.</p>
 
       <h2>자주 묻는 질문</h2>
       <div class="faq">
-        <h3>Q. 결과는 어떻게 정해지나요?</h3>
-        <p>브라우저 안에서 무작위로 추첨합니다. 룰렛·동전·주사위·제비뽑기 모두 같은 방식이라, 특정 항목이 유리하게 나오지 않습니다.</p>
-        <h3>Q. 결과를 공유할 수 있나요?</h3>
-        <p>네. 결과를 한 줄로 복사해 단체 채팅방에 붙일 수 있습니다. 링크 자체를 공유해 같이 돌려 보는 것도 됩니다.</p>
+        <h3>Q. 룰렛 항목은 몇 개까지 넣을 수 있나요?</h3>
+        <p>2개부터 12개까지입니다. 12개를 넘기면 추가되지 않고 안내 문구가 뜹니다. 항목이 많아지면 조각의 글자가 짧아지지만 결과 판정에는 영향이 없습니다.</p>
+        <h3>Q. 결과가 정말 무작위인가요?</h3>
+        <p>룰렛·동전·주사위·제비뽑기 모두 브라우저의 암호학적 난수로 결과를 먼저 정하고, 그 결과에 맞춰 화면 애니메이션을 재생합니다. 중간에 화면을 끊어도 결과는 바뀌지 않으며 서버로 보내는 값은 없습니다.</p>
+        <h3>Q. 넣은 항목은 저장되나요?</h3>
+        <p>항목 목록, 마지막에 쓰던 방식, 주사위 면 수와 개수, 동전 선택지, 제비 개수와 이름만 이 브라우저에 저장됩니다. 시크릿 창이나 저장소를 지운 브라우저에서는 기본 예시로 돌아가고, 다른 기기와 동기화되지 않습니다.</p>
         <h3>Q. 가입이나 설치가 필요한가요?</h3>
-        <p>필요 없습니다. 링크를 열면 바로 쓸 수 있고, 입력한 항목은 이 브라우저에만 남습니다.</p>
+        <p>필요 없습니다. 링크만 열면 바로 쓸 수 있고, 자주 쓴다면 브라우저 메뉴의 '홈 화면에 추가'로 앱처럼 열 수 있습니다.</p>
       </div>
 
       <div class="cta cta-bottom">
@@ -191,7 +199,7 @@
         </span>
       </div>
 
-      <p class="note">결과는 무작위 추첨이며, 중요한 결정의 근거로 쓰기보다는 고르지 못하는 시간을 줄이는 용도입니다. 최종 수정: 2026-12-13.</p>
+      <p class="note">결과는 무작위 추첨이며, 중요한 결정의 근거로 쓰기보다는 고르지 못하는 시간을 줄이는 용도입니다. 화면과 방식은 2026-12-31 기준 1초 결정기 v1.5.3과 가이드에서 확인했습니다. 최종 수정: 2026-12-31.</p>
     </div>
 
     <nav class="related" aria-label="다른 글">
