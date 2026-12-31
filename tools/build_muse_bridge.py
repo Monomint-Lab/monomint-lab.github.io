@@ -4,7 +4,7 @@
     python3 tools/build_muse_bridge.py            # writes ../muse-bridge.html
     python3 tools/build_muse_bridge.py --check     # fails if the file is stale
 
-One source of truth for the thirteen services: the cards and the machine-readable
+One source of truth for the twelve services: the cards and the machine-readable
 fact sheet are generated from SERVICES below, so a copy edit cannot leave the
 human page and the JSON disagreeing. Verify with tools/qa_muse_bridge.py.
 """
@@ -19,7 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "muse-bridge.html")
 BASE = "https://monomint-lab.github.io"
-UPDATED = "2026-12-23"
+UPDATED = "2027-01-01"
 
 # Facts below are the studio's own published copy (hub cards + each page).
 # Nothing here should be a number we cannot point at on the live page.
@@ -95,18 +95,6 @@ SERVICES = [
         "hashtags": ["#2027월급", "#실수령액", "#연봉계산기", "#4대보험", "#국민연금", "#직장인", "#연봉협상", "#MonoMint"],
         "ban": ["요율을 확정된 법으로 단정 (정부안 기준이고 국회 확정 시 달라질 수 있음)", "세금 환급·연봉 인상 보장", "\"국세청 공식\"처럼 보이게 쓰는 표현"],
         "tip": "본인 연봉을 넣은 결과 화면을 캡처하고, 항목별 차액 한 줄만 크게 강조한다.",
-    },
-    {
-        "no": "06",
-        "key": "04-quick-decision",
-        "name": "1초 결정기",
-        "kind": "결정 도구",
-        "url": BASE + "/Monomint.Web-Arcade/apps/04-quick-decision/",
-        "hook": "고르지 못할 때 1초. 메뉴도, 순서도, 당번도 룰렛 한 번에.",
-        "target": "점심 메뉴와 주말 계획을 못 정하는 사람, 회의 안건·발표 순서를 정하는 팀, 모임 총무.",
-        "hashtags": ["#점심메뉴", "#결정장애", "#룰렛", "#제비뽑기", "#회의진행", "#모임", "#무료도구", "#MonoMint"],
-        "ban": ["운세·로또 번호 예측처럼 쓰이게 하는 표현", "현금을 걸거나 내기를 권하는 표현", "결과를 저장·전송한다는 설명 (복사만 됨, 서버 없음)"],
-        "tip": "룰렛이 도는 3초를 그대로 올린다. 결과가 정해진 뒤 단체 채팅방에 붙인 화면까지 한 장면으로.",
     },
     {
         "no": "07",
@@ -274,7 +262,7 @@ REPOS = {
         "repo": "Monomint-Lab/Monomint.Web-Arcade",
         "live": BASE + "/Monomint.Web-Arcade/",
         "label": "게임 아케이드",
-        "apps": "01-orbit-merge · 03-five-sec · 04-quick-decision · 07-sequence-memory · 08-dodge-rush",
+        "apps": "01-orbit-merge · 03-five-sec · 07-sequence-memory · 08-dodge-rush",
     },
     "services": {
         "repo": "Monomint-Lab/Monomint.Services",
@@ -352,7 +340,7 @@ HEAD_TAGS = """<!-- GA4 — 페이지뷰만 셉니다. 개인정보 없음. -->
 
 DEV_RULES = [
     ("저장소는 둘 (2026-12-11 분리)",
-     "<b>게임·아케이드</b>는 <code>Monomint-Lab/Monomint.Web-Arcade</code> — <code>01-orbit-merge</code>·<code>03-five-sec</code>·<code>04-quick-decision</code>·<code>07-sequence-memory</code>·<code>08-dodge-rush</code>. "
+     "<b>게임·아케이드</b>는 <code>Monomint-Lab/Monomint.Web-Arcade</code> — <code>01-orbit-merge</code>·<code>03-five-sec</code>·<code>07-sequence-memory</code>·<code>08-dodge-rush</code>. "
      "<b>도구</b>는 <code>Monomint-Lab/Monomint.Services</code> — <code>02-salary-2027</code>·<code>05-prompt-builder</code>·<code>06-exam-maker</code>. "
      "미션 카드의 <b>저장소</b> 줄이 그 미션의 저장소입니다. 분리 전 주소(Web-Arcade의 <code>02</code>·<code>05</code>)는 새 주소로 넘기는 리다이렉트 스텁이므로 <b>거기에 새로 만들지 않습니다</b>."),
     ("새 앱 구조·디자인",

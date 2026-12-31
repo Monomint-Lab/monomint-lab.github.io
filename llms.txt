@@ -1,6 +1,6 @@
 # MonoMint
 
-> MonoMint는 설치·회원가입 없이 바로 쓰는 무료 웹 도구함입니다. 주력 게임 별수없다·킹받는 퀸·썸 밀당과 게임 14종, 월급 실수령 비교기·AI 프롬프트 조립기·계약서 독소조항 체크기 등 도구 8종을 브라우저에서 씁니다.
+> MonoMint는 설치·회원가입 없이 바로 쓰는 무료 웹 도구함입니다. 주력 게임 별수없다·킹받는 퀸·썸 밀당과 게임 12종, 월급 실수령 비교기·AI 프롬프트 조립기·계약서 독소조항 체크기 등 도구 7종을 브라우저에서 씁니다.
 
 설치·회원가입 없이 브라우저에서 바로 쓰는 무료 게임과 도구를 모은 허브입니다.
 
@@ -13,9 +13,7 @@
 - [민트 러너](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/09-mint-runner/): 민트 젤리 캐릭터가 네온 밤거리를 달리는 횡스크롤 러너.
 - [완벽한 원 그리기](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/10-perfect-circle/): 가운데 점을 중심으로 한 번에 원을 그리면 얼마나 동그란지 0.1% 단위로 채점합니다.
 - [초성 스피드 60초](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/11-chosung-speed/): 주제와 초성만 보고 60초 동안 단어를 맞히는 초성 퀴즈.
-- [다른 색 찾기](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/12-odd-color/): 같은 색 칸들 사이에서 딱 하나 다른 색을 60초 동안 찾는 색감 게임.
 - [퍼펙트 타워](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/13-perfect-tower/): 좌우로 움직이는 블록을 탭 한 번으로 떨어뜨려 탑을 쌓습니다.
-- [딱 맞는 순간](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/14-perfect-moment/): 원을 도는 점이 초록 칸에 들어온 순간 탭하는 60초 원터치 타이밍 게임.
 - [삼국 대행진](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/15-samguk-march/): 촉·위·오 장수를 편성해 세로 전장에서 적의 성을 무너뜨리는 도트 디펜스.
 - [달빛 슬래시](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/17-moonlit-parry/): 뒤로 당겼다 놓으면 돌진해 벽·적에 튕기며 연쇄 콤보로 베어내는 한 손 액션 퍼즐입니다.
 - [세계 신화 카드](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/16-card-album/): 10개 지역 신화와 설화 속 존재 400장을 카드팩으로 모으고, 모음집을 채워 카드로 대결하는 수집 게임.
@@ -24,7 +22,6 @@
 ## 도구
 
 - [2026 vs 2027 월급 실수령](https://monomint-lab.github.io/Monomint.Services/apps/02-salary-2027/): 국민연금 5.0%, 장기요양 요율 13.90%를 반영해 4대보험과 근로소득세를 계산합니다.
-- [1초 결정기](https://monomint-lab.github.io/Monomint.Web-Arcade/apps/04-quick-decision/): 점심 메뉴, 주말 계획, 발표 순서처럼 고르지 못할 때 씁니다.
 - [AI 프롬프트 조립기](https://monomint-lab.github.io/Monomint.Services/apps/05-prompt-builder/): 긴 글 요약·정중한 메일·코드 리뷰·블로그 글·영문 번역·기획 아이디어·업무 지시서, 프리셋 7종 중 하나를 고르고 내 내용을 넣으면 ChatGPT·클로드·제미나이에 그대로 붙여넣을 프롬프트가 완성됩니다.
 - [빈칸·객관식 시험지](https://monomint-lab.github.io/Monomint.Services/apps/06-exam-maker/): 개념 정리나 단어장을 붙여넣으면 10초 만에 빈칸 뚫기·4지선다·OX 시험지가 됩니다.
 - [고정비·구독 누수 진단기](https://monomint-lab.github.io/Monomint.Tools/): 넷플릭스·유튜브·티빙 같은 구독과 통신비, 배달·카페 습관 지출, 카드 연회비·보험·멤버십을 체크하면 누수 건강 등급(S~D)과 100점 스코어, 또래 대비 위치가 바로 나옵니다.

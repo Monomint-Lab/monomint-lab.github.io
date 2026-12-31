@@ -5,7 +5,7 @@
     python3 tools/qa_root.py --live   # https://monomint-lab.github.io/
     python3 tools/qa_root.py --json
 
-Checks the things this hub has to keep true: the twenty-two cards, every card
+Checks the things this hub has to keep true: the nineteen cards, every card
 link answering 200, no console errors, no horizontal scroll at 390/320/1280,
 44px tap targets, and the markers that must never disappear (two Naver
 ownership metas, the Google verification file, GA4, canonical, sitemap,
@@ -47,7 +47,7 @@ MOBILE = (390, 320)
 MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
              "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 
-# Cards the hub must publish, in order: the fourteen games, then the eight tools.
+# Cards the hub must publish, in order: the twelve games, then the seven tools.
 # (No.13 Mint Runner was added later and sits with the games, so its number is out of sequence.)
 # No.21 Mint Dungeon is held off the hub: its repo (Monomint.Web-Arcade-2) is private while it
 # moves into Monomint.Web-Arcade, so the card and its link return after the migration.
@@ -55,6 +55,9 @@ MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
 # until they get real rule text — see HIDDEN_GAMES below. No.23 (빵 굽는 타이밍) came off on
 # 2026-12-21 (PR #69), the other four on 2026-12-30 (PR #89); the 2027-01-01 value audit keeps
 # all five hidden.
+# No.16, No.18 and No.06 (Web-Arcade 12-odd-color · 14-perfect-moment · 04-quick-decision) came
+# off the hub on 2027-01-01 (value audit) — see HIDDEN_APPS below. The cards keep their old
+# numbers, so the published list is 12 games + 7 tools.
 EXPECT_CARDS = (
     ("No.01", "/Monomint.Web-Arcade/apps/01-orbit-merge/"),
     ("No.02", "/Monomint.Web-Arcade/apps/03-five-sec/"),
@@ -63,15 +66,12 @@ EXPECT_CARDS = (
     ("No.13", "/Monomint.Web-Arcade/apps/09-mint-runner/"),
     ("No.14", "/Monomint.Web-Arcade/apps/10-perfect-circle/"),
     ("No.15", "/Monomint.Web-Arcade/apps/11-chosung-speed/"),
-    ("No.16", "/Monomint.Web-Arcade/apps/12-odd-color/"),
     ("No.17", "/Monomint.Web-Arcade/apps/13-perfect-tower/"),
-    ("No.18", "/Monomint.Web-Arcade/apps/14-perfect-moment/"),
     ("No.19", "/Monomint.Web-Arcade/apps/15-samguk-march/"),
     ("No.20", "/Monomint.Web-Arcade/apps/17-moonlit-parry/"),
     ("No.27", "/Monomint.Web-Arcade/apps/16-card-album/"),
     ("No.28", "/Monomint.Web-Arcade/apps/18-signal-auction/"),
     ("No.05", "/Monomint.Services/apps/02-salary-2027/"),
-    ("No.06", "/Monomint.Web-Arcade/apps/04-quick-decision/"),
     ("No.07", "/Monomint.Services/apps/05-prompt-builder/"),
     ("No.08", "/Monomint.Services/apps/06-exam-maker/"),
     ("No.09", "/Monomint.Tools/"),
@@ -81,7 +81,7 @@ EXPECT_CARDS = (
 )
 
 # The two category dividers inside the grid, with the cards each one covers.
-EXPECT_GROUPS = (("\uac8c\uc784", 14), ("\ub3c4\uad6c", 8))
+EXPECT_GROUPS = (("\uac8c\uc784", 12), ("\ub3c4\uad6c", 7))
 
 # Thin, noindex game pages under /games/ hidden from the hub (2027-01-01 value audit).
 # Their files and URLs stay (no deletion; old links still open), but the hub, the phone page,
@@ -93,6 +93,13 @@ HIDDEN_GAMES = ("/games/bbang-gubneun-taiming/", "/games/dalpaengi-reising-betin
 # AdSense / GA4 markers that must never show up on a hidden game page.
 HIDDEN_GAME_BANNED = ("adsbygoogle", "googlesyndication", "ca-pub-", "googletagmanager", "gtag(")
 HIDDEN_NOINDEX = re.compile(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', re.I)
+
+# Web-Arcade apps hidden by the 2027-01-01 value audit. Their files and URLs stay
+# (noindex,follow in the arcade repo), but the hub, apps.json and llms.txt must not
+# list or link them.
+HIDDEN_APPS = ("/Monomint.Web-Arcade/apps/04-quick-decision/",
+               "/Monomint.Web-Arcade/apps/12-odd-color/",
+               "/Monomint.Web-Arcade/apps/14-perfect-moment/")
 
 # Markers that must survive any hub edit.
 MARKERS = (
@@ -134,8 +141,16 @@ SITEMAP_PAGES = ("https://monomint-lab.github.io/",
                  "https://monomint-lab.github.io/contact.html",
                  "https://monomint-lab.github.io/privacy.html",
                  "https://monomint-lab.github.io/terms.html")
-# noindex pages that must NOT be listed in sitemap.xml.
-SITEMAP_ABSENT = ("https://monomint-lab.github.io/pickle-invite.html",)
+# noindex pages that must NOT be listed in sitemap.xml: the invite page, and the
+# guides hidden by the 2027-01-01 value audit (Services 5종 · Web-Arcade 2종).
+SITEMAP_ABSENT = ("https://monomint-lab.github.io/pickle-invite.html",
+                  "https://monomint-lab.github.io/Monomint.Services/apps/11-life-leak-quiz/guide.html",
+                  "https://monomint-lab.github.io/Monomint.Services/apps/13-card-video-maker/guide.html",
+                  "https://monomint-lab.github.io/Monomint.Services/apps/14-demo-recorder/guide.html",
+                  "https://monomint-lab.github.io/Monomint.Services/apps/15-ai-tool-router/guide.html",
+                  "https://monomint-lab.github.io/Monomint.Services/apps/17-mind-tests/guide.html",
+                  "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/12-odd-color/guide.html",
+                  "https://monomint-lab.github.io/Monomint.Web-Arcade/apps/14-perfect-moment/guide.html")
 
 JS_CARDS = r"""
 () => Array.from(document.querySelectorAll('#tools article.card')).map(c => ({
@@ -268,6 +283,9 @@ def run(live=False):
     for hidden in HIDDEN_GAMES:
         if hidden in html:
             failures.append("index.html still links hidden noindex game %s" % hidden)
+    for hidden in HIDDEN_APPS:
+        if hidden in html:
+            failures.append("index.html still links hidden app %s" % hidden)
 
     # The hub's legal pages: markers, sibling links, and the footer links in
     # index.html that have to reach them (the hub used to borrow the arcade's).
@@ -312,6 +330,14 @@ def run(live=False):
         for needle in HIDDEN_GAME_BANNED:
             if needle in game:
                 failures.append("%s carries ad/tracking code (%s)" % (hidden, needle))
+
+    # Hidden Web-Arcade apps stay in their own repository (live 200, noindex,follow); the
+    # root hub's catalog files must not list or link them.
+    for hidden in HIDDEN_APPS:
+        slug = hidden.strip("/").split("/")[-1]
+        for name, text in (("apps.json", apps_json), ("llms.txt", llms)):
+            if hidden in text or slug in text:
+                failures.append("%s still lists hidden app %s" % (name, hidden))
 
     sitemap = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     for loc in SITEMAP_PAGES:

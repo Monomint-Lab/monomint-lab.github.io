@@ -6,11 +6,11 @@
     python3 tools/qa_muse_bridge.py --json
 
 What has to stay true for Meta Muse to use the page:
-  * HTTP 200 on the page, and every one of the thirteen tool URLs still answers 200
+  * HTTP 200 on the page, and every one of the twelve tool URLs still answers 200
   * robots.txt allows the path (a Disallow would blind Muse's crawler)
   * <meta name="robots" content="noindex, follow"> present, no noindex on the hub
   * zero console errors and no horizontal scroll at 390/320/1280
-  * all thirteen cards, all the prompts, the JSON fact sheet and its JSON-LD parse
+  * all twelve cards, all the prompts, the JSON fact sheet and its JSON-LD parse
   * the copy buttons actually put the card URL on the clipboard
 
 Exit codes: 0 = pass, 1 = a P0 violation, 2 = the observation itself failed.
@@ -50,7 +50,6 @@ EXPECT_URLS = (
     "/Monomint.Web-Arcade/apps/08-dodge-rush/",
     "/Monomint.Web-Arcade/apps/09-mint-runner/",
     "/Monomint.Services/apps/02-salary-2027/",
-    "/Monomint.Web-Arcade/apps/04-quick-decision/",
     "/Monomint.Services/apps/05-prompt-builder/",
     "/Monomint.Services/apps/06-exam-maker/",
     "/Monomint.Tools/",
