@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <title>회의 비용 타이머, 우리 회의 1시간 값은 얼마</title>
-<meta name="description" content="회의가 길어질 때마다 돈이 새는 것 같은데 얼마인지 모르는 분들을 위해, 참석자 수와 연봉만 넣으면 회의 비용을 1초마다 세어 커피·치킨으로 환산해 주는 타이머 사용법을 정리했습니다.">
+<meta name="description" content="참석 인원과 1인 평균 연봉만 넣으면 회의 비용을 1초마다 세어 주는 회의 비용 타이머의 사용법을 정리했습니다. 계산 공식과 커피·치킨 환산, 야근·출퇴근까지 넣는 내 진짜 시급 계산기까지 확인했습니다.">
 <meta name="author" content="MonoMint by Carpe.diem">
 <link rel="canonical" href="https://monomint-lab.github.io/blog/meeting-cost-timer/">
 
@@ -16,15 +16,15 @@
 <meta property="og:site_name" content="MonoMint">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="회의 비용 타이머, 우리 회의 1시간 값은 얼마">
-<meta property="og:description" content="참석자 수와 연봉만 넣으면 회의 비용이 1초마다 올라갑니다. 커피·치킨으로 환산해서 보여 줍니다.">
+<meta property="og:description" content="참석 인원과 1인 평균 연봉만 넣으면 회의 비용을 1초마다 세어 주는 회의 비용 타이머의 사용법을 정리했습니다. 계산 공식과 커피·치킨 환산, 야근·출퇴근까지 넣는 내 진짜 시급 계산기까지 확인했습니다.">
 <meta property="og:url" content="https://monomint-lab.github.io/blog/meeting-cost-timer/">
 <meta property="og:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 <meta property="article:published_time" content="2026-12-13">
-<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-31">
 <meta property="article:section" content="생활">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="회의 비용 타이머, 우리 회의 1시간 값은 얼마">
-<meta name="twitter:description" content="참석자 수와 연봉만 넣으면 회의 비용이 1초마다 올라갑니다. 커피·치킨으로 환산해서 보여 줍니다.">
+<meta name="twitter:description" content="참석 인원과 1인 평균 연봉만 넣으면 회의 비용을 1초마다 세어 주는 회의 비용 타이머의 사용법을 정리했습니다. 계산 공식과 커피·치킨 환산, 야근·출퇴근까지 넣는 내 진짜 시급 계산기까지 확인했습니다.">
 <meta name="twitter:image" content="https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png">
 
 <link rel="icon" type="image/svg+xml" href="https://monomint-lab.github.io/favicon.svg">
@@ -51,10 +51,10 @@
       "@type": "BlogPosting",
       "@id": "https://monomint-lab.github.io/blog/meeting-cost-timer/#article",
       "headline": "회의 비용 타이머, 우리 회의 1시간 값은 얼마",
-      "description": "회의가 길어질 때마다 돈이 새는 것 같은데 얼마인지 모르는 분들을 위해, 참석자 수와 연봉만 넣으면 회의 비용을 1초마다 세어 커피·치킨으로 환산해 주는 타이머 사용법을 정리했습니다.",
+      "description": "참석 인원과 1인 평균 연봉만 넣으면 회의 비용을 1초마다 세어 주는 회의 비용 타이머의 사용법을 정리했습니다. 계산 공식과 커피·치킨 환산, 야근·출퇴근까지 넣는 내 진짜 시급 계산기까지 확인했습니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-13",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-31",
       "articleSection": "생활",
       "keywords": "회의 비용 계산기, 회의 타이머, 진짜 시급 계산기, 회의 시간 비용",
       "image": "https://monomint-lab.github.io/Monomint.Web-Arcade/assets/icon-512.png",
@@ -79,9 +79,10 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "회의 비용은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "참석자 수와 평균 연봉을 시간당 비용으로 나눠, 회의가 진행되는 동안 1초마다 누적합니다. 결과는 금액과 함께 커피·치킨 같은 일상 단위로 환산해서 보여 줍니다."}},
-        {"@type": "Question", "name": "연봉을 정확히 몰라도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "됩니다. 대략의 평균 구간만 넣어도 회의 값의 크기를 가늠하기에 충분합니다. 입력값은 이 브라우저에만 남습니다."}},
-        {"@type": "Question", "name": "내 진짜 시급은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "계약서 시급이 아니라 야근·출퇴근·준비 시간까지 포함한 실제 근무 시간으로 나눈 시간당 값입니다. 두 숫자의 차이를 한 화면에서 비교합니다."}}
+        {"@type": "Question", "name": "회의 비용은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "참석자 수 × 1인 시급 × 회의 시간으로 계산합니다. 연봉을 넣으면 시급을 연봉 ÷ 12 ÷ 209시간으로 환산하고, 회의가 진행되는 동안 1초마다 누적해 금액과 커피·치킨 환산으로 보여 줍니다."}},
+        {"@type": "Question", "name": "연봉을 정확히 몰라도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "됩니다. 대략의 평균 연봉만 넣어도 회의 값의 크기를 가늠하기에 충분합니다. 시급을 알고 있으면 시급 직접 입력을 쓰면 됩니다."}},
+        {"@type": "Question", "name": "내 진짜 시급은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "계약서 시급이 아니라 야근·출퇴근·준비 시간까지 포함한 실제 투입 시간으로 나눈 시간당 값입니다. 두 숫자의 차이를 한 화면에서 비교합니다."}},
+        {"@type": "Question", "name": "입력한 연봉이 서버로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 브라우저에만 저장됩니다. 공유 링크를 쓸 때만 주소에 담깁니다."}}
       ]
     }
   ]
@@ -116,8 +117,8 @@
     <header class="post-head">
       <p class="post-kicker">
         <span class="tag cat">생활</span>
-        <time datetime="2026-12-13">2026-12-13</time>
-        <span>·</span><span>5분</span>
+        <time datetime="2026-12-31">2026-12-31</time>
+        <span>·</span><span>7분</span>
       </p>
       <h1>회의 비용 타이머, 우리 회의 1시간 값은 얼마</h1>
       <p class="lede">참석자 수와 연봉만 넣으면 회의 비용이 1초마다 올라갑니다.</p>
@@ -128,7 +129,7 @@
 
     <div class="post-body">
 
-      <p>회의가 길어질 때마다 <strong>"이 시간에 돈이 얼마나 새는 거지"</strong> 싶은데, 막상 계산하려면 참석자 연봉부터 막막한 분들 많죠. 그래서 참석자 수와 연봉만 넣으면 회의 비용을 1초마다 세어 주는 타이머 페이지를 만들었습니다. 회의 시작할 때 켜 두면 숫자가 알아서 올라갑니다.</p>
+      <p>회의가 길어질 때마다 이 시간에 돈이 얼마나 새는지 궁금해지지만, 막상 계산하려면 참석자 연봉부터 막막합니다. 회의 비용 타이머는 참석 인원과 1인 평균 연봉만 넣으면 회의 값을 1초마다 세어 주는 도구입니다. 회의를 시작할 때 켜 두면 숫자가 알아서 올라갑니다.</p>
 
       <a class="cta cta-top" href="https://monomint-lab.github.io/Monomint.Services/apps/meeting-cost/" data-cta="tool" data-tool="ClipBrief" data-slug="meeting-cost-timer" data-pos="top">
         <span class="cta-txt">
@@ -139,20 +140,27 @@
         <span class="cta-go">열기 →</span>
       </a>
 
-      <h2>이렇게 쓰면 끝, 3단계</h2>
+      <h2>사용 순서 3단계</h2>
       <ol>
-        <li><strong>참석자 수를 넣는다.</strong> 회의에 들어온 사람 수면 됩니다.</li>
-        <li><strong>평균 연봉을 넣는다.</strong> 정확한 연봉을 몰라도 대략의 구간이면 충분합니다.</li>
-        <li><strong>타이머를 켠다.</strong> 회의 비용이 1초마다 올라가고, 커피 몇 잔·치킨 몇 마리인지로 환산해서 보여 줍니다. 끝입니다.</li>
+        <li><strong>참석 인원을 넣는다.</strong> 슬라이더로 조절하거나 2·3·5·8·12명 버튼을 누릅니다.</li>
+        <li><strong>연봉을 넣는다.</strong> 1인 평균 연봉(세전)을 만 원 단위로 넣거나, 시급을 알고 있으면 시급을 직접 넣습니다.</li>
+        <li><strong>시작을 누른다.</strong> 회의 비용이 1초마다 쌓이고, 지금까지 쓴 돈과 경과 시간, 분당·30분·1시간 예상 금액, 커피·치킨 환산이 함께 보입니다. 끝나면 '결과 복사'로 요약을 단톡방에 붙입니다.</li>
       </ol>
-      <p>숫자가 눈앞에서 올라가면 "이 안건은 다음에"라는 말이 훨씬 쉽게 나옵니다. 회의가 끝나면 총비용을 그대로 공유할 수도 있습니다.</p>
 
-      <h2>아직 사람들이 모르는 기능 3가지</h2>
+      <h2>계산 방법</h2>
+      <p>회의 비용은 <strong>참석자 수 × 1인 시급 × 회의 시간</strong>으로 계산합니다. 연봉을 넣으면 시급은 <strong>연봉 ÷ 12 ÷ 209시간</strong>으로 환산합니다. 예를 들어 연봉 5,000만 원이면 시급이 19,936원이고, 5명이 1시간 모이면 99,681원으로 약 10만 원, 커피(4,500원) 22잔 값입니다. 10분이면 16,613원, 30분이면 49,841원입니다.</p>
+      <p>회의실 사용료나 사업주가 내는 4대보험 부담 같은 실제 인건비까지 포함한 금액은 아닙니다. 참석자들의 시간을 시급으로 환산한 단순 계산값입니다.</p>
+
+      <h2>내 진짜 시급 계산기</h2>
       <ul class="check">
-        <li><strong>커피·치킨으로 환산한다.</strong> "32만 원"보다 "치킨 16마리"가 회의실에서 훨씬 잘 통합니다. 금액을 일상 단위로 바꿔 보여 줍니다.</li>
-        <li><strong>내 진짜 시급 계산기가 같이 있다.</strong> 야근·출퇴근·준비 시간까지 넣으면 계약서에 적힌 시급과 실제로 쓰는 시간당 시급의 차이를 숫자로 보여 줍니다.</li>
-        <li><strong>입력값이 밖으로 안 나간다.</strong> 연봉 같은 민감한 숫자는 이 브라우저에만 남고 서버로 전송되지 않습니다. 공유 링크를 쓸 때만 주소에 담깁니다.</li>
+        <li><strong>입력하는 것.</strong> 연봉(세전)과 월 실수령액(자동 추정 또는 직접 입력), 계약 근무 시간, 야근·추가 시간, 출퇴근 왕복 시간, 출근 준비 시간을 주 5일 기준으로 넣습니다. 점심·대기 시간 포함(주 5시간) 조건이 있습니다.</li>
+        <li><strong>보여 주는 것.</strong> 계약서 시급(세전·세후)과 실제로 회사에 쓰는 시간으로 나눈 내 진짜 시급을 나란히 비교하고, 주 실제 투입 시간과 1년 추가 노동 시간을 함께 보여 줍니다.</li>
+        <li><strong>물건으로 바꾸기.</strong> 커피 4,500원, 치킨 20,000원, 이어폰 129,000원처럼 원하는 금액을 넣으면 그 물건에 내 시간이 몇 분 해당하는지 계산해 줍니다.</li>
+        <li><strong>세금 추정.</strong> 월 실수령액 자동 추정은 2026년 요율로 단순 추정한 값입니다. 급여명세서의 실수령액을 직접 넣으면 더 정확합니다.</li>
       </ul>
+
+      <h2>입력값은 어디에 저장되나</h2>
+      <p>입력한 연봉과 시간은 이 브라우저에만 저장되고 서버로 전송되지 않습니다. 설정을 공유 링크로 보내면 그때만 주소에 값이 담깁니다.</p>
 
       <h2>언제 쓰면 좋은가</h2>
       <div class="tbl-scroll">
@@ -161,20 +169,21 @@
           <tbody>
             <tr><td>정기 회의가 매주 길어짐</td><td>타이머를 화면에 띄워 두고 안건별 시간을 의식하게 만들기</td></tr>
             <tr><td>회의를 줄이자고 제안할 때</td><td>한 달 회의 총비용을 숫자로 보여 주기</td></tr>
-            <tr><td>이직·연봉협상 전</td><td>진짜 시급으로 지금 회사의 실제 시간당 값을 확인하기</td></tr>
+            <tr><td>이직·연봉협상 전</td><td>진짜 시급으로 지금 회사의 시간당 값을 확인하기</td></tr>
           </tbody>
         </table>
       </div>
 
-
       <h2>자주 묻는 질문</h2>
       <div class="faq">
         <h3>Q. 회의 비용은 어떻게 계산하나요?</h3>
-        <p>참석자 수와 평균 연봉을 시간당 비용으로 나눠, 회의가 진행되는 동안 1초마다 누적합니다. 결과는 금액과 함께 커피·치킨 같은 일상 단위로 환산해서 보여 줍니다.</p>
+        <p>참석자 수 × 1인 시급 × 회의 시간으로 계산합니다. 연봉을 넣으면 시급을 연봉 ÷ 12 ÷ 209시간으로 환산하고, 회의가 진행되는 동안 1초마다 누적해 금액과 커피·치킨 환산으로 보여 줍니다.</p>
         <h3>Q. 연봉을 정확히 몰라도 되나요?</h3>
-        <p>됩니다. 대략의 평균 구간만 넣어도 회의 값의 크기를 가늠하기에 충분합니다. 입력값은 이 브라우저에만 남습니다.</p>
+        <p>됩니다. 대략의 평균 연봉만 넣어도 회의 값의 크기를 가늠하기에 충분합니다. 시급을 알고 있으면 시급 직접 입력을 쓰면 됩니다.</p>
         <h3>Q. 내 진짜 시급은 무엇인가요?</h3>
-        <p>계약서 시급이 아니라 야근·출퇴근·준비 시간까지 포함한 실제 근무 시간으로 나눈 시간당 값입니다. 두 숫자의 차이를 한 화면에서 비교합니다.</p>
+        <p>계약서 시급이 아니라 야근·출퇴근·준비 시간까지 포함한 실제 투입 시간으로 나눈 시간당 값입니다. 두 숫자의 차이를 한 화면에서 비교합니다.</p>
+        <h3>Q. 입력한 연봉이 서버로 가나요?</h3>
+        <p>아니요. 이 브라우저에만 저장됩니다. 공유 링크를 쓸 때만 주소에 담깁니다.</p>
       </div>
 
       <div class="cta cta-bottom">
@@ -190,7 +199,7 @@
         </span>
       </div>
 
-      <p class="note">연봉을 시간당으로 나눈 단순 환산이며, 실제 인건비(4대보험 사업주 부담 등)까지 포함한 금액은 아닙니다. 최종 수정: 2026-12-13.</p>
+      <p class="note">연봉을 시간당으로 나눈 단순 환산이며, 실제 인건비(4대보험 사업주 부담 등)까지 포함한 금액은 아닙니다. 입력값은 이 브라우저에만 저장됩니다. 화면과 계산식은 2026-12-31 기준 v2.1.6과 가이드에서 확인했습니다. 최종 수정: 2026-12-31.</p>
     </div>
 
     <nav class="related" aria-label="다른 글">
