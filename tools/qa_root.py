@@ -51,8 +51,10 @@ MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
 # (No.13 Mint Runner was added later and sits with the games, so its number is out of sequence.)
 # No.21 Mint Dungeon is held off the hub: its repo (Monomint.Web-Arcade-2) is private while it
 # moves into Monomint.Web-Arcade, so the card and its link return after the migration.
-# No.22, No.24, No.25 and No.26 (thin /games/ pages, noindex,follow) are held off the hub too
-# until they get real rule text — see HIDDEN_GAMES below.
+# No.23, No.22, No.24, No.25 and No.26 (thin /games/ pages, noindex,follow) are held off the hub too
+# until they get real rule text — see HIDDEN_GAMES below. No.23 (빵 굽는 타이밍) came off on
+# 2026-12-21 (PR #69), the other four on 2026-12-30 (PR #89); the 2027-01-01 value audit keeps
+# all five hidden.
 EXPECT_CARDS = (
     ("No.01", "/Monomint.Web-Arcade/apps/01-orbit-merge/"),
     ("No.02", "/Monomint.Web-Arcade/apps/03-five-sec/"),
@@ -81,9 +83,16 @@ EXPECT_CARDS = (
 # The two category dividers inside the grid, with the cards each one covers.
 EXPECT_GROUPS = (("\uac8c\uc784", 14), ("\ub3c4\uad6c", 8))
 
-# Thin, noindex game pages under /games/ the hub must NOT link or card while they are hidden.
-HIDDEN_GAMES = ("/games/dalpaengi-reising-beting/", "/games/byeolssias-jeongweon/",
-                "/games/byeolbangul-meoji/", "/games/mujigae-dwijibgi-jeongweon/")
+# Thin, noindex game pages under /games/ hidden from the hub (2027-01-01 value audit).
+# Their files and URLs stay (no deletion; old links still open), but the hub, the phone page,
+# apps.json, llms.txt and sitemap.xml must not list them, and each page itself must keep its
+# noindex meta and carry no ad or analytics code.
+HIDDEN_GAMES = ("/games/bbang-gubneun-taiming/", "/games/dalpaengi-reising-beting/",
+                "/games/byeolssias-jeongweon/", "/games/byeolbangul-meoji/",
+                "/games/mujigae-dwijibgi-jeongweon/")
+# AdSense / GA4 markers that must never show up on a hidden game page.
+HIDDEN_GAME_BANNED = ("adsbygoogle", "googlesyndication", "ca-pub-", "googletagmanager", "gtag(")
+HIDDEN_NOINDEX = re.compile(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', re.I)
 
 # Markers that must survive any hub edit.
 MARKERS = (
@@ -284,6 +293,26 @@ def run(live=False):
         if hidden in phone:
             failures.append("phone/index.html still links hidden noindex game %s" % hidden)
 
+    # Hidden /games/ pages stay reachable at their URL but stay hidden: out of apps.json and
+    # llms.txt, no sitemap entry, noindex meta kept on the page, no ad/analytics code on it.
+    apps_json = open(os.path.join(ROOT, "apps.json"), encoding="utf-8").read()
+    llms = open(os.path.join(ROOT, "llms.txt"), encoding="utf-8").read()
+    for hidden in HIDDEN_GAMES:
+        slug = hidden.strip("/").split("/")[-1]
+        for name, text in (("apps.json", apps_json), ("llms.txt", llms)):
+            if hidden in text or slug in text:
+                failures.append("%s still lists hidden noindex game %s" % (name, hidden))
+        page_path = os.path.join(ROOT, hidden.strip("/"), "index.html")
+        if not os.path.isfile(page_path):
+            failures.append("hidden game page %s is gone (the URL must keep working)" % hidden)
+            continue
+        game = open(page_path, encoding="utf-8").read()
+        if not HIDDEN_NOINDEX.search(game):
+            failures.append("%s lost its noindex robots meta" % hidden)
+        for needle in HIDDEN_GAME_BANNED:
+            if needle in game:
+                failures.append("%s carries ad/tracking code (%s)" % (hidden, needle))
+
     sitemap = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     for loc in SITEMAP_PAGES:
         ok = "<loc>%s</loc>" % loc in sitemap
@@ -293,6 +322,9 @@ def run(live=False):
     for loc in SITEMAP_ABSENT:
         if "<loc>%s</loc>" % loc in sitemap:
             failures.append("sitemap.xml lists noindex page %s" % loc)
+    for hidden in HIDDEN_GAMES:
+        if "<loc>%s</loc>" % (LIVE_BASE.rstrip("/") + hidden) in sitemap:
+            failures.append("sitemap.xml lists hidden noindex game %s" % hidden)
 
     try:
         if not live:
