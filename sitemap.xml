@@ -16,18 +16,19 @@
        Monomint.Web-Arcade-2 (former MintDungeon) is private while MintDungeon moves into
        Monomint.Web-Arcade: its Pages site is off, the hub card No.21 is held, and it comes
        back here after the migration.
-       Left out on purpose (2026-12-26 AdSense batch 2): the four thin root /games/ pages
-       (dalpaengi-reising-beting, byeolssias-jeongweon, byeolbangul-meoji,
-       mujigae-dwijibgi-jeongweon) carry <meta name="robots" content="noindex,follow"> until
-       they get real rule text. Their hub cards (No.22/24/25/26) and the phone-page rows
-       were hidden on 2026-12-30 (feat/adsense-readiness-polish), so the hub no longer links
-       them; quick-decision's guide.html is noindex,follow too. pickle-invite.html and muse-bridge.html carry
+       Left out on purpose: the five thin root /games/ pages — bbang-gubneun-taiming
+       (No.23, hidden 2026-12-21, PR #69) and dalpaengi-reising-beting, byeolssias-jeongweon,
+       byeolbangul-meoji, mujigae-dwijibgi-jeongweon (No.22/24/25/26, hidden 2026-12-30,
+       feat/adsense-readiness-polish; re-confirmed 2027-01-01 value audit) — carry
+       <meta name="robots" content="noindex,follow"> until they get real rule text, so none of
+       them is listed here or linked from the hub and the phone page; their files stay at the
+       same URLs. quick-decision's guide.html is noindex,follow too. pickle-invite.html and muse-bridge.html carry
        <meta name="robots" content="noindex..."> (invite page: noindex,nofollow; internal
        promotion brief: noindex, follow). The phone shortcut page (phone/) is
        noindex,follow too (2026-12-31). -->
   <url>
     <loc>https://monomint-lab.github.io/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -45,7 +46,7 @@
   </url>
   <url>
     <loc>https://monomint-lab.github.io/privacy.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
