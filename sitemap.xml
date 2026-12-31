@@ -3,8 +3,8 @@
   <!-- The studio root (monomint-lab.github.io) sitemap. Every URL in this file is on
        this one host (https://monomint-lab.github.io/) — the XML sitemap host rule — and
        answered HTTP 200 when checked on 2026-12-26.
-       Sections: the hub and its four trust pages (about, contact, privacy, terms), the
-       phone shortcut, the GUIDE block (indexable guide.html pages under this host:
+       Sections: the hub and its four trust pages (about, contact, privacy, terms),
+       the GUIDE block (indexable guide.html pages under this host:
        Monomint.Services, Monomint.Web-Arcade, Monomint.Tools), and the BLOG block
        generated from blog/posts.json. The tool sites also keep their own sitemaps under
        the same origin, and robots.txt lists all of them:
@@ -23,7 +23,8 @@
        were hidden on 2026-12-30 (feat/adsense-readiness-polish), so the hub no longer links
        them; quick-decision's guide.html is noindex,follow too. pickle-invite.html and muse-bridge.html carry
        <meta name="robots" content="noindex..."> (invite page: noindex,nofollow; internal
-       promotion brief: noindex, follow). -->
+       promotion brief: noindex, follow). The phone shortcut page (phone/) is
+       noindex,follow too (2026-12-31). -->
   <url>
     <loc>https://monomint-lab.github.io/</loc>
     <lastmod>2026-12-30</lastmod>
@@ -53,12 +54,6 @@
     <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://monomint-lab.github.io/phone/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <!-- GUIDES:START — live indexable guide pages on this host (monomint-lab.github.io).
        Every URL below answered HTTP 200 with no noindex meta on 2026-12-26; the list is
