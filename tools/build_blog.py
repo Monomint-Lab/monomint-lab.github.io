@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generates the /blog/ card list and the BLOG block of sitemap.xml from blog/posts.json.
+"""Generates the /blog/ card list, the hidden state of empty filter chips and
+the BLOG block of sitemap.xml from blog/posts.json.
 
     python3 tools/build_blog.py            # rewrite both generated blocks
     python3 tools/build_blog.py --check     # exit 1 if either block is stale or missing
@@ -51,6 +52,8 @@ ICONS = {
 
 REQUIRED = ("slug", "lang", "category", "title", "description",
             "datePublished", "dateModified", "readMin", "tool")
+CHIP_RE = re.compile(r'(<button type="button" class="chip" data-filter="(cat|lang)" data-value="([a-z]+)"[^>]*?)( hidden)?>')
+CHIP_FIELD = {"cat": "category", "lang": "lang"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -165,6 +168,23 @@ def render_list(posts):
     return "\n".join(card(p) for p in ordered(indexed(posts)))
 
 
+def sync_chips(text, posts):
+    """Marks a filter chip hidden while no listed post matches its category or language.
+
+    Every chip stays in the markup (qa_blog.py requires all of them to exist); one with
+    zero posts behind it is only hidden, and the first post added to posts.json puts
+    it back on the next run. blog.js runs the same check in the browser.
+    """
+    rows = indexed(posts)
+
+    def mark(m):
+        head, key, value = m.group(1), m.group(2), m.group(3)
+        n = sum(1 for p in rows if value == "all" or p.get(CHIP_FIELD[key]) == value)
+        return head + (" hidden" if n == 0 else "") + ">"
+
+    return CHIP_RE.sub(mark, text)
+
+
 def render_sitemap(posts):
     rows = ordered(indexed(posts))
     if not rows:
@@ -226,9 +246,10 @@ def main():
         print("FAIL: %s" % e)
         return 1
 
-    for path, start, end, body, label in (
-        (INDEX_HTML, LIST_START, LIST_END, render_list(posts), "blog/index.html list"),
-        (SITEMAP, SITEMAP_START, SITEMAP_END, render_sitemap(posts), "sitemap.xml blog block"),
+    for path, start, end, body, extra, label in (
+        (INDEX_HTML, LIST_START, LIST_END, render_list(posts),
+         lambda t: sync_chips(t, posts), "blog/index.html list"),
+        (SITEMAP, SITEMAP_START, SITEMAP_END, render_sitemap(posts), None, "sitemap.xml blog block"),
     ):
         if not os.path.isfile(path):
             print("FAIL: missing %s" % os.path.relpath(path, ROOT))
@@ -239,8 +260,10 @@ def main():
         except Problem as e:
             print("FAIL: %s" % e)
             return 1
+        if extra is not None:
+            updated = extra(updated)
         if args.check:
-            if current_block(text, start, end) != current_block(updated, start, end):
+            if updated != text:
                 print("FAIL: %s is stale — run python3 tools/build_blog.py" % label)
                 return 1
         elif updated != text:
