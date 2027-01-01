@@ -467,6 +467,13 @@ def run(live=False):
         if hrefs.count(target) != want:
             failures.append("blog/index.html: %s appears %d time(s) in the list (expected %d)"
                             % (target, hrefs.count(target), want))
+    listed = len(build_blog.indexed(posts))
+    count_m = re.search(r'<p class="count" id="post-count"[^>]*>(\d+)편</p>', index_text)
+    if not count_m:
+        failures.append("blog/index.html: #post-count static text is missing")
+    elif int(count_m.group(1)) != listed:
+        failures.append("blog/index.html: #post-count says %s편 but %d post(s) are listed (run tools/build_blog.py)"
+                        % (count_m.group(1), listed))
     detail["posts"] = len(posts)
     if not posts:
         warnings.append("blog/posts.json has no posts yet — the listing would be empty; do not merge like this")
