@@ -106,6 +106,10 @@ def static_checks(failures, detail):
     if len(apps) != len(exp) or len(slugs) != len(exp):
         failures.append("apps.json has %d apps, index.html %d data-slug cards, qa_root expects %d"
                         % (len(apps), len(slugs), len(exp)))
+    kinds = [k for _, k in slugs]
+    counts = "게임 %d종과 도구 %d종" % (kinds.count("game"), kinds.count("tool"))
+    if counts not in man.get("description", ""):
+        failures.append("manifest description does not say %r" % counts)
     for (no, href), a, (slug, kind) in zip(exp, apps, slugs):
         if a.get("no") != no or a.get("legacyUrl") != href:
             failures.append("apps.json %s: no/url %s %s, expected %s %s" % (a.get("slug"), a.get("no"), a.get("legacyUrl"), no, href))
