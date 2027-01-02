@@ -185,6 +185,23 @@ def sync_chips(text, posts):
     return CHIP_RE.sub(mark, text)
 
 
+COUNT_RE = re.compile(r'(<p class="count" id="post-count"[^>]*>)\d+편(</p>)')
+
+
+def sync_count(text, posts):
+    """Keeps the static listing count in step with the listed posts.
+
+    blog.js rewrites #post-count from the visible cards on load, so a stale number
+    is only seen before the script runs (or when it does not). This writes the same
+    number into the markup so the first paint, no-JS readers and the live region
+    never announce a different count from the cards below.
+    """
+    n = len(indexed(posts))
+    if not COUNT_RE.search(text):
+        raise Problem("blog/index.html has no <p class=\"count\" id=\"post-count\">N편</p>")
+    return COUNT_RE.sub(lambda m: m.group(1) + ("%d편" % n) + m.group(2), text, count=1)
+
+
 def render_sitemap(posts):
     rows = ordered(indexed(posts))
     if not rows:
@@ -248,7 +265,7 @@ def main():
 
     for path, start, end, body, extra, label in (
         (INDEX_HTML, LIST_START, LIST_END, render_list(posts),
-         lambda t: sync_chips(t, posts), "blog/index.html list"),
+         lambda t: sync_count(sync_chips(t, posts), posts), "blog/index.html list"),
         (SITEMAP, SITEMAP_START, SITEMAP_END, render_sitemap(posts), None, "sitemap.xml blog block"),
     ):
         if not os.path.isfile(path):
